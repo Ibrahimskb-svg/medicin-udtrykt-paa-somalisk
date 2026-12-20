@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 
 import { MedicinePage } from "../../src/components/medicine-page";
 import { languages } from "../../src/lib/site";
-import { getMedicine, getMedicineSlugs, getIndexData } from "../../src/lib/site-data-access";
+import { getIndexData } from "../../src/lib/site-data-access";
+import { getMedicine, getMedicineSlugs } from "../../src/lib/medicine-data-access";
 import { LAST_REVISED_ISO } from "../../src/data/last-revised.generated";
 
 export async function generateStaticParams() {

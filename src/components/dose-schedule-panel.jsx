@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { getSchedule, toggleScheduleSlot, subscribeSchedule, TIME_SLOTS } from "../lib/dose-schedule";
 import { hasDoctorDependentDoseNote } from "../lib/site";
-import { getUsualDosingHint, getSuggestedDoseSlots } from "../lib/site-data-access";
+import { getUsualDosingHint, getSuggestedDoseSlots } from "../lib/medicine-data-access";
 import { LANG_THEME } from "./modal-shell";
 
 const USUAL_DOSING_LABEL = {

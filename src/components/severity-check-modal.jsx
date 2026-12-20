@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { getIndexData, getMedicine } from "../lib/site-data-access";
+import { getIndexData } from "../lib/site-data-access";
+import { getMedicine } from "../lib/medicine-data-access";
 import { getDisplayName } from "../lib/site";
 import { ModalShell, LANG_THEME } from "./modal-shell";
 import { LEVEL_COLORS } from "./level-badge";

@@ -9,7 +9,7 @@ import { useLanguageRouting } from "../hooks/use-language-routing";
 import { useScrollReveal } from "../hooks/use-scroll-reveal";
 import { applyLanguageToDocument } from "../lib/language";
 import { getDisplayName, uiText, languages } from "../lib/site";
-import { getIndexData, MEDICINE_INTRO_BOX } from "../lib/site-data-access";
+import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
 import { BadgeCheck, BookOpen, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
@@ -911,7 +911,7 @@ function VideoGuide({ chromeText, language }) {
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────
-export function SiteIndex({initialLang}){
+export function SiteIndex({initialLang,medicineIntroBoxes}){
   const{language,updateLanguage}=useLanguageRouting({initialLanguage:initialLang});
   const router=useRouter();
   const[searchTerm,setSearchTerm]=useState("");
@@ -1043,15 +1043,6 @@ export function SiteIndex({initialLang}){
     }, 1200);
     return () => clearTimeout(handle);
   }, [searchTerm, activeCategory, filteredItems.length]);
-
-  const navTabs=useMemo(()=>[
-    {key:"me",      iconEl:<UserRound size={16} strokeWidth={2} aria-hidden="true"/>, label:navLabels.aboutMe},
-    {key:"site",    iconEl:<HeartPulse size={16} strokeWidth={2} aria-hidden="true"/>, label:navLabels.aboutSite},
-    {key:"faq",     iconEl:<svg width="22" height="15" viewBox="0 0 22 15" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="13" height="10" rx="3" fill={iconColors.faq}/><path d="M2 10 L2 13 L6 10Z" fill={iconColors.faq}/><text x="6.5" y="7.5" fontFamily="-apple-system,sans-serif" fontSize="7" fontWeight="700" fill="white" textAnchor="middle">Q</text><rect x="8" y="5" width="13" height="10" rx="3" fill={iconColors.faq} opacity="0.65"/><path d="M19 15 L19 18 L15 15Z" fill={iconColors.faq} opacity="0.65"/><text x="14.5" y="12.5" fontFamily="-apple-system,sans-serif" fontSize="7" fontWeight="700" fill="white" textAnchor="middle">A</text></svg>, label:navLabels.faq},
-    {key:"tpi",     iconEl:<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={iconColors.faq} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v4"/><path d="M6 8c-1.5 0-4 1.5-4 6 0 3 2 5 4 5 1.3 0 2.4-.5 3.2-1.4"/><path d="M18 8c1.5 0 4 1.5 4 6 0 3-2 5-4 5-1.3 0-2.4-.5-3.2-1.4"/><path d="M12 8c-2 0-3 1-3 3v6"/><path d="M12 8c2 0 3 1 3 3v6"/></svg>, label:navLabels.tpi},
-    {key:"feedback",iconEl:<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={iconColors.feedback} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>, label:navLabels.feedback},
-    {key:"contact", iconEl:<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={iconColors.contact} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>, label:navLabels.contact},
-  ],[navLabels,iconColors]);
 
   return(
     <div style={{background:"var(--bg)",color:"var(--text)"}} className="min-h-screen">
@@ -1434,7 +1425,7 @@ export function SiteIndex({initialLang}){
               const style=SLUG_STYLE[item.slug]||DEFAULT_STYLE;
               const iconFile=SLUG_ICON[item.slug]||"download.png";
               const displayName=getDisplayName(item.slug,language,item.name);
-              const introBox=MEDICINE_INTRO_BOX[item.slug]?.[language]||MEDICINE_INTRO_BOX[item.slug]?.so||"";
+              const introBox=medicineIntroBoxes?.[item.slug]?.[language]||medicineIntroBoxes?.[item.slug]?.so||"";
               const isExpanded=expandedSlug===item.slug;
               const introId=`med-intro-${item.slug}`;
               return(

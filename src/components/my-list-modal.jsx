@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { getDisplayName, getAccentColor } from "../lib/site";
-import { getIndexData, getMedicine } from "../lib/site-data-access";
+import { getIndexData } from "../lib/site-data-access";
+import { getMedicine } from "../lib/medicine-data-access";
 import { getMyList, addToMyList, removeFromMyList, subscribeMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
 import { knownInteractions, pairKey, CHECKED_DATE } from "../data/interactions";
