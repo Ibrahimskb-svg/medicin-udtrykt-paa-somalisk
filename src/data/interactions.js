@@ -1,7 +1,7 @@
 // Manually verified against Lægemiddelstyrelsens Interaktionsdatabase (interaktionsdatabasen.dk).
 // Each entry below was looked up individually on the date shown — this is a small, growing
 // list, not full coverage. Key = the two medicine slugs sorted alphabetically, joined by "|".
-export const CHECKED_DATE = "2026-07-26";
+export const CHECKED_DATE = "2026-12-20";
 
 export const knownInteractions = {
   "amlodipin|atorvastatin": {
