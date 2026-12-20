@@ -19,8 +19,27 @@ function isRateLimited(ip) {
   return entry.count > RATE_LIMIT_MAX_ATTEMPTS;
 }
 
+// "x-forwarded-for" kan indeholde en kæde af IP'er, hvor klienten selv kan
+// sætte/forfalske de FØRSTE led (fx "X-Forwarded-For: <hvad som helst>") —
+// en reverse proxy (Vercel inklusive) TILFØJER normalt den rigtige klient-IP
+// til SIDST i kæden, så split(",")[0] ville læse angriberens eget, forfalskede
+// felt og dermed gøre rate-limiten virkningsløs. "x-real-ip" sættes direkte af
+// Vercels edge-netværk og kan ikke overskrives af klienten — bruges derfor
+// først; det sidste led i x-forwarded-for er det næstbedste (og korrekte)
+// fallback, hvis x-real-ip undtagelsesvis mangler.
+function getClientIp(request) {
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  const chain = request.headers.get("x-forwarded-for");
+  if (chain) {
+    const parts = chain.split(",").map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+  return "unknown";
+}
+
 export async function POST(request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(request);
   if (isRateLimited(ip)) {
     return NextResponse.json({ ok: false, error: "too-many-attempts" }, { status: 429 });
   }
