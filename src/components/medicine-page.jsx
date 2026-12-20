@@ -274,7 +274,6 @@ export function MedicinePage({ medicine, initialLang }) {
   const [inMyList, setInMyList] = useState(false);
   const [reminded, setReminded] = useState(false);
   const [prayerModalOpen, setPrayerModalOpen] = useState(false);
-  const [counterCardsOpen, setCounterCardsOpen] = useState(false);
   const [severityCheckOpen, setSeverityCheckOpen] = useState(false);
   const somaliAudioRef = useRef(null);
   const arabicAudioRef = useRef(null);
@@ -634,10 +633,10 @@ export function MedicinePage({ medicine, initialLang }) {
       {(modalTab === "me" || modalTab === "site") && <AboutModal tab={modalTab} language={language} onClose={() => changeModalTab(null)} />}
       {modalTab === "faq" && <FAQModal language={language} onClose={() => changeModalTab(null)} />}
       {modalTab === "contact" && <ContactModal language={language} onClose={() => changeModalTab(null)} />}
-      {counterCardsOpen && (
+      {modalTab === "counterCards" && (
         <CounterCardsModal
           language={language}
-          onClose={() => setCounterCardsOpen(false)}
+          onClose={() => changeModalTab(null)}
           medicineSlug={medicine.slug}
           medicineName={data.drugName}
         />
@@ -826,7 +825,7 @@ export function MedicinePage({ medicine, initialLang }) {
             </button>
           )}
           <button
-            onClick={() => setCounterCardsOpen(true)}
+            onClick={() => changeModalTab("counterCards")}
             className="hover-lift"
             style={{
               display: "inline-flex", alignItems: "center", gap: "6px",
