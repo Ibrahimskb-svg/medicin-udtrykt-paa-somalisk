@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { COUNTER_CARD_CATEGORIES } from "../data/counter-cards";
 import { ModalShell, LANG_THEME } from "./modal-shell";
 import { getLanguageName, languages, languageThemes, pickerAccent } from "../lib/site";
-import { getUsualDosingHint } from "../lib/site-data-access";
+import { getUsualDosingHint } from "../lib/medicine-data-access";
 
 const TEXTS = {
   da: {
@@ -143,6 +143,13 @@ export function CounterCardsModal({ language, onClose, medicineSlug, medicineNam
   // Standard er et andet sprog end sitets eget — ellers viser forside og
   // bagside det samme, og "vend kortet" ser ud som om intet sker.
   const [revealLang, setRevealLang] = useState(() => languages.find((l) => l !== language) || "da");
+  // Hvis sitets sprog skifter, mens modalen er åben, skal revealLang aldrig
+  // ende som det samme sprog — ellers viser for- og bagside identisk tekst.
+  useEffect(() => {
+    if (revealLang === language) {
+      setRevealLang(languages.find((l) => l !== language) || "da");
+    }
+  }, [language, revealLang]);
   const [answer, setAnswer] = useState(null);
 
   const category = COUNTER_CARD_CATEGORIES.find((c) => c.id === categoryId) || null;
