@@ -44,6 +44,27 @@ export default function TextZoomControl() {
   const labelRef = useRef(null);
   const labelWidth = useRef(0);
   const compactRef = useRef(false);
+  // På mobil er widgeten fastgjort til et fast punkt uanset scroll-position
+  // (se top:64px nedenfor) — uden dette ville den permanent dække over, hvad
+  // end der tilfældigvis scroller forbi det bånd (bekræftet: tilbage-knapper,
+  // badges, brødtekst). I stedet for at "spørge DOM'en om der er noget
+  // under" (prøvet og droppet andre steder i koden — ramte for bredt, se
+  // floating-ui-avoid.js) skjules den blot ved nedscroll og vises igen ved
+  // opscroll eller nær toppen — simpelt, uden DOM-kollisionstjek.
+  const [hiddenByScroll, setHiddenByScroll] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    function onScroll() {
+      const y = window.scrollY;
+      if (y < 80) setHiddenByScroll(false);
+      else if (y > lastScrollY.current + 4) setHiddenByScroll(true);
+      else if (y < lastScrollY.current - 4) setHiddenByScroll(false);
+      lastScrollY.current = y;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     // Samme kilde til sandhed som resten af sitet (useLanguageRouting): URL'ens
@@ -133,7 +154,7 @@ export default function TextZoomControl() {
   return (
     <div
       ref={widgetRef}
-      className="sm-zoom-widget hover-lift"
+      className={`sm-zoom-widget hover-lift${hiddenByScroll ? " sm-zoom-widget--hidden" : ""}`}
       role="group"
       aria-label={t.caption}
       title={t.caption}
@@ -142,6 +163,7 @@ export default function TextZoomControl() {
         top: place ? `${place.mode === "mobile" ? 64 : place.top}px` : "92px",
         [isRtl ? "left" : "right"]: place && place.mode !== "mobile" ? `${place.side}px` : "6px",
         opacity: place ? 1 : 0,
+        transition: "opacity 0.2s ease",
         // Under header'ens egen z-[110]: header'en er "sticky" og skaber
         // dermed sin egen stacking context — en højere z-index her (fx 400)
         // ville derfor altid ligge OVEN PÅ hele header'en, inklusive dens
@@ -167,6 +189,7 @@ export default function TextZoomControl() {
       <style>{`
         @media (max-width: 1023px) {
           .sm-zoom-widget { top: 64px !important; }
+          .sm-zoom-widget--hidden { opacity: 0 !important; pointer-events: none; }
         }
       `}</style>
       <span ref={labelRef} style={{ display: place?.compact ? "none" : "inline", fontSize: "9.5px", fontWeight: 700, color: textSafe, whiteSpace: "nowrap", direction: isRtl ? "rtl" : "ltr", marginInlineEnd: "3px" }}>

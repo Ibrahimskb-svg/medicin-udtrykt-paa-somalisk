@@ -189,7 +189,7 @@ export function ConsentManager() {
           aria-label={t.title}
           style={{
             position: "fixed",
-            bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
+            bottom: "calc(var(--sm-bottom-nav-h, 0px) + 16px + env(safe-area-inset-bottom, 0px))",
             left: "16px", right: "16px", zIndex: 99999,
             maxWidth: "920px", margin: "0 auto",
             background: "#ffffff", border: `2px solid ${theme.primary}`,
