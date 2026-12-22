@@ -9699,7 +9699,9 @@ export const siteMedicines = [
           "sec1Title": "Maxaa loo isticmaalaa?",
           "sec1": [
             "Waxaa loo isticmaalaa in laga hortago xinjirowga dhiigga dadka qaarkood ee qaba <span class='highlight'>garaaca wadnaha ee aan joogtada ahayn</span>.",
-            "Waxaa sidoo kale loo isticmaalaa daaweynta iyo ka hortagga <span class='highlight'>xinjirowga lugta</span> iyo <span class='highlight'>xinjirowga sambabka</span>, sida uu dhakhtarkaagu kuu qoro."
+            "Waxaa sidoo kale loo isticmaalaa daaweynta iyo ka hortagga <span class='highlight'>xinjirowga lugta</span> iyo <span class='highlight'>xinjirowga sambabka</span>, sida uu dhakhtarkaagu kuu qoro.",
+            "Kiniinka 10 mg waxaa sidoo kale loo isticmaalaa ka hortagga xinjirowga dhiigga ka dib marka qalliin lagu beddelo misigta ama jilibka.",
+            "Kiniinka 2,5 mg waxaa lala qaataa Hjertemagnyl si looga hortago xinjirowga dhiigga dadka qaarkood ee ay ku yaraadeen halbowlayaasha dhiigga gaarsiiya wadnaha ama lugaha, ama uu hore ugu dhacay wadne-qabad."
           ],
           "sec2Title": "Sida loo qaato daawada",
           "sec2": [
@@ -9712,6 +9714,7 @@ export const siteMedicines = [
             "Kiniinka ku liq <span class='highlight'>biyo</span>.",
             "<span class='highlight'>Kiniinnada 15 mg iyo 20 mg waa in lala qaataa cunto.</span>",
             "Tani waa muhiim, sababtoo ah cunnadu waxay kordhisaa nuugista rivaroxaban waxayna ka caawisaa daawada inay si sax ah u shaqeyso.",
+            "Kiniinnada 2,5 mg iyo 10 mg waad qaadan kartaa adigoo wax cunay ama aan wax cunin.",
             "Ka fogow khamriga badan, sababtoo ah dadka qaarkood wuxuu kordhin karaa khatarta dhiig-baxa."
           ],
           "sec4Title": "Digniino muhiim ah",
@@ -9783,7 +9786,9 @@ export const siteMedicines = [
           "sec1Title": "Hvad bruges det til?",
           "sec1": [
             "Det bruges til at forebygge blodpropper hos nogle patienter med <span class='highlight'>atrieflimren</span>.",
-            "Det bruges også til behandling og forebyggelse af <span class='highlight'>blodprop i benet</span> og <span class='highlight'>blodprop i lungen</span>, sådan som lægen har ordineret det."
+            "Det bruges også til behandling og forebyggelse af <span class='highlight'>blodprop i benet</span> og <span class='highlight'>blodprop i lungen</span>, sådan som lægen har ordineret det.",
+            "Tablet 10 mg bruges også til at forebygge blodpropper efter en operation, hvor hoften eller knæet er blevet udskiftet.",
+            "Tablet 2,5 mg tages sammen med Hjertemagnyl for at forebygge blodpropper hos nogle patienter med forsnævrede blodårer til hjertet eller benene, eller som tidligere har haft en blodprop i hjertet."
           ],
           "sec2Title": "Sådan tages medicinen",
           "sec2": [
@@ -9796,6 +9801,7 @@ export const siteMedicines = [
             "Synkes med <span class='highlight'>vand</span>.",
             "<span class='highlight'>Tablet 15 mg og 20 mg skal tages sammen med mad.</span>",
             "Det er vigtigt, fordi mad øger optagelsen af rivaroxaban og hjælper medicinen med at virke, som den skal.",
+            "Tablet 2,5 mg og 10 mg kan tages med eller uden mad.",
             "Undgå større alkoholindtag, da det hos nogle kan øge risikoen for blødning."
           ],
           "sec4Title": "Vigtige advarsler",
@@ -9867,7 +9873,9 @@ export const siteMedicines = [
           "sec1Title": "What is it used for?",
           "sec1": [
             "It is used to prevent blood clots in some people with <span class='highlight'>atrial fibrillation</span>.",
-            "It is also used to treat and prevent a <span class='highlight'>blood clot in the leg</span> and a <span class='highlight'>blood clot in the lung</span> as prescribed by the doctor."
+            "It is also used to treat and prevent a <span class='highlight'>blood clot in the leg</span> and a <span class='highlight'>blood clot in the lung</span> as prescribed by the doctor.",
+            "The 10 mg tablet is also used to prevent blood clots after hip or knee replacement surgery.",
+            "The 2.5 mg tablet is taken together with Hjertemagnyl to prevent blood clots in some patients whose arteries to the heart or legs have narrowed, or who have had a heart attack before."
           ],
           "sec2Title": "How to take the medicine",
           "sec2": [
@@ -9880,6 +9888,7 @@ export const siteMedicines = [
             "Swallow with <span class='highlight'>water</span>.",
             "<span class='highlight'>The 15 mg and 20 mg tablets must be taken with food.</span>",
             "This is important because food improves the absorption of rivaroxaban and helps the medicine work as intended.",
+            "The 2.5 mg and 10 mg tablets can be taken with or without food.",
             "Avoid heavy alcohol use, as this may increase bleeding risk in some people."
           ],
           "sec4Title": "Important warnings",
@@ -9951,7 +9960,9 @@ export const siteMedicines = [
           "sec1Title": "لماذا يستخدم؟",
           "sec1": [
             "يستخدم للوقاية من الجلطات لدى بعض المرضى المصابين بـ <span class='highlight'>الرجفان الأذيني</span>.",
-            "ويستخدم أيضا لعلاج والوقاية من <span class='highlight'>جلطة في الساق</span> و<span class='highlight'>جلطة في الرئة</span> حسب وصف الطبيب."
+            "ويستخدم أيضا لعلاج والوقاية من <span class='highlight'>جلطة في الساق</span> و<span class='highlight'>جلطة في الرئة</span> حسب وصف الطبيب.",
+            "يستخدم قرص 10 ملغ أيضا للوقاية من الجلطات بعد عملية استبدال مفصل الورك أو الركبة.",
+            "يؤخذ قرص 2.5 ملغ مع هيارتماغنيل للوقاية من الجلطات لدى بعض المرضى الذين ضاقت لديهم الشرايين المؤدية إلى القلب أو الساقين، أو الذين سبق أن أصيبوا بنوبة قلبية."
           ],
           "sec2Title": "كيف تؤخذ الجرعة؟",
           "sec2": [
@@ -9964,6 +9975,7 @@ export const siteMedicines = [
             "يبلع مع <span class='highlight'>الماء</span>.",
             "<span class='highlight'>يجب تناول أقراص 15 ملغ و20 ملغ مع الطعام.</span>",
             "وهذا مهم لأن الطعام يساعد على تحسين امتصاص ريفاروكسابان ويجعل الدواء يعمل بالشكل المطلوب.",
+            "يمكن تناول أقراص 2.5 ملغ و10 ملغ مع الطعام أو بدونه.",
             "تجنب الكحول بكميات كبيرة لأنه قد يزيد خطر النزف لدى بعض الأشخاص."
           ],
           "sec4Title": "تحذيرات مهمة",
