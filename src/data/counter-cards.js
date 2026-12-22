@@ -28,8 +28,8 @@ export const COUNTER_CARD_CATEGORIES = [
     icon: "clock",
     label: { da: "Doseringsbesked", en: "Dosing instructions", so: "Fariinta qiyaasta", ar: "تعليمات الجرعة" },
     phrases: [
-      { da: "Tag denne med mad", en: "Take this with food", so: "Daawadaan waxaa lagu qaadan karaa, adigoo cunto la qaadanaya.", ar: "تناول هذا مع الطعام" },
-      { da: "Tag denne uden mad", en: "Take this without food", so: "Daawadaan waxaa lagu qaadan karaa, adigoon cunto cunin.", ar: "تناول هذا على معدة فارغة" },
+      { da: "Tag denne med mad", en: "Take this with food", so: "Qaado tan adigoo cunto la qaadanaya.", ar: "تناول هذا مع الطعام" },
+      { da: "Tag denne uden mad", en: "Take this without food", so: "Qaado tan adigoon cunto cunin.", ar: "تناول هذا على معدة فارغة" },
       { da: "Kan tages med eller uden mad", en: "Can be taken with or without food", so: "Waxaa lagu qaadan karaa adigoon cunto cunin ama adigoo cunto la qaadanaya.", ar: "يمكن تناوله مع الطعام أو بدونه" },
       { da: "Tag denne om morgenen", en: "Take this in the morning", so: "Qaado tan subaxdii", ar: "تناول هذا صباحًا" },
       { da: "Tag denne om aftenen", en: "Take this in the evening", so: "Qaado tan fiidkii", ar: "تناول هذا مساءً" },
