@@ -24,7 +24,7 @@ import { downloadReminderICS } from "../lib/reminder-ics";
 const MyListModal = dynamic(() => import("./my-list-modal").then((m) => m.MyListModal), { ssr: false });
 const CounterCardsModal = dynamic(() => import("./counter-cards-modal").then((m) => m.CounterCardsModal), { ssr: false });
 const SeverityCheckModal = dynamic(() => import("./severity-check-modal").then((m) => m.SeverityCheckModal), { ssr: false });
-import { getLastRevisedText } from "../lib/last-revised";
+import { getSiteEditText } from "../lib/last-revised";
 import { FAQ_DATA } from "../data/faq-data";
 import { VoiceSearchButton } from "./voice-search-button";
 import { MedicinePhotoButton } from "./medicine-photo-button";
@@ -403,7 +403,7 @@ function buildCategoryPills(language){const seen=new Set(),pills=[];for(const it
 
 // ── SVG Icons ──────────────────────────────────────────────────────────────
 function SearchIcon(){return(<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-4.2-4.2"/></svg>);}
-function ShieldIcon(){return(<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>);}
+
 function SpeechBubbleIcon({size=26,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>);}
 function MailIcon({size=18,color="currentColor"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>);}
 function QuestionIcon({size=16,color="currentColor"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>);}
@@ -1511,11 +1511,43 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         )}
       </main>
 
-      {/* ── Hoyga Afka — krydspromovering af ejerens sprogundervisning ─────── */}
-      <div className="mx-auto max-w-6xl px-4 pb-10">
-        <section
+      <footer className="smf" dir={isRtl?"rtl":"ltr"}>
+        <div className="smf-wrap">
+          <div className="smf-grid">
+            <div>
+              <div className="smf-logo"><span aria-hidden="true">+</span>Somali<b>Med</b></div>
+              <strong>{text.footerStrong}</strong>
+              <p>{text.footer1}</p>
+            </div>
+            <nav aria-label={chromeText.libraryEyebrow}>
+              <h2>{chromeText.libraryEyebrow}</h2>
+              <a href="#medSearch">{chromeText.searchLabel}</a>
+              <button onClick={()=>changeModalTab("mylist")}>{MYLIST_CARD_TEXT[language]}</button>
+              <button onClick={()=>changeModalTab("findPharmacy")}>{navLabels.findPharmacy}</button>
+              <Link href={"/ordliste?lang="+language+"&view=cards"}>{HOYGA_AFKA_TEXT[language].glossaryLink}</Link>
+            </nav>
+            <nav aria-label={navLabels.aboutSite}>
+              <h2>SomaliMed</h2>
+              {[["site","aboutSite"],["me","aboutMe"],["faq","faq"],["contact","contact"]].map(([key,label])=>
+                <button key={key} onClick={()=>changeModalTab(key)}>{navLabels[label]}</button>)}
+            </nav>
+          </div>
+          <div className="smf-projects">
+            <p>{{
+              da:"Farmakonom Ibrahim Dahir Hanaf har stiftet SomaliMed og",
+              en:"Ibrahim Dahir Hanaf, a pharmaconomist, founded SomaliMed and",
+              so:"Ibraahim Dahir Xanaf ayaa aasaasay SomaliMed iyo",
+              ar:"أسس إبراهيم ظاهر حنف موقعَي SomaliMed و"
+            }[language]} <a href={IBRAHIMDH_URL}>Ibrahimdh.dk</a>. {{
+              da:"Sammen med tre andre har han også stiftet",
+              en:"Together with three others, he also founded",
+              so:"Isaga iyo saddex qof oo kale ayaa sidoo kale aasaasay",
+              ar:"كما شارك مع ثلاثة آخرين في تأسيس"
+            }[language]} <a href="https://hoygaafka.com/">Hoyga Afka</a>.</p>
+            <details><summary>Hoyga Afka</summary>
+              <section
           dir={isRtl ? "rtl" : "ltr"}
-          className="reveal-on-scroll overflow-hidden rounded-[28px]"
+          className="overflow-hidden rounded-[28px]"
           style={{
             background: "linear-gradient(135deg,#fdf4f0,#fff 55%,#fbeef0)",
             border: "1.5px solid #f3c9cf",
@@ -1645,29 +1677,35 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             </Link>
           </div>
         </section>
-      </div>
-
-      {/* ── Footer ───────────────────────────────────────────────────────── */}
-      <footer className="mx-auto max-w-6xl px-4 pb-14 pt-4">
-        <div style={{borderRadius:"24px",border:`2px solid ${(LANG_THEME[language]??LANG_THEME.so).border}`,background:(LANG_THEME[language]??LANG_THEME.so).tagBg,padding:"20px 20px",boxShadow:`0 4px 20px ${(LANG_THEME[language]??LANG_THEME.so).primary}18`}}
-          className="sm:p-7">
-          <div style={{display:"flex",alignItems:"flex-start",gap:"14px"}}>
-            <div style={{display:"flex",height:44,width:44,flexShrink:0,alignItems:"center",justifyContent:"center",borderRadius:"14px",background:"rgba(255,255,255,0.7)",color:(LANG_THEME[language]??LANG_THEME.so).primary,border:`1.5px solid ${(LANG_THEME[language]??LANG_THEME.so).border}`,marginTop:"2px"}}><ShieldIcon/></div>
-            <div>
-              <strong style={{display:"block",fontSize:"15px",fontWeight:700,color:(LANG_THEME[language]??LANG_THEME.so).primary,marginBottom:"6px"}}>{text.footerStrong}</strong>
-              {text.footer1&&<p style={{fontSize:"14px",lineHeight:"1.75",color:"#334155",margin:0}}>{text.footer1}</p>}
-            </div>
+            </details>
           </div>
-          <div style={{marginTop:"16px",paddingTop:"14px",borderTop:`1px solid ${(LANG_THEME[language]??LANG_THEME.so).border}`}}>
-            <p style={{fontSize:"13.5px",fontWeight:700,color:(LANG_THEME[language]??LANG_THEME.so).primary,margin:0,letterSpacing:"0.01em"}}>
-              © {new Date().getFullYear()} Somalimed{text.footer2 ? ` — ${text.footer2}` : ""}
-            </p>
-          </div>
-          <div style={{marginTop:"10px",display:"flex",gap:"14px",flexWrap:"wrap"}}>
-            <a href={`/cookiepolitik?lang=${language}`} style={{fontSize:"12px",color:"#64748b",textDecoration:"underline"}}>{(LEGAL_LABELS[language]??LEGAL_LABELS.so).cookie}</a>
-            <a href={`/persondatapolitik?lang=${language}`} style={{fontSize:"12px",color:"#64748b",textDecoration:"underline"}}>{(LEGAL_LABELS[language]??LEGAL_LABELS.so).privacy}</a>
+          <div className="smf-legal">
+            <span>© {new Date().getFullYear()} SomaliMed{text.footer2 ? " — "+text.footer2 : ""}</span>
+            <a href={"/persondatapolitik?lang="+language}>{LEGAL_LABELS[language].privacy}</a>
+            <a href={"/cookiepolitik?lang="+language}>{LEGAL_LABELS[language].cookie}</a>
           </div>
         </div>
+        <style>{`
+.smf{background:#092c39;color:white;border-top:4px solid #53d7bd;margin-top:32px}
+.smf-wrap{max-width:1152px;margin:auto;padding:52px 28px 28px}
+.smf-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6%;padding-bottom:36px}
+.smf-logo{font:700 32px/1.2 system-ui;letter-spacing:-1.3px;display:flex;align-items:center;margin-bottom:20px;direction:ltr;width:fit-content}
+.smf-logo b,.smf-grid h2{color:#86e9d4}
+.smf-logo span{background:#85ead6;color:#092c39;width:39px;height:39px;border-radius:13px;text-align:center;margin-right:10px;font:700 34px/37px system-ui}
+.smf-grid h2{font-size:17px;font-weight:700;margin:7px 0 12px}
+.smf-grid p,.smf-projects>p{margin:8px 0;color:#d0e3e7;line-height:1.7}
+.smf-grid nav>*:not(h2){display:block;color:white;text-align:start;padding:9px 0;background:none;border:0;font:inherit;cursor:pointer}
+.smf a:hover,.smf button:hover,.smf summary:hover{text-decoration:underline;text-underline-offset:4px}
+.smf :focus-visible{outline:3px solid #ffcc70;outline-offset:3px}
+.smf-projects{border-block:1px solid #34535e;padding:14px 0;font-size:14px}
+.smf-projects>p a,.smf-legal a{text-decoration:underline;text-underline-offset:3px;color:white}
+.smf summary{cursor:pointer;color:#86e9d4;padding:6px 0}
+.smf details section{margin-top:16px;color:#183346}
+.smf-legal{display:flex;flex-wrap:wrap;gap:16px;color:#c0d8dd;font-size:14px;padding-top:22px}
+.smf-legal span{margin-inline-end:auto}
+#medSearch{scroll-margin-top:155px;min-width:0}
+@media(max-width:760px){.smf-grid{grid-template-columns:1fr 1fr;gap:20px}.smf-grid>div{grid-column:1/-1}.smf-wrap{padding:32px 20px 28px}.smf-legal span{width:100%}.smf-grid nav{min-width:0;overflow-wrap:anywhere}.smf-grid nav>*:not(h2){min-height:44px}}
+        `}</style>
       </footer>
 
       {/* ── Revision date bar — bottom of entire page ── */}
@@ -1675,7 +1713,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         width:"100%",
         background:"linear-gradient(90deg,#e6faf6 0%,#ccf5ec 50%,#e6faf6 100%)",
         borderTop:"2px solid #5eead4",
-        padding:"14px 24px",
+        padding:"16px 24px 86px",
         display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"10px",
       }}>
         <span style={{
@@ -1690,7 +1728,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
           </svg>
-          {getLastRevisedText(language)}
+          {getSiteEditText(language)}
         </span>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: "8px",

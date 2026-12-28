@@ -370,7 +370,7 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
           // Kun foreslå et tidspunkt, før brugeren selv har valgt noget for
           // denne medicin — så snart brugeren har valgt mindst ét, vises kun
           // det, uden forslag ved siden af.
-          const suggested = active.length === 0 ? getSuggestedDoseSlots(item.slug) : [];
+          const suggested = active.length === 0 && !/xarelto|rivaroxaban/i.test(item.slug) ? getSuggestedDoseSlots(item.slug) : [];
           return (
             <div
               key={item.slug}
@@ -382,6 +382,7 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
                 {item.name}
               </span>
               {(() => {
+                if (/xarelto|rivaroxaban/i.test(item.slug)) return null;
                 const hint = getUsualDosingHint(item.slug, language);
                 if (!hint) return null;
                 return (
