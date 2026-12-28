@@ -87,7 +87,7 @@ const EMERGENCY = {
 
 // Skal tælles op, når lydfilerne laves om. Ellers afspiller telefoner, der har
 // besøgt siden før, den gamle oplæsning fra deres egen hukommelse (sw.js).
-const AUDIO_VERSION = 2;
+const AUDIO_VERSION = 3;
 
 const SHARE_LABELS = {
   da: { whatsapp: "Del på WhatsApp", print: "Udskriv siden", pdf: "Gem som PDF", qr: "QR-kode", addToList: "Tilføj til min liste", onList: "På din liste", remind: "Påmind mig", reminded: "Påmindelse hentet", alignPrayer: "Bønnetider", counterCards: "Skranke-kort til denne medicin", checkSeverity: "Er dette alvorligt?", checkSeverityDesc: "Skriv et symptom og se om det er en almindelig bivirkning eller en advarsel for denne medicin — plus hvornår du altid skal ringe 112." },

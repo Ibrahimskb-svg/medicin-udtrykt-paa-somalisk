@@ -33,13 +33,13 @@ const TEXTS = {
     warnLabel: "Advarsler",
     officialCheckLabel: "Tjek din kombination på Lægemiddelstyrelsens officielle Interaktionsdatabase ↗",
     pairCheckTitle: "Kombinationstjek",
-    pairCheckIntro: "Disse specifikke kombinationer er slået op direkte i Lægemiddelstyrelsens Interaktionsdatabase:",
+    pairCheckIntro: "Disse specifikke kombinationer er slået op hos en dansk fagkilde. Kilden står ved hver:",
     levelGreen: "Kan bruges sammen",
     levelOrange: "Kan bruges med forsigtighed",
     levelRed: "Bør undgås sammen",
     uncheckedTitle: "Ikke tjekket",
     uncheckedText: "Disse kombinationer har vi ikke tjekket. Det betyder ikke, at de er sikre sammen. Spørg lægen eller apoteket.",
-    pairSourceLabel: "Kilde: Interaktionsdatabasen.dk",
+    pairSourceLabel: "Kilde",
     pairViewSource: "Se opslaget ↗",
     symptomTitle: "Er det en bivirkning?",
     symptomIntro: "Skriv det du mærker (f.eks. \"kvalme\" eller \"svimmelhed\"), så tjekker jeg om det allerede står som en kendt bivirkning på et af dine gemte medicin.",
@@ -69,13 +69,13 @@ const TEXTS = {
     warnLabel: "Warnings",
     officialCheckLabel: "Check your combination on the Danish Medicines Agency's official Interaction Database ↗",
     pairCheckTitle: "Combination check",
-    pairCheckIntro: "These specific combinations have been looked up directly in the Danish Medicines Agency's Interaction Database:",
+    pairCheckIntro: "These specific combinations have been looked up in a Danish professional source. The source is shown for each one:",
     levelGreen: "Can be used together",
     levelOrange: "Can be used with caution",
     levelRed: "Should be avoided together",
     uncheckedTitle: "Not checked",
     uncheckedText: "We have not checked these combinations. That does not mean they are safe together. Ask your doctor or pharmacy.",
-    pairSourceLabel: "Source: Interaktionsdatabasen.dk",
+    pairSourceLabel: "Source",
     pairViewSource: "View the lookup ↗",
     symptomTitle: "Is this a side effect?",
     symptomIntro: "Type what you're feeling (e.g. \"nausea\" or \"dizziness\"), and I'll check if it's already listed as a known side effect of one of your saved medicines.",
@@ -105,13 +105,13 @@ const TEXTS = {
     warnLabel: "Digniinaha",
     officialCheckLabel: "Ku hubi isdhexgalka daawooyinkaaga bogga rasmiga ah ee Interaktionsdatabasen ↗",
     pairCheckTitle: "Hubinta Isku-darka",
-    pairCheckIntro: "Isku-darrada hoos ku qoran waxaa si toos ah looga hubiyay bogga rasmiga ah ee Interaktionsdatabasen:",
+    pairCheckIntro: "Isku-darrada hoos ku qoran waxaa laga hubiyay il Danish ah oo xirfadeed. Isha waxay ku qoran tahay mid kasta:",
     levelGreen: "Waa la isticmaali karaa labadaba",
     levelOrange: "Waa la isticmaali karaa si taxadar leh",
     levelRed: "Waa in laga fogaado isku-darkooda",
     uncheckedTitle: "Lama hubin",
     uncheckedText: "Isku-darradan ma aannaan hubin. Taas macnaheedu maaha inay ammaan yihiin marka la isla qaato. Weydii dhakhtarka ama farmashiyaha.",
-    pairSourceLabel: "Isha: Interaktionsdatabasen.dk",
+    pairSourceLabel: "Isha",
     pairViewSource: "Eeg raadinta ↗",
     symptomTitle: "Waxyeello ma tahay?",
     symptomIntro: "Qor waxa aad dareemayso (tusaale: \"lallabo\" ama \"madax wareer\"), oo aan hubiyo haddii ay horey ugu qoran tahay sidii waxyeello la yaqaan oo ku socota mid ka mid ah daawooyinka aad ku darsatay liiskaaga.",
@@ -141,13 +141,13 @@ const TEXTS = {
     warnLabel: "التحذيرات",
     officialCheckLabel: "تحقّق من مجموعتك الدوائية على قاعدة بيانات التفاعلات الدوائية الرسمية التابعة لهيئة الأدوية الدنماركية ↗",
     pairCheckTitle: "فحص التوليفة",
-    pairCheckIntro: "تم البحث عن هذه التوليفات المحددة مباشرة في قاعدة بيانات التفاعلات الدوائية التابعة لهيئة الأدوية الدنماركية:",
+    pairCheckIntro: "تم البحث عن هذه التوليفات المحددة في مصدر دنماركي متخصص. المصدر مذكور عند كل توليفة:",
     levelGreen: "يمكن استخدامهما معًا",
     levelOrange: "يمكن استخدامهما بحذر",
     levelRed: "يجب تجنب الجمع بينهما",
     uncheckedTitle: "لم يتم التحقق",
     uncheckedText: "لم نتحقق من هذه التوليفات. وهذا لا يعني أن تناولها معًا آمن. اسأل الطبيب أو الصيدلي.",
-    pairSourceLabel: "المصدر: Interaktionsdatabasen.dk",
+    pairSourceLabel: "المصدر",
     pairViewSource: "عرض نتيجة البحث ↗",
     symptomTitle: "هل هذا عرض جانبي؟",
     symptomIntro: "اكتب ما تشعر به (مثلاً \"غثيان\" أو \"دوخة\")، وسأتحقق مما إذا كان مذكورًا بالفعل كعرض جانبي معروف لأحد أدويتك المحفوظة.",
@@ -615,7 +615,7 @@ export function MyListModal({ language, onClose }) {
                 {t.pairCheckIntro}
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                {pairChecks.map(({ a, b, level, sourceUrl }) => {
+                {pairChecks.map(({ a, b, level, sourceUrl, sourceName, checkedDate }) => {
                   const colors = {
                     green: { bg: "#f0fdf4", border: "#bbf7d0", text: "#166534", dot: "#16a34a", emoji: "🟢" },
                     orange: { bg: "#fff7ed", border: "#fed7aa", text: "#9a3412", dot: "#ea580c", emoji: "🟠" },
@@ -634,7 +634,7 @@ export function MyListModal({ language, onClose }) {
                         {colors.emoji} {levelLabel}
                       </p>
                       <p style={{ fontSize: "11px", color: "#5B6B80", margin: 0 }}>
-                        {t.pairSourceLabel} ({CHECKED_DATE}) ·{" "}
+                        {t.pairSourceLabel}: <bdi>{sourceName || "Interaktionsdatabasen.dk"}</bdi> (<bdi dir="ltr">{checkedDate || CHECKED_DATE}</bdi>) ·{" "}
                         <a href={sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: theme.primary, fontWeight: 700 }}>
                           {t.pairViewSource}
                         </a>

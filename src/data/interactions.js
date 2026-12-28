@@ -14,9 +14,11 @@ export const knownInteractions = {
       "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=6ffed40b-fbad-4c7f-a9ce-a4bd88668338,429d2ab4-bc0f-4fe4-ad40-b2a16e874bc6",
   },
   "quetiapin|sertralin": {
-    level: "green",
-    sourceUrl:
-      "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=eba3344c-2539-44a3-80e1-3f72226ee65b,67495c66-229c-4f93-bb83-dd73bc0494ec",
+    // Medicin.dk (sertralin): forsigtighed sammen med quetiapin pga. forlænget QT-interval.
+    level: "orange",
+    sourceName: "Medicin.dk",
+    checkedDate: "2026-12-28",
+    sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1681",
   },
   "marevan|paracetamol": {
     level: "orange",

@@ -3321,6 +3321,7 @@ export const siteMedicines = [
           "warnList": [
             "Calaamadaha sonkor hoose waxaa ka mid noqon kara dhidid, gariir, gaajo, wadne garaac degdeg ah, wareer, ama jahawareer.",
             "Haddii sonkortu hoos u dhacdo, qaado sonkor degdeg ah sida dhakhtarkaagu kuu sheegay.",
+            "Haddii aad isticmaasho laba nooc oo insulin ah, labada qalin kala fogee, mar walbana akhri magaca ku qoran qalinka. Haddii aad qaadato nooca khaldan, cabbir sonkorta dhiiggaaga, isla markiibana wac dhakhtarkaaga ama dhakhtarka heeganka ah (lægevagten).",
             "Ha wadin gaari haddii aad dareemayso calaamadaha sonkor hoose.",
             "Haddii aad si badan u matagto, aad wax cuni weydo, ama aad aad u xanuunsato, qorshaha insulin-ka wuxuu u baahan karaa dib u qiimayn."
           ],
@@ -3407,6 +3408,7 @@ export const siteMedicines = [
           "warnList": [
             "Tegn på lavt blodsukker kan være sved, rysten, sult, hjertebanken, forvirring eller svimmelhed.",
             "Ved lavt blodsukker skal du tage hurtig sukker efter den plan, du har fået.",
+            "Har du to slags insulin, så hold pennene adskilt, og læs navnet på pennen hver gang. Har du taget den forkerte, så mål dit blodsukker, og ring til lægen eller lægevagten med det samme.",
             "Kør ikke bil, hvis du føler dig påvirket af lavt blodsukker.",
             "Hvis du kaster meget op, ikke kan spise eller bliver alvorligt syg, kan insulinplanen kræve ny vurdering."
           ],
@@ -3493,6 +3495,7 @@ export const siteMedicines = [
           "warnList": [
             "Signs of low blood sugar may include sweating, shaking, hunger, palpitations, confusion, or dizziness.",
             "If blood sugar drops too low, take fast sugar according to your treatment plan.",
+            "If you use two types of insulin, keep the pens apart and read the name on the pen every time. If you have taken the wrong one, measure your blood sugar and call your doctor or the out-of-hours doctor (lægevagten) straight away.",
             "Do not drive if you feel affected by low blood sugar.",
             "If you vomit a lot, cannot eat, or become seriously ill, the insulin plan may need review."
           ],
@@ -3579,6 +3582,7 @@ export const siteMedicines = [
           "warnList": [
             "من علامات انخفاض السكر: التعرق، الرجفة، الجوع، خفقان القلب، الارتباك، أو الدوخة.",
             "إذا انخفض السكر كثيرا، تناول سكرا سريع المفعول حسب خطتك العلاجية.",
+            "إذا كنت تستخدم نوعين من الإنسولين، فاحفظ الأقلام منفصلة، واقرأ الاسم المكتوب على القلم في كل مرة. وإذا أخذت النوع الخطأ، فقس سكر الدم واتصل فورا بطبيبك أو بالطبيب المناوب (lægevagten).",
             "لا تقد السيارة إذا كنت تشعر بتأثر بسبب انخفاض السكر.",
             "إذا كنت تتقيأ كثيرا، أو لا تستطيع الأكل، أو أصبحت مريضا بشكل شديد، فقد تحتاج خطة الإنسولين إلى مراجعة."
           ],
@@ -4932,7 +4936,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
-            "Raac qiyaasta uu dhakhtarkaagu kuu qoray ama tilmaamaha baakadka. Badanaa waxaa la qaataa 30 ilaa 60 daqiiqo ka hor hurdada.",
+            "Raac qiyaasta uu dhakhtarkaagu kuu qoray ama tilmaamaha baakadka. Kiniinnada caadiga ah badanaa waxaa la qaataa 30 ilaa 60 daqiiqo ka hor hurdada. Kiniinnada daawada si tartiib ah u sii daaya ee dadka waaweyn badanaa waxaa la qaataa 1 ilaa 2 saacadood ka hor hurdada.",
             "Kiniinnada qaar waa in la liqaa oo dhan, mana aha in la jebiyo ama la calaliyo.",
             "Ku dadaal inaad qaadato waqti isku mid ah maalin kasta si jirku ula qabsado jadwalka.",
             "Haddii aad wax faa'iido ah dareemi weydo ama aad la kulanto waxyeellooyin, la tasho dhakhtarkaaga ama farmashiyaha."
@@ -4963,7 +4967,7 @@ export const siteMedicines = [
           ],
           "foodTitle": "Cunto iyo cabitaan",
           "foodList": [
-            "Daawadan waxaa la qaadan karaa adigoon cunto cunin ama adigoo cunto la qaadanaya.",
+            "Kiniinnada caadiga ah waxaa la qaataa 2 saacadood ka hor cuntada ama 2 saacadood ka dib. Kiniinnada daawada si tartiib ah u sii daaya ee dadka waaweyn waxaa la qaataa isla marka aad wax yar cunto. Haddii aad sonkorow qabto, marka hore weydii dhakhtarka ama farmashiyaha.",
             "Ka fogow cabbitaannada kafeeynta leh fiidkii, sida qaxwo, shaah xooggan ama cabbitaannada tamarta.",
             "Melatonin waxay si fiican u shaqaysaa marka jawigu taageero hurdada, tusaale ahaan iftiin daciif ah iyo degganaansho waqtiga hurdada."
           ],
@@ -5011,7 +5015,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
-            "Følg lægens plan eller anvisningen på pakningen. Det tages ofte 30 til 60 minutter før sengetid.",
+            "Følg lægens plan eller anvisningen på pakningen. Almindelige tabletter tages ofte 30 til 60 minutter før sengetid. Depottabletter til voksne tages ofte 1 til 2 timer før sengetid.",
             "Nogle tabletter skal synkes hele og må ikke knuses eller deles.",
             "Prøv at tage det omkring samme tidspunkt hver aften, så kroppen får en mere stabil rytme.",
             "Hvis du ikke mærker nogen effekt efter nogle dage eller uger, så tal med læge eller apotek."
@@ -5042,7 +5046,7 @@ export const siteMedicines = [
           ],
           "foodTitle": "Mad og drikke",
           "foodList": [
-            "Kan tages med eller uden mad.",
+            "Almindelige tabletter tages 2 timer før eller efter et måltid. Depottabletter til voksne tages lige efter et mindre måltid. Har du diabetes, så spørg lægen eller apoteket først.",
             "Undgå meget koffein sent på dagen, for eksempel kaffe, stærk te eller energidrikke.",
             "Melatonin virker bedst, når omgivelserne også støtter søvnen, for eksempel dæmpet lys og ro omkring sengetid."
           ],
@@ -5090,7 +5094,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
-            "Follow your doctor's plan or the instructions on the pack. It is often taken 30 to 60 minutes before bedtime.",
+            "Follow your doctor's plan or the instructions on the pack. Standard tablets are often taken 30 to 60 minutes before bedtime. Prolonged-release tablets for adults are often taken 1 to 2 hours before bedtime.",
             "Some tablets should be swallowed whole and should not be crushed or split.",
             "Try to take it around the same time each evening so the body can build a steadier rhythm.",
             "If you notice no benefit after several days or weeks, speak with your doctor or pharmacist."
@@ -5121,7 +5125,7 @@ export const siteMedicines = [
           ],
           "foodTitle": "Food and drink",
           "foodList": [
-            "It can be taken with or without food.",
+            "Standard tablets are taken 2 hours before or after a meal. Prolonged-release tablets for adults are taken right after a small meal. If you have diabetes, ask your doctor or pharmacist first.",
             "Avoid too much caffeine late in the day, such as coffee, strong tea, or energy drinks.",
             "Melatonin works best when the surroundings also support sleep, such as dim light and a calm bedtime routine."
           ],
@@ -5169,7 +5173,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
-            "اتبع خطة الطبيب أو تعليمات العبوة. غالبا يؤخذ قبل النوم بـ 30 إلى 60 دقيقة.",
+            "اتبع خطة الطبيب أو تعليمات العبوة. الأقراص العادية تؤخذ غالبا قبل النوم بـ 30 إلى 60 دقيقة. أما الأقراص ممتدة المفعول للبالغين فتؤخذ غالبا قبل النوم بساعة إلى ساعتين.",
             "بعض الأقراص يجب بلعها كاملة ولا ينبغي كسرها أو سحقها.",
             "حاول تناوله في وقت متقارب كل مساء حتى يعتاد الجسم على نمط أكثر ثباتا.",
             "إذا لم تشعر بفائدة بعد عدة أيام أو أسابيع، فتحدث مع الطبيب أو الصيدلي."
@@ -5200,7 +5204,7 @@ export const siteMedicines = [
           ],
           "foodTitle": "الطعام والشراب",
           "foodList": [
-            "يمكن تناوله مع الطعام أو بدونه.",
+            "الأقراص العادية تؤخذ قبل الطعام بساعتين أو بعده بساعتين. أما الأقراص ممتدة المفعول للبالغين فتؤخذ مباشرة بعد وجبة صغيرة. إذا كنت مصابا بالسكري، فاسأل الطبيب أو الصيدلي أولا.",
             "تجنب الكافيين في وقت متأخر من اليوم مثل القهوة أو الشاي القوي أو مشروبات الطاقة.",
             "يعمل الميلاتونين بشكل أفضل عندما تساعد البيئة أيضا على النوم، مثل تخفيف الإضاءة وتهيئة جو هادئ قبل النوم."
           ],
@@ -5355,7 +5359,7 @@ export const siteMedicines = [
             "Metformin ku qaado cunto si loo yareeyo dhibaatooyinka caloosha.",
             "La xiriir dhakhtarkaaga haddii aad fuuqbaxdo, aad matagto si daran, aad qabto caabuq daran ama neefsashadu kugu adkaato.",
             "Ka hor qalliin ama baaritaanno lagu isticmaalo walax muujisa sawirrada, waxaa laga yaabaa in lagu siiyo tilmaamo gaar ah oo ku saabsan metformin.",
-            "Haddii aad aad u xanuunsato oo ay kugu adkaato inaad wax cunto ama cabto, daaweynta waxaa laga yaabaa in dib loo qiimeeyo si ku-meel-gaar ah."
+            "Ma aad u matagaysaa, ma shuban daran ayaa ku haya, mise way kugu adag tahay inaad wax cunto ama cabto? Markaas metformin badanaa waa in si ku-meel-gaar ah loo joojiyaa. Isla markiiba wac dhakhtarka, weydiina goorta aad dib u bilaabi karto."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -5440,7 +5444,7 @@ export const siteMedicines = [
             "Tag metformin sammen med mad for at mindske mavegener.",
             "Kontakt læge ved dehydrering, kraftig opkastning, alvorlig infektion eller vejrtrækningsbesvær.",
             "Før operation eller kontrastundersøgelse kan du få særlige instruktioner om behandlingen.",
-            "Hvis du bliver meget syg og næsten ikke kan spise eller drikke, kan behandlingen midlertidigt skulle vurderes igen."
+            "Kaster du meget op, har du kraftig diarré, eller kan du næsten ikke spise eller drikke? Så skal metformin ofte holde pause. Ring til lægen med det samme, og spørg også, hvornår du må begynde igen."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -5525,7 +5529,7 @@ export const siteMedicines = [
             "Take metformin with food to reduce stomach side effects.",
             "Contact a doctor if you become dehydrated, have severe vomiting, a serious infection, or breathing problems.",
             "Before surgery or scans with contrast, you may be given special instructions about your treatment.",
-            "If you become very unwell and can hardly eat or drink, your treatment may need to be reviewed temporarily."
+            "Are you vomiting a lot, do you have severe diarrhoea, or can you hardly eat or drink? Then metformin often needs to be paused. Call your doctor straight away, and ask when you can start again."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -5610,7 +5614,7 @@ export const siteMedicines = [
             "يفضل تناول الميتفورمين مع الطعام لتقليل اضطرابات المعدة.",
             "اتصل بالطبيب عند الجفاف أو القيء الشديد أو العدوى الشديدة أو صعوبة التنفس.",
             "قبل العمليات أو فحوصات التباين قد تعطى تعليمات خاصة بخصوص الدواء.",
-            "إذا مرضت بشدة ولم تعد قادرا على الأكل أو الشرب جيدا، فقد تحتاج الخطة العلاجية إلى مراجعة مؤقتة."
+            "هل تتقيأ كثيرا، أو لديك إسهال شديد، أو لا تكاد تستطيع الأكل أو الشرب؟ في هذه الحالة يجب غالبا إيقاف الميتفورمين مؤقتا. اتصل بالطبيب فورا، واسأله أيضا متى يمكنك البدء من جديد."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -5771,6 +5775,7 @@ export const siteMedicines = [
             "Daawooyin qaar oo wadnaha ah sida verapamil, diltiazem ama digoxin waxay kordhin karaan saameynta metoprolol.",
             "Daawooyinka kale ee dhiig-karka waxay hoos u dhigi karaan cadaadiska dhiigga si badan.",
             "Daawooyinka xanuun-baabi'iyaha qaarkood sida ibuprofen mararka qaarkood waxay yareyn karaan saameynta daawada.",
+            "Metoprolol ha la qaadan fluoxetin ama paroxetin (daawooyinka niyad-jabka). Haddii aad labadaba qaadato, wac dhakhtarka ama farmashiyaha, laakiin ha joojin adigoon la tashan. Sertralin waxay xoojin kartaa saameynta metoprolol. U sheeg dhakhtarka haddii aad dareento wareer ama garaaca wadnahaagu gaabiyo.",
             "U sheeg dhakhtarkaaga ama farmashiyaha dhammaan daawooyinka aad qaadato, xataa kuwa aan warqad dhakhtareed u baahnayn."
           ],
           "warnTitle": "Digniino muhiim ah",
@@ -5855,6 +5860,7 @@ export const siteMedicines = [
             "Visse hjertelægemidler som verapamil, diltiazem eller digoxin kan forstærke effekten af metoprolol.",
             "Andre blodtrykssænkende lægemidler kan sænke blodtrykket yderligere.",
             "Visse smertestillende lægemidler som ibuprofen kan hos nogle mindske den blodtrykssænkende effekt.",
+            "Tag ikke metoprolol sammen med fluoxetin eller paroxetin (medicin mod depression). Får du begge dele, så ring til lægen eller apoteket, men stop ikke selv. Sertralin kan gøre virkningen af metoprolol stærkere. Sig til, hvis du bliver svimmel eller får langsom puls.",
             "Fortæl altid lægen eller apoteket om al medicin, du tager, også håndkøbsmedicin."
           ],
           "warnTitle": "Vigtige advarsler",
@@ -5939,6 +5945,7 @@ export const siteMedicines = [
             "Some heart medicines such as verapamil, diltiazem, or digoxin may increase the effect of metoprolol.",
             "Other blood-pressure-lowering medicines may lower blood pressure further.",
             "Some painkillers such as ibuprofen may reduce the blood-pressure-lowering effect in some people.",
+            "Do not take metoprolol together with fluoxetine or paroxetine (medicines for depression). If you take both, call your doctor or pharmacy, but do not stop on your own. Sertraline can make the effect of metoprolol stronger. Tell your doctor if you feel dizzy or your pulse becomes slow.",
             "Always tell your doctor or pharmacist about all medicines you use, including non-prescription medicines."
           ],
           "warnTitle": "Important warnings",
@@ -6023,6 +6030,7 @@ export const siteMedicines = [
             "بعض أدوية القلب مثل فيراباميل أو ديلتيازيم أو ديجوكسين قد تزيد من تأثير ميتوبرولول.",
             "قد تزيد أدوية ضغط الدم الأخرى من انخفاض الضغط.",
             "بعض المسكنات مثل الإيبوبروفين قد تقلل من تأثير خفض الضغط عند بعض الأشخاص.",
+            "لا تتناول ميتوبرولول مع فلوكستين أو باروكستين (أدوية الاكتئاب). إذا كنت تتناولهما معا، فاتصل بالطبيب أو الصيدلية، لكن لا توقف الدواء من تلقاء نفسك. قد يزيد السيرترالين من تأثير ميتوبرولول. أخبر الطبيب إذا شعرت بدوخة أو أصبح نبضك بطيئا.",
             "أخبر الطبيب أو الصيدلي بكل الأدوية التي تستخدمها، حتى الأدوية التي تؤخذ دون وصفة."
           ],
           "warnTitle": "تحذيرات مهمة",
@@ -7360,7 +7368,7 @@ export const siteMedicines = [
           "doseList": [
             "Badanaa waxaa la qaataa hal mar maalintii, laakiin dadka qaarkood waxaa loo qoraa laba jeer maalintii.",
             "Kiniinka ku liq biyo adigoon jebin, calalin ama burburin.",
-            "Dad badan waxay ka faa'iidaystaan marka daawada la qaato ka hor cuntada, badanaa subaxdii.",
+            "Pantoprazol waxay ugu fiican tahay marka la qaato 30 ilaa 60 daqiiqo ka hor cuntada, badanaa subaxdii.",
             "Haddii aad hilmaanto qiyaas, qaado marka aad xasuusato, laakiin ha qaadan laba qiyaas isku mar."
           ],
           "sideTitle": "Waxyeellooyinka",
@@ -7384,12 +7392,12 @@ export const siteMedicines = [
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
             "Kiniinka afka laga qaato wuxuu jebinayaa soonka haddii la qaato maalintii.",
-            "Pantoprazol badanaa waxaa loo qorsheyn karaa suxuurta ama ka hor afurka, iyadoo ku xiran qorshaha daawada.",
+            "Qaado 30 ilaa 60 daqiiqo ka hor intaadan suxuurta cunin. Haddii ay tahay inaad fiidkii qaadato, qaado marka aad afurto, kadibna sug 30 ilaa 60 daqiiqo ka hor intaadan cuntada weyn cunin.",
             "La hadal dhakhtarkaaga haddii aad rabto in waqtiga qiyaasta loo habeeyo soonka."
           ],
           "foodTitle": "Cunto iyo cabitaan",
           "foodList": [
-            "Dad badan daawadani waxay si fiican ugu shaqaysaa marka la qaato ka hor cuntada.",
+            "Pantoprazol waxay ugu fiican tahay marka la qaato 30 ilaa 60 daqiiqo ka hor cuntada.",
             "Ku qaado hal koob oo biyo ah.",
             "Ka fogow waxyaabaha ka sii dara calaamadaha, sida cuntooyinka ku dhibaya ama khamriga badan, haddii aad dareento inay caloosha ka sii xumeeyaan."
           ],
@@ -7435,7 +7443,7 @@ export const siteMedicines = [
           "doseList": [
             "Det tages ofte én gang dagligt, men nogle får det to gange dagligt efter lægens plan.",
             "Tabletten skal sluges hel med vand og må ikke tygges, deles eller knuses.",
-            "For mange virker pantoprazol bedst før et måltid, ofte om morgenen.",
+            "Pantoprazol virker bedst, når du tager det 30-60 minutter før et måltid, ofte om morgenen.",
             "Hvis du glemmer en dosis, så tag den, når du husker det, men ikke som dobbeltdosis."
           ],
           "sideTitle": "Bivirkninger",
@@ -7459,12 +7467,12 @@ export const siteMedicines = [
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
             "Tabletter taget gennem munden bryder fasten, hvis de tages i dagtimerne.",
-            "Pantoprazol kan ofte planlægges til suhoor eller før iftar, afhængigt af behandlingsplanen.",
+            "Tag det 30-60 minutter, før du spiser suhoor. Skal du tage det om aftenen, så tag det, når du bryder fasten, og vent 30-60 minutter med det store måltid.",
             "Tal med lægen, hvis du ønsker hjælp til at tilpasse dosistidspunktet."
           ],
           "foodTitle": "Mad og drikke",
           "foodList": [
-            "For mange virker pantoprazol bedst før et måltid.",
+            "Pantoprazol virker bedst, når du tager det 30-60 minutter før et måltid.",
             "Tag det med et glas vand.",
             "Undgå store mængder alkohol eller andre ting, der tydeligt forværrer dine mavesymptomer."
           ],
@@ -7510,7 +7518,7 @@ export const siteMedicines = [
           "doseList": [
             "It is often taken once daily, but some people are prescribed it twice daily.",
             "Swallow the tablet whole with water. Do not chew, split, or crush it.",
-            "For many people, pantoprazole works best before a meal, often in the morning.",
+            "Pantoprazole works best when you take it 30 to 60 minutes before a meal, often in the morning.",
             "If you forget a dose, take it when you remember, but do not take a double dose."
           ],
           "sideTitle": "Side effects",
@@ -7534,12 +7542,12 @@ export const siteMedicines = [
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
             "Oral tablets break the fast if taken during the daytime.",
-            "Pantoprazole can often be planned for suhoor or before iftar, depending on the treatment plan.",
+            "Take it 30 to 60 minutes before you eat suhoor. If you need to take it in the evening, take it when you break your fast, and wait 30 to 60 minutes before the main meal.",
             "Talk with your doctor if you want help adjusting the dose timing."
           ],
           "foodTitle": "Food and drink",
           "foodList": [
-            "For many people, pantoprazole works best before a meal.",
+            "Pantoprazole works best when you take it 30 to 60 minutes before a meal.",
             "Take it with a glass of water.",
             "Avoid large amounts of alcohol or anything that clearly worsens your stomach symptoms."
           ],
@@ -7585,7 +7593,7 @@ export const siteMedicines = [
           "doseList": [
             "غالبا يؤخذ مرة واحدة يوميا، وبعض المرضى يحتاجون إليه مرتين يوميا.",
             "يبلع القرص كاملا مع الماء، ولا يمضغ ولا يقسم ولا يسحق.",
-            "عند كثير من المرضى يعمل بشكل أفضل قبل الطعام، وغالبا في الصباح.",
+            "يعمل بانتوبرازول بشكل أفضل عند تناوله قبل الطعام بـ 30 إلى 60 دقيقة، وغالبا في الصباح.",
             "إذا نسيت الجرعة، خذها عند التذكر لكن لا تضاعف الجرعة."
           ],
           "sideTitle": "الآثار الجانبية",
@@ -7609,12 +7617,12 @@ export const siteMedicines = [
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
             "الأقراص الفموية تفطر إذا أخذت نهارا.",
-            "يمكن غالبا تنظيم بانتوبرازول في السحور أو قبل الإفطار حسب الخطة العلاجية.",
+            "تناوله قبل أن تأكل وجبة السحور بـ 30 إلى 60 دقيقة. وإذا كان عليك تناوله مساء، فتناوله عندما تفطر، ثم انتظر 30 إلى 60 دقيقة قبل الوجبة الرئيسية.",
             "تحدث مع الطبيب إذا أردت مساعدة في تعديل وقت الجرعات."
           ],
           "foodTitle": "الطعام والشراب",
           "foodList": [
-            "عند كثير من المرضى يعمل بشكل أفضل قبل الطعام.",
+            "يعمل بانتوبرازول بشكل أفضل عند تناوله قبل الطعام بـ 30 إلى 60 دقيقة.",
             "يؤخذ مع كوب من الماء.",
             "تجنب الكميات الكبيرة من الكحول أو أي شيء يزيد أعراض المعدة بوضوح."
           ],
