@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { getSchedule, toggleScheduleSlot, subscribeSchedule, TIME_SLOTS } from "../lib/dose-schedule";
 import { hasDoctorDependentDoseNote } from "../lib/site";
-import { getUsualDosingHint, getSuggestedDoseSlots } from "../lib/medicine-data-access";
+import { getUsualDosingHint } from "../lib/medicine-data-access";
 import { LANG_THEME } from "./modal-shell";
 
 const USUAL_DOSING_LABEL = {
@@ -12,12 +12,6 @@ const USUAL_DOSING_LABEL = {
   ar: "عادة (من صفحة الدواء نفسها)",
 };
 
-// Vises kun under et FORESLÅET (endnu ikke bekræftet) tidspunkt for de få
-// lægemidler, hvor Ibrahim selv har bekræftet "1-2 gange dagligt" som det
-// typiske mønster, selvom medicinens egen tekst kun siger "individuel
-// dosis"/"som ordineret af lægen" — se hasDoctorDependentDoseNote i
-// src/lib/site.js. Somalisk og arabisk er begge Ibrahims egen godkendte
-// tekst (ord for ord). Dansk/engelsk er en direkte oversættelse af dem.
 const DOCTOR_DEPENDENT_LABEL = {
   da: "OBS:",
   en: "Note:",
@@ -367,10 +361,6 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
       <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "14px" }}>
         {items.map((item) => {
           const active = schedule[item.slug] || [];
-          // Kun foreslå et tidspunkt, før brugeren selv har valgt noget for
-          // denne medicin — så snart brugeren har valgt mindst ét, vises kun
-          // det, uden forslag ved siden af.
-          const suggested = active.length === 0 && !/xarelto|rivaroxaban/i.test(item.slug) ? getSuggestedDoseSlots(item.slug) : [];
           return (
             <div
               key={item.slug}
@@ -394,13 +384,6 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
               <div style={{ display: "flex", gap: "8px", justifyContent: "space-between" }}>
                 {TIME_SLOTS.map((slot) => {
                   const on = active.includes(slot);
-                  // Et "foreslået" tidspunkt kommer direkte fra medicinens
-                  // egen doseringstekst ovenfor (fx "tages som regel én gang
-                  // dagligt") — ikke et gæt. Det skal fange blikket ligesom
-                  // et bekræftet valg (samme mættede farve), men en stiplet
-                  // kant + en blid pulserende glød viser tydeligt, at det er
-                  // et forslag, brugeren selv skal bekræfte med et tryk.
-                  const suggestedHere = !on && suggested.includes(slot);
                   const style = TIME_SLOT_STYLE[slot];
                   const Icon = TIME_SLOT_ICON[slot];
                   return (
@@ -413,8 +396,8 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
                       style={{
                         display: "flex", flexDirection: "column", alignItems: "center", gap: "6px",
                         flex: 1, padding: "10px 4px 8px", borderRadius: "16px",
-                        border: suggestedHere ? `2px dashed ${style.color}` : "none",
-                        background: on || suggestedHere ? style.bg : "transparent",
+                        border: "none",
+                        background: on ? style.bg : "transparent",
                         boxShadow: on ? `inset 0 0 0 2px ${style.ring}` : "none",
                         cursor: "pointer",
                       }}
@@ -424,29 +407,22 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
                         style={{
                           display: "flex", alignItems: "center", justifyContent: "center",
                           width: 52, height: 52, borderRadius: "50%",
-                          background: on || suggestedHere ? style.color : "#f1f5f9",
-                          border: on || suggestedHere ? "none" : "1.5px solid #e2e8f0",
+                          background: on ? style.color : "#f1f5f9",
+                          border: on ? "none" : "1.5px solid #e2e8f0",
                           color: "#fff",
                           transition: "all 0.15s ease",
-                          // Pulsen stopper af sig selv efter 3 gange (ca. 5
-                          // sekunder) — nok til at fange blikket uden at blive
-                          // en evig, generende animation, især når flere
-                          // medicinkort med forslag vises på samme tid.
-                          ...(suggestedHere
-                            ? { "--sm-pulse-rgb": style.rgb, animation: "smDoseSuggestPulse 1.6s ease-in-out 3" }
-                            : {}),
                         }}
                       >
-                        <Icon size={26} color={on || suggestedHere ? "#fff" : "#94a3b8"} />
+                        <Icon size={26} color={on ? "#fff" : "#94a3b8"} />
                       </span>
-                      <span style={{ fontSize: "13.5px", fontWeight: 800, color: on || suggestedHere ? style.color : "#5B6B80" }}>
+                      <span style={{ fontSize: "13.5px", fontWeight: 800, color: on ? style.color : "#5B6B80" }}>
                         {timeLabels[slot]}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              {active.length === 0 && suggested.length > 0 && hasDoctorDependentDoseNote(item.slug) && (
+              {active.length === 0 && hasDoctorDependentDoseNote(item.slug) && (
                 <div
                   style={{
                     marginTop: "10px", padding: "9px 12px", borderRadius: "12px",
