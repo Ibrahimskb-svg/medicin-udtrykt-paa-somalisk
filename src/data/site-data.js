@@ -1288,9 +1288,10 @@ export const siteMedicines = [
           ],
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
-            "Haddii aad hore u lahayd boogaha caloosha, dhiig-bax, wadne xanuun, xanuun kelyaha ah ama beer xanuun, la tasho dhakhtarkaaga ka hor inta aadan qaadan.",
+            "Ha qaadan diclofenac haddii aad qabto boog caloosha ah ama aad caloosha ka dhiig baxayso. Sidoo kale ha qaadan haddii daawooyinka xanuunka sida ibuprofen ay hore kuugu keeneen xiiq, finan cuncun leh ama barar. Haddii aad hore u lahayd boog caloosha ah, ama aad qabto cudur kelyaha ama beerka ah, marka hore la hadal dhakhtarka.",
             "Jooji daawada oo raadi gargaar degdeg ah haddii aad aragto saxaro madow, dhiig ku jira mataggaaga, neef-qabasho ama xanuun laabta ah.",
-            "Weligaa ma kugu dhacay wadne-qabad ama istaroog? Haddii ay sidaas tahay, ha qaadan kiniinnada diclofenac. Sidoo kale ha qaadan haddii ay cidhiidhi yihiin halbowlayaasha dhiigga geeya wadnaha ama lugaha, haddii aad qabto cudur ku dhaca xididdada dhiigga ee maskaxda ama haddii aad qabto heerar gaar ah oo ah wadne-gabka. Haddii aad ka shakisan tahay, weydii dhakhtarka ka hor inta aadan qaadan kiniinnada."
+            "Weligaa ma kugu dhacay wadne-qabad ama istaroog? Haddii ay sidaas tahay, ha qaadan kiniinnada diclofenac. Sidoo kale ha qaadan haddii ay ciriiri yihiin halbowlayaasha dhiigga geeya wadnaha ama lugaha, haddii aad qabto cudur ku dhaca xididdada dhiigga ee maskaxda ama haddii aad qabto heerar gaar ah oo ah wadne-daciifnimo. Haddii aad ka shakisan tahay, weydii dhakhtarka ka hor inta aadan qaadan kiniinnada.",
+            "Ma uur baad leedahay, mise waxaad qorshaynaysaa inaad uur qaaddo? Ha qaadan diclofenac haddii uusan dhakhtarku kuu oggolaan. Saddexda bilood ee uurka ugu dambeeya gebi ahaanba ha qaadan."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -1367,9 +1368,10 @@ export const siteMedicines = [
           ],
           "warnTitle": "Vigtige advarsler",
           "warnList": [
-            "Tal med lægen før brug, hvis du tidligere har haft mavesår eller blødning, nyre- eller leversygdom eller hjertesygdom.",
+            "Tag ikke diclofenac, hvis du har mavesår eller bløder fra maven. Tag det heller ikke, hvis du har fået astma, nældefeber eller hævelse af smertestillende medicin som ibuprofen. Har du haft mavesår før, eller har du dårlige nyrer eller dårlig lever, så tal med lægen først.",
             "Søg akut hjælp ved sort afføring, blodigt opkast, åndenød eller brystsmerter.",
-            "Har du haft en blodprop i hjertet eller et slagtilfælde? Så må du ikke tage diclofenac-tabletter. Det gælder også ved iskæmisk hjertesygdom, sygdom i hjernens blodkar, forsnævrede pulsårer i fx benene og visse grader af hjertesvigt. Er du i tvivl, så spørg lægen, før du tager tabletterne."
+            "Har du haft en blodprop i hjertet eller et slagtilfælde? Så må du ikke tage diclofenac-tabletter. Det gælder også ved iskæmisk hjertesygdom, sygdom i hjernens blodkar, forsnævrede pulsårer i fx benene og visse grader af hjertesvigt. Er du i tvivl, så spørg lægen, før du tager tabletterne.",
+            "Er du gravid, eller prøver du at blive det? Tag ikke diclofenac, uden at lægen har sagt ja. De sidste 3 måneder må du slet ikke tage det."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -1446,9 +1448,10 @@ export const siteMedicines = [
           ],
           "warnTitle": "Important warnings",
           "warnList": [
-            "Talk to a doctor before use if you have a history of ulcers or bleeding, kidney or liver disease, or heart disease.",
+            "Do not take diclofenac if you have a stomach ulcer or stomach bleeding. Do not take it either if painkillers such as ibuprofen have given you asthma, hives or swelling. If you have had an ulcer before, or have kidney or liver problems, talk to your doctor first.",
             "Seek urgent help for black stools, vomiting blood, shortness of breath, or chest pain.",
-            "Have you had a heart attack or stroke? Do not take diclofenac tablets. This also applies if you have ischaemic heart disease, cerebrovascular disease, peripheral arterial disease or certain degrees of heart failure. If in doubt, ask your doctor before taking the tablets."
+            "Have you had a heart attack or stroke? Do not take diclofenac tablets. This also applies if you have ischaemic heart disease, cerebrovascular disease, peripheral arterial disease or certain degrees of heart failure. If in doubt, ask your doctor before taking the tablets.",
+            "Are you pregnant or trying to become pregnant? Do not take diclofenac unless your doctor has said yes. In the last 3 months of pregnancy you must not take it at all."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -1525,9 +1528,10 @@ export const siteMedicines = [
           ],
           "warnTitle": "تحذيرات مهمة",
           "warnList": [
-            "استشر الطبيب قبل الاستعمال إذا كان لديك قرحة أو نزيف سابق أو مرض في الكلى أو الكبد أو مرض قلبي.",
+            "لا تتناول ديكلوفيناك إذا كان لديك قرحة في المعدة أو نزيف منها. ولا تتناوله أيضًا إذا سبق أن سببت لك المسكنات مثل الإيبوبروفين نوبة ربو أو شرى أو تورمًا. وإذا أصبت بقرحة من قبل أو كان لديك مرض في الكلى أو الكبد، فتحدث مع الطبيب أولًا.",
             "اطلب مساعدة عاجلة عند براز أسود أو تقيؤ دم أو ضيق نفس أو ألم في الصدر.",
-            "هل سبق أن أصبت بنوبة قلبية أو سكتة دماغية؟ إذا كان الجواب نعم، فلا تتناول أقراص ديكلوفيناك. وينطبق ذلك أيضًا على مرض القلب الإقفاري وأمراض الأوعية الدموية الدماغية وأمراض الشرايين الطرفية وبعض درجات قصور القلب. إذا كنت غير متأكد، فاسأل الطبيب قبل تناول الأقراص."
+            "هل سبق أن أصبت بنوبة قلبية أو سكتة دماغية؟ إذا كان الجواب نعم، فلا تتناول أقراص ديكلوفيناك. وينطبق ذلك أيضًا على مرض القلب الإقفاري وأمراض الأوعية الدموية الدماغية وأمراض الشرايين الطرفية وبعض درجات قصور القلب. إذا كنت غير متأكد، فاسأل الطبيب قبل تناول الأقراص.",
+            "هل أنتِ حامل أو تحاولين الحمل؟ لا تتناولي ديكلوفيناك إلا إذا وافق الطبيب. وفي الأشهر الثلاثة الأخيرة من الحمل يُمنع تناوله تمامًا."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -1976,22 +1980,22 @@ export const siteMedicines = [
       },
       "dosagePictogram": {
         "da": [
-          { "type": "frequency", "text": "1–2 gange dagligt" },
+          { "type": "frequency", "text": "Oftest 2 gange dagligt" },
           { "type": "trending", "text": "Dosis øges gradvist" },
           { "type": "warn", "text": "Rejs dig roligt op" }
         ],
         "en": [
-          { "type": "frequency", "text": "1–2 times daily" },
+          { "type": "frequency", "text": "Usually twice daily" },
           { "type": "trending", "text": "Dose increased gradually" },
           { "type": "warn", "text": "Stand up slowly" }
         ],
         "so": [
-          { "type": "frequency", "text": "1-2 jeer maalintii" },
+          { "type": "frequency", "text": "Badanaa 2 jeer maalintii" },
           { "type": "trending", "text": "Qiyaasta si tartiib ah ayaa loo kordhiyaa" },
           { "type": "warn", "text": "Si tartiib ah u kac" }
         ],
         "ar": [
-          { "type": "frequency", "text": "1–2 مرة يوميًا" },
+          { "type": "frequency", "text": "غالبًا مرتين يوميًا" },
           { "type": "trending", "text": "تُزاد الجرعة تدريجيًا" },
           { "type": "warn", "text": "انهض ببطء" }
         ]
@@ -2067,7 +2071,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
-            "Badanaa waxaa lagu bilaabaa qiyaas hoose, waxaana la qaataa hal ama laba jeer maalintii sida dhakhtarkaagu kuu qoro.",
+            "Badanaa enalapril waxaa la qaataa laba jeer maalintii, waxaana inta badan lagu bilaabaa qiyaas hoose. Haddii dhakhtarku kuu qoray hal jeer, sidaas raac.",
             "Dhakhtarkaagu wuxuu si tartiib ah u beddeli karaa qiyaasta iyadoo lagu salaynayo cadaadiska dhiigga iyo baaritaannada dhiigga.",
             "Haddii aad bilowga dareento wareer, si tartiib ah uga kac sariirta ama kursiga.",
             "Ha joojin daawada adigoon la tashan dhakhtarkaaga."
@@ -2077,7 +2081,7 @@ export const siteMedicines = [
             "Qufac qalalan, madax-wareer iyo daal ayaa dhici kara.",
             "Dad qaar waxay dareemi karaan cadaadiska dhiigga oo aad u hooseeya, gaar ahaan bilowga.",
             "Mararka qaar baaritaannada dhiigga ayaa muujin kara isbeddel ku yimaada shaqada kelyaha ama heerka potassium-ka.",
-            "Barar wajiga, bushimaha ama cunaha waa dhif laakiin waa xaalad degdeg ah. Raadi gargaar caafimaad oo degdeg ah ama la xiriir dhakhtarkaaga."
+            "Bararka wajiga, bushimaha, carrabka ama cunaha waa waxyeello la yaqaan oo halis ah. Isla markiiba wac 112."
           ],
           "interactTitle": "Isdhexgalka daawooyinka",
           "interactList": [
@@ -2087,6 +2091,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
+            "Haddii wajigaaga, bushimahaaga, carrabkaaga ama cunahaagu ay bararaan, jooji daawada oo isla markiiba wac 112. Waxay ku badan tahay dadka asalkoodu Afrika yahay. Haddii ay hore kuugu dhacday, waa inaadan qaadan enalapril.",
             "Ha isticmaalin haddii aad uur leedahay ama aad qorshaynayso uur.",
             "La xiriir dhakhtarkaaga haddii aad aad u wareerto ama haddii aad kaadido wax ka yar intii caadiga ahayd.",
             "Haddii aad qabto matag, shuban ama fuuqbax, daawadani waxay mararka qaar u baahan kartaa in dhakhtarkaagu si gaar ah kuu qiimeeyo.",
@@ -2149,7 +2154,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
-            "Behandlingen starter ofte med en lav dosis, som tages en eller to gange dagligt efter lægens plan.",
+            "Enalapril tages som regel 2 gange om dagen, og man starter ofte med en lav dosis. Har lægen skrevet 1 gang, så følg det.",
             "Lægen kan justere dosis gradvist ud fra blodtryk og blodprøver.",
             "Hvis du føler dig svimmel i starten, så rejs dig roligt op fra seng eller stol.",
             "Stop ikke behandlingen uden at tale med lægen."
@@ -2159,7 +2164,7 @@ export const siteMedicines = [
             "Tør hoste, svimmelhed og træthed kan forekomme.",
             "Nogle kan opleve for lavt blodtryk, især i starten.",
             "Blodprøver kan nogle gange vise ændringer i nyrefunktion eller kalium.",
-            "Hævelse i ansigt, læber eller hals er sjælden, men alvorlig og kræver akut hjælp."
+            "Hævelse i ansigt, læber, tunge eller hals er en kendt og alvorlig bivirkning. Ring 112 med det samme."
           ],
           "interactTitle": "Interaktioner",
           "interactList": [
@@ -2169,6 +2174,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "Vigtige advarsler",
           "warnList": [
+            "Hæver dit ansigt, dine læber, din tunge eller din hals? Tag ikke mere, og ring 112 med det samme. Det ses oftere hos mennesker med afrikansk baggrund. Har du haft det før, må du ikke få enalapril.",
             "Må ikke bruges under graviditet eller hvis du planlægger graviditet.",
             "Kontakt lægen, hvis du bliver meget svimmel, eller hvis du tisser væsentligt mindre end normalt.",
             "Ved opkast, diarré eller væskemangel kan medicinen nogle gange kræve særlig vurdering.",
@@ -2231,7 +2237,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
-            "Treatment often starts with a low dose taken once or twice daily according to your doctor's plan.",
+            "Enalapril is usually taken twice a day, and treatment often starts with a low dose. If your doctor has written once a day, follow that.",
             "Your doctor may adjust the dose gradually based on blood pressure and blood tests.",
             "If you feel dizzy at the start, rise slowly from bed or from a chair.",
             "Do not stop treatment without medical advice."
@@ -2241,7 +2247,7 @@ export const siteMedicines = [
             "Dry cough, dizziness, and tiredness can occur.",
             "Some people may experience blood pressure that becomes too low, especially at the beginning.",
             "Blood tests may sometimes show changes in kidney function or potassium levels.",
-            "Swelling of the face, lips, or throat is rare but serious and needs urgent medical help."
+            "Swelling of the face, lips, tongue or throat is a known and serious side effect. Call 112 right away."
           ],
           "interactTitle": "Drug interactions",
           "interactList": [
@@ -2251,6 +2257,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "Important warnings",
           "warnList": [
+            "Are your face, lips, tongue or throat swelling? Do not take any more, and call 112 right away. It is seen more often in people of African descent. If you have had it before, you must not have enalapril.",
             "Do not use during pregnancy or if you are planning pregnancy.",
             "Contact your doctor if you feel very dizzy or if you pass much less urine than usual.",
             "Vomiting, diarrhoea, or dehydration may sometimes mean the medicine needs extra review.",
@@ -2313,7 +2320,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
-            "يبدأ العلاج غالبا بجرعة منخفضة تؤخذ مرة أو مرتين يوميا حسب خطة الطبيب.",
+            "يؤخذ إنالابريل عادة مرتين يوميًا، وغالبًا ما يبدأ العلاج بجرعة منخفضة. وإذا كتب لك الطبيب مرة واحدة، فاتبع ذلك.",
             "قد يعدل الطبيب الجرعة تدريجيا حسب ضغط الدم ونتائج التحاليل.",
             "إذا شعرت بدوخة في البداية، فقم ببطء من السرير أو الكرسي.",
             "لا توقف العلاج دون استشارة طبية."
@@ -2323,7 +2330,7 @@ export const siteMedicines = [
             "قد يحدث سعال جاف أو دوخة أو تعب.",
             "وقد ينخفض ضغط الدم أكثر من اللازم عند بعض الناس، خاصة في البداية.",
             "قد تظهر التحاليل أحيانا تغيرات في وظائف الكلى أو في مستوى البوتاسيوم.",
-            "تورم الوجه أو الشفتين أو الحلق نادر، لكنه خطير ويحتاج إلى مساعدة عاجلة."
+            "تورم الوجه أو الشفتين أو اللسان أو الحلق أثر جانبي معروف وخطير. اتصل بالرقم 112 فورًا."
           ],
           "interactTitle": "التداخلات الدوائية",
           "interactList": [
@@ -2333,6 +2340,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "تحذيرات مهمة",
           "warnList": [
+            "هل يتورم وجهك أو شفتاك أو لسانك أو حلقك؟ لا تتناول المزيد واتصل بالرقم 112 فورًا. ويحدث ذلك أكثر لدى ذوي الأصول الأفريقية. وإذا سبق أن حدث لك، فيجب ألا تتناول إنالابريل.",
             "لا يستخدم أثناء الحمل أو عند التخطيط للحمل.",
             "اتصل بالطبيب إذا شعرت بدوخة شديدة أو إذا قل البول بشكل واضح.",
             "القيء أو الإسهال أو الجفاف قد تعني أحيانا أن الدواء يحتاج إلى مراجعة خاصة.",
@@ -2491,7 +2499,7 @@ export const siteMedicines = [
           ],
           "interactTitle": "Isdhexgalka daawooyinka",
           "interactList": [
-            "Ka taxaddar daawooyinka xanuunka sida ibuprofen ama naproxen, maadaama ay kordhin karaan khatarta dhiig-baxa.",
+            "Ka taxaddar ibuprofen iyo naproxen, sababtoo ah waxay kordhin karaan khatarta dhiig-baxa. Marka hore weydii dhakhtarka ama farmashiyaha. Haddii aad u baahan tahay ibuprofen, qaado Hjertemagnyl ugu yaraan 2 saacadood ka hor.",
             "Daawooyinka kale ee dhiig-khafiifiya sidoo kale waxay kordhin karaan khatarta dhiig-baxa.",
             "U sheeg dhakhtarkaaga ama farmashiyaha dhammaan daawooyinka aad qaadato, xataa kuwa aan warqad dhakhtareed u baahnayn."
           ],
@@ -2499,8 +2507,9 @@ export const siteMedicines = [
           "warnList": [
             "Waxay kuu fududayn kartaa inaad yeelato nabarro fudud iyo dhiig-bax yar.",
             "La xiriir dhakhtarkaaga haddii aad aragto saxaro madow, dhiig ku jira mataggaaga, ama dhiig-bax aan joogsanayn.",
-            "Haddii aad hore u lahayd boogo caloosha ah ama xasaasiyad aspirin ah, la hadal dhakhtarkaaga ka hor.",
-            "Haddii aad leedahay stent ama aad hore u qabtay xinjiro dhiig, joojinta daawadan si kedis ah waxay kordhin kartaa khatarta xinjiro cusub."
+            "Ha qaadan Hjertemagnyl haddii aad hadda qabto boog caloosha ah ama aad caloosha ka dhiig baxayso. Haddii aad hore u lahayd boog ama dhiig-bax caloosha ah, aad qabto xiiq, ama aad xasaasiyad ku leedahay aspirin, la hadal dhakhtarkaaga ka hor inta aadan qaadan.",
+            "Haddii aad leedahay stent ama aad hore u qabtay xinjiro dhiig, joojinta daawadan si kedis ah waxay kordhin kartaa khatarta xinjiro cusub.",
+            "Ha siin Hjertemagnyl carruurta ka yar 15 sano ee qandhadu hayso. Waxay keeni kartaa cudur dhif ah laakiin halis ah oo la yiraahdo Reye syndrome."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -2525,7 +2534,7 @@ export const siteMedicines = [
           "sourcesList": [
             {
               "text": "pro.medicin.dk – Acetylsalicylsyre",
-              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/11"
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
               "text": "sundhed.dk – Daawaynta dhiig-khafiifiyaha",
@@ -2571,7 +2580,7 @@ export const siteMedicines = [
           ],
           "interactTitle": "Interaktioner",
           "interactList": [
-            "Vær forsigtig med NSAID som ibuprofen eller naproxen, da de kan øge risikoen for blødning.",
+            "Vær forsigtig med ibuprofen og naproxen, for du kan lettere bløde. Spørg lægen eller apoteket først. Skal du have ibuprofen, så tag Hjertemagnyl mindst 2 timer før.",
             "Anden blodfortyndende medicin kan også øge blødningsrisikoen.",
             "Fortæl altid lægen eller apoteket om al medicin, du tager."
           ],
@@ -2579,8 +2588,9 @@ export const siteMedicines = [
           "warnList": [
             "Du kan lettere få blå mærker og småblødninger.",
             "Kontakt læge ved sort afføring, blodigt opkast eller vedvarende blødning.",
-            "Tal med lægen før brug, hvis du tidligere har haft mavesår eller aspirinallergi.",
-            "Stop ikke behandlingen uden aftale med lægen, især hvis du har stent eller tidligere har haft blodprop."
+            "Tag ikke Hjertemagnyl, hvis du har mavesår eller bløder fra maven nu. Har du haft mavesår eller blødning før, har du astma, eller tåler du ikke aspirin? Så tal med lægen, før du tager det.",
+            "Stop ikke behandlingen uden aftale med lægen, især hvis du har stent eller tidligere har haft blodprop.",
+            "Giv ikke Hjertemagnyl til børn under 15 år med feber. Det kan give en sjælden, men alvorlig sygdom, der hedder Reyes syndrom."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -2605,7 +2615,7 @@ export const siteMedicines = [
           "sourcesList": [
             {
               "text": "pro.medicin.dk – Acetylsalicylsyre",
-              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/11"
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
               "text": "sundhed.dk – Blodfortyndende behandling",
@@ -2651,7 +2661,7 @@ export const siteMedicines = [
           ],
           "interactTitle": "Drug interactions",
           "interactList": [
-            "Be careful with NSAIDs such as ibuprofen or naproxen because they may increase bleeding risk.",
+            "Be careful with ibuprofen and naproxen, because you can bleed more easily. Ask your doctor or pharmacist first. If you do need ibuprofen, take Hjertemagnyl at least 2 hours before it.",
             "Other blood-thinning medicines may also increase the risk of bleeding.",
             "Always tell your doctor or pharmacist about all medicines you use."
           ],
@@ -2659,8 +2669,9 @@ export const siteMedicines = [
           "warnList": [
             "You may bruise more easily and have minor bleeding.",
             "Contact a doctor if you notice black stools, vomiting blood, or bleeding that does not stop.",
-            "Speak with a doctor before use if you have had stomach ulcers or aspirin allergy.",
-            "Do not stop treatment without medical advice, especially if you have a stent or have had a previous blood clot."
+            "Do not take Hjertemagnyl if you have a stomach ulcer or stomach bleeding now. Have you had an ulcer or bleeding before, do you have asthma, or can you not tolerate aspirin? Then talk to your doctor before you take it.",
+            "Do not stop treatment without medical advice, especially if you have a stent or have had a previous blood clot.",
+            "Do not give Hjertemagnyl to children under 15 with a fever. It can cause a rare but serious illness called Reye's syndrome."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -2685,7 +2696,7 @@ export const siteMedicines = [
           "sourcesList": [
             {
               "text": "pro.medicin.dk – Acetylsalicylic acid",
-              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/11"
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
               "text": "sundhed.dk – Blood-thinning treatment",
@@ -2731,7 +2742,7 @@ export const siteMedicines = [
           ],
           "interactTitle": "التداخلات الدوائية",
           "interactList": [
-            "يجب الحذر مع أدوية NSAID مثل الإيبوبروفين أو النابروكسين لأنها قد تزيد خطر النزيف.",
+            "احذر من الإيبوبروفين والنابروكسين، لأن النزيف قد يحدث بسهولة أكبر. اسأل الطبيب أو الصيدلي أولًا. وإذا احتجت إلى الإيبوبروفين، فتناول Hjertemagnyl قبله بساعتين على الأقل.",
             "الأدوية الأخرى المميعة للدم قد تزيد أيضا خطر النزيف.",
             "أخبر الطبيب أو الصيدلي بكل الأدوية التي تستخدمها."
           ],
@@ -2739,8 +2750,9 @@ export const siteMedicines = [
           "warnList": [
             "قد تلاحظ زيادة في الكدمات أو النزف البسيط.",
             "اتصل بالطبيب إذا لاحظت برازا أسود أو تقيؤ دم أو نزيفا لا يتوقف.",
-            "تحدث مع الطبيب قبل الاستعمال إذا كان لديك تاريخ من قرحة المعدة أو حساسية من الأسبرين.",
-            "لا توقف العلاج دون استشارة طبية، خاصة إذا كان لديك دعامة أو سبق أن أصبت بجلطة."
+            "لا تتناول Hjertemagnyl إذا كان لديك الآن قرحة في المعدة أو نزيف منها. هل أصبت بقرحة أو نزيف من قبل، أو لديك ربو، أو لا تتحمل الأسبرين؟ تحدث إذن مع الطبيب قبل تناوله.",
+            "لا توقف العلاج دون استشارة طبية، خاصة إذا كان لديك دعامة أو سبق أن أصبت بجلطة.",
+            "لا تعطِ Hjertemagnyl للأطفال دون 15 عامًا إذا كانت لديهم حمى. فقد يسبب مرضًا نادرًا لكنه خطير يسمى متلازمة راي."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -2765,7 +2777,7 @@ export const siteMedicines = [
           "sourcesList": [
             {
               "text": "pro.medicin.dk – Acetylsalicylsyre",
-              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/11"
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
               "text": "sundhed.dk – العلاج المميع للدم",
@@ -2791,27 +2803,27 @@ export const siteMedicines = [
       "dosagePictogram": {
         "da": [
           { "type": "amount", "text": "200–400 mg" },
-          { "type": "frequency", "text": "Hver 4.–6. time, efter behov" },
+          { "type": "frequency", "text": "Højst 3 gange i døgnet, 4–6 timer imellem" },
           { "type": "food", "text": "Med mad" },
-          { "type": "warn", "text": "Ikke over anbefalet døgndosis" }
+          { "type": "warn", "text": "Højst 1200 mg i døgnet, medmindre lægen siger andet" }
         ],
         "en": [
           { "type": "amount", "text": "200–400 mg" },
-          { "type": "frequency", "text": "Every 4–6 hours, as needed" },
+          { "type": "frequency", "text": "Up to 3 times a day, 4–6 hours apart" },
           { "type": "food", "text": "With food" },
-          { "type": "warn", "text": "Don't exceed the daily limit" }
+          { "type": "warn", "text": "No more than 1200 mg a day unless your doctor says otherwise" }
         ],
         "so": [
           { "type": "amount", "text": "200–400 mg" },
-          { "type": "frequency", "text": "4-6 saacadood mar, marka loo baahdo" },
+          { "type": "frequency", "text": "Ugu badnaan 3 jeer maalintii, 4-6 saacadood ha u dhexeeyaan" },
           { "type": "food", "text": "Qaado cunto si caloosha loo ilaaliyo" },
-          { "type": "warn", "text": "Ha dhaafin qiyaasta laguu qoray" }
+          { "type": "warn", "text": "Ugu badnaan 1200 mg maalintii, haddii uusan dhakhtarku wax kale kuu sheegin" }
         ],
         "ar": [
           { "type": "amount", "text": "200–400 ملغ" },
-          { "type": "frequency", "text": "كل 4–6 ساعات، عند الحاجة" },
+          { "type": "frequency", "text": "3 مرات يوميًا كحد أقصى، بفاصل 4–6 ساعات" },
           { "type": "food", "text": "مع الطعام" },
-          { "type": "warn", "text": "لا تتجاوز الجرعة اليومية الموصى بها" }
+          { "type": "warn", "text": "1200 ملغ يوميًا كحد أقصى، إلا إذا أوصى الطبيب بغير ذلك" }
         ]
       },
       "sections": [
@@ -2886,7 +2898,7 @@ export const siteMedicines = [
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
             "Dadka waaweyn badanaa waxay qaataan 200 ilaa 400 mg mar kasta, iyadoo u dhexeysa ugu yaraan 4 ilaa 6 saacadood sida loo baahdo.",
-            "Ha dhaafin qiyaasta laguu qoray.",
+            "Haddii aad adigu soo iibsato, 24 saacadood gudahood ha qaadan wax ka badan 3 jeer ama wadar ka badan 1200 mg. Haddii dhakhtarku wax kale kuu sheegay, raac dhakhtarka.",
             "Waxaa ugu wanaagsan in daawada lala qaato cunto ama isla marka cuntada ka dib si loo ilaaliyo caloosha.",
             "Haddii xanuunku sii socdo maalmo badan, la xiriir dhakhtarkaaga halkii aad si joogto ah u sii qaadan lahayd."
           ],
@@ -2907,7 +2919,7 @@ export const siteMedicines = [
             "Ha isticmaalin haddii aad hore u lahayd boogo caloosha ah, dhiig-bax caloosha ah, ama xasaasiyad NSAID.",
             "Haddii aad aragto saxaro madow, dhiig ku jira mataggaaga, ama calool-xanuun daran, raadi gargaar caafimaad.",
             "Dadka qaba xanuun kelyo, beer, ama wadne waa inay si gaar ah uga taxaddaraan isticmaalka daawadan.",
-            "Haddii aad uur leedahay, la hadal dhakhtarka ka hor inta aadan qaadan ibuprofen. Laga bilaabo toddobaadka 20-aad taxaddar dheeraad ah ayaa loo baahan yahay. Laga bilaabo toddobaadka 28-aad ha qaadan ibuprofen."
+            "Haddii aad uur leedahay, la hadal dhakhtarka ka hor inta aadan qaadan ibuprofen. Laga bilaabo toddobaadka 20-aad taxaddar dheeraad ah ayaa loo baahan yahay. Saddexda bilood ee uurka ugu dambeeya (laga bilaabo toddobaadka 28-aad) gebi ahaanba ha qaadan."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -2966,7 +2978,7 @@ export const siteMedicines = [
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
             "Voksne tager ofte 200 til 400 mg ad gangen med mindst 4 til 6 timers mellemrum efter behov.",
-            "Overskrid ikke den anbefalede døgndosis.",
+            "Køber du den selv, så tag den højst 3 gange og højst 1200 mg i døgnet. Har lægen sagt noget andet, så følg lægen.",
             "Det er bedst at tage medicinen sammen med eller lige efter mad for at beskytte maven.",
             "Hvis smerterne fortsætter i flere dage, bør du kontakte lægen i stedet for blot at fortsætte behandlingen."
           ],
@@ -2987,7 +2999,7 @@ export const siteMedicines = [
             "Brug ikke ibuprofen, hvis du tidligere har haft mavesår, mave-tarm-blødning eller allergi over for NSAID.",
             "Søg lægehjælp ved sort afføring, blodigt opkast eller kraftige mavesmerter.",
             "Personer med nyre-, lever- eller hjertesygdom skal være særligt forsigtige.",
-            "Er du gravid, så tal med lægen, før du tager ibuprofen. Fra uge 20 skal du være særligt forsigtig. Fra uge 28 må du ikke tage ibuprofen."
+            "Er du gravid, så tal med lægen, før du tager ibuprofen. Fra uge 20 skal du være særligt forsigtig. De sidste 3 måneder (fra uge 28) må du slet ikke tage det."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -3046,7 +3058,7 @@ export const siteMedicines = [
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
             "Adults often take 200 to 400 mg at a time, with at least 4 to 6 hours between doses as needed.",
-            "Do not exceed the recommended daily dose.",
+            "If you buy it yourself, take it no more than 3 times and no more than 1200 mg in 24 hours. If your doctor has told you something else, follow your doctor.",
             "It is best taken with food or just after food to protect the stomach.",
             "If symptoms continue for several days, contact a doctor instead of simply continuing treatment."
           ],
@@ -3067,7 +3079,7 @@ export const siteMedicines = [
             "Do not use ibuprofen if you have had stomach ulcers, gastrointestinal bleeding, or an allergy to NSAIDs.",
             "Seek medical help if you notice black stools, vomiting blood, or severe stomach pain.",
             "People with kidney, liver, or heart disease need extra caution.",
-            "If you are pregnant, talk to your doctor before taking ibuprofen. Take particular care from week 20. Do not take ibuprofen from week 28 onwards."
+            "If you are pregnant, talk to your doctor before taking ibuprofen. Take particular care from week 20. In the last 3 months (from week 28) you must not take it at all."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -3126,7 +3138,7 @@ export const siteMedicines = [
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
             "غالبا ما يتناول البالغون 200 إلى 400 ملغ في المرة الواحدة مع ترك 4 إلى 6 ساعات بين الجرعات حسب الحاجة.",
-            "لا تتجاوز الجرعة اليومية الموصى بها.",
+            "إذا اشتريته بنفسك، فلا تتناوله أكثر من 3 مرات ولا أكثر من 1200 ملغ خلال 24 ساعة. وإذا أوصاك الطبيب بغير ذلك، فاتبع تعليمات الطبيب.",
             "يفضل تناوله مع الطعام أو بعد الطعام مباشرة لحماية المعدة.",
             "إذا استمرت الأعراض عدة أيام، فينبغي مراجعة الطبيب بدلا من الاستمرار في العلاج فقط."
           ],
@@ -3147,7 +3159,7 @@ export const siteMedicines = [
             "لا تستخدم الإيبوبروفين إذا كنت قد أصبت سابقا بقرحة المعدة أو نزيف هضمي أو حساسية من NSAIDs.",
             "اطلب المساعدة الطبية إذا لاحظت برازا أسود أو تقيؤا دمويا أو ألما شديدا في المعدة.",
             "الأشخاص المصابون بأمراض الكلى أو الكبد أو القلب يحتاجون إلى حذر إضافي.",
-            "إذا كنتِ حاملًا، فتحدثي مع الطبيب قبل تناول الإيبوبروفين. يلزم الحذر بشكل خاص من الأسبوع العشرين. لا تتناولي الإيبوبروفين ابتداءً من الأسبوع الثامن والعشرين."
+            "إذا كنتِ حاملًا، فتحدثي مع الطبيب قبل تناول الإيبوبروفين. يلزم الحذر بشكل خاص من الأسبوع العشرين. وفي الأشهر الثلاثة الأخيرة (من الأسبوع الثامن والعشرين) يُمنع تناوله تمامًا."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -6180,10 +6192,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
-            "Raadi gargaar degdeg ah haddii neefsashadu gaabiso, qofku aad u hurdo bato, bushimuhu buluug noqdaan, ama ay adkaato in la toosiyo.",
+            "Wac 112 haddii neefsashadu aad u gaabiso, qofku aad u hurdo bato, bushimuhu buluug noqdaan, ama ay adkaato in la toosiyo.",
             "Morfiin waxay saameyn kartaa feejignaanta; ha wadin gaari hana isticmaalin mashiin haddii aad hurdo dareemayso ama aad wareersan tahay.",
             "Isticmaalka muddada dheer wuxuu keeni karaa la-qabsi, sidaas darteed joojinta daawadu waa in si qorsheysan loo sameeyaa haddii si joogto ah loo isticmaalay.",
-            "Calool-istaagga opioid-ka waa wax caadi ah, mararka qaarkoodna wuxuu u baahan karaa daawo calool-furid ah."
+            "Calool-istaagga opioid-ka waa wax caadi ah, mararka qaarkoodna wuxuu u baahan karaa daawo calool-furid ah.",
+            "Ma uur baad leedahay, mise ilmo ayaad nuujisaa? Morfiin qaado oo keliya haddii dhakhtarku kuu oggolaado. Haddii ilmuhu aad u hurdo bato ama ay neeftu ku adkaato, wac 112."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -6257,10 +6270,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "Vigtige advarsler",
           "warnList": [
-            "Søg akut hjælp ved meget langsom vejrtrækning, svær sløvhed, blå læber eller hvis personen er svær at vække.",
+            "Ring 112 ved meget langsom vejrtrækning, svær sløvhed, blå læber, eller hvis personen er svær at vække.",
             "Morfin kan påvirke reaktionsevnen. Kør ikke bil, og brug ikke maskiner, hvis du føler dig døsig eller omtåget.",
             "Ved længere tids brug kan kroppen vænne sig til behandlingen, så ophør bør planlægges og ikke ske brat, hvis medicinen har været brugt fast.",
-            "Forstoppelse er almindelig ved opioidbehandling og kan kræve forebyggelse eller behandling."
+            "Forstoppelse er almindelig ved opioidbehandling og kan kræve forebyggelse eller behandling.",
+            "Er du gravid, eller ammer du? Så må du kun få morfin, hvis lægen har sagt ja. Bliver barnet meget søvnigt, eller trækker det vejret dårligt, så ring 112."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -6334,10 +6348,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "Important warnings",
           "warnList": [
-            "Get urgent help if breathing becomes very slow, the person is very sleepy, lips turn blue, or the person is hard to wake.",
+            "Call 112 if breathing becomes very slow, the person is very drowsy, their lips turn blue, or they are hard to wake.",
             "Morphine can affect alertness. Do not drive or use machines if you feel sleepy or impaired.",
             "With long-term use, the body may become used to treatment, so stopping should be planned and not done suddenly if the medicine has been used regularly.",
-            "Constipation is common with opioid treatment and may need prevention or treatment."
+            "Constipation is common with opioid treatment and may need prevention or treatment.",
+            "Are you pregnant or breastfeeding? Then you may only have morphine if your doctor has said yes. If the baby becomes very sleepy or has trouble breathing, call 112."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -6411,10 +6426,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "تحذيرات مهمة",
           "warnList": [
-            "اطلب مساعدة عاجلة إذا أصبح التنفس بطيئا جدا، أو كان الشخص شديد النعاس، أو تحولت الشفاه إلى اللون الأزرق، أو أصبح من الصعب إيقاظه.",
+            "اتصل بالرقم 112 إذا أصبح التنفس بطيئًا جدًا، أو كان الشخص شديد النعاس، أو تحولت الشفاه إلى اللون الأزرق، أو أصبح من الصعب إيقاظه.",
             "قد يؤثر المورفين على الانتباه. لا تقد السيارة ولا تستخدم الآلات إذا شعرت بالنعاس أو بضعف التركيز.",
             "عند الاستعمال لفترة طويلة قد يعتاد الجسم على العلاج، لذلك يجب أن يكون الإيقاف منظما وليس مفاجئا إذا كان الاستخدام منتظما.",
-            "الإمساك شائع مع الأفيونات وقد يحتاج إلى وقاية أو علاج."
+            "الإمساك شائع مع الأفيونات وقد يحتاج إلى وقاية أو علاج.",
+            "هل أنتِ حامل أو مرضعة؟ لا يجوز لكِ أخذ المورفين إلا إذا وافق الطبيب. وإذا أصبح الطفل شديد النعاس أو واجه صعوبة في التنفس، فاتصلي بالرقم 112."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -6573,8 +6589,9 @@ export const siteMedicines = [
           "warnList": [
             "Ha wadin gaari hana isticmaalin mashiin haddii aad hurdo dareemayso ama aad wareersan tahay.",
             "Isticmaalka muddada dheer wuxuu keeni karaa la-qabsi iyo ku-tiirsanaan, sidaas darteed ha joojin daawada si kedis ah haddii si joogto ah loo isticmaalay.",
-            "Raadi gargaar degdeg ah haddii neefsashadu gaabiso, qofku aad u hurdo bato, ama ay adkaato in la toosiyo.",
-            "Khatarta waxyeelladu way sii badan kartaa haddii aad tahay qof waayeel ah ama aad qabto dhibaato sambab ama kelyo."
+            "Wac 112 haddii neefsashadu aad u gaabiso, qofku aad u hurdo bato, ama ay adkaato in la toosiyo.",
+            "Khatarta waxyeelladu way sii badan kartaa haddii aad tahay qof waayeel ah ama aad qabto dhibaato sambab ama kelyo.",
+            "Ma uur baad leedahay, mise ilmo ayaad nuujisaa? Morfiin qaado oo keliya haddii dhakhtarku kuu oggolaado. Haddii ilmuhu aad u hurdo bato ama ay neeftu ku adkaato, wac 112."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -6650,8 +6667,9 @@ export const siteMedicines = [
           "warnList": [
             "Kør ikke bil, og brug ikke maskiner, hvis du føler dig døsig eller omtåget.",
             "Ved længere tids brug kan kroppen vænne sig til behandlingen, og der kan opstå afhængighed, så ophør bør planlægges.",
-            "Søg akut hjælp ved meget langsom vejrtrækning, svær sløvhed eller hvis personen er svær at vække.",
-            "Risikoen for bivirkninger kan være større hos ældre og ved sygdom i lunger eller nyrer."
+            "Ring 112 ved meget langsom vejrtrækning, svær sløvhed, eller hvis personen er svær at vække.",
+            "Risikoen for bivirkninger kan være større hos ældre og ved sygdom i lunger eller nyrer.",
+            "Er du gravid, eller ammer du? Så må du kun få morfin, hvis lægen har sagt ja. Bliver barnet meget søvnigt, eller trækker det vejret dårligt, så ring 112."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -6727,8 +6745,9 @@ export const siteMedicines = [
           "warnList": [
             "Do not drive or use machines if you feel sleepy or impaired.",
             "With long-term use, the body may become used to treatment and dependence can occur, so stopping should be planned.",
-            "Get urgent help if breathing becomes very slow, the person is very sleepy, or is hard to wake.",
-            "The risk of side effects may be higher in older adults and in people with lung or kidney disease."
+            "Call 112 if breathing becomes very slow, the person is very drowsy, or is hard to wake.",
+            "The risk of side effects may be higher in older adults and in people with lung or kidney disease.",
+            "Are you pregnant or breastfeeding? Then you may only have morphine if your doctor has said yes. If the baby becomes very sleepy or has trouble breathing, call 112."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -6804,8 +6823,9 @@ export const siteMedicines = [
           "warnList": [
             "لا تقد السيارة ولا تستخدم الآلات إذا شعرت بالنعاس أو بضعف التركيز.",
             "عند الاستعمال لفترة طويلة قد يحدث اعتماد على الدواء، لذلك يجب أن يكون الإيقاف منظما.",
-            "اطلب مساعدة عاجلة إذا أصبح التنفس بطيئا جدا أو كان الشخص شديد النعاس أو أصبح من الصعب إيقاظه.",
-            "قد يكون خطر الآثار الجانبية أعلى عند كبار السن أو لدى مرضى الرئة أو الكلى."
+            "اتصل بالرقم 112 إذا أصبح التنفس بطيئًا جدًا، أو كان الشخص شديد النعاس، أو أصبح من الصعب إيقاظه.",
+            "قد يكون خطر الآثار الجانبية أعلى عند كبار السن أو لدى مرضى الرئة أو الكلى.",
+            "هل أنتِ حامل أو مرضعة؟ لا يجوز لكِ أخذ المورفين إلا إذا وافق الطبيب. وإذا أصبح الطفل شديد النعاس أو واجه صعوبة في التنفس، فاتصلي بالرقم 112."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -6962,10 +6982,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
-            "La tasho dhakhtarkaaga ka hor haddii aad hore u lahayd boogo caloosha ah, dhiig-bax caloosha ah, xanuun kelyo, beer ama wadne.",
+            "Ha qaadan naproxen haddii aad qabto boog caloosha ah, haddii aad hore u lahayd boog caloosha ah oo dhiig baxday, ama haddii aad qabto wadne-daciifnimo daran. Sidoo kale ha qaadan haddii daawooyinka xanuunka sida ibuprofen ay hore kuugu keeneen xiiq, finan cuncun leh ama barar. Haddii aad qabto cudur wadnaha, kelyaha ama beerka ah, marka hore la hadal dhakhtarka.",
             "Jooji daawada oo raadi gargaar degdeg ah haddii aad aragto saxaro madow, dhiig ku jira mataggaaga, neef-qabatin, wejiga oo barara ama xanuun laab ah.",
             "Dadka waayeelka ah iyo dadka qaba xanuunno daba-dheeraada waxay halis dheeraad ah ugu jiraan waxyeellooyin.",
-            "Ha isticmaalin muddo dheer adigoon helin la socod caafimaad haddii daawada si joogto ah loo qaadanayo."
+            "Ha isticmaalin muddo dheer adigoon helin la socod caafimaad haddii daawada si joogto ah loo qaadanayo.",
+            "Ma uur baad leedahay, mise waxaad qorshaynaysaa inaad uur qaaddo? Ha qaadan naproxen haddii uusan dhakhtarku kuu oggolaan. Saddexda bilood ee uurka ugu dambeeya gebi ahaanba ha qaadan."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -7039,10 +7060,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "Vigtige advarsler",
           "warnList": [
-            "Tal med lægen før brug, hvis du tidligere har haft mavesår, maveblødning, nyre-, lever- eller hjertesygdom.",
+            "Tag ikke naproxen, hvis du har mavesår, har haft et blødende mavesår før eller har svært hjertesvigt. Tag det heller ikke, hvis du har fået astma, nældefeber eller hævelse af smertestillende medicin som ibuprofen. Har du en hjertesygdom, dårlige nyrer eller dårlig lever, så tal med lægen først.",
             "Stop behandlingen og søg akut hjælp ved sort afføring, blodig opkast, åndenød, hævelse i ansigtet eller brystsmerter.",
             "Ældre og personer med kroniske sygdomme kan have større risiko for bivirkninger.",
-            "Langvarig brug bør ikke fortsætte uden medicinsk vurdering."
+            "Langvarig brug bør ikke fortsætte uden medicinsk vurdering.",
+            "Er du gravid, eller prøver du at blive det? Tag ikke naproxen, uden at lægen har sagt ja. De sidste 3 måneder må du slet ikke tage det."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -7116,10 +7138,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "Important warnings",
           "warnList": [
-            "Talk with a doctor before use if you have had stomach ulcers, stomach bleeding, kidney disease, liver disease, or heart disease.",
+            "Do not take naproxen if you have a stomach ulcer, have had a bleeding ulcer before, or have severe heart failure. Do not take it either if painkillers such as ibuprofen have given you asthma, hives or swelling. If you have heart disease, or kidney or liver problems, talk to your doctor first.",
             "Stop the medicine and get urgent help if you notice black stools, vomiting blood, shortness of breath, swelling of the face, or chest pain.",
             "Older adults and people with chronic illness may have a higher risk of side effects.",
-            "Long-term use should not continue without medical review."
+            "Long-term use should not continue without medical review.",
+            "Are you pregnant or trying to become pregnant? Do not take naproxen unless your doctor has said yes. In the last 3 months of pregnancy you must not take it at all."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -7193,10 +7216,11 @@ export const siteMedicines = [
           ],
           "warnTitle": "تحذيرات مهمة",
           "warnList": [
-            "استشر الطبيب قبل الاستخدام إذا كان لديك قرحة معدة سابقة أو نزيف معدي أو مرض كلوي أو كبدي أو قلبي.",
+            "لا تتناول نابروكسين إذا كان لديك قرحة في المعدة، أو سبق أن أصبت بقرحة نازفة، أو كان لديك قصور شديد في القلب. ولا تتناوله أيضًا إذا سبق أن سببت لك المسكنات مثل الإيبوبروفين نوبة ربو أو شرى أو تورمًا. وإذا كان لديك مرض في القلب أو الكلى أو الكبد، فتحدث مع الطبيب أولًا.",
             "أوقف الدواء واطلب مساعدة عاجلة إذا لاحظت برازا أسود أو تقيؤ دم أو ضيق نفس أو تورم الوجه أو ألم الصدر.",
             "قد يكون خطر الآثار الجانبية أعلى لدى كبار السن ومن لديهم أمراض مزمنة.",
-            "لا ينبغي الاستمرار في الاستعمال الطويل من دون متابعة طبية."
+            "لا ينبغي الاستمرار في الاستعمال الطويل من دون متابعة طبية.",
+            "هل أنتِ حامل أو تحاولين الحمل؟ لا تتناولي نابروكسين إلا إذا وافق الطبيب. وفي الأشهر الثلاثة الأخيرة من الحمل يُمنع تناوله تمامًا."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -8122,7 +8146,7 @@ export const siteMedicines = [
           "interactTitle": "Isdhexgalka daawooyinka",
           "interactList": [
             "Quetiapin wuxuu la falgali karaa daawooyin kale, gaar ahaan kuwa hurdada keena ama saameeya maskaxda.",
-            "Daawooyin qaarkood waxay beddeli karaan sida quetiapin jirka uga shaqeeyo.",
+            "Ha isku darin quetiapin iyo antibiyootiga la yiraahdo clarithromycin ama erythromycin, daawooyinka fangaska qaarkood ama daawooyinka HIV-ga qaarkood. Waxay aad u kordhin karaan heerka quetiapin ee jirkaaga. Haddii mid ka mid ah daawooyinkaas laguu qoro, marka hore wac dhakhtarka ama farmashiyaha.",
             "U sheeg dhakhtarkaaga ama farmashiyaha dhammaan daawooyinka aad qaadato, xataa kuwa aan warqad dhakhtareed u baahnayn."
           ],
           "warnTitle": "Digniino muhiim ah",
@@ -8199,7 +8223,7 @@ export const siteMedicines = [
           "interactTitle": "Interaktioner",
           "interactList": [
             "Quetiapin kan påvirkes af andre lægemidler, især medicin der også virker sløvende eller påvirker hjernen.",
-            "Nogle lægemidler kan ændre, hvordan quetiapin omsættes i kroppen.",
+            "Tag ikke quetiapin sammen med antibiotika, der hedder clarithromycin eller erythromycin, visse svampemidler eller visse hiv-midler. Så kan du få alt for meget quetiapin i kroppen. Har du fået en af dem, så ring til lægen eller apoteket først.",
             "Fortæl altid lægen eller apoteket om al medicin, du tager."
           ],
           "warnTitle": "Vigtige advarsler",
@@ -8276,7 +8300,7 @@ export const siteMedicines = [
           "interactTitle": "Drug interactions",
           "interactList": [
             "Quetiapine can interact with other medicines, especially medicines that also cause drowsiness or affect the brain.",
-            "Some medicines may change how quetiapine is processed in the body.",
+            "Do not take quetiapine together with the antibiotics clarithromycin or erythromycin, certain antifungal medicines or certain HIV medicines. They can leave far too much quetiapine in your body. If you have been given one of them, call your doctor or pharmacy first.",
             "Always tell your doctor or pharmacist about all medicines you use."
           ],
           "warnTitle": "Important warnings",
@@ -8353,7 +8377,7 @@ export const siteMedicines = [
           "interactTitle": "التداخلات الدوائية",
           "interactList": [
             "قد يتداخل كويتيابين مع أدوية أخرى، خصوصا الأدوية التي تسبب النعاس أو تؤثر على الدماغ.",
-            "بعض الأدوية قد تغير طريقة تعامل الجسم مع كويتيابين.",
+            "لا تتناول كويتيابين مع المضادين الحيويين كلاريثروميسين أو إريثروميسين، أو مع بعض أدوية الفطريات أو بعض أدوية فيروس HIV، لأن كمية كويتيابين في جسمك قد ترتفع كثيرًا. وإذا وُصف لك أحدها، فاتصل بالطبيب أو الصيدلية أولًا.",
             "أخبر الطبيب أو الصيدلي بكل الأدوية التي تستخدمها."
           ],
           "warnTitle": "تحذيرات مهمة",
@@ -8513,13 +8537,14 @@ export const siteMedicines = [
           "interactTitle": "Isdhexgalka daawooyinka",
           "interactList": [
             "Sertralin wuxuu la falgali karaa daawooyin kale, gaar ahaan qaar ka mid ah daawooyinka niyadda, xanuun-joojiyeyaasha qaarkood iyo daawooyinka dhiigga khafiifiya.",
-            "Isku darka daawooyin qaarkood wuxuu kordhin karaa waxyeellooyinka ama halisyo gaar ah.",
+            "Ha isku darin sertralin iyo daawooyinka loo yaqaan MAO inhibitors (nooc ka mid ah daawooyinka niyad-jabka ama cudurka Parkinson). Sidoo kale u sheeg dhakhtarka ama farmashiyaha haddii aad xanuun u qaadato tramadol ama aad dhanjaf u qaadato daawooyinka triptan.",
             "U sheeg dhakhtarkaaga ama farmashiyaha dhammaan daawooyinka aad isticmaasho."
           ],
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
             "Bilowga daawada ama marka qiyaasta la beddelo, dadka qaarkood waxay dareemi karaan welwel kordha ama isbeddel niyadeed.",
             "Haddii aad yeelato fikirro isdil ama niyad-jab si xun u sii dara, isla markiiba la xiriir dhakhtarkaaga.",
+            "Haddii aad yeelato qandho, gariir, murqo adag iyo jahawareer, waxay noqon kartaa xaalad halis ah oo la yiraahdo serotonin syndrome. Isla markiiba wac 112 ama dhakhtarka heeganka ah (lægevagten).",
             "Ha joojin sertralin si kedis ah, sababtoo ah calaamado ka dhalan kara joojinta daawada ayaa dhici kara.",
             "La xiriir dhakhtarkaaga haddii aad yeelato calaamado daran ama aan caadi ahayn."
           ],
@@ -8591,13 +8616,14 @@ export const siteMedicines = [
           "interactTitle": "Interaktioner",
           "interactList": [
             "Sertralin kan interagere med anden medicin, især visse antidepressiva, nogle smertestillende midler og blodfortyndende medicin.",
-            "Nogle kombinationer kan øge bivirkninger eller særlige risici.",
+            "Tag ikke sertralin sammen med MAO-hæmmere (en type medicin mod depression eller Parkinson). Sig det også til lægen eller apoteket, hvis du får tramadol mod smerter eller triptaner mod migræne.",
             "Fortæl altid lægen eller apoteket om al medicin, du bruger."
           ],
           "warnTitle": "Vigtige advarsler",
           "warnList": [
             "I starten af behandlingen eller ved dosisændringer kan nogle føle mere uro eller få ændringer i humøret.",
             "Kontakt straks læge ved selvmordstanker eller hvis depressionen forværres.",
+            "Får du feber, rysten og stive muskler, og bliver du forvirret? Det kan være serotoninsyndrom. Ring 112 eller til lægevagten med det samme.",
             "Stop ikke pludseligt med sertralin, da der kan komme gener ved ophør.",
             "Søg lægehjælp ved alvorlige eller usædvanlige symptomer."
           ],
@@ -8669,13 +8695,14 @@ export const siteMedicines = [
           "interactTitle": "Drug interactions",
           "interactList": [
             "Sertraline can interact with other medicines, especially certain antidepressants, some painkillers, and blood thinners.",
-            "Some combinations may increase side effects or special risks.",
+            "Do not take sertraline together with MAO inhibitors (a type of medicine for depression or Parkinson's). Also tell your doctor or pharmacist if you take tramadol for pain or triptans for migraine.",
             "Always tell your doctor or pharmacist about all medicines you use."
           ],
           "warnTitle": "Important warnings",
           "warnList": [
             "At the start of treatment or after dose changes, some people may feel more restless or notice mood changes.",
             "Seek medical help immediately if you have suicidal thoughts or if depression becomes worse.",
+            "Do you get a fever, shaking and stiff muscles, and feel confused? It can be serotonin syndrome. Call 112 or the out-of-hours doctor right away.",
             "Do not stop sertraline suddenly because withdrawal symptoms can occur.",
             "Get medical advice if you develop severe or unusual symptoms."
           ],
@@ -8747,13 +8774,14 @@ export const siteMedicines = [
           "interactTitle": "التداخلات الدوائية",
           "interactList": [
             "قد يتداخل سيرترالين مع أدوية أخرى، خاصة بعض مضادات الاكتئاب وبعض المسكنات ومميعات الدم.",
-            "بعض التركيبات قد تزيد الآثار الجانبية أو مخاطر معينة.",
+            "لا تتناول سيرترالين مع مثبطات أكسيداز أحادي الأمين (MAO)، وهي نوع من أدوية الاكتئاب أو مرض باركنسون. وأخبر الطبيب أو الصيدلي أيضًا إذا كنت تتناول ترامادول للألم أو أدوية التريبتان للصداع النصفي.",
             "أخبر الطبيب أو الصيدلي دائما بكل الأدوية التي تستعملها."
           ],
           "warnTitle": "تحذيرات مهمة",
           "warnList": [
             "في بداية العلاج أو بعد تغيير الجرعة قد يشعر بعض الأشخاص بزيادة التوتر أو تغيرات في المزاج.",
             "اطلب المساعدة الطبية فورا إذا ظهرت أفكار انتحارية أو إذا ساء الاكتئاب.",
+            "إذا أصبت بحمى ورعشة وتيبس في العضلات وارتباك، فقد تكون هذه متلازمة السيروتونين. اتصل فورًا بالرقم 112 أو بالطبيب المناوب (lægevagten).",
             "لا توقف سيرترالين فجأة لأن أعراض التوقف قد تحدث.",
             "اطلب المشورة الطبية إذا ظهرت أعراض شديدة أو غير معتادة."
           ],
