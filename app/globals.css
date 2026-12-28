@@ -346,7 +346,7 @@ section[id^="med-"]:target {outline:3px solid var(--accent);outline-offset:2px;o
 .fp-trio button{display:block;width:100%;height:100%;padding:32px 34px 34px;border-radius:32px;text-align:start;transition:transform .2s}
 .fp-trio button:hover{transform:translateY(-4px)}
 .fp-trio b{display:block;margin-top:18px;font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
-.fp-trio span{display:block;margin-top:7px;font-size:17px;line-height:1.45}
+.fp-trio button>span{display:block;margin-top:7px;font-size:17px;line-height:1.45}
 .fp-trio li:nth-child(1) button{background:#0b3b33;color:#fff}.fp-trio li:nth-child(2) button{background:#d6efe5;color:#0b3b33}.fp-trio li:nth-child(3) button{background:#0f5f7c;color:#fff}
 .fp-trio button:focus-visible{outline:3px solid #96301a;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.fp-trio button{transition:none}}
@@ -390,7 +390,7 @@ section[id^="med-"]:target {outline:3px solid var(--accent);outline-offset:2px;o
 .fp-hero-in{grid-template-columns:1fr;gap:10px}.fp-ask{min-height:0;padding:60px 18px 26px;border-radius:26px}
 .fp-lead{font-size:18px;margin-top:14px}.fp-search{margin-top:22px}.fp-search>div{gap:4px;padding:6px;padding-inline-start:14px}.fp-search input{font-size:16px}.fp-go{padding:0 15px}.fp-go span{display:none}
 .fp-hide-mobile{display:none!important}.fp-hero figure{min-height:380px;border-radius:26px}.fp-hero figcaption{inset-inline-start:12px;bottom:12px}
-.fp-trio{grid-template-columns:1fr;gap:10px;margin-top:10px;width:calc(100% - 16px)}.fp-trio button{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:22px 20px;border-radius:26px}.fp-trio i{grid-row:1/3;width:56px;height:56px}.fp-trio b{margin-top:2px;font-size:22px}.fp-trio span{font-size:16px;margin-top:4px}
+.fp-trio{grid-template-columns:1fr;gap:10px;margin-top:10px;width:calc(100% - 16px)}.fp-trio button{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:22px 20px;border-radius:26px}.fp-trio i{grid-row:1/3;width:56px;height:56px}.fp-trio b{margin-top:2px;font-size:22px}.fp-trio button>span{font-size:16px;margin-top:4px}
 .fp-cards{grid-template-columns:1fr 1fr;gap:22px 12px}.fp-tile{border-radius:18px}.fp-tile img{width:60px;height:60px}.fp-cards b{font-size:18px}.fp-cat{font-size:14px;margin-top:10px}
 .fp-panel{padding:40px 18px;margin-bottom:12px}.fp-tools{grid-template-columns:1fr;gap:30px;margin-top:26px;padding-top:28px}
 .fp-tools b{margin-top:2px;font-size:20px}
