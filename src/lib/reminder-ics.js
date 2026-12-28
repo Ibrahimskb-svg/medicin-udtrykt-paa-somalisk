@@ -6,7 +6,28 @@ const PRAYER_PERIOD_LABEL = {
   iftar: { da: "Iftar", en: "Iftar", so: "Iftar", ar: "الإفطار" },
 };
 
-// times: [{hour, minute, period: "suhoor"|"iftar"|null}] — vælges altid af brugeren.
+const escapeText = (s) => s.replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
+
+// Kalenderfiler må højst have 75 bytes pr. linje; resten fortsætter på en ny linje med mellemrum.
+function foldLine(line) {
+  const encoder = new TextEncoder();
+  let out = "";
+  let bytes = 0;
+  for (const char of line) {
+    const size = encoder.encode(char).length;
+    if (bytes + size > 74) {
+      out += "\r\n ";
+      bytes = 1;
+    }
+    out += char;
+    bytes += size;
+  }
+  return out;
+}
+
+// times er enten [{hour, minute, period: null}] — en fast tid, der gentages hver dag — eller
+// [{at: Date, period: "suhoor"|"iftar"}] med én post pr. dag, fordi tiderne flytter sig.
+// Tidspunktet vælges altid af brugeren.
 // Der er intet standardtidspunkt, så siden aldrig gætter på dosis eller tid.
 // medicineName må være tom (den generelle påmindelse på forsiden).
 export function downloadReminderICS(medicineName, language, times) {
@@ -32,7 +53,29 @@ export function downloadReminderICS(medicineName, language, times) {
   const baseSummary = (summaryByLang[language] || summaryByLang.da).replace(/: $/, "");
   const description = descByLang[language] || descByLang.da;
 
+  // Én begivenhed pr. dag med alarm. Tiden står i UTC, så alle kalendere viser den ens.
+  const utc = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const datedEvent = (entry, i) => {
+    const summary = escapeText(`${PRAYER_PERIOD_LABEL[entry.period][language] || PRAYER_PERIOD_LABEL[entry.period].da} – ${baseSummary}`);
+    return [
+      "BEGIN:VEVENT",
+      `UID:somalimed-${Date.now()}-${i}@somalimed.dk`,
+      `DTSTAMP:${stampStr}`,
+      `DTSTART:${utc(entry.at)}`,
+      "DURATION:PT15M",
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${escapeText(description)}`,
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "TRIGGER:PT0M",
+      `DESCRIPTION:${summary}`,
+      "END:VALARM",
+      "END:VEVENT",
+    ].map(foldLine).join("\r\n");
+  };
+
   const events = times.map((entry, i) => {
+    if (entry.at) return datedEvent(entry, i);
     const start = `${pad(entry.hour)}${pad(entry.minute)}00`;
     const periodLabel = entry.period ? PRAYER_PERIOD_LABEL[entry.period]?.[language] : null;
     const summary = periodLabel ? `${periodLabel} – ${baseSummary}` : baseSummary;

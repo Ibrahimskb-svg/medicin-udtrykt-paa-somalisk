@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { DANISH_CITIES, getPrayerTimesForDate } from "../lib/prayer-times";
+import { DANISH_CITIES, RAMADAN_DAYS, addDays, danishToday, getFastingDays, ramadanStart } from "../lib/prayer-times";
 
 const LABELS = {
   da: {
@@ -12,6 +12,12 @@ const LABELS = {
     both: "Ved både suhoor og iftar",
     whenNote: "Vælg det, du har aftalt med lægen eller apoteket. Skift ikke selv tidspunkt.",
     insulinNote: "Bruger du insulin, så tal altid med lægen eller diabetesteamet, før du faster.",
+    startLabel: "Første dag, du faster",
+    startNote: "Datoen er beregnet. Ramadan kan begynde en dag før eller efter. Ret datoen, hvis din moské siger noget andet.",
+    firstDay: "Første dag",
+    lastDay: "Sidste dag",
+    period: "Periode",
+    planNote: "Påmindelsen følger de rigtige tider hver dag. Ved suhoor kommer den 30 minutter før Fajr, så du kan nå at tage medicinen, før fasten begynder.",
     cityLabel: "By",
     suhoorLabel: "Suhoor (før Fajr)",
     suhoorDesc: "Sidste tidspunkt for morgenmad før fasten begynder",
@@ -32,6 +38,12 @@ const LABELS = {
     both: "At both suhoor and iftar",
     whenNote: "Choose what you have agreed with your doctor or pharmacy. Do not change the time yourself.",
     insulinNote: "If you use insulin, always talk to your doctor or diabetes team before you fast.",
+    startLabel: "First day you fast",
+    startNote: "This date is calculated. Ramadan may begin a day earlier or later. Change the date if your mosque says otherwise.",
+    firstDay: "First day",
+    lastDay: "Last day",
+    period: "Period",
+    planNote: "The reminder follows the correct times each day. At suhoor it comes 30 minutes before Fajr, so you have time to take your medicine before the fast begins.",
     cityLabel: "City",
     suhoorLabel: "Suhoor (before Fajr)",
     suhoorDesc: "Last time to eat before the fast begins",
@@ -52,6 +64,12 @@ const LABELS = {
     both: "Sahuur iyo iftar labadaba",
     whenNote: "Dooro waqtiga aad kula heshiisay dhakhtarka ama farmashiyaha. Ha beddelin waqtiga adigoon la tashan.",
     insulinNote: "Haddii aad isticmaasho insulin, had iyo jeer la hadal dhakhtarka ama kooxda sonkorowga ka hor intaadan soomin.",
+    startLabel: "Maalinta ugu horreysa ee aad soomayso",
+    startNote: "Taariikhdan waa la xisaabiyay. Bisha Ramadaan waxay bilaaban kartaa maalin ka hor ama maalin ka dib. Beddel taariikhda haddii masaajidkaagu taariikh kale sheego.",
+    firstDay: "Maalinta ugu horreysa",
+    lastDay: "Maalinta ugu dambeysa",
+    period: "Muddada",
+    planNote: "Xasuusintu waxay raacaysaa waqtiyada saxda ah maalin kasta. Xilliga sahuurta waxay imanaysaa 30 daqiiqo ka hor Subax, si aad daawada u qaadato ka hor inta soonku bilaabmin.",
     cityLabel: "Magaalada",
     suhoorLabel: "Sahuur (ka hor Subax)",
     suhoorDesc: "Waqtiga ugu dambeeya ee wax lagu cuni karo ka hor inta soonku bilaabmin",
@@ -72,6 +90,12 @@ const LABELS = {
     both: "عند السحور والإفطار معًا",
     whenNote: "اختر ما اتفقت عليه مع الطبيب أو الصيدلي. لا تغيّر الوقت من تلقاء نفسك.",
     insulinNote: "إذا كنت تستخدم الإنسولين، فتحدث دائمًا مع الطبيب أو فريق السكري قبل الصيام.",
+    startLabel: "أول يوم تصومه",
+    startNote: "هذا التاريخ محسوب. قد يبدأ رمضان قبله بيوم أو بعده بيوم. غيّر التاريخ إذا أعلن مسجدك تاريخًا آخر.",
+    firstDay: "اليوم الأول",
+    lastDay: "اليوم الأخير",
+    period: "المدة",
+    planNote: "يتبع التذكير الأوقات الصحيحة لكل يوم. وعند السحور يأتي قبل الفجر بـ 30 دقيقة، لتتمكن من تناول دوائك قبل بدء الصيام.",
     cityLabel: "المدينة",
     suhoorLabel: "السحور (قبل الفجر)",
     suhoorDesc: "آخر وقت للأكل قبل بدء الصيام",
@@ -87,6 +111,19 @@ const LABELS = {
 
 const LAST_CITY_KEY = "somalimed-prayer-city";
 
+function DayTimes({ t, first, last, color }) {
+  return (
+    <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", color, marginTop: "10px" }}>
+      {[[t.firstDay, first], [t.lastDay, last]].map(([label, time]) => (
+        <span key={label} style={{ display: "block", fontSize: "12px", fontWeight: 600, lineHeight: 1.35 }}>
+          {label}
+          <b style={{ display: "block", fontSize: "20px", fontWeight: 800, lineHeight: 1.2 }}>{time}</b>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
   const t = LABELS[language] || LABELS.so;
   const [cityId, setCityId] = useState(DANISH_CITIES[0].id);
@@ -101,19 +138,35 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
   }, []);
 
   const city = useMemo(() => DANISH_CITIES.find((c) => c.id === cityId) || DANISH_CITIES[0], [cityId]);
-  const times = useMemo(() => getPrayerTimesForDate(new Date(), city), [city]);
+  const [today] = useState(danishToday);
+  const [ramadan] = useState(() => ramadanStart(today));
+  const [startDate, setStartDate] = useState(() => (ramadan && ramadan > today ? ramadan : today));
+  const validDate = Boolean(startDate) && startDate >= today;
+  const start = validDate ? startDate : today;
+  const ready = Boolean(when) && validDate;
+  const days = useMemo(() => {
+    // Er Ramadan allerede i gang, dækker påmindelsen kun de dage, der er tilbage.
+    const lastDay = ramadan ? addDays(ramadan, RAMADAN_DAYS - 1) : null;
+    const underway = ramadan && ramadan < start && start <= lastDay && ramadan <= today;
+    const left = underway ? Math.round((Date.parse(lastDay) - Date.parse(start)) / 86400000) + 1 : RAMADAN_DAYS;
+    return getFastingDays(start, left, city);
+  }, [city, ramadan, start, today]);
+  const first = days[0];
+  const last = days[days.length - 1];
+  const shortDate = (iso) => iso.split("-").reverse().join(".");
 
   function handleConfirm() {
-    if (!when) return;
+    if (!ready) return;
     try { window.localStorage.setItem(LAST_CITY_KEY, cityId); } catch (e) {}
-    const entry = (time, period) => {
-      const [hour, minute] = time.split(":").map(Number);
-      return { hour, minute, period };
-    };
-    onConfirm([
-      ...(when !== "iftar" ? [entry(times.fajr, "suhoor")] : []),
-      ...(when !== "suhoor" ? [entry(times.maghrib, "iftar")] : []),
-    ]);
+    const now = new Date();
+    onConfirm(
+      days
+        .flatMap((day) => [
+          ...(when !== "iftar" ? [{ at: day.suhoorReminder, period: "suhoor" }] : []),
+          ...(when !== "suhoor" ? [{ at: day.iftarReminder, period: "iftar" }] : []),
+        ])
+        .filter((entry) => entry.at > now),
+    );
   }
 
   return (
@@ -151,22 +204,40 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
             </select>
           </label>
 
+          <label className="block" style={{ marginBottom: "18px" }}>
+            <span style={{ display: "block", fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: isRtl ? 0 : "0.05em", color: "#64748b", marginBottom: "6px" }}>{t.startLabel}</span>
+            <input
+              type="date"
+              value={startDate}
+              min={today}
+              onChange={(e) => setStartDate(e.target.value)}
+              style={{ width: "100%", boxSizing: "border-box", minHeight: "48px", padding: "12px 14px", borderRadius: "12px", border: "1.5px solid #e2e8f0", background: "#fff", fontSize: "16px", fontWeight: 600, color: "#0f172a" }}
+            />
+            <span style={{ display: "block", fontSize: "13px", color: "#475569", lineHeight: 1.6, marginTop: "6px" }}>{t.startNote}</span>
+          </label>
+
+          <p style={{ fontSize: "14px", color: "#0f172a", fontWeight: 700, margin: "0 0 8px" }}>
+            {t.period}: <bdi dir="ltr">{shortDate(first.date)} – {shortDate(last.date)}</bdi>
+          </p>
+
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "18px" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "14px 16px", borderRadius: "14px", background: "#f0fdf4", border: "1.5px solid #bbf7d0" }}>
+            <div style={{ padding: "14px 16px", borderRadius: "14px", background: "#f0fdf4", border: "1.5px solid #bbf7d0" }}>
               <div>
                 <p style={{ margin: 0, fontWeight: 700, fontSize: "14px", color: "#166534" }}>{t.suhoorLabel}</p>
                 <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#4d7c0f" }}>{t.suhoorDesc}</p>
               </div>
-              <span style={{ fontSize: "20px", fontWeight: 800, color: "#166534", flexShrink: 0 }}>{times.fajr}</span>
+              <DayTimes t={t} first={first.fajr} last={last.fajr} color="#166534" />
             </div>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "14px 16px", borderRadius: "14px", background: "#fff7ed", border: "1.5px solid #fed7aa" }}>
+            <div style={{ padding: "14px 16px", borderRadius: "14px", background: "#fff7ed", border: "1.5px solid #fed7aa" }}>
               <div>
                 <p style={{ margin: 0, fontWeight: 700, fontSize: "14px", color: "#9a3412" }}>{t.iftarLabel}</p>
                 <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#c2410c" }}>{t.iftarDesc}</p>
               </div>
-              <span style={{ fontSize: "20px", fontWeight: 800, color: "#9a3412", flexShrink: 0 }}>{times.maghrib}</span>
+              <DayTimes t={t} first={first.maghrib} last={last.maghrib} color="#9a3412" />
             </div>
           </div>
+
+          <p style={{ fontSize: "14px", color: "#334155", lineHeight: 1.6, margin: "0 0 18px" }}>{t.planNote}</p>
 
           <fieldset style={{ border: "none", padding: 0, margin: "0 0 14px" }}>
             <legend style={{ fontSize: "16px", fontWeight: 800, color: "#0f172a", padding: 0, marginBottom: "8px" }}>{t.whenTitle}</legend>
@@ -185,9 +256,9 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <button
               onClick={handleConfirm}
-              disabled={!when}
+              disabled={!ready}
               className="hover-lift"
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "13px", borderRadius: "12px", border: "none", background: when ? "#15803d" : "#cbd5e1", color: when ? "#fff" : "#475569", fontWeight: 700, fontSize: "14px", cursor: when ? "pointer" : "not-allowed" }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "13px", borderRadius: "12px", border: "none", background: ready ? "#15803d" : "#cbd5e1", color: ready ? "#fff" : "#475569", fontWeight: 700, fontSize: "14px", cursor: ready ? "pointer" : "not-allowed" }}
             >
               {t.confirm}
             </button>

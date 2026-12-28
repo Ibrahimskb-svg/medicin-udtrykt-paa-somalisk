@@ -148,6 +148,66 @@ export function getPrayerTimesForDate(date, location) {
   };
 }
 
+// Påmindelsen ved suhoor skal komme, før fasten begynder — ikke på selve Fajr-minuttet.
+export const SUHOOR_LEAD_MINUTES = 30;
+// Ramadan varer 29 eller 30 dage. Vi tager altid 30 med, så den sidste dag aldrig mangler.
+export const RAMADAN_DAYS = 30;
+
+const DAY_MS = 86400000;
+const isoToNoonUtc = (iso) => new Date(`${iso}T12:00:00Z`);
+
+export function addDays(iso, days) {
+  return new Date(isoToNoonUtc(iso).getTime() + days * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** Dagens dato i Danmark som "ÅÅÅÅ-MM-DD". */
+export function danishToday(now = new Date()) {
+  const local = new Date(now.getTime() + (isDanishSummerTime(now) ? 2 : 1) * 3600000);
+  return local.toISOString().slice(0, 10);
+}
+
+/**
+ * Første dag i den igangværende eller næste Ramadan efter Umm al-Qura-kalenderen.
+ * Den rigtige dato kan ligge en dag før eller efter, så brugeren kan altid rette den.
+ */
+export function ramadanStart(today = danishToday()) {
+  let format;
+  try {
+    format = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", timeZone: "UTC" });
+    if (format.resolvedOptions().calendar !== "islamic-umalqura") return null;
+  } catch {
+    return null;
+  }
+  for (let i = -(RAMADAN_DAYS - 1); i < 390; i += 1) {
+    const iso = addDays(today, i);
+    const parts = format.formatToParts(isoToNoonUtc(iso));
+    const value = (type) => Number(parts.find((p) => p.type === type)?.value);
+    if (value("month") === 9 && value("day") === 1) return iso;
+  }
+  return null;
+}
+
+/** Bønnetiderne for hver dag i perioden, én post pr. dag. */
+export function getFastingDays(startIso, count, location) {
+  return Array.from({ length: count }, (_, i) => {
+    const date = addDays(startIso, i);
+    const noon = isoToNoonUtc(date);
+    const { fajr, maghrib } = getPrayerTimesForDate(noon, location);
+    const toUtc = (time) => {
+      const [h, m] = time.split(":").map(Number);
+      const [y, mo, d] = date.split("-").map(Number);
+      return new Date(Date.UTC(y, mo - 1, d, h - (isDanishSummerTime(noon) ? 2 : 1), m));
+    };
+    return {
+      date,
+      fajr,
+      maghrib,
+      suhoorReminder: new Date(toUtc(fajr).getTime() - SUHOOR_LEAD_MINUTES * 60000),
+      iftarReminder: toUtc(maghrib),
+    };
+  });
+}
+
 // Danske byer med verificerede koordinater (ikke fra MyMasjid's egen, upålidelige
 // by-søgning) — dækker de største byer og de områder, hvor den somaliske diaspora i
 // Danmark primært bor.
