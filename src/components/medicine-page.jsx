@@ -85,6 +85,10 @@ const EMERGENCY = {
   ar: { label: "حالات الطوارئ", poison: "خط السموم – اتصل عند الاشتباه بالتسمم", emergency: "طوارئ" },
 };
 
+// Skal tælles op, når lydfilerne laves om. Ellers afspiller telefoner, der har
+// besøgt siden før, den gamle oplæsning fra deres egen hukommelse (sw.js).
+const AUDIO_VERSION = 2;
+
 const SHARE_LABELS = {
   da: { whatsapp: "Del på WhatsApp", print: "Udskriv siden", pdf: "Gem som PDF", qr: "QR-kode", addToList: "Tilføj til min liste", onList: "På din liste", remind: "Påmind mig", reminded: "Påmindelse hentet", alignPrayer: "Bønnetider", counterCards: "Skranke-kort til denne medicin", checkSeverity: "Er dette alvorligt?", checkSeverityDesc: "Skriv et symptom og se om det er en almindelig bivirkning eller en advarsel for denne medicin — plus hvornår du altid skal ringe 112." },
   en: { whatsapp: "Share on WhatsApp", print: "Print page", pdf: "Save as PDF", qr: "QR code", addToList: "Add to my list", onList: "On your list", remind: "Remind me", reminded: "Reminder downloaded", alignPrayer: "Prayer times", counterCards: "Counter cards for this medicine", checkSeverity: "Is this serious?", checkSeverityDesc: "Type a symptom and see whether it's a common side effect or a warning for this medicine — plus when to always call 112." },
@@ -864,7 +868,7 @@ export function MedicinePage({ medicine, initialLang }) {
               <AudioButton label={data.audioLabel || "Dhageyso codkan"} onClick={() => setShowSomaliAudio(true)} />
             ) : (
               <div className="reveal-on-scroll rounded-2xl border bg-white p-4" style={{ borderColor: "var(--border)" }}>
-                <audio className="w-full" controls preload="none" ref={somaliAudioRef} src={`/${medicine.audio.so}`} />
+                <audio className="w-full" controls preload="none" ref={somaliAudioRef} src={`/${medicine.audio.so}?v=${AUDIO_VERSION}`} />
                 <PlaybackSpeedControl audioRef={somaliAudioRef} language={language} accentColor={getAccentColor(medicine.slug)} />
               </div>
             )}
@@ -878,7 +882,7 @@ export function MedicinePage({ medicine, initialLang }) {
               <AudioButton label={arabicAudioLabel} tone="secondary" onClick={() => setShowArabicAudio(true)} />
             ) : (
               <div className="reveal-on-scroll rounded-2xl border bg-white p-4" style={{ borderColor: "var(--border)" }}>
-                <audio className="w-full" controls preload="none" ref={arabicAudioRef} src={`/${medicine.audio.ar}`} />
+                <audio className="w-full" controls preload="none" ref={arabicAudioRef} src={`/${medicine.audio.ar}?v=${AUDIO_VERSION}`} />
                 <PlaybackSpeedControl audioRef={arabicAudioRef} language={language} accentColor={getAccentColor(medicine.slug)} />
               </div>
             )}
