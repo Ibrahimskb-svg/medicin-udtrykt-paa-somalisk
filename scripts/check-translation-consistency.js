@@ -218,6 +218,23 @@ function main() {
     console.log("");
   }
 
+  // Faresignalerne i "Er dette alvorligt?" peger på danske linjer. Finder en
+  // begyndelse ikke præcis én linje, er en rød advarsel forsvundet.
+  const urgent = loadExportedValue("src/data/urgent-lines.js", "URGENT_LINES");
+  const medicines = loadExportedValue("src/data/site-data.js", "siteMedicines");
+  let urgentErrors = 0;
+  for (const [slug, starts] of Object.entries(urgent)) {
+    const medicine = medicines.find((m) => m.slug === slug);
+    const sections = (medicine?.sections || []).filter((x) => x.variant === "side" || x.variant === "warn");
+    const lines = sections.flatMap((x) => medicine.translations.da[x.listKey] || []).map((l) => l.replace(/<[^>]+>/g, ""));
+    for (const start of starts) {
+      const n = lines.filter((l) => l.startsWith(start)).length;
+      if (n !== 1) { urgentErrors++; console.log(`  ⚠ Faresignal "${start}" (${slug}) passer på ${n} linjer, skal være 1`); }
+    }
+  }
+  if (urgentErrors) process.exitCode = 1;
+  else console.log("Alle faresignaler findes i teksterne.\n");
+
   const dupFindings = checkExactDuplicates(entries);
   console.log(`=== Sikre fund: samme danske sætning, forskellig oversættelse (${dupFindings.length}) ===\n`);
   if (dupFindings.length === 0) {
