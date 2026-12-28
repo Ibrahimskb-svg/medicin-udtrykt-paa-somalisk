@@ -83,6 +83,19 @@ function CheckIcon({ size=15, color="currentColor" }) {
   );
 }
 
+function CookieSettings({language}) {
+  const title = {da:"Cookieindstillinger",en:"Cookie settings",so:"Dejinta cookies-ka",ar:"إعدادات ملفات تعريف الارتباط"}[language];
+  return (
+    <button type="button" className="sm-cookie-control" aria-label={title} title={title}
+      aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event("sm-cookie-settings"))}>
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17 3.6a12.5 12.5 0 1 0 11.4 12.8 6.6 6.6 0 0 1-7-5.8A6 6 0 0 1 17 3.6Z" fill="#ffc59f" stroke="#103f36" strokeWidth="1.9" strokeLinejoin="round"/>
+        <g fill="#103f36"><circle cx="11" cy="12" r="1.8"/><circle cx="18" cy="18" r="2"/><circle cx="11.5" cy="22" r="1.55"/><circle cx="23" cy="5" r="1.5"/><circle cx="28" cy="10" r="1.2"/></g>
+      </svg>
+    </button>
+  );
+}
+
 export function AppNavbar() {
   const router = useRouter();
   const pathname = usePathname();
@@ -233,6 +246,14 @@ export function AppNavbar() {
   return (
     <>
       {/* Desktop Navbar */}
+      <style>{`
+        .sm-cookie-control{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #b9d8cd;background:#edf8f3;cursor:pointer}
+        .sm-cookie-control:hover{background:#d6f1e6;border-color:#0a5a4a}
+        .sm-cookie-control:focus-visible{outline:3px solid #086854;outline-offset:2px}
+        @media(prefers-reduced-motion:no-preference){.sm-cookie-control svg{transition:transform .18s}.sm-cookie-control:hover svg{transform:rotate(-12deg)}}
+        @media(min-width:1024px) and (max-width:1120px){.fp-top .fp-navlink{padding-inline:4px;font-size:14px}.fp-top .fp-navbtn{padding-inline:7px}}
+        @media(max-width:390px){.sm-mobile-header>div{padding-inline:9px}.sm-mobile-header a{gap:4px}.sm-mobile-header a>span{font-size:19px}.sm-mobile-header a>img{width:30px;height:30px}.sm-mobile-header button[aria-expanded]{padding-inline:8px!important}}
+      `}</style>
       <header className="fp-top sticky top-0 z-[110] hidden lg:block">
         <nav
           className="mx-auto max-w-6xl px-4"
@@ -258,6 +279,7 @@ export function AppNavbar() {
               ))}
 
               {/* Sprognavne vises på deres eget sprog. */}
+              <CookieSettings language={language}/>
               <div className="relative" ref={languageMenuRef}>
                 <button
                   type="button"
@@ -362,7 +384,7 @@ export function AppNavbar() {
       </header>
 
       {/* Mobile Top Bar */}
-      <header className="sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <header className="sm-mobile-header sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div className="flex items-center justify-between px-4 h-14" dir={isRtl ? "rtl" : "ltr"}>
           <Link className="flex items-center gap-2" href={{ pathname: "/", query: { lang: language } }}>
             <Image src="/somalimed-icon.svg" alt="" width={36} height={36} className="rounded-xl" priority />
@@ -370,6 +392,7 @@ export function AppNavbar() {
           </Link>
 
           {/* Sprognavne vises på deres eget sprog. */}
+          <CookieSettings language={language}/>
           <div className="relative" ref={mobileLanguageMenuRef}>
             <button
               type="button"
