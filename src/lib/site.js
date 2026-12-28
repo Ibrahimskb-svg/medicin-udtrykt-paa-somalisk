@@ -5,6 +5,7 @@
 // medicin op bor i ./site-data-access i stedet, så de sider, der ikke har
 // brug for dem, ikke tvinges til at bundle hele medicin-databasen.
 export const languages = ["so", "da", "en", "ar"];
+export const nativeNames = { so:"Soomaali", da:"Dansk", en:"English", ar:"العربية" };
 export const rtlLanguages = new Set(["ar"]);
 export const arabicAudioLabel = "استمع إلى التسجيل";
 

@@ -9,7 +9,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { useLanguageRouting } from "../hooks/use-language-routing";
 import { useScrollReveal } from "../hooks/use-scroll-reveal";
 import { applyLanguageToDocument } from "../lib/language";
-import { getDisplayName, uiText, languages } from "../lib/site";
+import { getDisplayName, uiText, languages, nativeNames } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
@@ -767,10 +767,10 @@ function VideoGuide({ chromeText, language }) {
   }, [language]);
 
   const tabs = [
-    { key:"so", label: chromeText.videoTabSo, src:"/guide-so.mp4?v=6176d63-sync" },
-    { key:"da", label: chromeText.videoTabDa, src:"/guide-da.mp4?v=6176d63-sync" },
-    { key:"en", label: chromeText.videoTabEn, src:"/guide-en.mp4?v=6176d63-sync" },
-    { key:"ar", label: chromeText.videoTabAr, src:"/guide-ar.mp4?v=6176d63-sync" },
+    { key:"so", label: chromeText.videoTabSo, src:"/guide-so.mp4?v=65cd30c-timed" },
+    { key:"da", label: chromeText.videoTabDa, src:"/guide-da.mp4?v=65cd30c-timed" },
+    { key:"en", label: chromeText.videoTabEn, src:"/guide-en.mp4?v=65cd30c-timed" },
+    { key:"ar", label: chromeText.videoTabAr, src:"/guide-ar.mp4?v=65cd30c-timed" },
   ];
 
   const activeVideo = tabs.find(t => t.key === activeTab);
@@ -788,7 +788,7 @@ function VideoGuide({ chromeText, language }) {
 
         {/* Tabs */}
         <div className="px-5 pb-4 sm:px-8 overflow-x-auto" style={{ direction: isRtl ? "rtl" : "ltr", WebkitOverflowScrolling: "touch" }}>
-          <div className="inline-flex gap-2 rounded-2xl p-1" style={{ background:"var(--bg)" }}>
+          <div className="sm-guide-languages inline-flex flex-wrap gap-1 rounded-2xl p-1" style={{ background:"var(--bg)" }}>
             {tabs.map(tab => {
               const isActive = activeTab === tab.key;
               return (
@@ -799,7 +799,7 @@ function VideoGuide({ chromeText, language }) {
                   onClick={() => setActiveTab(tab.key)}
                   aria-pressed={isActive}
                   style={{
-                    padding:"9px 20px", borderRadius:"14px", border:"none",
+                    padding:"10px 12px", borderRadius:"14px", border:"none",
                     fontSize:"14px", fontWeight:700, cursor:"pointer",
                     transition:"all 0.2s ease",
                     background: isActive ? "var(--heroBg,#0D9488)" : "transparent",
@@ -807,7 +807,7 @@ function VideoGuide({ chromeText, language }) {
                     boxShadow: isActive ? "0 2px 12px rgba(13,148,136,0.35)" : "none",
                   }}
                 >
-                  {tab.label}
+                  <bdi lang={tab.key} dir={tab.key==="ar"?"rtl":"ltr"}>{nativeNames[tab.key]}</bdi>
                 </button>
               );
             })}

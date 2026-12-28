@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { HeartPulse, MessageCircleQuestion, Pill, UserRound } from "lucide-react";
+import { Globe, HeartPulse, MessageCircleQuestion, Pill, UserRound } from "lucide-react";
 import { getStoredLanguage, notifyLanguageChange, subscribeToLanguageChange } from "../lib/language";
-import { getLanguageName, languages, languageThemes, uiText, pickerAccent } from "../lib/site";
+import { nativeNames, languages, languageThemes, uiText, pickerAccent } from "../lib/site";
 
 // Sørger for at labels matcher modal-titlerne i SiteIndex
 const NAV_LABELS = {
@@ -257,13 +257,7 @@ export function AppNavbar() {
                 </button>
               ))}
 
-              {/* Sprogvalg — dropdown i stedet for 4 synlige piller, samme
-                  mønster som Kontakt-menuen herunder. Sparer plads og gør
-                  navbaren mere rolig. Navnene oversættes til det aktuelt
-                  valgte sprog (fx "Af-Deenish" når sitet vises på somali),
-                  ikke nationalflag: arabisk tales officielt i 20+ lande, så
-                  ethvert enkelt landeflag ville favorisere ét land fremfor
-                  resten. Den valgte knap bruger sprogets egen accentfarve. */}
+              {/* Sprognavne vises på deres eget sprog. */}
               <div className="relative" ref={languageMenuRef}>
                 <button
                   type="button"
@@ -276,7 +270,7 @@ export function AppNavbar() {
                     borderColor: activeAccent,
                   }}
                 >
-                  {getLanguageName(language, language)}
+                  <Globe size={16} aria-hidden="true"/> {nativeNames[language]}
                   <ChevronDownIcon size={13} color={activeAccent} />
                 </button>
 
@@ -300,9 +294,9 @@ export function AppNavbar() {
                           }}
                           aria-pressed={isActive}
                           className={`hover-lift flex w-full items-center justify-between gap-2.5 px-4 py-3 text-sm font-semibold transition-colors ${i > 0 ? "border-t border-slate-100" : ""}`}
-                          style={{ background: "transparent", color: accent, fontWeight: isActive ? 800 : 600 }}
+                          style={{ background: isActive ? "#dcf2eb" : undefined, color: accent, fontWeight: isActive ? 800 : 600 }}
                         >
-                          {getLanguageName(language, code)}
+                          <bdi lang={code} dir={code==="ar"?"rtl":"ltr"}>{nativeNames[code]}</bdi>
                           {isActive && <CheckIcon size={15} color={accent} />}
                         </button>
                       );
@@ -375,9 +369,7 @@ export function AppNavbar() {
               <span className="text-[23px] font-bold" dir="ltr" style={{ color: "#17252b", letterSpacing: "-0.02em" }}>Somali<span style={{ color: activeAccent }}>Med</span></span>
           </Link>
 
-          {/* Sprogvalg — dropdown (samme mønster som Kontakt-menuen på
-              desktop), ikke flag: arabisk tales i 20+ lande, så et enkelt
-              landeflag ville favorisere ét land fremfor resten. */}
+          {/* Sprognavne vises på deres eget sprog. */}
           <div className="relative" ref={mobileLanguageMenuRef}>
             <button
               type="button"
@@ -395,7 +387,7 @@ export function AppNavbar() {
                 color: activeAccent,
               }}
             >
-              {getLanguageName(language, language)}
+              <Globe size={16} aria-hidden="true"/> {nativeNames[language]}
               <ChevronDownIcon size={11} color={activeAccent} />
             </button>
 
@@ -419,9 +411,9 @@ export function AppNavbar() {
                       }}
                       aria-pressed={isActive}
                       className={`hover-lift flex w-full items-center justify-between gap-2.5 px-4 py-2.5 text-sm font-semibold transition-colors ${i > 0 ? "border-t border-slate-100" : ""}`}
-                      style={{ background: "transparent", color: accent, fontWeight: isActive ? 800 : 600 }}
+                      style={{ background: isActive ? "#dcf2eb" : undefined, color: accent, fontWeight: isActive ? 800 : 600 }}
                     >
-                      {getLanguageName(language, code)}
+                      <bdi lang={code} dir={code==="ar"?"rtl":"ltr"}>{nativeNames[code]}</bdi>
                       {isActive && <CheckIcon size={14} color={accent} />}
                     </button>
                   );
