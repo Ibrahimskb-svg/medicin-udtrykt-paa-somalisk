@@ -767,10 +767,10 @@ function VideoGuide({ chromeText, language }) {
   }, [language]);
 
   const tabs = [
-    { key:"so", label: chromeText.videoTabSo, src:"/guide-so.mp4?v=c2ad07b-2" },
-    { key:"da", label: chromeText.videoTabDa, src:"/guide-da.mp4?v=c2ad07b-2" },
-    { key:"en", label: chromeText.videoTabEn, src:"/guide-en.mp4?v=c2ad07b-2" },
-    { key:"ar", label: chromeText.videoTabAr, src:"/guide-ar.mp4?v=c2ad07b-2" },
+    { key:"so", label: chromeText.videoTabSo, src:"/guide-so.mp4?v=6176d63-sync" },
+    { key:"da", label: chromeText.videoTabDa, src:"/guide-da.mp4?v=6176d63-sync" },
+    { key:"en", label: chromeText.videoTabEn, src:"/guide-en.mp4?v=6176d63-sync" },
+    { key:"ar", label: chromeText.videoTabAr, src:"/guide-ar.mp4?v=6176d63-sync" },
   ];
 
   const activeVideo = tabs.find(t => t.key === activeTab);
