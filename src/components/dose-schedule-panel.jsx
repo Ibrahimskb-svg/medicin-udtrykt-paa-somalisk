@@ -505,14 +505,6 @@ export function DoseSchedulePanel({ language, isRtl, items }) {
       <p style={{ fontSize: "11px", color: "#5B6B80", lineHeight: 1.6, margin: 0, textAlign: isRtl ? "right" : "left" }}>
         {t.disclaimer}
       </p>
-
-      <style>{`
-        @keyframes smDoseSuggestPulse {
-          0%   { box-shadow: 0 0 0 0 rgba(var(--sm-pulse-rgb), 0.5); }
-          70%  { box-shadow: 0 0 0 9px rgba(var(--sm-pulse-rgb), 0); }
-          100% { box-shadow: 0 0 0 0 rgba(var(--sm-pulse-rgb), 0); }
-        }
-      `}</style>
     </div>
   );
 }

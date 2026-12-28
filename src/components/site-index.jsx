@@ -907,6 +907,21 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
     window.dispatchEvent(new CustomEvent("somalimed-tab",{detail:tab}));
   },[]);
 
+  // Sidefodens kategorier: #cat-<slug> fra andre sider, event når man allerede er på forsiden.
+  useEffect(()=>{
+    const open=(slug)=>{
+      const label=indexData.subtitles[slug]?.[language]||indexData.subtitles[slug]?.so;
+      if(!label)return;
+      setSearchTerm("");
+      setActiveCategory(label);
+      setTimeout(()=>document.getElementById("medCategories")?.scrollIntoView({block:"start"}),80);
+    };
+    const onCategory=(e)=>open(e.detail);
+    window.addEventListener("somalimed-category",onCategory);
+    if(window.location.hash.startsWith("#cat-")) open(window.location.hash.slice(5));
+    return()=>window.removeEventListener("somalimed-category",onCategory);
+  },[language]);
+
   const categoryPills=useMemo(()=>buildCategoryPills(language),[language]);
   const filteredItems=useMemo(()=>{
     const query=searchDebounced.trim().toLowerCase();

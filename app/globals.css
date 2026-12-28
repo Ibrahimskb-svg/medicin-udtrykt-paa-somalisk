@@ -311,3 +311,9 @@ section[id^="med-"]:target {outline:3px solid var(--accent);outline-offset:2px;o
 .sm-actions .glass-card-lite.strong>span{flex-shrink:0}
 .sm-drug-hero>a,.sm-drug-hero a.no-print{color:white;background:#103948b0}
 @media(min-width:1024px){.hero-aurora>.relative.grid{align-items:center}}
+
+/* Zoom-knappen ligger fast under menuen på mobil. Giv plads, så den ikke dækker "Tilbage". */
+@media(max-width:1023px){
+ .sm-drug-hero>*:first-child{padding-top:64px!important}
+ .hero-aurora>.relative.grid{padding-top:52px}
+}

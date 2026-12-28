@@ -117,8 +117,8 @@ export const uiText = {
     clearFilters: "Nadiifi",
     noResultsTitle: "Wax natiijo ah lama helin",
     noResultsBody: "Isku day magac kale ama ka saar filtarrada.",
-    medicinesStat: "Daawooyin",
-    languagesStat: "Luuqado",
+    medicinesStat: "daawo",
+    languagesStat: "luuqadood",
     videoEyebrow: "Muuqaal",
     videoTitle: "Arag sida loo isticmaalo Somalimed",
     videoSubtitle: "Dooro luuqaddaada oo arag muuqaal gaaban",
@@ -238,7 +238,7 @@ export const uiText = {
     clearFilters: "إعادة ضبط",
     noResultsTitle: "لا توجد نتائج",
     noResultsBody: "جرب كلمة أخرى أو أزل الفلاتر.",
-    medicinesStat: "أدوية",
+    medicinesStat: "دواء",
     languagesStat: "لغات",
     videoEyebrow: "دليل",
     videoTitle: "شاهد كيف تستخدم Somalimed",
@@ -366,13 +366,9 @@ export function getAccentColor(slug) {
 }
 
 // Disse 7 lægemidler har INTET konkret tal i deres egen tekst — kun
-// "individuel dosis" eller "som ordineret/aftalt med lægen". Ibrahim (som
-// er uddannet farmakonom) har selv bekræftet, at det typiske mønster i
-// praksis er 1 eller 2 gange dagligt, afhængigt af hvor meget patienten er
-// ramt og hvad lægen konkret har ordineret — derfor foreslås 2 (morgen +
-// aften, samme "hellere for mange end for få"-regel som alle andre
-// forslag), men ALTID sammen med DOCTOR_DEPENDENT_NOTE nedenfor, som gør
-// tydeligt, at det er lægens konkrete ordination, der gælder.
+// "individuel dosis" eller "som ordineret/aftalt med lægen". Skemaet foreslår
+// derfor ingen tidspunkter. DOCTOR_DEPENDENT_NOTE nedenfor siger, at det er
+// lægens ordination, der gælder.
 const DOCTOR_DEPENDENT_SLUGS = new Set([
   "xarelto",
   "diclofenac",
