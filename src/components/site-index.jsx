@@ -13,7 +13,7 @@ import { getDisplayName, uiText, languages } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
-import { BadgeCheck, BookOpen, CircleCheck, ListChecks, MapPin, MessagesSquare, Moon, TriangleAlert, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
+import { BadgeCheck, BookOpen, CircleCheck, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { LevelBadge } from "./level-badge";
@@ -96,10 +96,10 @@ const GLOSSARY_LINK_TEXT = {
 // Samme titler som Min medicinliste-modalen selv bruger (my-list-modal.jsx),
 // genbrugt her til hero-forhåndsvisningen i stedet for at opfinde ny tekst.
 const FRONT_TEXT = {
-  so: { h1:"Fahan daawada", words:["dhiig-karka","sonkorowga","neefta","xanuunka"], lead:"Farmakonom ayaa kuugu sharraxaya daawadaada, si fudud oo afkaaga ah.", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo.", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom" },
-  da: { h1:"Forstå din medicin mod", words:["forhøjet blodtryk","diabetes","astma","smerter"], lead:"En farmakonom forklarer din medicin enkelt og på dit eget sprog.", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen.", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom" },
-  en: { h1:"Understand your medicine for", words:["high blood pressure","diabetes","asthma","pain"], lead:"A pharmaconomist explains your medicine simply and in your own language.", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together.", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist" },
-  ar: { h1:"افهم دواء", words:["ضغط الدم","السكري","الربو","الألم"], lead:"فني صيدلي يشرح لك دواءك ببساطة وبلغتك.", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا.", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي" },
+  so: { h1:"Wax ka weydii daawadaada. Hel jawaab aad", em:"fahmi karto", lead:"Af-Soomaali, Af-Deenish, Af-Ingiriis iyo Af-Carabi.", severity:"Qor waxa aad dareemayso, oo ogow goorta la waco 112.", ramadan:"Hel xasuusin ku habboon Suxuurta iyo Afurka.", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo.", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom" },
+  da: { h1:"Spørg om din medicin. Få svar, du", em:"forstår", lead:"På somalisk, dansk, engelsk og arabisk.", severity:"Skriv, hvad du mærker, og se, hvornår du skal ringe 112.", ramadan:"Få en påmindelse, der passer til suhoor og iftar.", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen.", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom" },
+  en: { h1:"Ask about your medicine. Get answers you", em:"understand", lead:"In Somali, Danish, English and Arabic.", severity:"Type what you feel and see when to call 112.", ramadan:"Get a reminder that fits Suhoor and Iftar.", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together.", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist" },
+  ar: { h1:"اسأل عن دوائك، واحصل على جواب", em:"تفهمه", lead:"بالصومالية والدنماركية والإنجليزية والعربية.", severity:"اكتب ما تشعر به، واعرف متى تتصل بالرقم 112.", ramadan:"احصل على تذكير يناسب السحور والإفطار.", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا.", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي" },
 };
 const MYLIST_CARD_TEXT = {
   da: "Min medicinliste",
@@ -960,13 +960,15 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
 
   const searching=Boolean(search.slugs);
   const visibleItems=showAll||searching||activeCategory!=="all"?filteredItems:filteredItems.slice(0,8);
+  const trio=[
+    { icon:<LevelBadge level="red" size={64} />, label:(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so).label, desc:front.severity, onClick:()=>setSeverityModalOpen(true) },
+    { icon:<img src="/icons/download.png" alt="" width={44} height={44} />, label:MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so, desc:front.mylist, onClick:()=>changeModalTab("mylist") },
+    { icon:<img src="/icons/nighttime.png" alt="" width={44} height={44} />, label:(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).label, desc:front.ramadan, onClick:()=>setPrayerModalOpen(true) },
+  ];
   const tools=[
-    { Icon:TriangleAlert, ...(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so), onClick:()=>setSeverityModalOpen(true) },
-    { Icon:ListChecks, label:MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so, desc:front.mylist, onClick:()=>changeModalTab("mylist") },
-    { Icon:MapPin, label:navLabels.findPharmacy, desc:front.pharmacy, onClick:()=>changeModalTab("findPharmacy") },
-    { Icon:Moon, ...(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so), onClick:()=>setPrayerModalOpen(true) },
-    { Icon:BookOpen, ...(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so), href:{ pathname:"/ordliste", query:{ lang: language } } },
-    { Icon:MessagesSquare, ...(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so), onClick:()=>changeModalTab("counterCards") },
+    { label:navLabels.findPharmacy, desc:front.pharmacy, onClick:()=>changeModalTab("findPharmacy") },
+    { ...(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so), href:{ pathname:"/ordliste", query:{ lang: language } } },
+    { ...(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so), onClick:()=>changeModalTab("counterCards") },
   ];
   const faqItems=(FAQ_DATA[language]??FAQ_DATA.so).items.slice(0,5);
 
@@ -998,8 +1000,8 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
       {/* ── Top ─────────────────────────────────────────────────────────── */}
       <section className="fp-hero" dir={isRtl?"rtl":"ltr"}>
         <div className="fp-hero-in">
-          <div className="min-w-0">
-            <h1 aria-label={`${front.h1} ${front.words[0]}`}>{front.h1} <span key={language} className="fp-words" aria-hidden="true">{front.words.map((word,i)=><span key={word} style={{animationDelay:`${i*2.6}s`}}>{word}</span>)}</span></h1>
+          <div className="fp-ask">
+            <h1>{front.h1} <em>{front.em}</em></h1>
             <p className="fp-lead">{front.lead}</p>
             <form className="fp-search sm-search" role="search" onSubmit={(e)=>{e.preventDefault();document.activeElement?.blur?.();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}>
               <label htmlFor="medSearch" className="sr-only">{chromeText.searchLabel}</label>
@@ -1011,20 +1013,21 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                 <button type="submit" className="fp-go" aria-label={front.find}><SearchIcon/><span>{front.find}</span></button>
               </div>
             </form>
-            {!searching&&(
-              <div className="fp-pills">
-                <button type="button" onClick={()=>setSeverityModalOpen(true)}><TriangleAlert size={18} aria-hidden="true"/>{(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so).label}</button>
-                <button type="button" onClick={()=>changeModalTab("mylist")}><ListChecks size={18} aria-hidden="true"/>{MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so}</button>
-                <button type="button" onClick={()=>changeModalTab("findPharmacy")}><MapPin size={18} aria-hidden="true"/>{navLabels.findPharmacy}</button>
-              </div>
-            )}
           </div>
           <figure className={searching?"fp-hide-mobile":undefined}>
-            <Image src="/Ibrahim-avatar-large.jpg" alt={front.name} width={640} height={640} sizes="(max-width:760px) 92vw, 440px" priority />
+            <Image src="/Ibrahim-avatar-large.jpg" alt={front.name} width={640} height={640} sizes="(max-width:760px) 96vw, 590px" priority />
             <figcaption><span><b>{front.name}</b>{front.role}</span><button type="button" onClick={()=>changeModalTab("me")}>{front.about}</button></figcaption>
           </figure>
         </div>
       </section>
+
+      {!searching&&(
+        <ul className="fp-trio" dir={isRtl?"rtl":"ltr"}>
+          {trio.map(({icon,label,desc,onClick})=>(
+            <li key={label}><button type="button" onClick={onClick}><i aria-hidden="true">{icon}</i><b>{label}</b><span>{desc}</span></button></li>
+          ))}
+        </ul>
+      )}
 
       {/* ── Delt medicinliste (?list=-link, se my-list-modal.jsx) ─────────── */}
       {(sharedListSlugs.length > 0 || sharedListAdded) && (() => {
@@ -1138,8 +1141,8 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
       <section className="fp-panel fp-dark" dir={isRtl?"rtl":"ltr"}>
         <h2 className="fp-h2">{front.tools}</h2>
         <ul className="fp-tools">
-          {tools.map(({Icon,label,desc,onClick,href})=>{
-            const inner=<><Icon size={32} strokeWidth={1.8} aria-hidden="true"/><b>{label}</b><span>{desc}</span></>;
+          {tools.map(({label,desc,onClick,href})=>{
+            const inner=<><b>{label}</b><span>{desc}</span></>;
             return <li key={label}>{href?<Link href={href}>{inner}</Link>:<button type="button" onClick={onClick}>{inner}</button>}</li>;
           })}
         </ul>

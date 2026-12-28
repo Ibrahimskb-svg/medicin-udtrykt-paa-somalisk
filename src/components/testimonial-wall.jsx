@@ -109,7 +109,7 @@ const TEXT = {
 // væggen føles levende og hvert menneske bag en besked skiller sig visuelt
 // ud — ikke bare en ensfarvet liste.
 const ACCENT_PALETTE = [
-  { bg: "#CCFBF1", border: "#5EEAD4", text: "#0F766E" },
+  { bg: "#ffe9df", border: "#ffc2a6", text: "#0b3b33" },
   { bg: "#FEF3C7", border: "#FCD34D", text: "#92400E" },
   { bg: "#FCE7F3", border: "#F9A8D4", text: "#9D174D" },
   { bg: "#E0E7FF", border: "#A5B4FC", text: "#3730A3" },
@@ -264,7 +264,7 @@ function TestimonialFormModal({ language, isRtl, onClose }) {
             type="button"
             className="hover-lift"
             onClick={handleSend}
-            style={{ padding: "15px", borderRadius: "14px", background: "#0F766E", color: "#fff", fontWeight: 700, fontSize: "16px", border: "none", cursor: "pointer", minHeight: "52px" }}
+            style={{ padding: "15px", borderRadius: "14px", background: "#0b3b33", color: "#fff", fontWeight: 700, fontSize: "16px", border: "none", cursor: "pointer", minHeight: "52px" }}
           >
             {t.sendBtn}
           </button>
@@ -300,11 +300,11 @@ export function TestimonialWall({ language, isRtl }) {
     <section id="tak-vaeg" className="mx-auto max-w-6xl px-4 pt-10" style={{ scrollMarginTop: "90px" }}>
       <div
         className="reveal-on-scroll rounded-3xl border overflow-hidden"
-        style={{ borderColor: "#99F6E4", background: "#F0FDFA", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}
+        style={{ borderColor: "#ffcfb9", background: "#fff6f1", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}
         dir={isRtl ? "rtl" : "ltr"}
       >
         <div className="px-5 pt-6 pb-5 sm:px-8 sm:pt-7">
-          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold text-white" style={{ background: "#0F766E" }}>
+          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold text-white" style={{ background: "#0b3b33" }}>
             <QuoteIcon size={13} color="#fff" />
             {t.eyebrow}
           </div>
@@ -317,7 +317,7 @@ export function TestimonialWall({ language, isRtl }) {
               type="button"
               onClick={() => setFormOpen(true)}
               className="hover-lift rounded-full px-5 py-2.5 text-sm font-bold text-white whitespace-nowrap"
-              style={{ background: "#0F766E" }}
+              style={{ background: "#0b3b33" }}
             >
               {t.writeBtn}
             </button>
@@ -341,13 +341,13 @@ export function TestimonialWall({ language, isRtl }) {
                 )}
               </div>
             ) : (
-              <div style={{ borderRadius: "20px", border: "2px dashed #5EEAD4", background: "#CCFBF1", padding: "26px 24px", textAlign: "center" }}>
+              <div style={{ borderRadius: "20px", border: "2px dashed #ffc2a6", background: "#ffe9df", padding: "26px 24px", textAlign: "center" }}>
                 <span
                   aria-hidden="true"
                   style={{
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
                     width: 44, height: 44, borderRadius: "50%", marginBottom: "10px",
-                    background: "#0F766E", color: "#fff", boxShadow: "0 3px 10px rgba(15,118,110,0.35)",
+                    background: "#0b3b33", color: "#fff", boxShadow: "0 3px 10px rgba(15,118,110,0.35)",
                   }}
                 >
                   <QuoteIcon size={20} color="#fff" />
