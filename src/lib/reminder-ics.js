@@ -6,9 +6,11 @@ const PRAYER_PERIOD_LABEL = {
   iftar: { da: "Iftar", en: "Iftar", so: "Iftar", ar: "الإفطار" },
 };
 
-// customTimes (valgfri): [{hour, minute, period: "suhoor"|"iftar"}] — bruges til at
-// generere flere begivenheder aligned med bønnetider i stedet for det faste kl. 08:00.
-export function downloadReminderICS(medicineName, language, customTimes) {
+// times: [{hour, minute, period: "suhoor"|"iftar"|null}] — vælges altid af brugeren.
+// Der er intet standardtidspunkt, så siden aldrig gætter på dosis eller tid.
+// medicineName må være tom (den generelle påmindelse på forsiden).
+export function downloadReminderICS(medicineName, language, times) {
+  if (!times?.length) return;
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   const todayStr = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
@@ -27,13 +29,11 @@ export function downloadReminderICS(medicineName, language, customTimes) {
     so: "Xasuusin maalinle ah oo ka timid Somalimed.dk. Waxaad ka bedeli kartaa saacadda app-kaaga jadwalka.",
     ar: "تذكير يومي من Somalimed.dk. يمكنك تغيير الوقت في تطبيق التقويم الخاص بك.",
   };
-  const baseSummary = summaryByLang[language] || summaryByLang.da;
+  const baseSummary = (summaryByLang[language] || summaryByLang.da).replace(/: $/, "");
   const description = descByLang[language] || descByLang.da;
 
-  const events = (customTimes?.length ? customTimes : [{ hour: 8, minute: 0, period: null }]).map((entry, i) => {
+  const events = times.map((entry, i) => {
     const start = `${pad(entry.hour)}${pad(entry.minute)}00`;
-    const endMinute = entry.minute + 15;
-    const end = `${pad(entry.hour + Math.floor(endMinute / 60))}${pad(endMinute % 60)}00`;
     const periodLabel = entry.period ? PRAYER_PERIOD_LABEL[entry.period]?.[language] : null;
     const summary = periodLabel ? `${periodLabel} – ${baseSummary}` : baseSummary;
     return [
@@ -41,7 +41,7 @@ export function downloadReminderICS(medicineName, language, customTimes) {
       `UID:somalimed-${Date.now()}-${i}@somalimed.dk`,
       `DTSTAMP:${stampStr}`,
       `DTSTART;TZID=Europe/Copenhagen:${todayStr}T${start}`,
-      `DTEND;TZID=Europe/Copenhagen:${todayStr}T${end}`,
+      "DURATION:PT15M",
       "RRULE:FREQ=DAILY",
       `SUMMARY:${summary}`,
       `DESCRIPTION:${description}`,
@@ -55,7 +55,7 @@ export function downloadReminderICS(medicineName, language, customTimes) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Somalimed-paamindelse-${medicineName.replace(/\s+/g, "-")}.ics`;
+  a.download = `Somalimed-paamindelse${medicineName ? `-${medicineName.replace(/\s+/g, "-")}` : ""}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

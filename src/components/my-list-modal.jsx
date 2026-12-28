@@ -8,6 +8,7 @@ import { ModalShell, LANG_THEME } from "./modal-shell";
 import { knownInteractions, pairKey, CHECKED_DATE } from "../data/interactions";
 import { BatchScanPanel } from "./batch-scan-panel";
 import { DoseSchedulePanel } from "./dose-schedule-panel";
+import { searchMedicines } from "../lib/medicine-search";
 
 const indexData = getIndexData();
 
@@ -36,6 +37,8 @@ const TEXTS = {
     levelGreen: "Kan bruges sammen",
     levelOrange: "Kan bruges med forsigtighed",
     levelRed: "Bør undgås sammen",
+    uncheckedTitle: "Ikke tjekket",
+    uncheckedText: "Disse kombinationer har vi ikke tjekket. Det betyder ikke, at de er sikre sammen. Spørg lægen eller apoteket.",
     pairSourceLabel: "Kilde: Interaktionsdatabasen.dk",
     pairViewSource: "Se opslaget ↗",
     symptomTitle: "Er det en bivirkning?",
@@ -70,6 +73,8 @@ const TEXTS = {
     levelGreen: "Can be used together",
     levelOrange: "Can be used with caution",
     levelRed: "Should be avoided together",
+    uncheckedTitle: "Not checked",
+    uncheckedText: "We have not checked these combinations. That does not mean they are safe together. Ask your doctor or pharmacy.",
     pairSourceLabel: "Source: Interaktionsdatabasen.dk",
     pairViewSource: "View the lookup ↗",
     symptomTitle: "Is this a side effect?",
@@ -104,6 +109,8 @@ const TEXTS = {
     levelGreen: "Waa la isticmaali karaa labadaba",
     levelOrange: "Waa la isticmaali karaa si taxadar leh",
     levelRed: "Waa in laga fogaado isku-darkooda",
+    uncheckedTitle: "Lama hubin",
+    uncheckedText: "Isku-darradan ma aannaan hubin. Taas macnaheedu maaha inay ammaan yihiin marka la isla qaato. Weydii dhakhtarka ama farmashiyaha.",
     pairSourceLabel: "Isha: Interaktionsdatabasen.dk",
     pairViewSource: "Eeg raadinta ↗",
     symptomTitle: "Waxyeello ma tahay?",
@@ -138,6 +145,8 @@ const TEXTS = {
     levelGreen: "يمكن استخدامهما معًا",
     levelOrange: "يمكن استخدامهما بحذر",
     levelRed: "يجب تجنب الجمع بينهما",
+    uncheckedTitle: "لم يتم التحقق",
+    uncheckedText: "لم نتحقق من هذه التوليفات. وهذا لا يعني أن تناولها معًا آمن. اسأل الطبيب أو الصيدلي.",
     pairSourceLabel: "المصدر: Interaktionsdatabasen.dk",
     pairViewSource: "عرض نتيجة البحث ↗",
     symptomTitle: "هل هذا عرض جانبي؟",
@@ -213,30 +222,28 @@ export function MyListModal({ language, onClose }) {
   useEffect(() => subscribeMyList(setList), []);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return indexData.items;
-    return indexData.items.filter((item) => {
-      const displayName = getDisplayName(item.slug, language, item.name);
-      return displayName.toLowerCase().includes(q) || item.name.toLowerCase().includes(q);
-    });
-  }, [query, language]);
+    const { slugs } = searchMedicines(query);
+    return slugs ? indexData.items.filter((item) => slugs.includes(item.slug)) : indexData.items;
+  }, [query]);
 
   const selectedItems = useMemo(
     () => list.map((slug) => indexData.items.find((i) => i.slug === slug)).filter(Boolean),
     [list]
   );
 
-  const pairChecks = useMemo(() => {
+  const [pairChecks, uncheckedPairs] = useMemo(() => {
     const results = [];
+    const unchecked = [];
     for (let i = 0; i < selectedItems.length; i++) {
       for (let j = i + 1; j < selectedItems.length; j++) {
         const a = selectedItems[i];
         const b = selectedItems[j];
         const known = knownInteractions[pairKey(a.slug, b.slug)];
         if (known) results.push({ a, b, ...known });
+        else unchecked.push({ a, b });
       }
     }
-    return results;
+    return [results, unchecked];
   }, [selectedItems]);
 
   const interactionNotes = useMemo(() => {
@@ -639,6 +646,20 @@ export function MyListModal({ language, onClose }) {
             </div>
           )}
 
+          {uncheckedPairs.length > 0 && (
+            <div style={{ borderRadius: "12px", border: "1.5px solid #fed7aa", background: "#fff7ed", padding: "12px 14px", marginBottom: "14px", textAlign: isRtl ? "right" : "left" }}>
+              <p style={{ fontWeight: 800, fontSize: "14px", color: "#9a3412", margin: "0 0 4px" }}>{t.uncheckedTitle} ({uncheckedPairs.length})</p>
+              <p style={{ fontSize: "14px", color: "#334155", lineHeight: 1.55, margin: "0 0 8px" }}>{t.uncheckedText}</p>
+              <ul style={{ margin: 0, paddingInlineStart: "18px", listStyle: "disc", maxHeight: "180px", overflowY: "auto" }}>
+                {uncheckedPairs.map(({ a, b }) => (
+                  <li key={`${a.slug}-${b.slug}`} style={{ fontSize: "13.5px", color: "#334155", lineHeight: 1.6 }}>
+                    {getDisplayName(a.slug, language, a.name)} + {getDisplayName(b.slug, language, b.name)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <a
             href="https://interaktionsdatabasen.dk/"
             target="_blank"
@@ -687,7 +708,7 @@ export function MyListModal({ language, onClose }) {
                     {interact.bullets.length > 0 && (
                       <span
                         aria-hidden="true"
-                        style={{ width: 9, height: 9, borderRadius: "50%", background: "#16a34a", flexShrink: 0 }}
+                        style={{ width: 9, height: 9, borderRadius: "50%", background: "#ea580c", flexShrink: 0 }}
                       />
                     )}
                     <span
@@ -717,8 +738,8 @@ export function MyListModal({ language, onClose }) {
                       )}
 
                       {interact.bullets.length > 0 && (
-                        <div style={{ borderRadius: "10px", border: "1.5px solid #bbf7d0", background: "#f0fdf4", padding: "9px 11px" }}>
-                          <p style={{ fontWeight: 700, fontSize: "12px", color: "#166534", margin: "0 0 5px" }}>🟢 {interact.title || t.interactLabel}</p>
+                        <div style={{ borderRadius: "10px", border: "1.5px solid #fed7aa", background: "#fff7ed", padding: "9px 11px" }}>
+                          <p style={{ fontWeight: 700, fontSize: "12px", color: "#9a3412", margin: "0 0 5px" }}>{interact.title || t.interactLabel}</p>
                           <ul style={{ margin: 0, padding: isRtl ? 0 : "0 0 0 16px", paddingRight: isRtl ? "16px" : 0, display: "flex", flexDirection: "column", gap: "3px" }}>
                             {interact.bullets.map((bullet, i) => (
                               <li key={i} style={{ fontSize: "12.5px", color: "#334155", lineHeight: 1.5 }}>{bullet}</li>

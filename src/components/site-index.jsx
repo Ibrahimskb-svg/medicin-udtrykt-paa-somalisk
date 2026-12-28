@@ -17,6 +17,7 @@ import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { LevelBadge } from "./level-badge";
 import { downloadReminderICS } from "../lib/reminder-ics";
+import { searchMedicines } from "../lib/medicine-search";
 
 // Udskyder disse til første faktiske åbning, i stedet for at lægge deres
 // kode (ud over selve medicin-databasen, som denne fil allerede bruger til
@@ -106,10 +107,10 @@ const COUNTER_CARDS_LINK_TEXT = {
   ar: { label: "بطاقات الصيدلية", desc: "بطاقات كبيرة وسريعة لسؤال العميل وشرح الأمور له مباشرة." },
 };
 const PRAYER_CARD_TEXT = {
-  da: { label: "Suhoor/Iftar-påmindelse", reminderName: "Suhoor og Iftar", desc: "Få en kalenderpåmindelse om dine medicintider, tilpasset Suhoor og Iftar i din by." },
-  en: { label: "Suhoor/Iftar reminder", reminderName: "Suhoor and Iftar", desc: "Get a calendar reminder for your medicine times, matched to Suhoor and Iftar in your city." },
-  so: { label: "Xasuusinta Sahuur/Iftar", reminderName: "Sahuur iyo Iftar", desc: "Hel xasuusin kalandar ah oo ku saabsan wakhtiyada daawooyinkaaga, loo habeeyay Sahuur iyo Iftar magaaladaada." },
-  ar: { label: "تذكير السحور/الإفطار", reminderName: "السحور والإفطار", desc: "احصل على تذكير تقويمي لمواعيد أدويتك، متوافق مع السحور والإفطار في مدينتك." },
+  da: { label: "Suhoor/Iftar-påmindelse", desc: "Få en kalenderpåmindelse om dine medicintider, tilpasset Suhoor og Iftar i din by." },
+  en: { label: "Suhoor/Iftar reminder", desc: "Get a calendar reminder for your medicine times, matched to Suhoor and Iftar in your city." },
+  so: { label: "Xasuusinta Sahuur/Iftar", desc: "Hel xasuusin kalandar ah oo ku saabsan wakhtiyada daawooyinkaaga, loo habeeyay Sahuur iyo Iftar magaaladaada." },
+  ar: { label: "تذكير السحور/الإفطار", desc: "احصل على تذكير تقويمي لمواعيد أدويتك، متوافق مع السحور والإفطار في مدينتك." },
 };
 const SEVERITY_BANNER_TEXT = {
   da: { label: "Er dette alvorligt?", desc: "Skriv et symptom og se med det samme om det er en almindelig bivirkning eller en advarsel — plus hvornår du altid skal ringe 112." },
@@ -923,16 +924,17 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   },[language]);
 
   const categoryPills=useMemo(()=>buildCategoryPills(language),[language]);
-  const filteredItems=useMemo(()=>{
-    const query=searchDebounced.trim().toLowerCase();
-    return indexData.items.filter((item)=>{
-      const subtitle=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";
-      const matchesCat=activeCategory==="all"||subtitle===activeCategory;
-      const displayName=getDisplayName(item.slug,language,item.name);
-      const matchSearch=!query||displayName.toLowerCase().includes(query)||item.name.toLowerCase().includes(query)||subtitle.toLowerCase().includes(query);
-      return matchesCat&&matchSearch;
-    });
-  },[activeCategory,language,searchDebounced]);
+  const search=useMemo(()=>searchMedicines(searchDebounced),[searchDebounced]);
+  const filteredItems=useMemo(()=>indexData.items.filter((item)=>{
+    const subtitle=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";
+    const matchesCat=activeCategory==="all"||subtitle===activeCategory;
+    return matchesCat&&(!search.slugs||search.slugs.includes(item.slug));
+  }),[activeCategory,language,search]);
+  // En ny søgning gælder altid al medicin, ikke kun den kategori, der var valgt.
+  const updateSearch=useCallback((value)=>{
+    setSearchTerm(value);
+    if(value.trim())setActiveCategory("all");
+  },[]);
 
   useScrollReveal([language,activeCategory,searchDebounced]);
 
@@ -962,13 +964,8 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           language={language}
           isRtl={isRtl}
           onClose={()=>setPrayerModalOpen(false)}
-          onConfirm={({fajr,maghrib})=>{
-            const [fh,fm]=fajr.split(":").map(Number);
-            const [mh,mm]=maghrib.split(":").map(Number);
-            downloadReminderICS((PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).reminderName, language, [
-              {hour:fh,minute:fm,period:"suhoor"},
-              {hour:mh,minute:mm,period:"iftar"},
-            ]);
+          onConfirm={(times)=>{
+            downloadReminderICS("", language, times);
             setPrayerModalOpen(false);
           }}
         />
@@ -1289,15 +1286,16 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             <span className="mb-2 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}><label htmlFor="medSearch">{chromeText.searchLabel}</label></span>
             <div className="group flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 shadow-sm transition duration-200 focus-within:-translate-y-0.5 focus-within:shadow-xl" style={{borderColor:"var(--border)"}}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{background:"var(--bg)",color:"var(--accent)"}}><SearchIcon/></span>
-              <input id="medSearch" className="flex-1 bg-transparent outline-none placeholder:text-slate-500" style={{color:"var(--text)",fontSize:"16px"}} onChange={(e)=>setSearchTerm(e.target.value)} placeholder={chromeText.searchPlaceholder} value={searchTerm}/>
-              <VoiceSearchButton language={language} onResult={(transcript)=>setSearchTerm(transcript)} text={chromeText} />
+              <input id="medSearch" className="flex-1 bg-transparent outline-none placeholder:text-slate-500" style={{color:"var(--text)",fontSize:"16px"}} enterKeyHint="search" onKeyDown={(e)=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.currentTarget.blur();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}} onChange={(e)=>updateSearch(e.target.value)} placeholder={chromeText.searchPlaceholder} value={searchTerm}/>
+              <VoiceSearchButton language={language} onResult={updateSearch} text={chromeText} />
               <MedicinePhotoButton language={language} text={chromeText} />
               {searchTerm?(<button type="button" className="hover-lift shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:opacity-90" style={{background:"var(--bg)",color:"var(--text-muted)",minHeight:"36px"}} onClick={()=>setSearchTerm("")}>{chromeText.clearFilters}</button>):null}
             </div>
           </div>
         </div>
 
-        <div id="medCategories" tabIndex={-1} className="reveal-on-scroll mb-6 sm:mb-7">
+        {/* Skjules under søgning, så resultatet kan ses over tastaturet på mobil. */}
+        <div id="medCategories" tabIndex={-1} hidden={Boolean(search.slugs)} className="reveal-on-scroll mb-6 sm:mb-7">
           <span className="mb-3 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.categoryLabel}</span>
           <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0" style={{scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
             <button type="button" className="hover-lift" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"} style={{display:"inline-flex",alignItems:"center",gap:"8px",borderRadius:"999px",border:"1.5px solid",padding:"9px 18px",fontSize:"14px",fontWeight:600,lineHeight:1,cursor:"pointer",transition:"all 0.2s",whiteSpace:"nowrap",flexShrink:0,minHeight:"44px",...(activeCategory==="all"?{background:"#1a1a1a",color:"#ffffff",borderColor:"#1a1a1a",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}:{background:"var(--surface,#fff)",color:"var(--text)",borderColor:"var(--border)"})}}>
@@ -1317,7 +1315,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           </div>
         </div>
 
-        <div className="reveal-on-scroll mb-4 sm:mb-5 flex items-end justify-between gap-4">
+        <div id="medResults" className="reveal-on-scroll mb-4 sm:mb-5 flex scroll-mt-28 items-end justify-between gap-4">
           <div>
             <p className="mb-0.5 text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.libraryEyebrow}</p>
             <h2 className="text-xl font-extrabold sm:text-2xl" style={{color:"var(--text)"}}>{text.pickTitle}</h2>
@@ -1325,6 +1323,9 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           {filteredItems.length>0&&<span className="shrink-0 text-sm" style={{color:"var(--text-muted)"}}>{filteredItems.length} {chromeText.medicinesStat.toLowerCase()}</span>}
         </div>
 
+        {search.approximate&&filteredItems.length>0&&(
+          <p role="status" className="mb-4 rounded-2xl border px-4 py-3 text-[15px] font-semibold" style={{borderColor:"var(--border)",background:"var(--surface)",color:"var(--text)"}}>{chromeText.didYouMean}</p>
+        )}
         {filteredItems.length?(
           <ul className="sm-med-grid grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
             {filteredItems.map((item,index)=>{

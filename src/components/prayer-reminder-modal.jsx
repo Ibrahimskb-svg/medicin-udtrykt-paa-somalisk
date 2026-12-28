@@ -6,6 +6,12 @@ const LABELS = {
   da: {
     title: "Bønnetider",
     subtitle: "Vælg din by for at tilpasse påmindelsen til Suhoor og Iftar",
+    whenTitle: "Hvornår skal du tage din medicin?",
+    onlySuhoor: "Kun ved suhoor",
+    onlyIftar: "Kun ved iftar",
+    both: "Ved både suhoor og iftar",
+    whenNote: "Vælg det, du har aftalt med lægen eller apoteket. Skift ikke selv tidspunkt.",
+    insulinNote: "Bruger du insulin, så tal altid med lægen eller diabetesteamet, før du faster.",
     cityLabel: "By",
     suhoorLabel: "Suhoor (før Fajr)",
     suhoorDesc: "Sidste tidspunkt for morgenmad før fasten begynder",
@@ -20,6 +26,12 @@ const LABELS = {
   en: {
     title: "Prayer times",
     subtitle: "Choose your city to align the reminder with Suhoor and Iftar",
+    whenTitle: "When should you take your medicine?",
+    onlySuhoor: "Only at suhoor",
+    onlyIftar: "Only at iftar",
+    both: "At both suhoor and iftar",
+    whenNote: "Choose what you have agreed with your doctor or pharmacy. Do not change the time yourself.",
+    insulinNote: "If you use insulin, always talk to your doctor or diabetes team before you fast.",
     cityLabel: "City",
     suhoorLabel: "Suhoor (before Fajr)",
     suhoorDesc: "Last time to eat before the fast begins",
@@ -34,6 +46,12 @@ const LABELS = {
   so: {
     title: "Waqtiyada salaadda",
     subtitle: "Dooro magaaladaada si aad ugu habayso xasuusinta Sahuur iyo Iftar",
+    whenTitle: "Goorma ayaad daawadaada qaadanaysaa?",
+    onlySuhoor: "Sahuur oo keliya",
+    onlyIftar: "Iftar oo keliya",
+    both: "Sahuur iyo iftar labadaba",
+    whenNote: "Dooro waqtiga aad kula heshiisay dhakhtarka ama farmashiyaha. Ha beddelin waqtiga adigoon la tashan.",
+    insulinNote: "Haddii aad isticmaasho insulin, had iyo jeer la hadal dhakhtarka ama kooxda sonkorowga ka hor intaadan soomin.",
     cityLabel: "Magaalada",
     suhoorLabel: "Sahuur (ka hor Subax)",
     suhoorDesc: "Waqtiga ugu dambeeya ee wax lagu cuni karo ka hor inta soonku bilaabmin",
@@ -48,6 +66,12 @@ const LABELS = {
   ar: {
     title: "أوقات الصلاة",
     subtitle: "اختر مدينتك لمواءمة التذكير مع السحور والإفطار",
+    whenTitle: "متى يجب أن تتناول دواءك؟",
+    onlySuhoor: "عند السحور فقط",
+    onlyIftar: "عند الإفطار فقط",
+    both: "عند السحور والإفطار معًا",
+    whenNote: "اختر ما اتفقت عليه مع الطبيب أو الصيدلي. لا تغيّر الوقت من تلقاء نفسك.",
+    insulinNote: "إذا كنت تستخدم الإنسولين، فتحدث دائمًا مع الطبيب أو فريق السكري قبل الصيام.",
     cityLabel: "المدينة",
     suhoorLabel: "السحور (قبل الفجر)",
     suhoorDesc: "آخر وقت للأكل قبل بدء الصيام",
@@ -66,6 +90,8 @@ const LAST_CITY_KEY = "somalimed-prayer-city";
 export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
   const t = LABELS[language] || LABELS.so;
   const [cityId, setCityId] = useState(DANISH_CITIES[0].id);
+  // Intet er valgt på forhånd: nogle tager medicinen 1 gang i døgnet, andre 2.
+  const [when, setWhen] = useState(null);
 
   useEffect(() => {
     try {
@@ -78,8 +104,16 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
   const times = useMemo(() => getPrayerTimesForDate(new Date(), city), [city]);
 
   function handleConfirm() {
+    if (!when) return;
     try { window.localStorage.setItem(LAST_CITY_KEY, cityId); } catch (e) {}
-    onConfirm({ fajr: times.fajr, maghrib: times.maghrib, cityName: city.name });
+    const entry = (time, period) => {
+      const [hour, minute] = time.split(":").map(Number);
+      return { hour, minute, period };
+    };
+    onConfirm([
+      ...(when !== "iftar" ? [entry(times.fajr, "suhoor")] : []),
+      ...(when !== "suhoor" ? [entry(times.maghrib, "iftar")] : []),
+    ]);
   }
 
   return (
@@ -93,7 +127,7 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ background: "#f8fafc", borderRadius: "28px 28px 0 0", width: "100%", maxWidth: "440px", direction: isRtl ? "rtl" : "ltr", overflow: "hidden" }}
+        style={{ background: "#f8fafc", borderRadius: "28px 28px 0 0", width: "100%", maxWidth: "440px", maxHeight: "92dvh", overflowY: "auto", direction: isRtl ? "rtl" : "ltr" }}
         className="sm:rounded-[28px] shadow-2xl"
       >
         <div style={{ background: "linear-gradient(135deg,#166534,#16a34a)", padding: "20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -134,13 +168,26 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
             </div>
           </div>
 
+          <fieldset style={{ border: "none", padding: 0, margin: "0 0 14px" }}>
+            <legend style={{ fontSize: "16px", fontWeight: 800, color: "#0f172a", padding: 0, marginBottom: "8px" }}>{t.whenTitle}</legend>
+            {[["suhoor", t.onlySuhoor], ["iftar", t.onlyIftar], ["both", t.both]].map(([value, label]) => (
+              <label key={value} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "48px", padding: "8px 14px", marginBottom: "8px", borderRadius: "12px", border: when === value ? "2px solid #15803d" : "1.5px solid #cbd5e1", background: when === value ? "#f0fdf4" : "#fff", fontSize: "15px", fontWeight: 700, color: "#0f172a", cursor: "pointer" }}>
+                <input type="radio" name="sm-prayer-when" value={value} checked={when === value} onChange={() => setWhen(value)} style={{ width: 20, height: 20, accentColor: "#15803d", flexShrink: 0 }} />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+          <p style={{ fontSize: "14px", color: "#334155", lineHeight: 1.6, margin: "0 0 8px" }}>{t.whenNote}</p>
+          <p style={{ fontSize: "14px", color: "#7f1d1d", fontWeight: 600, lineHeight: 1.6, margin: "0 0 14px" }}>{t.insulinNote}</p>
+
           <p style={{ fontSize: "11px", color: "#5B6B80", lineHeight: 1.6, margin: "0 0 20px" }}>{t.disclaimer}</p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <button
               onClick={handleConfirm}
+              disabled={!when}
               className="hover-lift"
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "13px", borderRadius: "12px", border: "none", background: "#15803d", color: "#fff", fontWeight: 700, fontSize: "14px", cursor: "pointer" }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "13px", borderRadius: "12px", border: "none", background: when ? "#15803d" : "#cbd5e1", color: when ? "#fff" : "#475569", fontWeight: 700, fontSize: "14px", cursor: when ? "pointer" : "not-allowed" }}
             >
               {t.confirm}
             </button>

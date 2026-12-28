@@ -10141,7 +10141,7 @@ export const siteMedicines = [
           "useList": [
             "Zopiclon waxaa loo isticmaalaa hurdo la'aan muddo gaaban ah.",
             "Waxay kaa caawin kartaa inaad si fudud u seexato ama hurdada sii wadato habeenkii.",
-            "Badanaa looma qorsheeyo in muddo dheer la isticmaalo."
+            "Waxaa loogu talagalay muddo gaaban oo keliya, badanaa ugu badnaan 2 toddobaad. Haddii aad u baahan tahay muddo ka dheer, la hadal dhakhtarka."
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
@@ -10166,7 +10166,7 @@ export const siteMedicines = [
           "warnList": [
             "Waxay keeni kartaa hurdo, dawakh ama feejignaan yaraata maalinta xigta.",
             "Khatarta la qabsashada iyo ku tiirsanaanta daawadu way kordhi kartaa haddii muddo dheer la isticmaalo.",
-            "Ha wadin gaari ama ha shaqayn qalab halis ah haddii aad weli saameyn dareemayso.",
+            "12-ka saacadood ee ugu horreeya marka aad kiniinka qaadato ka dib, ha wadin gaari hana isticmaalin mashiin halis ah, xitaa haddii aad fiican tahay. Maalinta xigtana taxaddar.",
             "Ha joojin si kedis ah haddii aad si joogto ah u qaadanaysay muddo dheer adigoon la tashan dhakhtar."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
@@ -10221,7 +10221,7 @@ export const siteMedicines = [
           "useList": [
             "Zopiclon bruges mod kortvarig søvnløshed.",
             "Den kan hjælpe dig med at falde i søvn eller sove igennem om natten.",
-            "Den er normalt ikke tænkt som langvarig behandling."
+            "Den er kun til kort tids brug, normalt højst 2 uger. Har du brug for den i længere tid, så tal med lægen."
           ],
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
@@ -10246,7 +10246,7 @@ export const siteMedicines = [
           "warnList": [
             "Det kan give døsighed, svimmelhed eller nedsat opmærksomhed dagen efter.",
             "Risikoen for tilvænning og afhængighed øges ved længere tids brug.",
-            "Kør ikke bil og brug ikke farlige maskiner, hvis du stadig føler dig påvirket.",
+            "Kør ikke bil, og brug ikke farlige maskiner de første 12 timer efter tabletten, heller ikke selv om du føler dig frisk. Vær også forsigtig dagen efter.",
             "Stop ikke pludseligt efter længere tids fast brug uden lægens vurdering."
           ],
           "ramadanTitle": "Ramadan og faste",
@@ -10301,7 +10301,7 @@ export const siteMedicines = [
           "useList": [
             "Zopiclone is used for short-term insomnia.",
             "It may help you fall asleep or stay asleep during the night.",
-            "It is usually not intended for long-term treatment."
+            "It is only for short-term use, normally no more than 2 weeks. If you need it for longer, talk to your doctor."
           ],
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
@@ -10326,7 +10326,7 @@ export const siteMedicines = [
           "warnList": [
             "It may cause drowsiness, dizziness, or reduced alertness the next day.",
             "The risk of dependence and habit formation increases with longer use.",
-            "Do not drive or use dangerous machinery if you still feel affected.",
+            "Do not drive or use dangerous machinery for the first 12 hours after taking the tablet, even if you feel fine. Be careful the next day too.",
             "Do not stop suddenly after longer regular use without medical advice."
           ],
           "ramadanTitle": "Ramadan and fasting",
@@ -10381,7 +10381,7 @@ export const siteMedicines = [
           "useList": [
             "يستخدم زوبيكلون لعلاج الأرق لفترة قصيرة.",
             "قد يساعدك على النوم أو الاستمرار في النوم أثناء الليل.",
-            "وهو عادة ليس علاجا مخصصا للاستعمال الطويل."
+            "وهو مخصص للاستعمال لفترة قصيرة فقط، وعادةً لا تزيد على أسبوعين. إذا احتجت إليه لفترة أطول، فتحدث مع الطبيب."
           ],
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
@@ -10406,7 +10406,7 @@ export const siteMedicines = [
           "warnList": [
             "قد يسبب النعاس أو الدوخة أو قلة الانتباه في اليوم التالي.",
             "يزداد خطر التعود على الدواء والاعتماد عليه مع الاستعمال الطويل.",
-            "لا تقد السيارة ولا تستخدم الآلات الخطرة إذا كنت لا تزال تشعر بالتأثير.",
+            "لا تقد السيارة ولا تستخدم الآلات الخطرة خلال أول 12 ساعة بعد تناول القرص، حتى لو شعرت بأنك بخير. وكن حذرًا في اليوم التالي أيضًا.",
             "لا توقفه فجأة بعد الاستعمال المنتظم لفترة طويلة دون استشارة طبية."
           ],
           "ramadanTitle": "رمضان والصيام",

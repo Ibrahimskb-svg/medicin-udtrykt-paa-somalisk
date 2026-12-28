@@ -8,6 +8,7 @@ import QRCode from "qrcode";
 import { InhalerGuide } from "./inhaler-guide";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
+import { ReminderTimeModal } from "./reminder-time-modal";
 import { LevelBadge } from "./level-badge";
 
 // Disse modaler importerer (direkte eller via site-index.jsx) den tunge
@@ -274,6 +275,7 @@ export function MedicinePage({ medicine, initialLang }) {
   const [inMyList, setInMyList] = useState(false);
   const [reminded, setReminded] = useState(false);
   const [prayerModalOpen, setPrayerModalOpen] = useState(false);
+  const [reminderModalOpen, setReminderModalOpen] = useState(false);
   const [severityCheckOpen, setSeverityCheckOpen] = useState(false);
   const somaliAudioRef = useRef(null);
   const arabicAudioRef = useRef(null);
@@ -615,15 +617,23 @@ export function MedicinePage({ medicine, initialLang }) {
           language={language}
           isRtl={isRtl}
           onClose={() => setPrayerModalOpen(false)}
-          onConfirm={({ fajr, maghrib }) => {
-            const [fh, fm] = fajr.split(":").map(Number);
-            const [mh, mm] = maghrib.split(":").map(Number);
-            downloadReminderICS(data.drugName || medicine.slug, language, [
-              { hour: fh, minute: fm, period: "suhoor" },
-              { hour: mh, minute: mm, period: "iftar" },
-            ]);
+          onConfirm={(times) => {
+            downloadReminderICS(data.drugName || medicine.slug, language, times);
             setReminded(true);
             setPrayerModalOpen(false);
+          }}
+        />
+      )}
+      {reminderModalOpen && (
+        <ReminderTimeModal
+          language={language}
+          isRtl={isRtl}
+          medicineName={data.drugName || medicine.slug}
+          onClose={() => setReminderModalOpen(false)}
+          onConfirm={(times) => {
+            downloadReminderICS(data.drugName || medicine.slug, language, times);
+            setReminded(true);
+            setReminderModalOpen(false);
           }}
         />
       )}
@@ -791,10 +801,7 @@ export function MedicinePage({ medicine, initialLang }) {
             {inMyList ? shareText.onList : shareText.addToList}
           </button>
           <button
-            onClick={() => {
-              downloadReminderICS(data.drugName || medicine.slug, language);
-              setReminded(true);
-            }}
+            onClick={() => setReminderModalOpen(true)}
             className="hover-lift"
             style={{
               display: "inline-flex", alignItems: "center", gap: "6px",
@@ -811,7 +818,8 @@ export function MedicinePage({ medicine, initialLang }) {
             </svg>
             {reminded ? shareText.reminded : shareText.remind}
           </button>
-          {hasFoodTiming && (
+          {/* Insulin under faste kræver en plan fra lægen, ikke en færdig påmindelse. */}
+          {hasFoodTiming && medicine.slug !== "insulin" && (
             <button
               onClick={() => setPrayerModalOpen(true)}
               className="hover-lift"

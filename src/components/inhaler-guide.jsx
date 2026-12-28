@@ -110,10 +110,10 @@ const WARNING = {
     ar: "فنتولين دواء للنوبات. إذا لم يفد خلال 10–15 دقيقة، اطلب مساعدة طبية طارئة فورًا.",
   },
   symbicort: {
-    da: "Symbicort er ikke akutmedicin – brug Ventoline ved akut åndenød. Symbicort skal tages fast hver dag.",
-    en: "Symbicort is not a reliever – use Ventoline for acute breathlessness. Symbicort must be taken every single day.",
-    so: "Symbicort ma aha daawo degdeg ah. Marka neef-qabatin kedis ahi kugu timaado, isticmaal Ventoline. Symbicort waa in maalin kasta si joogto ah loo qaataa.",
-    ar: "سيمبيكورت ليس لعلاج النوبات — استخدم فنتولين لضيق النفس المفاجئ. يجب أخذ سيمبيكورت يوميًا بانتظام.",
+    da: "Følg den plan, du har fået af lægen. Skal du tage Symbicort fast, så tag den hver dag. Nogle med astma bruger den også ved anfald, hvis det er aftalt med lægen. Det gælder ikke Symbicort Forte. Ellers brug din anfaldsmedicin, fx Ventoline. Tag ikke flere sug, end lægen har sagt. Kan du ikke få luft, så ring 112.",
+    en: "Follow the plan your doctor gave you. If you take Symbicort regularly, take it every day. Some people with asthma also use it during an attack, if they have agreed this with their doctor. This does not apply to Symbicort Forte. Otherwise, use your reliever, such as Ventoline. Do not take more puffs than your doctor has told you. If you cannot breathe, call 112.",
+    so: "Raac qorshaha dhakhtarkaagu kuu dejiyay. Haddii laguu qoray inaad Symbicort si joogto ah u qaadato, maalin kasta qaado. Dadka qaba neefta qaarkood waxay sidoo kale isticmaalaan marka neef-qabatin kedis ahi ku timaado, haddii ay sidaas dhakhtarka kula heshiiyeen. Taasi ma khusayso Symbicort Forte. Haddii kale, isticmaal daawadaada degdegga ah, sida Ventoline. Ha qaadan neefsi ka badan inta dhakhtarku kuu sheegay. Haddii aad neefsan kari weydo, wac 112.",
+    ar: "اتبع الخطة التي وضعها لك الطبيب. إذا وُصف لك سيمبيكورت للاستعمال المنتظم، فخذه كل يوم. بعض مرضى الربو يستخدمونه أيضًا عند النوبة إذا اتفقوا على ذلك مع الطبيب. ولا ينطبق ذلك على سيمبيكورت فورت. وإلا فاستخدم دواء النوبات الخاص بك، مثل فنتولين. لا تأخذ جرعات أكثر مما حدده الطبيب. إذا لم تستطع التنفس، فاتصل بالرقم 112.",
   },
 };
 
