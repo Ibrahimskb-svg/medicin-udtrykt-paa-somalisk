@@ -272,3 +272,42 @@ a {
     display: none !important;
   }
 }
+/* Patient navigation and readable medicine cards */
+.sm-hero-links, .sm-contents { display:flex; flex-wrap:wrap; gap:10px; }
+.sm-hero-links {margin-top:24px}
+.sm-hero-links a,.sm-contents a {
+ display:inline-flex; align-items:center; gap:10px; min-height:46px;
+ padding:10px 16px; border-radius:14px; font-size:1rem;
+ font-weight:650; line-height:1.45; color:#103948; background:white;
+}
+.sm-hero-links a + a {color:white;background:#082e41aa;border:1px solid #ffffff80}
+.sm-hero-links svg {flex:none;width:20px;height:20px}
+.hero-aurora .hero-aurora-shade {background:linear-gradient(125deg,#06263780,#092c3966)}
+.sm-search>div:focus-within { outline:3px solid var(--accent);outline-offset:3px }
+.sm-med-grid>li>div {box-shadow:0 6px 20px #123e4d0b}
+.sm-med-grid>li:focus-within>div {border-color:var(--accent)}
+.sm-med-grid li button,.sm-med-grid a {min-height:44px;text-align:start}
+.sm-drug-hero {box-shadow:inset 0 0 0 2000px #041e354d;overflow-wrap:anywhere}
+.sm-contents {margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.sm-contents a {border:1px solid var(--border);font-size:.96rem}
+.sm-contents a:hover,.sm-hero-links a:hover {background:#103948;color:white}
+.sm-contents a:focus-visible,.sm-hero-links a:focus-visible {outline:3px solid #f59e0b;outline-offset:3px}
+section[id^="med-"] {scroll-margin-top:155px;overflow-wrap:anywhere}
+section[id^="med-"]:target {outline:3px solid var(--accent);outline-offset:2px;opacity:1;transform:none}
+@media(max-width:600px){
+ .sm-search>div{gap:6px;padding:10px}
+ .sm-search>div>span:first-child{display:none}
+ .sm-contents{gap:7px}
+ .sm-contents a{padding:9px 12px}
+ section[id^="med-"]{padding:20px 16px}
+}
+@media print{.smf,.smf+div,.sm-hero-links,.sm-contents{display:none!important}}
+.hero-aurora {background:linear-gradient(125deg,#073946,var(--accent) 54%,#123a60)}
+.hero-aurora .hero-aurora-shade{background:linear-gradient(135deg,#041e35aa,#042b3dc7)}
+.sm-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm-actions .glass-card-lite.strong{background:#ffffff12;border:1px solid #ffffff50;min-height:84px;overflow-wrap:anywhere}
+.sm-actions .glass-card-lite.strong:hover{background:#ffffff25}
+.sm-actions>:last-child:nth-child(odd){grid-column:1/-1}
+.sm-actions .glass-card-lite.strong>span{flex-shrink:0}
+.sm-drug-hero>a,.sm-drug-hero a.no-print{color:white;background:#103948b0}
+@media(min-width:1024px){.hero-aurora>.relative.grid{align-items:center}}

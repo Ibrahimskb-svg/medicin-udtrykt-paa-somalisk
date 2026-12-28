@@ -921,36 +921,14 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
 
   useScrollReveal([language,activeCategory,searchDebounced]);
 
-  // Logger ALLE søgninger (uanset resultat) til GA4, så dashboardet kan vise
-  // præcis hvad folk søger på — ikke kun hullerne. Bruger samme "search_term"
-  // custom dimension som search_no_results nedenfor, så der ikke kræves
-  // ekstra opsætning i GA4 ud over den ene, der allerede er beskrevet i
-  // dashboardet. Debounced, kun ved "Alle" kategorier (ellers er tallet
-  // forurenet af kategori-filtrering, ikke et reelt søgeord-signal).
+  // Count searches without sending the patient's free text to analytics.
   useEffect(() => {
-    const query = searchTerm.trim();
-    if (!query || query.length < 2 || activeCategory !== "all") return;
+    if (searchTerm.trim().length < 2 || activeCategory !== "all") return;
     const handle = setTimeout(() => {
-      if (typeof window !== "undefined" && typeof window.gtag === "function") {
-        window.gtag("event", "site_search", { search_term: query.toLowerCase() });
-      }
-    }, 1200);
-    return () => clearTimeout(handle);
-  }, [searchTerm, activeCategory]);
-
-  // Logger søgeord der giver 0 resultater til GA4, så det kan ses i dashboardet
-  // hvilken medicin folk leder efter, som endnu ikke er på siden. Debounced, så
-  // det kun logges når brugeren er holdt op med at skrive (ikke pr. tastetryk),
-  // og kun når "Alle" kategorier er valgt (ellers er 0 resultater bare et
-  // kategori-filter, ikke et reelt hul i indholdet).
-  useEffect(() => {
-    const query = searchTerm.trim();
-    if (!query || query.length < 2 || activeCategory !== "all" || filteredItems.length > 0) return;
-    const handle = setTimeout(() => {
-      if (typeof window !== "undefined" && typeof window.gtag === "function") {
-        window.gtag("event", "search_no_results", { search_term: query.toLowerCase() });
-      }
-    }, 1200);
+      if (typeof window.gtag !== "function") return;
+      window.gtag("event", "site_search", {result_count:filteredItems.length});
+      if (!filteredItems.length) window.gtag("event", "search_no_results", {result_count:0});
+    },1200);
     return () => clearTimeout(handle);
   }, [searchTerm, activeCategory, filteredItems.length]);
 
@@ -997,15 +975,19 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
               lav kontrast. Mørkner kun den nederste del, bag kortene. */}
           <div className="hero-aurora-shade" aria-hidden="true" />
 
-          <div className="relative grid grid-cols-1 gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10 lg:py-16">
+          <div className="relative grid grid-cols-1 gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:py-16">
             {/* Tekst */}
             <div className="min-w-0">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-teal-700 shadow-sm">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
                 {chromeText.heroEyebrow}
               </div>
-              <h1 className="max-w-xl font-extrabold tracking-tight text-white" style={{fontSize:"clamp(24px,2.3vw,33px)",lineHeight:1.08,letterSpacing:"-0.02em",overflowWrap:"break-word",hyphens:"auto"}}>{text.hdrTitle}</h1>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-white/85 sm:text-base">{text.hdrSubtitle}</p>
+              <h1 className="max-w-xl font-extrabold tracking-tight text-white" style={{fontSize:"clamp(28px,3.3vw,44px)",lineHeight:1.08,letterSpacing:"-0.02em",overflowWrap:"break-word",hyphens:"auto"}}>{"da"===language?"Lægemiddelinformation på dansk":text.hdrTitle}</h1>
+              <p className="mt-4 max-w-lg text-base leading-7 text-white/95 sm:text-lg">{language==="da"?"Find din medicin, læs om virkningen, og se, hvad du skal være opmærksom på.":text.hdrSubtitle}</p>
+              <div className="sm-hero-links">
+                <a href="#medSearch"><SearchIcon/>{language==="da"?"Find din medicin":chromeText.searchLabel}</a>
+                <a href="#medCategories">{chromeText.categoryLabel} ↓</a>
+              </div>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-white/85">
                 <span className="flex items-center gap-1.5"><span className="text-lg font-black text-white">{indexData.items.length}</span>{chromeText.medicinesStat}</span>
                 <span className="text-white/40 hidden xs:inline">·</span>
@@ -1016,7 +998,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             </div>
 
             {/* Funktions-genveje (glas-kort) — samlet i én række under hinanden, ens størrelse */}
-            <div className="hidden w-full max-w-[400px] flex-col gap-3 lg:flex lg:justify-self-end">
+            <div className="sm-actions hidden w-full gap-3 lg:grid lg:justify-self-end">
               <button
                 type="button"
                 onClick={()=>changeModalTab("findPharmacy")}
@@ -1288,8 +1270,8 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
       {/* ── Main ─────────────────────────────────────────────────────────── */}
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:pt-8">
         <div className="reveal-on-scroll mb-5 sm:mb-6">
-          <label htmlFor="medSearch" className="block">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.searchLabel}</span>
+          <div className="sm-search">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}><label htmlFor="medSearch">{chromeText.searchLabel}</label></span>
             <div className="group flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 shadow-sm transition duration-200 focus-within:-translate-y-0.5 focus-within:shadow-xl" style={{borderColor:"var(--border)"}}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{background:"var(--bg)",color:"var(--accent)"}}><SearchIcon/></span>
               <input id="medSearch" className="flex-1 bg-transparent outline-none placeholder:text-slate-500" style={{color:"var(--text)",fontSize:"16px"}} onChange={(e)=>setSearchTerm(e.target.value)} placeholder={chromeText.searchPlaceholder} value={searchTerm}/>
@@ -1297,10 +1279,10 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
               <MedicinePhotoButton language={language} text={chromeText} />
               {searchTerm?(<button type="button" className="hover-lift shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:opacity-90" style={{background:"var(--bg)",color:"var(--text-muted)",minHeight:"36px"}} onClick={()=>setSearchTerm("")}>{chromeText.clearFilters}</button>):null}
             </div>
-          </label>
+          </div>
         </div>
 
-        <div id="medCategories" className="reveal-on-scroll mb-6 sm:mb-7">
+        <div id="medCategories" tabIndex={-1} className="reveal-on-scroll mb-6 sm:mb-7">
           <span className="mb-3 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.categoryLabel}</span>
           <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0" style={{scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
             <button type="button" className="hover-lift" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"} style={{display:"inline-flex",alignItems:"center",gap:"8px",borderRadius:"999px",border:"1.5px solid",padding:"9px 18px",fontSize:"14px",fontWeight:600,lineHeight:1,cursor:"pointer",transition:"all 0.2s",whiteSpace:"nowrap",flexShrink:0,minHeight:"44px",...(activeCategory==="all"?{background:"#1a1a1a",color:"#ffffff",borderColor:"#1a1a1a",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}:{background:"var(--surface,#fff)",color:"var(--text)",borderColor:"var(--border)"})}}>
@@ -1329,7 +1311,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         </div>
 
         {filteredItems.length?(
-          <ul className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="sm-med-grid grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
             {filteredItems.map((item,index)=>{
               const subtitle=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";
               const style=SLUG_STYLE[item.slug]||DEFAULT_STYLE;
@@ -1373,7 +1355,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
 
                         <button
                           type="button"
-                          className="mt-3 text-left text-lg font-bold sm:text-xl"
+                          className="mt-3 text-start text-lg font-bold sm:text-xl"
                           style={{color:"var(--text)"}}
                           onClick={()=>setExpandedSlug(isExpanded?null:item.slug)}
                           aria-expanded={isExpanded}
@@ -1386,7 +1368,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                           <div
                             id={introId}
                             style={{
-                              maxHeight:isExpanded?"180px":"0px",
+                              display:isExpanded?"block":"none",
                               opacity:isExpanded?1:0,
                               overflow:"hidden",
                               transition:"max-height 0.32s ease, opacity 0.24s ease, margin-top 0.32s ease",
@@ -1398,6 +1380,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                         )}
 
                         <Link
+                          aria-label={chromeText.openDetails+" · "+displayName}
                           className="group hover-lift mt-auto flex items-center justify-between border-t pt-3 sm:pt-4"
                           style={{borderColor:"var(--border)",marginTop:"0.875rem"}}
                           href={{pathname:`/${item.href}`,query:{lang:language}}}
