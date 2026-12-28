@@ -251,12 +251,6 @@ export const siteIndex = {
         "icon": "➜"
       },
       {
-        "slug": "zopiclon",
-        "href": "zopiclon",
-        "name": "Imozop (Zopiclon)",
-        "icon": "➜"
-      },
-      {
         "slug": "insulin",
         "href": "insulin",
         "name": "Insulin",
@@ -356,6 +350,12 @@ export const siteIndex = {
         "slug": "xarelto",
         "href": "xarelto",
         "name": "Xarelto (Rivaroxaban)",
+        "icon": "➜"
+      },
+      {
+        "slug": "zopiclon",
+        "href": "zopiclon",
+        "name": "Zopiclon",
         "icon": "➜"
       }
     ]
@@ -10030,7 +10030,7 @@ export const siteMedicines = [
     },
     {
       "slug": "zopiclon",
-      "title": "Imozop – hurdo la'aan",
+      "title": "Zopiclon – hurdo la'aan",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Imozop.mp3",
@@ -10110,20 +10110,20 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Imozop – hurdo la'aan",
-          "hdrTitle": "Imozop – hurdo la'aan",
+          "pageTitle": "Zopiclon – hurdo la'aan",
+          "hdrTitle": "Zopiclon – hurdo la'aan",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Imozop – hurdo la'aan",
+          "drugName": "Zopiclon – hurdo la'aan",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
-          "introBox": "Imozop waa daawo hurdada kaa caawin karta marka hurdo la'aantu noqoto dhibaato muddo gaaban ah. Waxay kaa caawin kartaa inaad si fudud u seexato, laakiin saameynteedu waxay sii jiri kartaa ilaa subaxda xigta dadka qaarkood. Sidaas darteed waa in si taxaddar leh loo isticmaalaa oo aan loo qaadan caado joogto ah.",
+          "introBox": "Zopiclon waa daawo hurdada kaa caawin karta marka hurdo la'aantu noqoto dhibaato muddo gaaban ah. Waxay kaa caawin kartaa inaad si fudud u seexato, laakiin saameynteedu waxay sii jiri kartaa ilaa subaxda xigta dadka qaarkood. Sidaas darteed waa in si taxaddar leh loo isticmaalaa oo aan loo qaadan caado joogto ah.",
           "ibrahimTitle": "Talo gaar ah oo Ibraahim ka timid",
           "ibrahimText": "Waxaan bukaan badan ugu sharxaa sidan: daawadan waa in loo arkaa caawiye hurdada ah, ee ma aha xal joogto ah oo hurdo kasta lagu xalliyo. Haddii aad qaadato habeen kasta muddo dheer, jirku wuu la qabsan karaa. Sidaas darteed qaado keliya marka loo baahdo iyo sida dhakhtarku kuu faray, adigoo hubinaya inaad haysato waqti hurdo oo kugu filan ilaa subaxda.",
           "useTitle": "Isticmaalka",
           "useList": [
-            "Imozop waxaa loo isticmaalaa hurdo la'aan muddo gaaban ah.",
+            "Zopiclon waxaa loo isticmaalaa hurdo la'aan muddo gaaban ah.",
             "Waxay kaa caawin kartaa inaad si fudud u seexato ama hurdada sii wadato habeenkii.",
             "Badanaa looma qorsheeyo in muddo dheer la isticmaalo."
           ],
@@ -10175,12 +10175,12 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Imozop",
-              "href": "https://pro.medicin.dk/medicin/praeparater/1881"
+              "text": "pro.medicin.dk – Zopiclon",
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Imozop",
-              "href": "https://min.medicin.dk/medicin/praeparater/1881"
+              "text": "min.medicin.dk – Zopiclon",
+              "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
               "text": "sundhed.dk – Hurdo la'aan",
@@ -10190,20 +10190,20 @@ export const siteMedicines = [
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Imozop – søvnløshed",
-          "hdrTitle": "Imozop – søvnløshed",
+          "pageTitle": "Zopiclon – søvnløshed",
+          "hdrTitle": "Zopiclon – søvnløshed",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Imozop – søvnløshed",
+          "drugName": "Zopiclon – søvnløshed",
           "drugForm": "Tablet til oral brug",
           "badgeText": "Kort og letlæselig",
-          "introBox": "Imozop er en sovemedicin, som kan hjælpe ved kortvarig søvnløshed. Den kan gøre det lettere at falde i søvn, men virkningen kan hos nogle mærkes næste morgen. Derfor skal den bruges med omtanke og helst kun i en begrænset periode.",
+          "introBox": "Zopiclon er en sovemedicin, som kan hjælpe ved kortvarig søvnløshed. Den kan gøre det lettere at falde i søvn, men virkningen kan hos nogle mærkes næste morgen. Derfor skal den bruges med omtanke og helst kun i en begrænset periode.",
           "ibrahimTitle": "Ibrahims forklaring fra apoteket",
           "ibrahimText": "Jeg plejer at forklare det sådan: denne medicin skal ses som en hjælp til søvnen, ikke som en fast løsning på alle søvnproblemer. Hvis man bruger den for ofte eller for længe, kan kroppen vænne sig til den. Derfor er det vigtigt at tage den som aftalt og kun, når man faktisk har mulighed for at sove længe nok bagefter.",
           "useTitle": "Anvendelse",
           "useList": [
-            "Imozop bruges mod kortvarig søvnløshed.",
+            "Zopiclon bruges mod kortvarig søvnløshed.",
             "Den kan hjælpe dig med at falde i søvn eller sove igennem om natten.",
             "Den er normalt ikke tænkt som langvarig behandling."
           ],
@@ -10223,7 +10223,7 @@ export const siteMedicines = [
           "interactTitle": "Interaktioner",
           "interactList": [
             "Undgå alkohol, opioider og andre sovende eller sløvende lægemidler uden aftale med lægen.",
-            "Visse lægemidler, der påvirker hjernen, kan forstærke virkningen af Imozop.",
+            "Visse lægemidler, der påvirker hjernen, kan forstærke virkningen af Zopiclon.",
             "Fortæl altid lægen eller apoteket om al den medicin, du bruger."
           ],
           "warnTitle": "Vigtige advarsler",
@@ -10255,12 +10255,12 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Imozop",
-              "href": "https://pro.medicin.dk/medicin/praeparater/1881"
+              "text": "pro.medicin.dk – Zopiclon",
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Imozop",
-              "href": "https://min.medicin.dk/medicin/praeparater/1881"
+              "text": "min.medicin.dk – Zopiclon",
+              "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
               "text": "sundhed.dk – Søvnløshed",
@@ -10270,20 +10270,20 @@ export const siteMedicines = [
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Imozop – insomnia",
-          "hdrTitle": "Imozop – insomnia",
+          "pageTitle": "Zopiclone – insomnia",
+          "hdrTitle": "Zopiclone – insomnia",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Imozop – insomnia",
+          "drugName": "Zopiclone – insomnia",
           "drugForm": "Oral tablet",
           "badgeText": "Short and easy to read",
-          "introBox": "Imozop is a sleeping medicine that may help with short-term insomnia. It can make it easier to fall asleep, but in some people the effect may still be felt the next morning. That is why it should be used carefully and preferably only for a limited period.",
+          "introBox": "Zopiclone is a sleeping medicine that may help with short-term insomnia. It can make it easier to fall asleep, but in some people the effect may still be felt the next morning. That is why it should be used carefully and preferably only for a limited period.",
           "ibrahimTitle": "Ibrahim's pharmacy advice",
           "ibrahimText": "I often explain it like this: this medicine should be seen as a helper for sleep, not as a permanent solution to every sleep problem. If it is used too often or for too long, the body can get used to it. That is why it is important to take it exactly as agreed and only when you actually have enough time to sleep afterwards.",
           "useTitle": "Use",
           "useList": [
-            "Imozop is used for short-term insomnia.",
+            "Zopiclone is used for short-term insomnia.",
             "It may help you fall asleep or stay asleep during the night.",
             "It is usually not intended for long-term treatment."
           ],
@@ -10303,7 +10303,7 @@ export const siteMedicines = [
           "interactTitle": "Drug interactions",
           "interactList": [
             "Avoid alcohol, opioids, and other sleeping or sedating medicines unless agreed with your doctor.",
-            "Some medicines that affect the brain may increase the effect of Imozop.",
+            "Some medicines that affect the brain may increase the effect of Zopiclone.",
             "Always tell your doctor or pharmacist about all medicines you use."
           ],
           "warnTitle": "Important warnings",
@@ -10335,12 +10335,12 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Imozop",
-              "href": "https://pro.medicin.dk/medicin/praeparater/1881"
+              "text": "pro.medicin.dk – Zopiclon",
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Imozop",
-              "href": "https://min.medicin.dk/medicin/praeparater/1881"
+              "text": "min.medicin.dk – Zopiclon",
+              "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
               "text": "sundhed.dk – Insomnia",
@@ -10350,20 +10350,20 @@ export const siteMedicines = [
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "إيموزوب – الأرق",
-          "hdrTitle": "إيموزوب – الأرق",
+          "pageTitle": "زوبيكلون – الأرق",
+          "hdrTitle": "زوبيكلون – الأرق",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "إيموزوب – الأرق",
+          "drugName": "زوبيكلون – الأرق",
           "drugForm": "أقراص فموية",
           "badgeText": "مختصر وسهل القراءة",
-          "introBox": "إيموزوب دواء مساعد على النوم يمكن استخدامه في حالات الأرق قصيرة المدة. قد يسهّل عليك النوم، لكن بعض الناس قد يشعرون بتأثيره في صباح اليوم التالي. لذلك يجب استخدامه بحذر ولمدة محدودة قدر الإمكان.",
+          "introBox": "زوبيكلون دواء مساعد على النوم يمكن استخدامه في حالات الأرق قصيرة المدة. قد يسهّل عليك النوم، لكن بعض الناس قد يشعرون بتأثيره في صباح اليوم التالي. لذلك يجب استخدامه بحذر ولمدة محدودة قدر الإمكان.",
           "ibrahimTitle": "نصيحة خاصة من إبراهيم",
           "ibrahimText": "أنا أشرحها لكثير من المرضى بهذه الصورة: هذا الدواء مساعد على النوم، لكنه ليس حلا دائما لكل مشاكل النوم. إذا استعمل كثيرا أو لفترة طويلة، فقد يعتاد عليه الجسم. لذلك من المهم أن يؤخذ فقط حسب الخطة العلاجية وعندما يكون لديك وقت كاف للنوم بعده.",
           "useTitle": "الاستخدام",
           "useList": [
-            "يستخدم إيموزوب لعلاج الأرق لفترة قصيرة.",
+            "يستخدم زوبيكلون لعلاج الأرق لفترة قصيرة.",
             "قد يساعدك على النوم أو الاستمرار في النوم أثناء الليل.",
             "وهو عادة ليس علاجا مخصصا للاستعمال الطويل."
           ],
@@ -10383,7 +10383,7 @@ export const siteMedicines = [
           "interactTitle": "التداخلات الدوائية",
           "interactList": [
             "تجنب الكحول والأفيونات والأدوية الأخرى المنومة أو المهدئة إلا بعد استشارة الطبيب.",
-            "بعض الأدوية التي تؤثر في الدماغ قد تزيد تأثير إيموزوب.",
+            "بعض الأدوية التي تؤثر في الدماغ قد تزيد تأثير زوبيكلون.",
             "أخبر الطبيب أو الصيدلي دائما بجميع الأدوية التي تستعملها."
           ],
           "warnTitle": "تحذيرات مهمة",
@@ -10415,12 +10415,12 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Imozop",
-              "href": "https://pro.medicin.dk/medicin/praeparater/1881"
+              "text": "pro.medicin.dk – Zopiclon",
+              "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Imozop",
-              "href": "https://min.medicin.dk/medicin/praeparater/1881"
+              "text": "min.medicin.dk – Zopiclon",
+              "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
               "text": "sundhed.dk – الأرق",
