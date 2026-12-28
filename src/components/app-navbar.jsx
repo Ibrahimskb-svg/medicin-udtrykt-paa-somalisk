@@ -1,4 +1,5 @@
 "use client";
+import { collidesWithProtectedElement } from "../lib/floating-ui-avoid";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -84,13 +85,43 @@ function CheckIcon({ size=15, color="currentColor" }) {
 }
 
 function CookieSettings({language}) {
+  const ref = useRef(null);
+  useEffect(()=>{
+    let timer;
+    function check(){
+      const el=ref.current;
+      if(el) el.dataset.covered=String(collidesWithProtectedElement(el));
+    }
+    function schedule(){ clearTimeout(timer); timer=setTimeout(check,100); }
+    check();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+    const observer=new MutationObserver(schedule);
+    observer.observe(document.body,{childList:true,subtree:true});
+    return ()=>{
+      observer.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("scroll",schedule);
+      window.removeEventListener("resize",schedule);
+    };
+  },[]);
   const title = {da:"Cookieindstillinger",en:"Cookie settings",so:"Dejinta cookies-ka",ar:"إعدادات ملفات تعريف الارتباط"}[language];
   return (
-    <button type="button" className="sm-cookie-control" aria-label={title} title={title}
+    <button ref={ref} type="button" className="sm-cookie-control" aria-label={title} title={title}
       aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event("sm-cookie-settings"))}>
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M17 3.6a12.5 12.5 0 1 0 11.4 12.8 6.6 6.6 0 0 1-7-5.8A6 6 0 0 1 17 3.6Z" fill="#ffc59f" stroke="#103f36" strokeWidth="1.9" strokeLinejoin="round"/>
-        <g fill="#103f36"><circle cx="11" cy="12" r="1.8"/><circle cx="18" cy="18" r="2"/><circle cx="11.5" cy="22" r="1.55"/><circle cx="23" cy="5" r="1.5"/><circle cx="28" cy="10" r="1.2"/></g>
+      <svg width="46" height="46" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="sm-biscuit" cx=".35" cy=".28" r=".75">
+            <stop stopColor="#ffe1a3"/><stop offset=".76" stopColor="#f3b568"/><stop offset="1" stopColor="#d7833b"/>
+          </radialGradient>
+        </defs>
+        <path d="M27 5C16 3 5 12 4 24S12 47 25 48C38 49 48 38 47 25Q39 27 37 19Q29 19 30 12Q26 10 27 5Z" fill="url(#sm-biscuit)" stroke="#623a23" strokeWidth="2" strokeLinejoin="round"/>
+        <path d="M8 24Q10 11 23 9" stroke="#fff0c2" strokeWidth="2.4" strokeLinecap="round"/>
+        <g fill="#603721">
+          <path d="M15 17l4-2 3 4-2 4-5-1Z M27 26l4-3 4 4-2 4-5-1Z M15 33l4-3 3 3-1 4-5 1Z M31 37l4-2 2 3-3 3-3-1Z"/>
+          <circle cx="11" cy="27" r="1.6"/><circle cx="25" cy="40" r="1.5"/><circle cx="40" cy="30" r="1.5"/>
+        </g>
+        <g fill="#e69a4c" stroke="#643a22" strokeWidth="1.5"><path d="M34 5l4-2 2 4-3 3-4-1Z"/><circle cx="44" cy="16" r="2.4"/></g>
       </svg>
     </button>
   );
@@ -245,14 +276,13 @@ export function AppNavbar() {
 
   return (
     <>
-      {/* Desktop Navbar */}
+      <CookieSettings language={language}/>
       <style>{`
-        .sm-cookie-control{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #b9d8cd;background:#edf8f3;cursor:pointer}
-        .sm-cookie-control:hover{background:#d6f1e6;border-color:#0a5a4a}
-        .sm-cookie-control:focus-visible{outline:3px solid #086854;outline-offset:2px}
-        @media(prefers-reduced-motion:no-preference){.sm-cookie-control svg{transition:transform .18s}.sm-cookie-control:hover svg{transform:rotate(-12deg)}}
-        @media(min-width:1024px) and (max-width:1120px){.fp-top .fp-navlink{padding-inline:4px;font-size:14px}.fp-top .fp-navbtn{padding-inline:7px}}
-        @media(max-width:390px){.sm-mobile-header>div{padding-inline:9px}.sm-mobile-header a{gap:4px}.sm-mobile-header a>span{font-size:19px}.sm-mobile-header a>img{width:30px;height:30px}.sm-mobile-header button[aria-expanded]{padding-inline:8px!important}}
+        .sm-cookie-control{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + max(var(--sm-bottom-nav-h,0px),env(safe-area-inset-bottom,0px)));z-index:490;display:grid;place-items:center;width:48px;height:48px;padding:0;background:transparent;border:0;border-radius:50%;cursor:pointer;filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 3px 4px #30201038)}
+        .sm-cookie-control[data-covered=true],body:has([role=dialog]) .sm-cookie-control{visibility:hidden}
+        .sm-cookie-control:focus-visible{outline:3px solid #086854;outline-offset:2px;box-shadow:0 0 0 6px white}
+        @media(max-width:600px){.sm-cookie-control{left:calc(6px + env(safe-area-inset-left,0px));width:44px;height:44px}.sm-cookie-control svg{width:37px;height:37px}}
+        @media(prefers-reduced-motion:no-preference){.sm-cookie-control svg{transition:transform .2s}.sm-cookie-control:hover svg{transform:rotate(-12deg) scale(1.06)}.sm-cookie-control:active svg{transform:scale(.94)}}
       `}</style>
       <header className="fp-top sticky top-0 z-[110] hidden lg:block">
         <nav
@@ -279,7 +309,6 @@ export function AppNavbar() {
               ))}
 
               {/* Sprognavne vises på deres eget sprog. */}
-              <CookieSettings language={language}/>
               <div className="relative" ref={languageMenuRef}>
                 <button
                   type="button"
@@ -384,7 +413,7 @@ export function AppNavbar() {
       </header>
 
       {/* Mobile Top Bar */}
-      <header className="sm-mobile-header sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div className="flex items-center justify-between px-4 h-14" dir={isRtl ? "rtl" : "ltr"}>
           <Link className="flex items-center gap-2" href={{ pathname: "/", query: { lang: language } }}>
             <Image src="/somalimed-icon.svg" alt="" width={36} height={36} className="rounded-xl" priority />
@@ -392,7 +421,6 @@ export function AppNavbar() {
           </Link>
 
           {/* Sprognavne vises på deres eget sprog. */}
-          <CookieSettings language={language}/>
           <div className="relative" ref={mobileLanguageMenuRef}>
             <button
               type="button"

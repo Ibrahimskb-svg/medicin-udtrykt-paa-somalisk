@@ -4,7 +4,10 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { LANG_THEME } from "./modal-shell";
 
-const BANNER_LANG_KEY = "cookieBannerLang";
+function pageLanguage() {
+  const language = document.documentElement.lang;
+  return LANG_ORDER.includes(language) ? language : "da";
+}
 const LANG_NAMES = { da: "Dansk", so: "Soomaali", en: "English", ar: "العربية" };
 const LANG_ORDER = ["da", "so", "en", "ar"];
 
@@ -65,28 +68,24 @@ export function ConsentManager() {
     try {
       const stored = localStorage.getItem("cookieConsent");
       if (stored === "accepted" || stored === "rejected") setConsent(stored);
-      // Banneret vælger bevidst sit eget sprog (default dansk) i stedet for
-      // sitets indholdssprog ("selectedLanguage") — besøgende der ikke forstår
-      // somalisk skal ikke mødes af et somalisk cookie-banner.
-      const l = localStorage.getItem(BANNER_LANG_KEY);
-      setLang(TEXTS[l] ? l : "da");
     } catch (e) {}
+    const syncLanguage = () => setLang(pageLanguage());
+    syncLanguage();
+    const observer = new MutationObserver(syncLanguage);
+    observer.observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
     setChecked(true);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const reopen = () => {
+      setLang(pageLanguage());
       setReopened(true);
       requestAnimationFrame(() => dialogRef.current?.focus({preventScroll:true}));
     };
     window.addEventListener("sm-cookie-settings", reopen);
     return () => window.removeEventListener("sm-cookie-settings", reopen);
   }, []);
-
-  function changeLang(l) {
-    setLang(l);
-    try { localStorage.setItem(BANNER_LANG_KEY, l); } catch (e) {}
-  }
 
   function accept() {
     try { localStorage.setItem("cookieConsent", "accepted"); } catch (e) {}
@@ -151,7 +150,7 @@ export function ConsentManager() {
           role="dialog"
           ref={dialogRef}
           tabIndex={-1}
-          id="sm-consent"
+          id="sm-consent" lang={lang} dir={isRtl ? "rtl" : "ltr"}
           aria-label={t.title}
           style={{
             position: "fixed",
@@ -183,14 +182,14 @@ export function ConsentManager() {
                 return (
                   <button
                     key={l}
-                    onClick={() => changeLang(l)}
+                    lang={l} dir={l==="ar"?"rtl":"ltr"} onClick={() => setLang(l)}
                     aria-pressed={l === lang}
                     className="hover-lift"
                     style={{
-                      padding: "3px 10px", borderRadius: "999px", fontSize: "11px", fontWeight: 600,
+                      minHeight: 36, padding: "5px 10px", borderRadius: "999px", fontSize: "13px", fontWeight: 600,
                       border: l === lang ? `1.5px solid ${btnTheme.primary}` : "1.5px solid #e2e8f0",
                       background: l === lang ? `${btnTheme.primary}15` : "#fff",
-                      color: l === lang ? btnTheme.primary : "#64748b",
+                      color: l === lang ? btnTheme.primary : "#475569",
                       cursor: "pointer",
                     }}
                   >
