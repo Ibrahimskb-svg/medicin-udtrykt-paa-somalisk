@@ -9,17 +9,91 @@ export const rtlLanguages = new Set(["ar"]);
 export const arabicAudioLabel = "استمع إلى التسجيل";
 
 
+// Sprogvælgerens egen farve pr. sprog — accent1 bruges normalt, men for
+// engelsk er accent1 bevidst mørk/dæmpet andre steder på sitet (kontrast-
+// krav til tekst på hvid baggrund). Her, hvor farven kun bruges som en
+// gennemsigtig baggrundstone (ikke tekst på hvid), giver accent2 (en mere
+// levende rød) mere "pop" og gør alle fire sprog lige så livlige.
 export function pickerAccent(code, theme) {
-  return theme.accent1;
+  return code === "en" ? theme.accent2 : theme.accent1;
 }
 
-// Én farve pr. sprog (samme værdier som i app/look.css). Rød bruges kun til fare
-// og advarsler, og derfor er engelsk lilla og ikke længere rød.
 export const languageThemes = {
-  so: { accent1: "#0a5a45", accent2: "#0a5a45", accent: "#0a5a45", flash: "#c9f0dd", badgeBg: "#c9f0dd", badgeText: "#063d2f", soft: "#eff7f3", softBorder: "#a9d8c3", link: "#0a5a45", drugIconBg: "#eff7f3", drugIconBorder: "#a9d8c3", langBarAccent: "#0a5a45", sourceBorderAccent: "#0a5a45", heroBg: "#0a5a45" },
-  da: { accent1: "#1a49b0", accent2: "#1a49b0", accent: "#1a49b0", flash: "#d5e5ff", badgeBg: "#d5e5ff", badgeText: "#0e2f7a", soft: "#eff4fd", softBorder: "#b3cbf3", link: "#1a49b0", drugIconBg: "#eff4fd", drugIconBorder: "#b3cbf3", langBarAccent: "#1a49b0", sourceBorderAccent: "#1a49b0", heroBg: "#1a49b0" },
-  en: { accent1: "#6b2470", accent2: "#6b2470", accent: "#6b2470", flash: "#f8dcf2", badgeBg: "#f8dcf2", badgeText: "#48154c", soft: "#f9f1f9", softBorder: "#ddb9dd", link: "#6b2470", drugIconBg: "#f9f1f9", drugIconBorder: "#ddb9dd", langBarAccent: "#6b2470", sourceBorderAccent: "#6b2470", heroBg: "#6b2470" },
-  ar: { accent1: "#944011", accent2: "#944011", accent: "#944011", flash: "#ffe1c9", badgeBg: "#ffe1c9", badgeText: "#662a08", soft: "#fcf4ee", softBorder: "#eac3a7", link: "#944011", drugIconBg: "#fcf4ee", drugIconBorder: "#eac3a7", langBarAccent: "#944011", sourceBorderAccent: "#944011", heroBg: "#944011" },
+  so: {
+    // Original #00a676 gav kun 3.13:1 mod hvid som tekstfarve (AudioButton
+    // m.fl. bruger accent1 direkte som color, ikke kun baggrund) — WCAG AA
+    // kræver 4.5:1. accent1/accent er derfor mørknet ens, som de var før.
+    accent1: "#00855e",
+    accent2: "#0b6b57",
+    accent: "#00855e",
+    flash: "#d1fae5",
+    badgeBg: "#d1fae5",
+    badgeText: "#0b6b57",
+    soft: "#ecfdf5",
+    softBorder: "#6ee7b7",
+    link: "#00855e",
+    drugIconBg: "#ecfdf5",
+    drugIconBorder: "#6ee7b7",
+    langBarAccent: "#00a676",
+    sourceBorderAccent: "#0b6b57",
+    heroBg: "linear-gradient(135deg, #0A7A73 0%, #0D9488 50%, #0E7FC0 100%)",
+  },
+  da: {
+    // Samme kontrast-fix som so: #0ea5e9 er kun 2.77:1 mod hvid som tekstfarve
+    // (bruges bl.a. direkte i AudioButton's color-egenskab, ikke kun baggrund).
+    accent1: "#0b7caf",
+    // #60a5fa gav kun 2.54:1 mod hvid — AudioButton (sekundær) bruger den
+    // både som kant og som baggrund bag et hvidt ikon, hvor WCAG 1.4.11
+    // (ikke-tekst-kontrast) kræver mindst 3:1. #3b82f6 giver 3.68:1.
+    accent2: "#3b82f6",
+    accent: "#0b7caf",
+    flash: "#e0f2fe",
+    badgeBg: "#e0f2fe",
+    badgeText: "#0369a1",
+    soft: "#f0f9ff",
+    softBorder: "#bae6fd",
+    link: "#0b7caf",
+    drugIconBg: "#f0f9ff",
+    drugIconBorder: "#bae6fd",
+    langBarAccent: "#0ea5e9",
+    sourceBorderAccent: "#3b82f6",
+    heroBg: "linear-gradient(135deg, #0369a1 0%, #0ea5e9 50%, #60a5fa 100%)",
+  },
+  en: {
+    accent1: "#7f1d1d",
+    accent2: "#b91c1c",
+    accent: "#7f1d1d",
+    flash: "#fee2e2",
+    badgeBg: "#fee2e2",
+    badgeText: "#7f1d1d",
+    soft: "#fef2f2",
+    softBorder: "#fecaca",
+    link: "#b91c1c",
+    drugIconBg: "#fef2f2",
+    drugIconBorder: "#fecaca",
+    langBarAccent: "#7f1d1d",
+    sourceBorderAccent: "#b91c1c",
+    heroBg: "linear-gradient(135deg, #450a0a 0%, #7f1d1d 50%, #b91c1c 100%)",
+  },
+  ar: {
+    accent1: "#c2410c",
+    // #fb923c gav kun 2.26:1 mod hvid — AudioButton (sekundær) bruger den
+    // både som kant og som baggrund bag et hvidt ikon, hvor WCAG 1.4.11
+    // (ikke-tekst-kontrast) kræver mindst 3:1. #ea580c giver 3.56:1.
+    accent2: "#ea580c",
+    accent: "#c2410c",
+    flash: "#ffedd5",
+    badgeBg: "#ffedd5",
+    badgeText: "#9a3412",
+    soft: "#fff7ed",
+    softBorder: "#fed7aa",
+    link: "#c2410c",
+    drugIconBg: "#fff7ed",
+    drugIconBorder: "#fed7aa",
+    langBarAccent: "#c2410c",
+    sourceBorderAccent: "#ea580c",
+    heroBg: "linear-gradient(135deg, #431407 0%, #c2410c 50%, #fb923c 100%)",
+  },
 };
 
 export const uiText = {
@@ -292,7 +366,7 @@ export const SLUG_ACCENT_COLORS = {
 };
 
 export function getAccentColor(slug) {
-  return SLUG_ACCENT_COLORS[slug] || "#0a5a45";
+  return SLUG_ACCENT_COLORS[slug] || "#0D9488";
 }
 
 // Disse 7 lægemidler har INTET konkret tal i deres egen tekst — kun

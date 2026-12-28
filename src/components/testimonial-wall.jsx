@@ -105,7 +105,17 @@ const TEXT = {
   },
 };
 
-const ACCENT = { text: "var(--sl-a)", bg: "#fff", border: "var(--softBorder)" };
+// Hvert vidnesbyrd får sin egen farve fra denne palette (går i ring), så
+// væggen føles levende og hvert menneske bag en besked skiller sig visuelt
+// ud — ikke bare en ensfarvet liste.
+const ACCENT_PALETTE = [
+  { bg: "#CCFBF1", border: "#5EEAD4", text: "#0F766E" },
+  { bg: "#FEF3C7", border: "#FCD34D", text: "#92400E" },
+  { bg: "#FCE7F3", border: "#F9A8D4", text: "#9D174D" },
+  { bg: "#E0E7FF", border: "#A5B4FC", text: "#3730A3" },
+  { bg: "#FFEDD5", border: "#FDBA74", text: "#9A3412" },
+  { bg: "#DCFCE7", border: "#86EFAC", text: "#166534" },
+];
 
 const AUTO_ROTATE_MS = 6500;
 
@@ -132,9 +142,10 @@ function TestimonialCard({ item, accent, isRtl }) {
       dir={cardIsRtl ? "rtl" : "ltr"}
       style={{
         position: "relative", overflow: "hidden",
-        borderRadius: "22px", border: `1px solid ${accent.border}`, background: accent.bg,
+        borderRadius: "22px", border: `2px solid ${accent.border}`, borderTop: `6px solid ${accent.text}`, background: accent.bg,
         padding: "22px 26px 24px", minHeight: "160px", display: "flex", flexDirection: "column", gap: "14px",
-                transition: "background 0.4s ease, border-color 0.4s ease",
+        boxShadow: `0 10px 28px -14px ${accent.text}55`,
+        transition: "background 0.4s ease, border-color 0.4s ease",
       }}
     >
       {/* Stort, dæmpet citationstegn i baggrunden — rent dekorativt, for et mere "designrigt" udtryk */}
@@ -158,7 +169,7 @@ function TestimonialCard({ item, accent, isRtl }) {
           style={{
             display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
             width: 42, height: 42, borderRadius: "50%", background: accent.text, color: "#fff",
-            fontWeight: 800, fontSize: "16px",
+            fontWeight: 800, fontSize: "16px", boxShadow: `0 3px 10px ${accent.text}50`,
           }}
         >
           {initial}
@@ -253,7 +264,7 @@ function TestimonialFormModal({ language, isRtl, onClose }) {
             type="button"
             className="hover-lift"
             onClick={handleSend}
-            style={{ padding: "15px", borderRadius: "14px", background: "var(--sl-a)", color: "#fff", fontWeight: 700, fontSize: "16px", border: "none", cursor: "pointer", minHeight: "52px" }}
+            style={{ padding: "15px", borderRadius: "14px", background: "#0F766E", color: "#fff", fontWeight: 700, fontSize: "16px", border: "none", cursor: "pointer", minHeight: "52px" }}
           >
             {t.sendBtn}
           </button>
@@ -286,27 +297,27 @@ export function TestimonialWall({ language, isRtl }) {
   }
 
   return (
-    <section id="tak-vaeg" className="sl-w pb-16" style={{ scrollMarginTop: "90px" }}>
+    <section id="tak-vaeg" className="mx-auto max-w-6xl px-4 pt-10" style={{ scrollMarginTop: "90px" }}>
       <div
         className="reveal-on-scroll rounded-3xl border overflow-hidden"
-        style={{ borderColor: "var(--softBorder)", background: "var(--sl-wash)" }}
+        style={{ borderColor: "#99F6E4", background: "#F0FDFA", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}
         dir={isRtl ? "rtl" : "ltr"}
       >
         <div className="px-5 pt-6 pb-5 sm:px-8 sm:pt-7">
-          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold text-white" style={{ background: "var(--sl-a)" }}>
+          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold text-white" style={{ background: "#0F766E" }}>
             <QuoteIcon size={13} color="#fff" />
             {t.eyebrow}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="sl-h2" style={{ color: "var(--text)" }}>{t.title}</h2>
+              <h2 className="text-xl font-extrabold sm:text-2xl" style={{ color: "var(--text)" }}>{t.title}</h2>
               <p className="mt-1 text-sm leading-6" style={{ color: "var(--text-muted)" }}>{t.subtitle}</p>
             </div>
             <button
               type="button"
               onClick={() => setFormOpen(true)}
               className="hover-lift rounded-full px-5 py-2.5 text-sm font-bold text-white whitespace-nowrap"
-              style={{ background: "var(--sl-a)" }}
+              style={{ background: "#0F766E" }}
             >
               {t.writeBtn}
             </button>
@@ -321,7 +332,7 @@ export function TestimonialWall({ language, isRtl }) {
                   </button>
                 )}
                 <div style={{ flex: 1 }}>
-                  <TestimonialCard item={items[index]} accent={ACCENT} isRtl={isRtl} />
+                  <TestimonialCard item={items[index]} accent={ACCENT_PALETTE[index % ACCENT_PALETTE.length]} isRtl={isRtl} />
                 </div>
                 {items.length > 1 && (
                   <button type="button" aria-label={t.nextLabel} onClick={() => goTo((index + 1) % items.length)} className="hover-lift" style={{ flexShrink: 0, width: 40, borderRadius: "14px", border: "1.5px solid var(--border)", background: "#fff", cursor: "pointer" }}>
@@ -330,13 +341,13 @@ export function TestimonialWall({ language, isRtl }) {
                 )}
               </div>
             ) : (
-              <div style={{ borderRadius: "20px", border: "2px dashed var(--softBorder)", background: "#fff", padding: "26px 24px", textAlign: "center" }}>
+              <div style={{ borderRadius: "20px", border: "2px dashed #5EEAD4", background: "#CCFBF1", padding: "26px 24px", textAlign: "center" }}>
                 <span
                   aria-hidden="true"
                   style={{
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
                     width: 44, height: 44, borderRadius: "50%", marginBottom: "10px",
-                    background: "var(--sl-a)", color: "#fff", boxShadow: "0 3px 10px rgba(15,118,110,0.35)",
+                    background: "#0F766E", color: "#fff", boxShadow: "0 3px 10px rgba(15,118,110,0.35)",
                   }}
                 >
                   <QuoteIcon size={20} color="#fff" />

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { pharmacyGlossary } from "../data/pharmacy-glossary";
+import { SECTION_COLORS } from "./legal-section";
 import { getLanguageName, languageThemes, pickerAccent } from "../lib/site";
 
 const LABELS = {
@@ -139,7 +140,7 @@ export function PharmacyFlashcards({ language }) {
   const done = index >= total;
   const entryIdx = done ? null : order[index];
   const entry = done ? null : pharmacyGlossary[entryIdx];
-  const color = languageThemes[language]?.accent ?? languageThemes.so.accent;
+  const color = SECTION_COLORS[(entryIdx ?? 0) % SECTION_COLORS.length];
 
   function goNext() {
     setFlipped(false);
@@ -230,13 +231,14 @@ export function PharmacyFlashcards({ language }) {
                   inset: 0,
                   borderRadius: 24,
                   backfaceVisibility: "hidden",
-                  background: color,
+                  background: `linear-gradient(135deg, ${color}, ${color}cc), radial-gradient(circle at 25% 18%, rgba(255,255,255,0.35), transparent 55%)`,
+                  backgroundBlendMode: "overlay, normal",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 14,
-                  boxShadow: "0 14px 30px rgba(0,0,0,0.16)",
+                  boxShadow: `0 20px 45px ${color}55`,
                   padding: 24,
                   textAlign: "center",
                 }}
@@ -269,7 +271,7 @@ export function PharmacyFlashcards({ language }) {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 10,
-                  boxShadow: "0 14px 30px rgba(0,0,0,0.12)",
+                  boxShadow: `0 20px 45px ${color}30`,
                   padding: 24,
                   textAlign: "center",
                   overflowY: "auto",
@@ -329,21 +331,21 @@ export function PharmacyFlashcards({ language }) {
           className="reveal-on-scroll"
           style={{
             borderRadius: 24,
-            border: "2px solid var(--softBorder)",
-            background: "var(--sl-wash)",
+            border: "2px solid #99f6e4",
+            background: "linear-gradient(135deg,#f0fdfa,#e0f2fe)",
             padding: "36px 24px",
             textAlign: "center",
-            boxShadow: "0 16px 40px rgba(0,0,0,0.10)",
+            boxShadow: "0 16px 40px rgba(13,148,136,0.14)",
           }}
         >
           <span style={{ fontSize: 40 }} aria-hidden="true">🎉</span>
-          <h3 style={{ marginTop: 10, fontSize: 18, fontWeight: 800, color: "var(--sl-a)" }}>{t.doneTitle}</h3>
-          <p style={{ marginTop: 6, fontSize: 13.5, color: "var(--sl-a)" }}>{t.doneDesc}</p>
+          <h3 style={{ marginTop: 10, fontSize: 18, fontWeight: 800, color: "#0f766e" }}>{t.doneTitle}</h3>
+          <p style={{ marginTop: 6, fontSize: 13.5, color: "#0B7A70" }}>{t.doneDesc}</p>
           <button
             type="button"
             onClick={shuffle}
             className="hover-lift"
-            style={{ marginTop: 16, borderRadius: 999, border: "none", background: "var(--sl-a)", padding: "10px 22px", fontSize: 13.5, fontWeight: 700, color: "#fff", minHeight: 42 }}
+            style={{ marginTop: 16, borderRadius: 999, border: "none", background: "#0D9488", padding: "10px 22px", fontSize: 13.5, fontWeight: 700, color: "#fff", minHeight: 42 }}
           >
             {t.restart}
           </button>

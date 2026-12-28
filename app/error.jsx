@@ -40,6 +40,7 @@ export default function ErrorBoundary({ error, reset }) {
       style={{
         minHeight: "70vh", display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", textAlign: "center", padding: "32px 20px", gap: "14px",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
     >
       <h1 style={{ fontSize: "22px", fontWeight: 800, color: "#0f172a", margin: 0 }}>{t.title}</h1>
@@ -48,13 +49,13 @@ export default function ErrorBoundary({ error, reset }) {
         <button
           type="button"
           onClick={() => reset()}
-          style={{ padding: "12px 22px", borderRadius: "999px", background: "var(--sl-a)", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", cursor: "pointer" }}
+          style={{ padding: "12px 22px", borderRadius: "999px", background: "#0D9488", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", cursor: "pointer" }}
         >
           {t.retry}
         </button>
         <Link
           href="/"
-          style={{ padding: "12px 22px", borderRadius: "999px", background: "#fff", color: "var(--sl-a)", border: "1.5px solid var(--sl-a)", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+          style={{ padding: "12px 22px", borderRadius: "999px", background: "#fff", color: "#0D9488", border: "1.5px solid #0D9488", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
         >
           {t.home}
         </Link>

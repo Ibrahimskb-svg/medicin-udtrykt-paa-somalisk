@@ -95,26 +95,39 @@ export function VoiceSearchButton({ language, onResult, text = {} }) {
   if (!supported) return null;
 
   return (
-    <div className="relative">
+    <div className="relative shrink-0">
       <button
         type="button"
         onClick={toggleListen}
         aria-pressed={listening}
-        className="sl-altbtn"
+        aria-label={listening ? text.voiceListening : text.voiceLabel}
+        title={text.voiceLabel}
+        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:scale-95"
+        style={{
+          background: listening ? "#dc2626" : "var(--bg)",
+          color: listening ? "#fff" : "var(--accent)",
+          boxShadow: listening ? "0 2px 10px rgba(220,38,38,0.35)" : "none",
+        }}
       >
+        {listening && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-xl"
+            style={{ animation: "mic-pulse-ring 1.4s ease-out infinite", border: "2px solid #dc2626" }}
+          />
+        )}
         <MicIcon listening={listening} />
-        {listening ? text.voiceListening : text.voiceLabel}
       </button>
 
       {errorMsg && (
         <div
           role="alert"
           dir={isRtl ? "rtl" : "ltr"}
-          className="absolute top-full mt-2 z-20 w-max max-w-[220px] rounded-lg px-3 py-2 text-xs font-medium leading-snug shadow-lg"
+          className="absolute top-11 z-20 w-max max-w-[220px] rounded-lg px-3 py-2 text-xs font-medium leading-snug shadow-lg"
           style={{
             background: "#1a1a1a",
             color: "#fff",
-            ...(isRtl ? { right: 0 } : { left: 0 }),
+            ...(isRtl ? { left: 0 } : { right: 0 }),
           }}
         >
           {errorMsg}

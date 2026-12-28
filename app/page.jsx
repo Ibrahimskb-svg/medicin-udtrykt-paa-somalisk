@@ -1,6 +1,7 @@
 import { SiteIndex } from "../src/components/site-index";
 import { languages, uiText } from "../src/lib/site";
 import { getIndexData } from "../src/lib/site-data-access";
+import { MEDICINE_INTRO_BOX } from "../src/lib/medicine-intro-box";
 import { FAQ_DATA } from "../src/data/faq-data";
 
 // Samme fiks som på lægemiddelsiderne: canonical skal pege på sig selv per
@@ -68,7 +69,7 @@ export default async function HomePage({ searchParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <SiteIndex initialLang={lang} />
+      <SiteIndex initialLang={lang} medicineIntroBoxes={MEDICINE_INTRO_BOX} />
     </>
   );
 }
