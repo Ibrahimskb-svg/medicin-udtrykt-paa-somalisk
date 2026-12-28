@@ -53,7 +53,7 @@ export const interactionTexts = {
   },
   twoBp: {
     da: { what: "Sammen kan de give for lavt blodtryk, for meget kalium i blodet og dårligere nyrer.", action: "Ring til lægen, og spørg, om du skal have begge dele. Stop ikke selv." },
-    so: { what: "Marka la isla qaato waxay keeni karaan dhiig-karka oo aad u hooseeya, potassium badan oo dhiigga ku jira iyo kelyaha oo si liidata u shaqeeya.", action: "Wac dhakhtarka oo weydii inay tahay inaad labadaba qaadato. Ha joojin adigoon la tashan." },
+    so: { what: "Marka la isla qaato waxay keeni karaan cadaadis dhiig oo aad u hooseeya, potassium badan oo dhiigga ku jira iyo kelyaha oo si liidata u shaqeeya.", action: "Wac dhakhtarka oo weydii inay tahay inaad labadaba qaadato. Ha joojin adigoon la tashan." },
     en: { what: "Together they can cause low blood pressure, too much potassium in the blood and reduced kidney function.", action: "Call your doctor and ask if you should take both. Do not stop on your own." },
     ar: { what: "تناولهما معًا قد يسبب انخفاض ضغط الدم وارتفاع البوتاسيوم في الدم وضعف وظائف الكلى.", action: "اتصل بالطبيب واسأله إن كان عليك تناول الاثنين. لا توقف الدواء من تلقاء نفسك." },
   },

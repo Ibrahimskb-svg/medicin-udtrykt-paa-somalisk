@@ -479,7 +479,7 @@ export const siteMedicines = [
           "interactList": [
             "U sheeg dhakhtarka ama farmashiyaha haddii aad qaadanayso dawooyin kale, xataa kuwa aan warqad dhakhtareed lahayn.",
             "Daawooyinka qaar waxay beddeli karaan sida amlodipin u shaqayso gudaha jirka.",
-            "Gaar ahaan waa muhiim in la sheego haddii aad qaadato dawooyinka wadnaha, dawooyinka fangaska, antibiyootiga, dawooyinka HIV-ga ama geedka la yiraahdo St John's Wort (nabaad-herbal)."
+            "Gaar ahaan waa muhiim in la sheego haddii aad qaadato dawooyinka wadnaha, dawooyinka fangaska, antibiyootiga, dawooyinka HIV-ga ama geedka la yiraahdo St John's Wort (perikon)."
           ],
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
@@ -489,7 +489,7 @@ export const siteMedicines = [
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
-            "Maadaama daawadan badanaa la qaato hal mar maalintii, waxaad qaadan kartaa afurka ama suxuurta ka dib.",
+            "Maadaama daawadan badanaa la qaato hal mar maalintii, waxaad qaadan kartaa marka aad afurto ama xilliga suxuurta.",
             "Dooro wakhti kuu fudud oo aad maalin walba ku celin karto.",
             "Haddii aad leedahay dhiig-kar aan xasilloonayn ama aad isticmaasho daawooyin kale oo badan, la tasho dhakhtarkaaga soonka ka hor."
           ],
@@ -895,7 +895,7 @@ export const siteMedicines = [
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
-            "Maadaama daawadan badanaa la qaato hal mar maalintii, waxaad qaadan kartaa afurka ama suxuurta ka dib.",
+            "Maadaama daawadan badanaa la qaato hal mar maalintii, waxaad qaadan kartaa marka aad afurto ama xilliga suxuurta.",
             "Dooro wakhti kuu sahlan oo aad maalin kasta ku celin karto.",
             "Waxa ugu muhiimsan waa joogtaynta, ee ma aha saacadda saxda ah oo keliya."
           ],
@@ -1190,7 +1190,7 @@ export const siteMedicines = [
         "so": [
           { "type": "frequency", "text": "Sida uu dhakhtarku kuugu faray" },
           { "type": "warn", "text": "Ha dhaafin waxa la isku raacay" },
-          { "type": "warn", "text": "Qiyaasta ugu yar, mudada ugu gaaban" }
+          { "type": "warn", "text": "Qiyaasta ugu yar, muddada ugu gaaban" }
         ],
         "ar": [
           { "type": "frequency", "text": "حسب اتفاقك مع الطبيب" },
@@ -1264,7 +1264,7 @@ export const siteMedicines = [
           "useTitle": "Isticmaalka",
           "useList": [
             "Diclofenac waxaa loo isticmaalaa xanuun iyo barar, gaar ahaan xanuunka kala-goysyada, dhabarka ama murqaha.",
-            "Waxay ka tirsan tahay koox la yiraahdo NSAID, kuwaas oo dejin kara xanuunka iyo caabuqa.",
+            "Waxay ka tirsan tahay koox la yiraahdo NSAID, kuwaas oo dejin kara xanuunka iyo bararka.",
             "Waxaa mararka qaar loo isticmaalaa muddo gaaban ka dib qalliin ama dhaawac."
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
@@ -1301,7 +1301,7 @@ export const siteMedicines = [
           ],
           "foodTitle": "Cunto iyo cabitaan",
           "foodList": [
-            "Ku qaado cunto si caloosha loo ilaaliyo, haddii ay ku keento calool-xanuun.",
+            "Ku qaado cunto ama caano si caloosha loo ilaaliyo.",
             "Ka fogow khamriga, sababtoo ah wuxuu kordhin karaa khatarta dhiig-baxa caloosha.",
             "Cab biyo ku filan, gaar ahaan haddii aad xanuun dareemayso ama aad qabto qandho ama fuuqbax."
           ],
@@ -1369,7 +1369,7 @@ export const siteMedicines = [
           "warnTitle": "Vigtige advarsler",
           "warnList": [
             "Tag ikke diclofenac, hvis du har mavesår eller bløder fra maven. Tag det heller ikke, hvis du har fået astma, nældefeber eller hævelse af smertestillende medicin som ibuprofen. Har du haft mavesår før, eller har du dårlige nyrer eller dårlig lever, så tal med lægen først.",
-            "Søg akut hjælp ved sort afføring, blodigt opkast, åndenød eller brystsmerter.",
+            "Stop behandlingen, og søg akut hjælp ved sort afføring, blodigt opkast, åndenød eller brystsmerter.",
             "Har du haft en blodprop i hjertet eller et slagtilfælde? Så må du ikke tage diclofenac-tabletter. Det gælder også ved iskæmisk hjertesygdom, sygdom i hjernens blodkar, forsnævrede pulsårer i fx benene og visse grader af hjertesvigt. Er du i tvivl, så spørg lægen, før du tager tabletterne.",
             "Er du gravid, eller prøver du at blive det? Tag ikke diclofenac, uden at lægen har sagt ja. De sidste 3 måneder må du slet ikke tage det."
           ],
@@ -1449,7 +1449,7 @@ export const siteMedicines = [
           "warnTitle": "Important warnings",
           "warnList": [
             "Do not take diclofenac if you have a stomach ulcer or stomach bleeding. Do not take it either if painkillers such as ibuprofen have given you asthma, hives or swelling. If you have had an ulcer before, or have kidney or liver problems, talk to your doctor first.",
-            "Seek urgent help for black stools, vomiting blood, shortness of breath, or chest pain.",
+            "Stop the medicine and seek urgent help for black stools, vomiting blood, shortness of breath, or chest pain.",
             "Have you had a heart attack or stroke? Do not take diclofenac tablets. This also applies if you have ischaemic heart disease, cerebrovascular disease, peripheral arterial disease or certain degrees of heart failure. If in doubt, ask your doctor before taking the tablets.",
             "Are you pregnant or trying to become pregnant? Do not take diclofenac unless your doctor has said yes. In the last 3 months of pregnancy you must not take it at all."
           ],
@@ -1693,9 +1693,9 @@ export const siteMedicines = [
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
             "Raadi gargaar degdeg ah haddii aad aragto dhiig ku jira kaadida ama saxarada, saxaro madow, dhiig ku jira mataggaaga ama nabarro badan oo aan caadi ahayn.",
-            "U sheeg dhakhtarkaaga ama dhakhtarka ilkaha ka hor qalliin ama daaweynta ilkaha.",
+            "U sheeg dhakhtarkaaga ama dhakhtarka ilkaha inaad qaadato Eliquis ka hor qalliin ama daaweynta ilkaha.",
             "Haddii aad si xun u dhacdo ama madaxa ku dhacdo adigoo qaadanaya Eliquis, waa muhiim in dhakhtarkaagu si gaar ah kuu qiimeeyo.",
-            "Haddii Eliquis si kedis ah loo joojiyo, waxay kordhin kartaa khatarta xinjiro dhiig ama istaroog.",
+            "Ha joojin adigoon la tashan dhakhtarkaaga. Haddii Eliquis si kedis ah loo joojiyo, waxay kordhin kartaa khatarta xinjiro dhiig ama istaroog.",
             "Haddii aad uur leedahay ama aad naaska nuujiso, la hadal dhakhtarkaaga ka hor intaadan qaadan Eliquis. Waa in aan la isticmaalin xilliga uurka. Haddii aad uur yeelato inta aad daawada qaadanayso, isla markiiba wac dhakhtarkaaga. Iskaa ha u joojin."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
@@ -2890,7 +2890,7 @@ export const siteMedicines = [
           "drugName": "Ibuprofen: xanuun, barar & qandho",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
-          "introBox": "Ibuprofen waa daawo loo isticmaalo xanuun, barar, iyo qandho. Waxay ka tirsan tahay koox daawooyin ah oo dejin kara xanuunka isla markaana yareyn kara caabuqa. Laakiin sida daawooyinka noocan ah badankood, waxay caloosha, kelyaha, ama wadnaha culays saari kartaa dadka qaarkood haddii si khaldan loo isticmaalo.",
+          "introBox": "Ibuprofen waa daawo loo isticmaalo xanuun, barar, iyo qandho. Waxay ka tirsan tahay koox daawooyin ah oo dejin kara xanuunka isla markaana yareyn kara bararka. Laakiin sida daawooyinka noocan ah badankood, waxay caloosha, kelyaha, ama wadnaha culays saari kartaa dadka qaarkood haddii si khaldan loo isticmaalo.",
           "ibrahimTitle": "Talo gaar ah oo Ibraahim ka timid",
           "ibrahimText": "Waxaan dadka ugu sharxaa sidan: Ibuprofen waxay dejisaa xanuunka iyo bararka, laakiin ma aha daawo aan xad lahayn. Haddii si badan ama si joogto ah loo qaato, waxay jirka ka keeni kartaa dhib ka badan faa'iido. Sidaas darteed habka ugu fiican waa qiyaasta ugu yar ee kuu shaqaysa iyo muddada ugu gaaban ee suurtogalka ah.",
           "useTitle": "Isticmaalka",
@@ -3224,7 +3224,7 @@ export const siteMedicines = [
         ],
         "so": [
           { "type": "injection", "text": "Qiyaas shakhsi ah" },
-          { "type": "food", "text": "Badanaa waxay xiriirtaa cunnada" },
+          { "type": "food", "text": "Badanaa waxay xiriirtaa cuntada" },
           { "type": "repeat", "text": "Bedel meesha lagu duro" }
         ],
         "ar": [
@@ -3334,7 +3334,7 @@ export const siteMedicines = [
           "ramadanList": [
             "Insulin badanaa waa la isticmaali karaa inta lagu jiro soonka, laakiin qorshaha daawada waa in la hagaajiyaa ka hor adigoo la tashanaya dhakhtarkaaga.",
             "La hadal dhakhtarkaaga ama kooxda sonkorowga ka hor Ramadaan.",
-            "Haddii sonkorta dhiigga si khatar ah u hoos u dhacdo, waa inaad jebisaa soonka si aad u badbaado.",
+            "Haddii sonkorta dhiiggu aad u hoos u dhacdo, waa inaad jebisaa soonka si aad u badbaado.",
             "Kormeerka sonkorta dhiigga inta lagu jiro soonka waa mid aad muhiim u ah."
           ],
           "foodTitle": "Cunto iyo cabitaan",
@@ -3598,7 +3598,7 @@ export const siteMedicines = [
           "ramadanList": [
             "يمكن عادة استخدام الإنسولين خلال رمضان، لكن يجب تعديل الخطة العلاجية مسبقا.",
             "تحدث مع الطبيب أو فريق السكري قبل رمضان.",
-            "إذا انخفض السكر بشكل خطير، فيجب قطع الصيام حفاظا على السلامة.",
+            "إذا انخفض السكر أكثر من اللازم، فيجب قطع الصيام حفاظا على السلامة.",
             "مراقبة مستوى السكر أثناء الصيام أمر مهم جدا."
           ],
           "foodTitle": "الطعام والشراب",
@@ -4163,7 +4163,7 @@ export const siteMedicines = [
           "warnList": [
             "Ha isticmaalin haddii aad uur leedahay ama qorshaynayso uur.",
             "Haddii aad matagto, shuban qabto ama fuuqbax dareento, la tasho dhakhtarkaaga, sababtoo ah jirku wuu u baahan karaa qiimayn gaar ah.",
-            "Haddii aad dareento madax wareer ama aad suuxdo, la xiriir dhakhtarkaaga."
+            "Haddii aad aad u wareerto ama kaadidaadu si muuqata isu beddesho, la xiriir dhakhtarkaaga."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -4536,7 +4536,7 @@ export const siteMedicines = [
           "useTitle": "Isticmaalka",
           "useList": [
             "Marevan waxaa loo isticmaalaa si loo yareeyo khatarta xinjirowga dhiigga.",
-            "Waxaa la siiyaa dadka qaar si looga hortago xinjiro hore u soo maray ama xaalado wadne oo gaar ah.",
+            "Waxaa la siiyaa dadka qaar si looga hortago xinjiro hore u soo maray, garaaca wadnaha oo aan caadi ahayn (atrial fibrillation) ama waalka wadnaha oo macmal ah.",
             "Waxay shaqadeedu tahay inay gaabiso habka dhiiggu u xinjiroobo."
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
@@ -4563,8 +4563,8 @@ export const siteMedicines = [
           "warnTitle": "Digniino muhiim ah",
           "warnList": [
             "Raadi gargaar degdeg ah haddii aad aragto dhiig kaadida ku jira, saxaro madow, dhiig ku jira mataggaaga, madax-xanuun daran, ama nabarro badan oo aan sabab lahayn.",
-            "U sheeg dhakhtarkaaga ama dhakhtarka ilkaha ka hor qalliin ama daaweyn kale.",
-            "Haddii aad uur leedahay ama qorshaynayso uur, la hadal dhakhtarkaaga.",
+            "U sheeg dhakhtarkaaga ama dhakhtarka ilkaha inaad qaadato Marevan ka hor qalliin ama daaweyn kale.",
+            "Haddii aad uur leedahay ama qorshaynayso uur, isla markiiba la hadal dhakhtarkaaga.",
             "Ha joojin daaweynta adigoon talo ka helin dhakhtarkaaga."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
@@ -4643,7 +4643,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "Vigtige advarsler",
           "warnList": [
-            "Søg hjælp ved blod i urinen, sort afføring, blodigt opkast, kraftig hovedpine eller mange uforklarlige blå mærker.",
+            "Søg hurtigt hjælp ved blod i urinen, sort afføring, blodigt opkast, kraftig hovedpine eller mange uforklarlige blå mærker.",
             "Fortæl tandlæge eller anden læge om behandlingen før indgreb.",
             "Tal straks med lægen, hvis du er gravid eller planlægger graviditet.",
             "Stop ikke behandlingen uden lægens råd."
@@ -4724,7 +4724,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "Important warnings",
           "warnList": [
-            "Seek help if you get blood in the urine, black stools, vomiting blood, severe headache, or many unusual bruises.",
+            "Seek help quickly if you get blood in the urine, black stools, vomiting blood, severe headache, or many unusual bruises.",
             "Tell your dentist or another doctor about the treatment before any procedure.",
             "Speak to a doctor straight away if you are pregnant or planning pregnancy.",
             "Do not stop treatment without medical advice."
@@ -4805,7 +4805,7 @@ export const siteMedicines = [
           ],
           "warnTitle": "تحذيرات مهمة",
           "warnList": [
-            "اطلب المساعدة إذا ظهر دم في البول أو براز أسود أو تقيؤ دم أو صداع شديد أو كدمات كثيرة غير معتادة.",
+            "اطلب المساعدة بسرعة إذا ظهر دم في البول أو براز أسود أو تقيؤ دم أو صداع شديد أو كدمات كثيرة غير معتادة.",
             "أخبر طبيب الأسنان أو أي طبيب آخر قبل أي إجراء أو تدخل.",
             "تحدث مع الطبيب فورا إذا كنت حاملا أو تخططين للحمل.",
             "لا توقف العلاج دون استشارة طبية."
@@ -6974,7 +6974,7 @@ export const siteMedicines = [
           "useTitle": "Isticmaalka",
           "useList": [
             "Naproxen waxaa loo isticmaalaa xanuunka iyo bararka, gaar ahaan marka bararku qayb ka yahay dhibaatada.",
-            "Waxay ka tirsan tahay kooxda NSAID, waxayna yareysaa xanuunka isla markaana dejisaa caabuqa iyo bararka.",
+            "Waxay ka tirsan tahay kooxda NSAID, waxayna yareysaa xanuunka isla markaana dejisaa bararka.",
             "Waxaa loo isticmaali karaa xanuunka kala-goysyada, murqaha, dhabarka, xanuunka caadada iyo xaalado kale oo xanuun leh."
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
@@ -7388,7 +7388,7 @@ export const siteMedicines = [
           "interactTitle": "Isdhexgalka daawooyinka",
           "interactList": [
             "Pantoprazol wuxuu beddeli karaa nuugista daawooyin qaarkood oo u baahan aashitada caloosha.",
-            "U sheeg dhakhtarkaaga ama farmashiyaha haddii aad isticmaasho daawooyinka dhiiga khafiifiya ama daawooyin kale oo joogto ah.",
+            "U sheeg dhakhtarkaaga ama farmashiyaha haddii aad isticmaasho daawooyinka dhiigga khafiifiya ama daawooyin kale oo joogto ah.",
             "Haddii aad qaadato daawooyin badan, had iyo jeer sheeg dhammaantood si loo hubiyo inay is waafaqayaan."
           ],
           "warnTitle": "Digniino muhiim ah",
@@ -8381,7 +8381,7 @@ export const siteMedicines = [
           "doseList": [
             "يحدد الطبيب الجرعة، وغالبا تزداد تدريجيا في البداية.",
             "يمكن تناول الأقراص العادية مع الطعام أو بدونه.",
-            "أما الأقراص ممتدة المفعول فعادة تؤخذ من دون طعام، قبل الطعام بساعة على الأقل، ولا يجب مضغها أو سحقها أو تقسيمها.",
+            "أما الأقراص ممتدة المفعول فعادة تؤخذ من دون طعام، قبل الطعام بساعة على الأقل، ويجب عدم مضغها أو سحقها أو تقسيمها.",
             "لا تغير الجرعة بنفسك."
           ],
           "sideTitle": "الآثار الجانبية",
@@ -9375,7 +9375,7 @@ export const siteMedicines = [
           "storeTitle": "Kaydinta daawada",
           "storeList": [
             "Ku kaydi meel qalalan oo ka fog carruurta.",
-            "Ka ilaali kulaylka badan iyo qorraxda tooska ah.",
+            "Ka ilaali kulaylka badan iyo qorraxda tooska ah. Ha daloolin hana gubin weelka, xitaa haddii uu madhan yahay.",
             "Ha isticmaalin daawada haddii taariikhda dhicitaankeeda la dhaafay."
           ],
           "sourcesTitle": "Ilaha xogta",
@@ -9989,7 +9989,7 @@ export const siteMedicines = [
           "audioLabel": "استمع إلى التسجيل",
           "introBox": "زاريلتو دواء يمنع تجلط الدم. يقلل من احتمال تكون جلطات ضارة في الدم. يستخدم هذا الدواء عند بعض المرضى للوقاية من الجلطات أو لعلاجها حسب الحالة.",
           "ibrahimTitle": "نصيحة خاصة من إبراهيم",
-          "ibrahimText": "عندما يأتي المريض إلى الصيدلية ومعه زاريلتو، فأنا أحرص عادة على أمرين: الأول أن يفهم المريض أن الدواء لا يجب إيقافه فجأة، والثاني أن يعرف علامات النزف. كما أذكر دائما بأن أقراص 15 ملغ و20 ملغ يجب أن تؤخذ مع الطعام، لأن ذلك يساعد الجسم على امتصاص الدواء بشكل صحيح. وإذا ظهر نزف غير معتاد أو كثرت الكدمات، فيجب طلب المشورة الطبية بسرعة.",
+          "ibrahimText": "عندما يأتي المريض إلى الصيدلية ومعه زاريلتو، فأنا أحرص عادة على أمرين: الأول أن يفهم المريض أن الدواء يجب عدم إيقافه فجأة، والثاني أن يعرف علامات النزف. كما أذكر دائما بأن أقراص 15 ملغ و20 ملغ يجب أن تؤخذ مع الطعام، لأن ذلك يساعد الجسم على امتصاص الدواء بشكل صحيح. وإذا ظهر نزف غير معتاد أو كثرت الكدمات، فيجب طلب المشورة الطبية بسرعة.",
           "sec0Title": "ما هو زاريلتو؟",
           "sec0": [
             "زاريلتو دواء <span class='highlight'>يمنع تجلط الدم</span>.",
@@ -10198,7 +10198,7 @@ export const siteMedicines = [
           ],
           "foodTitle": "Cunto iyo cabitaan",
           "foodList": [
-            "Waxaa fiican in lagu qaato calool madhan ama meel ka fog cunto dufan badan leh.",
+            "Waxaa fiican in lagu qaato calool madhan. Ha ku qaadan cunto dufan badan leh.",
             "Ku qaado biyo.",
             "Ka fogow khamriga inta aad daawadan qaadanayso."
           ],

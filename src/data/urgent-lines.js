@@ -3,11 +3,11 @@
 // med 112 og lægevagt på alle fire sprog. Ændres den danske linje, skal
 // begyndelsen også rettes her. "npm run check-translations" fanger det.
 export const URGENT_LINES = {
-  diclofenac: ["Sjældne men alvorlige", "Søg akut hjælp"],
+  diclofenac: ["Sjældne men alvorlige", "Stop behandlingen, og søg akut"],
   naproxen: ["Sjældnere men alvorlige", "Stop behandlingen og søg akut"],
   ibuprofen: ["Sjældent kan ibuprofen", "Søg lægehjælp ved sort"],
   eliquis: ["Den vigtigste bivirkning er blødning", "Kontakt læge, hvis du bemærker tegn", "Søg hurtigt hjælp", "Hvis du slår hovedet"],
-  marevan: ["Den vigtigste bivirkning er blødning", "Kontakt læge, hvis du får tegn", "Søg hjælp ved blod"],
+  marevan: ["Den vigtigste bivirkning er blødning", "Kontakt læge, hvis du får tegn", "Søg hurtigt hjælp ved blod"],
   xarelto: ["Den vigtigste bivirkning er blødning", "Kontakt lægen, hvis blødning", "Kontakt læge straks ved tegn"],
   hjertemagnyl: ["Sjældent kan der opstå mavesår", "Kontakt læge ved sort afføring"],
   enalapril: ["Hævelse i ansigt", "Hæver dit ansigt"],

@@ -1,6 +1,7 @@
 "use client";
 import {useState,useEffect} from "react";
 import Link from "next/link";
+import { Globe, Play } from "lucide-react";
 import {usePathname} from "next/navigation";
 import {getStoredLanguage,subscribeToLanguageChange} from "../lib/language";
 import {getSiteEditText} from "../lib/last-revised";
@@ -61,6 +62,75 @@ const HOYGA_AFKA_TEXT = {
     glossaryLink: "جرّب بطاقاتنا التعليمية للمفردات الطبية",
   },
 };
+
+const IDH_TEXT = {
+  da: {
+    eyebrow: "Fra samme afsender",
+    heading: "Har du eller dit barn brug for hjælp i skolen?",
+    body: "Ibrahim står også bag IDH Academy, som hjælper elever i folkeskolen og gymnasiet. Her kan du få undervisning i matematik, fysik, kemi og biologi samt i dansk og de humanistiske fag. Stoffet bliver forklaret roligt og trin for trin, til eleven selv kan løse opgaverne.",
+    visit: "Besøg Ibrahimdh.dk",
+    website: "Hjemmeside",
+  },
+  en: {
+    eyebrow: "From the same person",
+    heading: "Do you or your child need help with school?",
+    body: "Ibrahim also runs IDH Academy, which helps pupils in Danish primary, lower secondary and upper secondary school. It offers tutoring in maths, physics, chemistry and biology, as well as Danish and the humanities. Everything is explained calmly, step by step, until students can solve the problems on their own.",
+    visit: "Visit Ibrahimdh.dk",
+    website: "Website",
+  },
+  so: {
+    eyebrow: "Isla qofkii ayaa ka dambeeya",
+    heading: "Adiga ama ilmahaagu ma u baahan tihiin caawimaad xagga waxbarashada ah?",
+    body: "Ibraahim waxa uu sidoo kale leeyahay IDH Academy, oo caawisa ardayda dhigata dugsiga hoose dhexe (folkeskole) iyo dugsiga sare (gymnasium). Waxaa lagu bartaa xisaabta, fiisigiska, kimistariga iyo bayoolajiga, iyo sidoo kale af-Deenishka iyo maaddooyinka bulshada. Casharka si deggan ayaa tallaabo tallaabo loogu sharraxaa, ilaa uu ardaygu keligiis xallin karo su'aalaha.",
+    visit: "Booqo Ibrahimdh.dk",
+    website: "Bogga internetka",
+  },
+  ar: {
+    eyebrow: "من نفس الشخص",
+    heading: "هل تحتاج أنت أو طفلك إلى مساعدة في الدراسة؟",
+    body: "يدير إبراهيم أيضًا IDH Academy التي تساعد تلاميذ المدرسة الأساسية وطلاب المرحلة الثانوية في الدنمارك. وهي تقدم دروسًا في الرياضيات والفيزياء والكيمياء والأحياء، وكذلك في اللغة الدنماركية والمواد الإنسانية. تُشرح المادة بهدوء خطوة بخطوة حتى يتمكن الطالب من حل التمارين بنفسه.",
+    visit: "زيارة Ibrahimdh.dk",
+    website: "الموقع الإلكتروني",
+  },
+};
+const IDH_LINKS = [
+  { key: "web", name: null, url: IBRAHIMDH_URL, handle: "ibrahimdh.dk", bg: "#0a2236" },
+  { key: "youtube", name: "YouTube", url: "https://www.youtube.com/@LaerMedIbrahim", handle: "Lær med Ibrahim", bg: "#c4302b" },
+  { key: "instagram", name: "Instagram", url: "https://www.instagram.com/laermedibrahim/", handle: "@laermedibrahim", bg: "linear-gradient(135deg,#F58529,#DD2A7B 45%,#8134AF)" },
+  { key: "tiktok", name: "TikTok", url: "https://www.tiktok.com/@laermedibrahim", handle: "@laermedibrahim", bg: "#111111" },
+];
+function IdhPanel({ language, isRtl }) {
+  const t = IDH_TEXT[language] ?? IDH_TEXT.so;
+  const icons = { web: Globe, youtube: Play, instagram: InstagramIcon, tiktok: TikTokIcon };
+  return (
+    <section dir={isRtl ? "rtl" : "ltr"} className="smf-idh">
+      <div className="smf-idh-text">
+        <div className="smf-idh-top">
+          <img src="/images/idh/logo.png" alt="IDH Academy" width={60} height={60} loading="lazy" />
+          <span>{t.eyebrow}</span>
+        </div>
+        <h2>{t.heading}</h2>
+        <p>{t.body}</p>
+        <a className="smf-idh-cta" href={IBRAHIMDH_URL} target="_blank" rel="noopener noreferrer">
+          {t.visit} <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
+        </a>
+      </div>
+      <div className="smf-idh-links">
+        {IDH_LINKS.map(({ key, name, url, handle, bg }) => {
+          const Icon = icons[key];
+          return (
+            <a key={key} href={url} target="_blank" rel="noopener noreferrer" data-sm-bubble-avoid="true">
+              <span className="smf-idh-icon" style={{ background: bg }}><Icon size={18} color="#fff" /></span>
+              <img src={`/images/idh/qr-${key}.png`} alt="" width={64} height={64} loading="lazy" />
+              <b>{name ?? t.website}</b>
+              <small dir="ltr">{handle}</small>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 const HOYGA_AFKA_SOCIALS = [
   {
@@ -209,6 +279,7 @@ export function SiteFooter(){
               so:"Isaga iyo saddex qof oo kale ayaa sidoo kale aasaasay",
               ar:"كما شارك مع ثلاثة آخرين في تأسيس"
             }[language]} <a href="https://hoygaafka.com/">Hoyga Afka</a>.</p>
+            <details><summary>IDH Academy (Ibrahimdh.dk)</summary><IdhPanel language={language} isRtl={isRtl} /></details>
             <details><summary>Hoyga Afka</summary>
               <section
           dir={isRtl ? "rtl" : "ltr"}
@@ -376,6 +447,18 @@ export function SiteFooter(){
 .smf-projects>p a,.smf-legal a{text-decoration:underline;text-underline-offset:3px;color:white}
 .smf summary{cursor:pointer;color:var(--smf-b);padding:12px 0}
 .smf details section{margin-top:16px;color:#183346}
+.smf details section.smf-idh{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center;margin-top:8px;margin-bottom:12px;padding:32px;border-radius:28px;border:1.5px solid #e3cfa4;background:#fbf7ee;color:#0a2236}
+.smf-idh-text{flex:1 1 320px}
+.smf-idh-top{display:flex;align-items:center;gap:12px}
+.smf-idh-top span{padding:5px 12px;border-radius:999px;background:#f1e4c8;color:#5f4510;font-size:13px;font-weight:700}
+.smf-idh h2{margin:16px 0 0;font-size:23px;line-height:1.3;font-weight:800;color:#0a2236}
+.smf-idh p{margin:10px 0 18px;font-size:15px;line-height:1.7;color:#33475a}
+.smf-idh-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;background:#caa45d;color:#0a2236;font-weight:800;font-size:15px}
+.smf-idh-links{flex:1 1 300px;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.smf-idh-links a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1.5px solid #e3cfa4;background:#fff;color:#0a2236;text-align:center}
+.smf-idh-links b{font-size:14px}.smf-idh-links small{font-size:12px;color:#5b6b7a}
+.smf-idh-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px}
+@media(max-width:760px){.smf details section.smf-idh{padding:22px 18px}}
 .smf-legal a{display:inline-flex;align-items:center;min-height:44px}
 .smf-logo img{margin-right:10px;border-radius:11px}
 .smf-legal{align-items:center;display:flex;flex-wrap:wrap;gap:16px;color:#c0d8dd;font-size:14px;padding-top:22px}
