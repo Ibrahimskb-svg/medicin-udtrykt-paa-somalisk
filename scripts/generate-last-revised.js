@@ -1,14 +1,5 @@
-// Kører automatisk før hver build (se "prebuild" i package.json) og før hver
-// "npm run dev". Skriver dagens dato til en genereret fil, så "Sidst
-// revideret"-badgen altid matcher hvornår siden sidst blev bygget/deployet —
-// uden at nogen skal huske at opdatere den manuelt.
-//
-// Brugte tidligere "git log" til at finde datoen for sidste ændring af en
-// bestemt kildefil, men det viste sig upålideligt i Vercels build-miljø
-// (formentlig for lidt git-historik i et shallow clone), så den deployede
-// side viste en forkert, fastfrosset dato i stedet for at følge med. Løsningen
-// er simpelthen at bruge byggedatoen direkte — den kan ikke fejle, uanset om
-// git er tilgængeligt i miljøet der bygger siden.
+// Public edit date is independent of medical and legal review dates.
+const {execFileSync} = require("node:child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -18,10 +9,21 @@ const REPO_ROOT = path.join(__dirname, "..");
 // gårsdagens dato for danske læsere.
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date());
 
+function editDate() {
+  try {
+    const stamp = execFileSync("git", ["show","-s","--format=%cI","HEAD"], {cwd:REPO_ROOT,encoding:"utf8"}).trim();
+    return new Intl.DateTimeFormat("en-CA", { timeZone:"Europe/Copenhagen" }).format(new Date(stamp));
+  } catch {
+    console.warn("Commit date unavailable, using Copenhagen build date");
+    return TODAY;
+  }
+}
+const EDITED = editDate();
+
 // ── Medicinsk indhold (bruges i JSON-LD "lastReviewed" på lægemiddelsider) ──
 fs.writeFileSync(
   path.join(REPO_ROOT, "src", "data", "last-revised.generated.js"),
-  `// Auto-genereret af scripts/generate-last-revised.js — rediger ikke manuelt.\nexport const LAST_REVISED_ISO = ${JSON.stringify(TODAY)};\n`
+  `// Auto-genereret af scripts/generate-last-revised.js — rediger ikke manuelt.\nexport const LAST_REVISED_ISO = ${JSON.stringify(TODAY)};\nexport const SITE_EDITED_ISO = ${JSON.stringify(EDITED)};\n`
 );
 
 // ── Juridiske sider (Cookiepolitik + Persondatapolitik) ─────────────────────

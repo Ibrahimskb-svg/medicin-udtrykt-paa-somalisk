@@ -70,8 +70,8 @@ function collectEntries() {
   const entries = [];
   const structuralIssues = [];
 
-  const siteData = loadExportedValue("src/data/site-data.js", "siteData");
-  for (const med of siteData.medicines || []) {
+  const medicines = loadExportedValue("src/data/site-data.js", "siteMedicines");
+  for (const med of medicines || []) {
     const t = med.translations || {};
     for (const key of Object.keys(t.da || {})) {
       const daVal = t.da[key];

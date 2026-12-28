@@ -1,4 +1,4 @@
-import { LAST_REVISED_ISO } from "../data/last-revised.generated";
+import { SITE_EDITED_ISO, LAST_REVISED_ISO } from "../data/last-revised.generated";
 
 const MONTHS = {
   da: ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"],
@@ -14,8 +14,8 @@ const PREFIX = {
   ar: "آخر مراجعة",
 };
 
-function formatDate(language) {
-  const [year, month, day] = LAST_REVISED_ISO.split("-").map(Number);
+function formatDate(language, iso = LAST_REVISED_ISO) {
+  const [year, month, day] = iso.split("-").map(Number);
   const monthName = (MONTHS[language] ?? MONTHS.so)[month - 1];
   if (language === "da") return `${day}. ${monthName} ${year}`;
   if (language === "ar") return `${day} ${monthName} ${year}`;
@@ -25,4 +25,9 @@ function formatDate(language) {
 export function getLastRevisedText(language) {
   const prefix = PREFIX[language] ?? PREFIX.so;
   return `${prefix}: ${formatDate(language)}`;
+}
+
+export function getSiteEditText(language) {
+  const labels = {da:"Sidst redigeret", en:"Last edited", so:"La cusbooneysiiyay", ar:"آخر تحديث"};
+  return (labels[language] ?? labels.so) + ": " + formatDate(language, SITE_EDITED_ISO);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { SiteFooter } from "./site-footer";
 import { AppNavbar } from "./app-navbar";
 
 export function LayoutShell({ children }) {
@@ -13,7 +14,7 @@ export function LayoutShell({ children }) {
       {/* Zoom-widgettens forstør/formindsk skal kun ramme selve sideindholdet —
           ikke navbaren, som skal forblive i fast størrelse uanset zoom-niveau.
           --page-zoom sættes af TextZoomControl; 100% er default/dashboard. */}
-      <div style={{ zoom: "var(--page-zoom, 100%)" }}>{children}</div>
+      <div style={{ zoom: "var(--page-zoom, 100%)" }}>{children}{!isPrivateDashboard && <SiteFooter />}</div>
     </>
   );
 }

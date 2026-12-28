@@ -1290,7 +1290,7 @@ export const siteMedicines = [
           "warnList": [
             "Haddii aad hore u lahayd boogaha caloosha, dhiig-bax, wadne xanuun, xanuun kelyaha ah ama beer xanuun, la tasho dhakhtarkaaga ka hor inta aadan qaadan.",
             "Jooji daawada oo raadi gargaar degdeg ah haddii aad aragto saxaro madow, dhiig ku jira mataggaaga, neef-qabasho ama xanuun laabta ah.",
-            "Diclofenac looma arko doorashada ugu fiican dadka leh halis sare oo cudurrada wadnaha ah ama mar hore qabay wadne-xanuun."
+            "Weligaa ma kugu dhacay wadne-qabad ama istaroog? Haddii ay sidaas tahay, ha qaadan kiniinnada diclofenac. Sidoo kale ha qaadan haddii ay cidhiidhi yihiin halbowlayaasha dhiigga geeya wadnaha ama lugaha, haddii aad qabto cudur ku dhaca xididdada dhiigga ee maskaxda ama haddii aad qabto heerar gaar ah oo ah wadne-gabka. Haddii aad ka shakisan tahay, weydii dhakhtarka ka hor inta aadan qaadan kiniinnada."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -1369,7 +1369,7 @@ export const siteMedicines = [
           "warnList": [
             "Tal med lægen før brug, hvis du tidligere har haft mavesår eller blødning, nyre- eller leversygdom eller hjertesygdom.",
             "Søg akut hjælp ved sort afføring, blodigt opkast, åndenød eller brystsmerter.",
-            "Diclofenac regnes ikke som det bedste valg hos personer med høj hjerte-risiko eller tidligere hjerteproblemer."
+            "Har du haft en blodprop i hjertet eller et slagtilfælde? Så må du ikke tage diclofenac-tabletter. Det gælder også ved iskæmisk hjertesygdom, sygdom i hjernens blodkar, forsnævrede pulsårer i fx benene og visse grader af hjertesvigt. Er du i tvivl, så spørg lægen, før du tager tabletterne."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -1448,7 +1448,7 @@ export const siteMedicines = [
           "warnList": [
             "Talk to a doctor before use if you have a history of ulcers or bleeding, kidney or liver disease, or heart disease.",
             "Seek urgent help for black stools, vomiting blood, shortness of breath, or chest pain.",
-            "Diclofenac is generally not considered the best option for people with high cardiovascular risk or previous heart disease."
+            "Have you had a heart attack or stroke? Do not take diclofenac tablets. This also applies if you have ischaemic heart disease, cerebrovascular disease, peripheral arterial disease or certain degrees of heart failure. If in doubt, ask your doctor before taking the tablets."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -1527,7 +1527,7 @@ export const siteMedicines = [
           "warnList": [
             "استشر الطبيب قبل الاستعمال إذا كان لديك قرحة أو نزيف سابق أو مرض في الكلى أو الكبد أو مرض قلبي.",
             "اطلب مساعدة عاجلة عند براز أسود أو تقيؤ دم أو ضيق نفس أو ألم في الصدر.",
-            "لا يعد ديكلوفيناك عادة الخيار الأفضل عند من لديهم خطر قلبي مرتفع أو مرض قلبي سابق."
+            "هل سبق أن أصبت بنوبة قلبية أو سكتة دماغية؟ إذا كان الجواب نعم، فلا تتناول أقراص ديكلوفيناك. وينطبق ذلك أيضًا على مرض القلب الإقفاري وأمراض الأوعية الدموية الدماغية وأمراض الشرايين الطرفية وبعض درجات قصور القلب. إذا كنت غير متأكد، فاسأل الطبيب قبل تناول الأقراص."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -1579,22 +1579,22 @@ export const siteMedicines = [
         "da": [
           { "type": "frequency", "text": "Ofte 2 gange dagligt" },
           { "type": "repeat", "text": "Tag den regelmæssigt" },
-          { "type": "warn", "text": "Undgå dobbeltdosis" }
+          { "type": "warn", "text": "Glemt dosis? Se indlægssedlen for morgen og aften" }
         ],
         "en": [
           { "type": "frequency", "text": "Often twice daily" },
           { "type": "repeat", "text": "Take it regularly" },
-          { "type": "warn", "text": "Avoid a double dose" }
+          { "type": "warn", "text": "Missed a dose? Check the leaflet for morning and evening advice" }
         ],
         "so": [
           { "type": "frequency", "text": "Badanaa laba jeer maalintii" },
           { "type": "repeat", "text": "Si joogto ah u qaado" },
-          { "type": "warn", "text": "Ha qaadan laba qiyaas" }
+          { "type": "warn", "text": "Ma illowday qiyaas? Warqadda daawada ka eeg tilmaamaha subaxda iyo fiidka" }
         ],
         "ar": [
           { "type": "frequency", "text": "غالبًا مرتين يوميًا" },
           { "type": "repeat", "text": "تناوله بانتظام" },
-          { "type": "warn", "text": "تجنب الجرعة المضاعفة" }
+          { "type": "warn", "text": "نسيت جرعة؟ راجع تعليمات الصباح والمساء في النشرة" }
         ]
       },
       "sections": [
@@ -1669,7 +1669,7 @@ export const siteMedicines = [
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
             "Qaado daawada sida dhakhtarkaagu kuu qoray. Dad badan waxay qaataan laba jeer maalintii, laakiin raac qorshahaaga gaarka ah.",
-            "Haddii aad hilmaanto hal qiyaas, qaado markaad xasuusato isla maalintaas. Ha qaadan laba qiyaas mar keliya.",
+            "Eliquis ma qaadataa laba jeer maalintii? Haddii aad illowdo qiyaasta subaxdii, qaado isla marka aad xasuusato. Haddii la gaaray waqtigii qiyaasta fiidkii, labadaba hal mar ayaad qaadan kartaa. Haddii aad illowdo qiyaasta fiidkii, isla fiidkaas oo keliya ayaad qaadan kartaa. Subaxda xigta ha qaadan laba qiyaasood.",
             "Joogtayntu waa muhiim, sababtoo ah daawadani waxay u shaqaysaa si fiican marka jirku helo difaac joogto ah.",
             "Ha joojin daawada adigoon la tashan dhakhtarkaaga."
           ],
@@ -1748,7 +1748,7 @@ export const siteMedicines = [
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
             "Tag medicinen præcis som ordineret. Mange tager den to gange dagligt, men du skal følge din egen plan.",
-            "Hvis du glemmer en dosis, skal du tage den samme dag, når du kommer i tanke om det. Tag ikke dobbeltdosis.",
+            "Tager du Eliquis to gange om dagen? Glemmer du morgendosen, så tag den, så snart du kommer i tanke om det. Er det blevet tid til aftendosen, må du tage dem sammen. Glemmer du aftendosen, må du kun tage den samme aften. Tag ikke to doser næste morgen.",
             "Det er vigtigt at tage den regelmæssigt, fordi beskyttelsen ellers bliver ujævn.",
             "Stop ikke behandlingen uden at tale med lægen."
           ],
@@ -1827,7 +1827,7 @@ export const siteMedicines = [
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
             "Take the medicine exactly as prescribed. Many people take it twice daily, but you should follow your own treatment plan.",
-            "If you forget a dose, take it on the same day when you remember. Do not take a double dose.",
+            "Do you take Eliquis twice a day? If you miss your morning dose, take it as soon as you remember. If it is time for your evening dose, you can take both together. A missed evening dose may only be taken that same evening. Do not take two doses the next morning.",
             "Regular timing matters because the protection works best when it stays steady.",
             "Do not stop treatment without medical advice."
           ],
@@ -1906,7 +1906,7 @@ export const siteMedicines = [
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
             "خذ الدواء تماما كما وصفه الطبيب. كثير من الناس يتناولونه مرتين يوميا، لكن يجب اتباع خطتك الخاصة.",
-            "إذا نسيت جرعة، خذها في نفس اليوم عندما تتذكر. لا تضاعف الجرعة.",
+            "هل تتناول إليكويس مرتين يوميًا؟ إذا نسيت جرعة الصباح، فتناولها فور تذكّرها. إذا حان وقت جرعة المساء، يمكنك تناول الجرعتين معًا. أما جرعة المساء المنسية فلا تؤخذ إلا في المساء نفسه. لا تتناول جرعتين في صباح اليوم التالي.",
             "الانتظام في التوقيت مهم لأن الحماية تكون أفضل عندما تبقى ثابتة.",
             "لا توقف العلاج دون استشارة طبية."
           ],
@@ -2907,7 +2907,7 @@ export const siteMedicines = [
             "Ha isticmaalin haddii aad hore u lahayd boogo caloosha ah, dhiig-bax caloosha ah, ama xasaasiyad NSAID.",
             "Haddii aad aragto saxaro madow, dhiig ku jira mataggaaga, ama calool-xanuun daran, raadi gargaar caafimaad.",
             "Dadka qaba xanuun kelyo, beer, ama wadne waa inay si gaar ah uga taxaddaraan isticmaalka daawadan.",
-            "Uurka saddexda bilood ee ugu dambeeya guud ahaan laguma talinayo."
+            "Haddii aad uur leedahay, la hadal dhakhtarka ka hor inta aadan qaadan ibuprofen. Laga bilaabo toddobaadka 20-aad taxaddar dheeraad ah ayaa loo baahan yahay. Laga bilaabo toddobaadka 28-aad ha qaadan ibuprofen."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -2987,7 +2987,7 @@ export const siteMedicines = [
             "Brug ikke ibuprofen, hvis du tidligere har haft mavesår, mave-tarm-blødning eller allergi over for NSAID.",
             "Søg lægehjælp ved sort afføring, blodigt opkast eller kraftige mavesmerter.",
             "Personer med nyre-, lever- eller hjertesygdom skal være særligt forsigtige.",
-            "Ibuprofen anbefales som udgangspunkt ikke i de sidste 3 måneder af graviditeten."
+            "Er du gravid, så tal med lægen, før du tager ibuprofen. Fra uge 20 skal du være særligt forsigtig. Fra uge 28 må du ikke tage ibuprofen."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -3067,7 +3067,7 @@ export const siteMedicines = [
             "Do not use ibuprofen if you have had stomach ulcers, gastrointestinal bleeding, or an allergy to NSAIDs.",
             "Seek medical help if you notice black stools, vomiting blood, or severe stomach pain.",
             "People with kidney, liver, or heart disease need extra caution.",
-            "Ibuprofen is generally not recommended during the last 3 months of pregnancy."
+            "If you are pregnant, talk to your doctor before taking ibuprofen. Take particular care from week 20. Do not take ibuprofen from week 28 onwards."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -3147,7 +3147,7 @@ export const siteMedicines = [
             "لا تستخدم الإيبوبروفين إذا كنت قد أصبت سابقا بقرحة المعدة أو نزيف هضمي أو حساسية من NSAIDs.",
             "اطلب المساعدة الطبية إذا لاحظت برازا أسود أو تقيؤا دمويا أو ألما شديدا في المعدة.",
             "الأشخاص المصابون بأمراض الكلى أو الكبد أو القلب يحتاجون إلى حذر إضافي.",
-            "لا ينصح عادة باستخدام الإيبوبروفين في آخر 3 أشهر من الحمل."
+            "إذا كنتِ حاملًا، فتحدثي مع الطبيب قبل تناول الإيبوبروفين. يلزم الحذر بشكل خاص من الأسبوع العشرين. لا تتناولي الإيبوبروفين ابتداءً من الأسبوع الثامن والعشرين."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -7626,22 +7626,22 @@ export const siteMedicines = [
       },
       "dosagePictogram": {
         "da": [
-          { "type": "amount", "text": "500–1000 mg" },
+          { "type": "amount", "text": "Almindelige tabletter · fra 12 år og mindst 50 kg · 500–1000 mg" },
           { "type": "frequency", "text": "Min. 4 timers mellemrum" },
           { "type": "warn", "text": "Maks. 4000 mg i døgnet" }
         ],
         "en": [
-          { "type": "amount", "text": "500–1000 mg" },
+          { "type": "amount", "text": "Immediate-release tablets · age 12+ and at least 50 kg · 500–1000 mg" },
           { "type": "frequency", "text": "At least 4 hours apart" },
           { "type": "warn", "text": "Max 4000 mg per day" }
         ],
         "so": [
-          { "type": "amount", "text": "500–1000 mg" },
+          { "type": "amount", "text": "Kiniinnada caadiga ah · ugu yaraan 12 sano iyo 50 kg · 500–1000 mg" },
           { "type": "frequency", "text": "Ugu yaraan 4 saacadood dhexdood" },
           { "type": "warn", "text": "Ugu badnaan 4000 mg maalintii" }
         ],
         "ar": [
-          { "type": "amount", "text": "500–1000 ملغ" },
+          { "type": "amount", "text": "أقراص عادية · من عمر 12 سنة وبوزن 50 كغ على الأقل · 500–1000 ملغ" },
           { "type": "frequency", "text": "فاصل 4 ساعات على الأقل" },
           { "type": "warn", "text": "الحد الأقصى 4000 ملغ يوميًا" }
         ]
@@ -7717,8 +7717,8 @@ export const siteMedicines = [
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
-            "Dadka waaweyn iyo dhallinyarada miisaankoodu ku filan yahay badanaa waxay qaataan 500–1000 mg hal mar, iyadoo ugu yaraan 4 saacadood u dhexeeyaan qiyaasaha.",
-            "Ha qaadan wax ka badan 4 jeer 24 saacadood gudahood ama wax ka badan 4000 mg maalintii, haddii aan si kale laguu farayn.",
+            "Waxaan halkan ka hadlaynaa kiniinnada caadiga ah ee aan daawada tartiib u sii dayn. Haddii aad jirto ugu yaraan 12 sano oo miisaankaagu yahay ugu yaraan 50 kg, qiyaasta caadiga ah waa 500–1000 mg halkii mar. Ugu yaraan 4 saacadood ha u dhexeeyaan qiyaasaha.",
+            "Ha qaadan wax ka badan 4 qiyaasood ama wadar ka badan 4000 mg 24 saacadood gudahood. Haddii miisaankaagu ka yar yahay 50 kg ama aad qabto cudur beerka ah, weydii dhakhtarka ama farmashiistaha qiyaasta kugu habboon.",
             "Carruurta qiyaastoodu waxay ku xiran tahay miisaanka, sidaas darteed raac tilmaamaha baakadka ama talada dhakhtarkaaga ama farmashiyaha.",
             "Hubi in daawooyinka kale ee aad qaadanayso aysan sidoo kale ku jirin paracetamol."
           ],
@@ -7794,8 +7794,8 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
-            "Voksne og unge med passende kropsvægt tager ofte 500–1000 mg pr. dosis med mindst 4 timers mellemrum.",
-            "Tag ikke mere end 4 doser i døgnet og ikke over 4000 mg i 24 timer, medmindre lægen har sagt noget andet.",
+            "Her taler vi om almindelige tabletter, der ikke er depottabletter. Er du fyldt 12 år og vejer mindst 50 kg, er den sædvanlige dosis 500–1000 mg ad gangen med mindst 4 timers mellemrum.",
+            "Tag højst 4 doser og i alt højst 4000 mg på 24 timer. Vejer du under 50 kg, eller har du en leversygdom, så spørg lægen eller apoteket, hvilken dosis der passer til dig.",
             "Børn doseres efter vægt, så følg anvisning fra læge, apotek eller pakning.",
             "Kontrollér altid, om andre lægemidler, du tager, også indeholder paracetamol."
           ],
@@ -7871,8 +7871,8 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
-            "Adults and adolescents with sufficient body weight often take 500–1000 mg per dose with at least 4 hours between doses.",
-            "Do not take more than 4 doses in 24 hours or more than 4000 mg per day, unless your doctor tells you otherwise.",
+            "This advice is for immediate-release tablets. If you are at least 12 years old and weigh at least 50 kg, the usual dose is 500–1000 mg at a time, at least 4 hours apart.",
+            "Do not take more than 4 doses or a total of 4000 mg in 24 hours. If you weigh less than 50 kg or have liver disease, ask your doctor or pharmacist which dose is right for you.",
             "Children are dosed by weight, so follow the advice from your doctor, pharmacy, or package instructions.",
             "Always check whether other medicines you use also contain paracetamol."
           ],
@@ -7948,8 +7948,8 @@ export const siteMedicines = [
           ],
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
-            "البالغون واليافعون ذوو الوزن المناسب يتناولون غالبا 500–1000 ملغ للجرعة، مع فاصل لا يقل عن 4 ساعات بين الجرعات.",
-            "لا تتناول أكثر من 4 جرعات خلال 24 ساعة ولا أكثر من 4000 ملغ يوميا، إلا إذا أوصى الطبيب بغير ذلك.",
+            "نتحدث هنا عن الأقراص العادية وليست ممتدة المفعول. إذا كان عمرك 12 سنة على الأقل ووزنك 50 كغ على الأقل، فالجرعة المعتادة هي 500–1000 ملغ في المرة الواحدة، بفاصل لا يقل عن 4 ساعات بين الجرعات.",
+            "لا تتجاوز 4 جرعات أو ما مجموعه 4000 ملغ خلال 24 ساعة. إذا كان وزنك أقل من 50 كغ أو كنت مصابًا بمرض في الكبد، فاسأل الطبيب أو الصيدلي عن الجرعة المناسبة لك.",
             "الأطفال: الجرعة حسب الوزن، لذلك اتبع تعليمات الطبيب أو الصيدلية أو العبوة.",
             "تحقق دائما من أن الأدوية الأخرى التي تستخدمها لا تحتوي أيضا على باراسيتامول."
           ],
@@ -9603,22 +9603,22 @@ export const siteMedicines = [
         "da": [
           { "type": "amount", "text": "Som ordineret af lægen" },
           { "type": "repeat", "text": "Samme tidspunkt hver dag" },
-          { "type": "warn", "text": "Ikke dobbeltdosis" }
+          { "type": "warn", "text": "Glemt dosis? Følg indlægssedlen for din dosis og behandling" }
         ],
         "en": [
           { "type": "amount", "text": "As prescribed by your doctor" },
           { "type": "repeat", "text": "Same time each day" },
-          { "type": "warn", "text": "Don't double the dose" }
+          { "type": "warn", "text": "Missed a dose? Check the leaflet for your dose and treatment" }
         ],
         "so": [
           { "type": "amount", "text": "Sida dhakhtarku ku qoray" },
           { "type": "repeat", "text": "Isla wakhtiga maalin kasta" },
-          { "type": "warn", "text": "Ha qaadan laba qiyaas" }
+          { "type": "warn", "text": "Ma illowday qiyaas? Ka eeg warqadda daawada tilmaamaha ku saabsan qiyaastaada iyo daaweyntaada" }
         ],
         "ar": [
           { "type": "amount", "text": "حسب وصفة الطبيب" },
           { "type": "repeat", "text": "في نفس الوقت كل يوم" },
-          { "type": "warn", "text": "لا تضاعف الجرعة" }
+          { "type": "warn", "text": "نسيت جرعة؟ راجع النشرة الخاصة بجرعتك ونظام علاجك" }
         ]
       },
       "sections": [

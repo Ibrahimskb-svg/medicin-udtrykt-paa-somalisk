@@ -4,7 +4,6 @@ import { MedicinePage } from "../../src/components/medicine-page";
 import { languages } from "../../src/lib/site";
 import { getIndexData } from "../../src/lib/site-data-access";
 import { getMedicine, getMedicineSlugs } from "../../src/lib/medicine-data-access";
-import { LAST_REVISED_ISO } from "../../src/data/last-revised.generated";
 
 export async function generateStaticParams() {
   return getMedicineSlugs().map((slug) => ({ slug }));
@@ -71,7 +70,7 @@ export default async function DrugPage({ params, searchParams }) {
     name: buildPageTitle(data.drugName, subtitle),
     url: `https://www.somalimed.dk/${medicine.slug}?lang=${lang}`,
     inLanguage: lang,
-    lastReviewed: LAST_REVISED_ISO,
+    // Only add lastReviewed when a clinical review date is recorded.
     reviewedBy: {
       "@type": "Person",
       name: "Ibrahim Dahir Hanaf",

@@ -27,7 +27,7 @@ import { useScrollReveal } from "../hooks/use-scroll-reveal";
 import { applyLanguageToDocument } from "../lib/language";
 import { getMyList, toggleMyList, subscribeMyList } from "../lib/my-list";
 import { downloadReminderICS } from "../lib/reminder-ics";
-import { getLastRevisedText } from "../lib/last-revised";
+import { getSiteEditText } from "../lib/last-revised";
 import { saveHtmlAsPdf } from "../lib/save-pdf";
 import {
   arabicAudioLabel,
@@ -430,7 +430,7 @@ export function MedicinePage({ medicine, initialLang }) {
             <p style="margin:0 0 6px;font-weight:700;font-size:13px;color:#991b1b;">🚨 ${escapeHtml(emergency.label)}</p>
             <p style="margin:0;font-size:13px;color:#7f1d1d;line-height:1.7;">${escapeHtml(emergency.poison)}: 82 12 12 12 · ${escapeHtml(emergency.emergency)}: 112</p>
           </div>
-          <p class="pdf-block" style="margin-top:22px;font-size:11px;color:#5B6B80;text-align:center;">${escapeHtml(getLastRevisedText(language))} · Somalimed.dk</p>
+          <p class="pdf-block" style="margin-top:22px;font-size:11px;color:#5B6B80;text-align:center;">${escapeHtml(getSiteEditText(language))} · Somalimed.dk</p>
         </div>
       </div>
     `;
@@ -651,7 +651,7 @@ export function MedicinePage({ medicine, initialLang }) {
       )}
 
       {/* ── HERO BANNER ── */}
-      <div style={{ background: "var(--heroBg)" }}>
+      <div className="sm-drug-hero" style={{ background: "var(--heroBg)" }}>
         <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
           <Link
             className="no-print mb-5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white/90 transition hover:bg-white/25"
@@ -679,8 +679,8 @@ export function MedicinePage({ medicine, initialLang }) {
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl" style={{ lineHeight: 1.1 }}>
                 {data.drugName}
               </h1>
-              <p className="mt-1.5 text-sm font-medium text-white/75">{data.drugForm}</p>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/75">{data.hdrSubtitle}</p>
+              <p className="mt-1.5 text-base font-medium text-white/95">{data.drugForm}</p>
+              <p className="mt-3 max-w-xl text-base leading-7 text-white/95">{data.hdrSubtitle}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-white/20 px-4 py-1.5 text-xs font-semibold text-white">{data.badgeText}</span>
                 <span className="rounded-full bg-white/20 px-4 py-1.5 text-xs font-semibold text-white">{chromeText.heroFormatValue}</span>
@@ -691,6 +691,12 @@ export function MedicinePage({ medicine, initialLang }) {
       </div>
 
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-8">
+        <nav className="sm-contents no-print" aria-label={data.drugName}>
+          {medicine.sections.map(section=>(
+            <a key={section.listKey} href={"#med-"+section.listKey}>{data[section.titleKey]}</a>
+          ))}
+          <a href="#med-sources">{data.sourcesTitle}</a>
+        </nav>
         {/* ── SHARE + PRINT ── */}
         <div className="no-print" style={{
           display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "20px",
@@ -911,7 +917,7 @@ export function MedicinePage({ medicine, initialLang }) {
             return (
               <section
                 className={`reveal-on-scroll rounded-2xl border border-transparent px-6 py-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-md ${sectionStyles[section.variant] || "bg-slate-50"}`}
-                key={section.listKey}
+                key={section.listKey} id={"med-"+section.listKey} tabIndex={-1}
               >
                 <div className="mb-5 flex items-center gap-4">
                   <span
@@ -941,7 +947,7 @@ export function MedicinePage({ medicine, initialLang }) {
                   <DosagePictogram chips={medicine.dosagePictogram[language]} isRtl={isRtl} />
                 )}
 
-                <ul className="space-y-3 pl-1 text-[15px] leading-7" style={{ color: "var(--text)" }}>
+                <ul className="space-y-3 pl-1 text-base leading-7" style={{ color: "var(--text)" }}>
                   {list.map((item, index) => (
                     <li key={`${section.listKey}-${index}`} className="flex items-start gap-3">
                       <span
@@ -983,7 +989,7 @@ export function MedicinePage({ medicine, initialLang }) {
 
         {/* ── KILDER ── */}
         <section
-          className="reveal-on-scroll mt-6 rounded-2xl border bg-white px-6 py-5"
+          id="med-sources" tabIndex={-1} className="reveal-on-scroll mt-6 rounded-2xl border bg-white px-6 py-5"
           style={{ borderColor: "var(--border)", borderLeft: "4px solid var(--sourceBorderAccent)" }}
         >
           <h2 className="mb-1.5 text-base font-bold" style={{ color: "var(--text)" }}>
@@ -1037,24 +1043,6 @@ export function MedicinePage({ medicine, initialLang }) {
                 <a href="tel:112" style={{ fontWeight: 700, color: "#dc2626", textDecoration: "none" }}>112</a>
               </p>
             </div>
-          </div>
-
-          {/* Revision date badge */}
-          <div style={{ marginTop: "18px", display: "flex", justifyContent: "center" }}>
-            <span style={{
-              display: "inline-flex", alignItems: "center", gap: "7px",
-              padding: "7px 18px", borderRadius: "999px",
-              background: "linear-gradient(135deg, #e6faf6 0%, #d1f5ec 100%)",
-              border: "1.5px solid #5eead4",
-              color: "#0f766e", fontSize: "12px", fontWeight: 700,
-              letterSpacing: "0.02em",
-              boxShadow: "0 1px 4px rgba(13,148,136,0.10)",
-            }}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-              </svg>
-              {getLastRevisedText(language)}
-            </span>
           </div>
 
           {/* Quality-assurance note */}
