@@ -15,84 +15,30 @@ export const arabicAudioLabel = "استمع إلى التسجيل";
 // gennemsigtig baggrundstone (ikke tekst på hvid), giver accent2 (en mere
 // levende rød) mere "pop" og gør alle fire sprog lige så livlige.
 export function pickerAccent(code, theme) {
-  return code === "en" ? theme.accent2 : theme.accent1;
+  return theme.accent1;
 }
 
+// Én rolig farve pr. sprog uden farveovergange. Rød bruges kun til advarsler.
 export const languageThemes = {
   so: {
-    // Original #00a676 gav kun 3.13:1 mod hvid som tekstfarve (AudioButton
-    // m.fl. bruger accent1 direkte som color, ikke kun baggrund) — WCAG AA
-    // kræver 4.5:1. accent1/accent er derfor mørknet ens, som de var før.
-    accent1: "#00855e",
-    accent2: "#0b6b57",
-    accent: "#00855e",
-    flash: "#d1fae5",
-    badgeBg: "#d1fae5",
-    badgeText: "#0b6b57",
-    soft: "#ecfdf5",
-    softBorder: "#6ee7b7",
-    link: "#00855e",
-    drugIconBg: "#ecfdf5",
-    drugIconBorder: "#6ee7b7",
-    langBarAccent: "#00a676",
-    sourceBorderAccent: "#0b6b57",
-    heroBg: "linear-gradient(135deg, #0A7A73 0%, #0D9488 50%, #0E7FC0 100%)",
+    accent1: "#0b5d4e", accent2: "#2f7d6d", accent: "#0b5d4e", flash: "#e6f0ea", badgeBg: "#e6f0ea", badgeText: "#0b5d4e",
+    soft: "#e6f0ea", softBorder: "#b9d3c8", link: "#0b5d4e", drugIconBg: "#e6f0ea", drugIconBorder: "#b9d3c8",
+    langBarAccent: "#0b5d4e", sourceBorderAccent: "#0b5d4e", heroBg: "#0b5d4e",
   },
   da: {
-    // Samme kontrast-fix som so: #0ea5e9 er kun 2.77:1 mod hvid som tekstfarve
-    // (bruges bl.a. direkte i AudioButton's color-egenskab, ikke kun baggrund).
-    accent1: "#0b7caf",
-    // #60a5fa gav kun 2.54:1 mod hvid — AudioButton (sekundær) bruger den
-    // både som kant og som baggrund bag et hvidt ikon, hvor WCAG 1.4.11
-    // (ikke-tekst-kontrast) kræver mindst 3:1. #3b82f6 giver 3.68:1.
-    accent2: "#3b82f6",
-    accent: "#0b7caf",
-    flash: "#e0f2fe",
-    badgeBg: "#e0f2fe",
-    badgeText: "#0369a1",
-    soft: "#f0f9ff",
-    softBorder: "#bae6fd",
-    link: "#0b7caf",
-    drugIconBg: "#f0f9ff",
-    drugIconBorder: "#bae6fd",
-    langBarAccent: "#0ea5e9",
-    sourceBorderAccent: "#3b82f6",
-    heroBg: "linear-gradient(135deg, #0369a1 0%, #0ea5e9 50%, #60a5fa 100%)",
+    accent1: "#1b4f8a", accent2: "#3f73ae", accent: "#1b4f8a", flash: "#e8eef6", badgeBg: "#e8eef6", badgeText: "#1b4f8a",
+    soft: "#e8eef6", softBorder: "#bccde2", link: "#1b4f8a", drugIconBg: "#e8eef6", drugIconBorder: "#bccde2",
+    langBarAccent: "#1b4f8a", sourceBorderAccent: "#1b4f8a", heroBg: "#1b4f8a",
   },
   en: {
-    accent1: "#7f1d1d",
-    accent2: "#b91c1c",
-    accent: "#7f1d1d",
-    flash: "#fee2e2",
-    badgeBg: "#fee2e2",
-    badgeText: "#7f1d1d",
-    soft: "#fef2f2",
-    softBorder: "#fecaca",
-    link: "#b91c1c",
-    drugIconBg: "#fef2f2",
-    drugIconBorder: "#fecaca",
-    langBarAccent: "#7f1d1d",
-    sourceBorderAccent: "#b91c1c",
-    heroBg: "linear-gradient(135deg, #450a0a 0%, #7f1d1d 50%, #b91c1c 100%)",
+    accent1: "#573a72", accent2: "#7a5b97", accent: "#573a72", flash: "#f0ebf5", badgeBg: "#f0ebf5", badgeText: "#573a72",
+    soft: "#f0ebf5", softBorder: "#d0c3dd", link: "#573a72", drugIconBg: "#f0ebf5", drugIconBorder: "#d0c3dd",
+    langBarAccent: "#573a72", sourceBorderAccent: "#573a72", heroBg: "#573a72",
   },
   ar: {
-    accent1: "#c2410c",
-    // #fb923c gav kun 2.26:1 mod hvid — AudioButton (sekundær) bruger den
-    // både som kant og som baggrund bag et hvidt ikon, hvor WCAG 1.4.11
-    // (ikke-tekst-kontrast) kræver mindst 3:1. #ea580c giver 3.56:1.
-    accent2: "#ea580c",
-    accent: "#c2410c",
-    flash: "#ffedd5",
-    badgeBg: "#ffedd5",
-    badgeText: "#9a3412",
-    soft: "#fff7ed",
-    softBorder: "#fed7aa",
-    link: "#c2410c",
-    drugIconBg: "#fff7ed",
-    drugIconBorder: "#fed7aa",
-    langBarAccent: "#c2410c",
-    sourceBorderAccent: "#ea580c",
-    heroBg: "linear-gradient(135deg, #431407 0%, #c2410c 50%, #fb923c 100%)",
+    accent1: "#855000", accent2: "#a76c14", accent: "#855000", flash: "#f8f0e0", badgeBg: "#f8f0e0", badgeText: "#855000",
+    soft: "#f8f0e0", softBorder: "#e3cfa6", link: "#855000", drugIconBg: "#f8f0e0", drugIconBorder: "#e3cfa6",
+    langBarAccent: "#855000", sourceBorderAccent: "#855000", heroBg: "#855000",
   },
 };
 

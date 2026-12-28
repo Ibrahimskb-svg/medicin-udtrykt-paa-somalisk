@@ -4,10 +4,10 @@ import { useEffect, useId, useLayoutEffect, useRef } from "react";
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), audio[controls], [tabindex]:not([tabindex="-1"])';
 
 export const LANG_THEME = {
-  so: { primary:"#0B7A70", soft:"#F0FDFA", border:"#99f6e4", tagBg:"linear-gradient(135deg,#f0fdfa,#e0f2fe)" },
-  da: { primary:"#2563EB", soft:"#EFF6FF", border:"#bfdbfe", tagBg:"linear-gradient(135deg,#eff6ff,#dbeafe)" },
-  en: { primary:"#92400E", soft:"#FEF3C7", border:"#92400E", tagBg:"linear-gradient(135deg,#d4a373,#c8843a)" },
-  ar: { primary:"#C2410C", soft:"#FFF7ED", border:"#F97316", tagBg:"linear-gradient(135deg,#fed7aa,#fb923c)" },
+  so: { primary:"#0b5d4e", soft:"#e6f0ea", border:"#b9d3c8", tagBg:"#e6f0ea" },
+  da: { primary:"#1b4f8a", soft:"#e8eef6", border:"#bccde2", tagBg:"#e8eef6" },
+  en: { primary:"#573a72", soft:"#f0ebf5", border:"#d0c3dd", tagBg:"#f0ebf5" },
+  ar: { primary:"#855000", soft:"#f8f0e0", border:"#e3cfa6", tagBg:"#f8f0e0" },
 };
 
 export function ModalShell({title,iconEl,onClose,children,isRtl,wide,closeLabel}){

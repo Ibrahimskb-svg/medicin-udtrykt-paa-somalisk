@@ -1,3 +1,5 @@
+import "@fontsource/atkinson-hyperlegible/latin-400.css";
+import "@fontsource/atkinson-hyperlegible/latin-700.css";
 import "./globals.css";
 import Script from "next/script";
 import { LayoutShell } from "../src/components/layout-shell";

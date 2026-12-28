@@ -20,7 +20,7 @@ const STORAGE_KEY = "somalimed-zoom-level";
 // krav på 4.5:1 for normal tekststørrelse. Disse mørkere nuancer bruges kun her,
 // hvor farven bærer tekst — kanter/skygger andre steder i komponenten beholder
 // den lysere theme.primary, som er fin til dekorative formål.
-const TEXT_SAFE_PRIMARY = { so: "#0F766E", da: "#2563EB", en: "#92400E", ar: "#B45309" };
+const TEXT_SAFE_PRIMARY = { so: "#0b5d4e", da: "#1b4f8a", en: "#573a72", ar: "#855000" };
 
 const LABELS = {
   da: { caption: "Forstør / formindsk siden", short: "Forstør/Formindsk", zoomOut: "Formindsk siden", zoomIn: "Forstør siden", reset: "Nulstil til 100%" },

@@ -24,12 +24,7 @@ const NAV_LABELS_SHORT = {
 };
 
 
-const NAV_ICON_COLORS = {
-  so: { faq:"#0D9488", feedback:"#059669", contact:"#0F766E", mylist:"#0F766E", findPharmacy:"#0F766E", counterCards:"#BE123C" },
-  da: { faq:"#2563EB", feedback:"#1D4ED8", contact:"#0284C7", mylist:"#0284C7", findPharmacy:"#0284C7", counterCards:"#BE123C" },
-  en: { faq:"#92400E", feedback:"#B45309", contact:"#C2410C", mylist:"#C2410C", findPharmacy:"#C2410C", counterCards:"#BE123C" },
-  ar: { faq:"#D97706", feedback:"#B45309", contact:"#EA580C", mylist:"#EA580C", findPharmacy:"#EA580C", counterCards:"#BE123C" },
-};
+const NAV_ICON_COLORS = { so: { contact: "currentColor", findPharmacy: "currentColor", counterCards: "currentColor" } };
 
 // Ikoner (Ligesom i SiteIndex for visuel sammenhæng)
 function MailIcon({ size=15, color="currentColor" }) {
@@ -223,13 +218,8 @@ export function AppNavbar() {
 
   // Desktop: Xiriir + Raadi farmashiye samles i 1 dropdown for at give plads i toppen
   const desktopNavTabs = navTabs.filter(({ key }) => key !== "contact" && key !== "findPharmacy" && key !== "counterCards");
-  const isContactGroupActive = activeTab === "contact" || activeTab === "findPharmacy" || activeTab === "counterCards";
-
-  // Hvide dropdown-knapper (sprog + kontakt): ring når menuen er åben/aktiv
-  const dropdownShadow = (open) =>
-    open
-      ? `0 0 0 3px rgba(255,255,255,0.55), 0 2px 8px ${activeAccent}55`
-      : `0 2px 8px ${activeAccent}55`;
+  // Mobilens bundmenu viser kun det, man bruger mest. Resten står på forsiden og i sidefoden.
+  const mobileNavTabs = ["mylist", "findPharmacy", "faq", "contact", "me"].map((key) => navTabs.find((tab) => tab.key === key));
 
   const handleLanguageSelect = (code) => {
     if (code === language) return;
@@ -243,34 +233,27 @@ export function AppNavbar() {
   return (
     <>
       {/* Desktop Navbar */}
-      <header className="sticky top-3 z-[110] hidden px-4 lg:block">
+      <header className="fp-top sticky top-0 z-[110] hidden lg:block">
         <nav
-          className="mx-auto w-fit max-w-full rounded-full shadow-lg shadow-teal-900/10 transition-all duration-300"
-          style={{ background: "var(--heroBg, linear-gradient(135deg, #0A7A73 0%, #0D9488 50%, #0E7FC0 100%))" }}
+          className="mx-auto max-w-6xl px-4"
+          dir={isRtl ? "rtl" : "ltr"}
         >
-          <div className="flex items-center gap-4 px-3 py-2.5 xl:gap-8 xl:px-4">
+          <div className="flex items-center justify-between gap-4 py-3">
             <Link className="hover-lift flex shrink-0 items-center gap-2.5" href={{ pathname: "/", query: { lang: language } }}>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15">
-                <Image src="/somalimed-icon.svg" alt="" width={22} height={22} className="rounded-md" priority />
-              </span>
-              <span className="text-[19px] font-extrabold text-white">
-                {text.navbarTitle}
-              </span>
+              <Image src="/somalimed-icon.svg" alt="" width={36} height={36} className="rounded-xl" priority />
+              <span className="text-[23px] font-bold" dir="ltr" style={{ color: "#17252b", letterSpacing: "-0.02em" }}>Somali<span style={{ color: activeAccent }}>Med</span></span>
             </Link>
 
             <div className="flex items-center gap-1.5 xl:gap-2">
-              {desktopNavTabs.map(({ key, iconEl, label }) => (
+              {desktopNavTabs.map(({ key, label }) => (
                 <button
                   key={key}
                   onClick={() => handleTabClick(key)}
                   aria-pressed={activeTab === key}
-                  className={`hover-lift flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded-full transition-all duration-200 text-[12px] font-bold xl:px-3 xl:text-[13px] ${
-                    activeTab === key
-                      ? "bg-white text-teal-700 shadow-md"
-                      : "bg-white/25 text-white ring-2 ring-white/70 hover:bg-white/35"
-                  }`}
+                  className="fp-navlink"
+                  style={{ "--c": activeAccent }}
                 >
-                  <span className="hidden xl:flex">{iconEl}</span>{label}
+                  {label}
                 </button>
               ))}
 
@@ -286,11 +269,11 @@ export function AppNavbar() {
                   type="button"
                   onClick={() => setLanguageMenuOpen((open) => !open)}
                   aria-expanded={languageMenuOpen}
-                  className="hover-lift flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-semibold transition-all duration-200 xl:px-3 xl:text-[13px]"
+                  className="fp-navbtn"
                   style={{
                     background: "#ffffff",
                     color: activeAccent,
-                    boxShadow: dropdownShadow(languageMenuOpen),
+                    borderColor: activeAccent,
                   }}
                 >
                   {getLanguageName(language, language)}
@@ -334,11 +317,11 @@ export function AppNavbar() {
                   type="button"
                   onClick={() => setContactMenuOpen((open) => !open)}
                   aria-expanded={contactMenuOpen}
-                  className="hover-lift flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-semibold transition-all duration-200 xl:px-3 xl:text-[13px]"
+                  className="fp-navbtn"
                   style={{
                     background: "#ffffff",
                     color: activeAccent,
-                    boxShadow: dropdownShadow(isContactGroupActive || contactMenuOpen),
+                    borderColor: activeAccent,
                   }}
                 >
                   <MailIcon size={16} color={activeAccent} />
@@ -355,7 +338,7 @@ export function AppNavbar() {
                     <button
                       onClick={() => handleTabClick("contact")}
                       className={`hover-lift flex w-full items-center gap-2.5 px-4 py-3 text-sm font-semibold transition-colors ${
-                        activeTab === "contact" ? "bg-teal-50 text-teal-700" : "text-slate-700 hover:bg-slate-50"
+                        activeTab === "contact" ? "bg-slate-100 text-slate-900" : "text-slate-700 hover:bg-slate-50"
                       }`}
                     >
                       <MailIcon size={15} color={iconColors.contact} /> {navLabels.contact}
@@ -363,7 +346,7 @@ export function AppNavbar() {
                     <button
                       onClick={() => handleTabClick("findPharmacy")}
                       className={`hover-lift flex w-full items-center gap-2.5 px-4 py-3 text-sm font-semibold transition-colors border-t border-slate-100 ${
-                        activeTab === "findPharmacy" ? "bg-teal-50 text-teal-700" : "text-slate-700 hover:bg-slate-50"
+                        activeTab === "findPharmacy" ? "bg-slate-100 text-slate-900" : "text-slate-700 hover:bg-slate-50"
                       }`}
                     >
                       <PinIcon size={15} color={iconColors.findPharmacy} /> {navLabels.findPharmacy}
@@ -371,7 +354,7 @@ export function AppNavbar() {
                     <button
                       onClick={() => handleTabClick("counterCards")}
                       className={`hover-lift flex w-full items-center gap-2.5 px-4 py-3 text-sm font-semibold transition-colors border-t border-slate-100 ${
-                        activeTab === "counterCards" ? "bg-teal-50 text-teal-700" : "text-slate-700 hover:bg-slate-50"
+                        activeTab === "counterCards" ? "bg-slate-100 text-slate-900" : "text-slate-700 hover:bg-slate-50"
                       }`}
                     >
                       <CardsIcon size={15} color={iconColors.counterCards} /> {navLabels.counterCards}
@@ -385,13 +368,11 @@ export function AppNavbar() {
       </header>
 
       {/* Mobile Top Bar */}
-      <header className="sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-teal-500/10">
+      <header className="sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div className="flex items-center justify-between px-4 h-14" dir={isRtl ? "rtl" : "ltr"}>
           <Link className="flex items-center gap-2" href={{ pathname: "/", query: { lang: language } }}>
-            <Image src="/somalimed-icon.svg" alt="Somalimed logo" width={30} height={30} className="rounded-xl" priority />
-            <span className="text-[19px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-700 to-blue-600">
-              {text.navbarTitle}
-            </span>
+            <Image src="/somalimed-icon.svg" alt="" width={36} height={36} className="rounded-xl" priority />
+              <span className="text-[23px] font-bold" dir="ltr" style={{ color: "#17252b", letterSpacing: "-0.02em" }}>Somali<span style={{ color: activeAccent }}>Med</span></span>
           </Link>
 
           {/* Sprogvalg — dropdown (samme mønster som Kontakt-menuen på
@@ -404,8 +385,8 @@ export function AppNavbar() {
               aria-expanded={mobileLanguageMenuOpen}
               className="hover-lift flex items-center gap-1 rounded-full transition-all"
               style={{
-                padding: "6px 10px",
-                fontSize: "12px",
+                padding: "11px 13px",
+                fontSize: "14px",
                 fontWeight: 700,
                 lineHeight: 1,
                 whiteSpace: "nowrap",
@@ -459,7 +440,7 @@ export function AppNavbar() {
         dir={isRtl ? "rtl" : "ltr"}
       >
         <div className="flex">
-          {navTabs.map(({ key, iconEl }) => {
+          {mobileNavTabs.map(({ key, iconEl }) => {
             const isActive = activeTab === key;
             return (
               <button
@@ -476,7 +457,7 @@ export function AppNavbar() {
                 <span style={{ transform: "scale(1.25)", display: "flex", alignItems: "center" }}>
                   {iconEl}
                 </span>
-                <span style={{ fontSize: 10, fontWeight: 600, lineHeight: 1.2, textAlign: "center" }}>
+                <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.2, textAlign: "center" }}>
                   {navLabelsShort[key]}
                 </span>
               </button>

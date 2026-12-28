@@ -186,7 +186,7 @@ function InstagramIcon({size=20,color="#fff"}){return(<svg width={size} height={
 function TikTokIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16.5 3v9.8a3.7 3.7 0 1 1-3.2-3.66"/><path d="M16.5 3c.3 2.4 1.9 4 4.5 4.2"/></svg>);}
 function FacebookIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8.5h2.5V5.2c-.44-.06-1.95-.2-3-.2-2.97 0-4.5 1.81-4.5 4.55V12H6.5v3.5H9V21h3.5v-5.5h3l.5-3.5h-3.5V9.9c0-.9.3-1.4 1.5-1.4Z"/></svg>);}
 // Lys udgave af sprogets farve, så sidefoden skifter farve med sproget ligesom resten af siden.
-const FOOTER_ACCENT={so:["#53d7bd","#86e9d4"],da:["#6ea8ff","#b5d2ff"],en:["#e8a07c","#f6cdb8"],ar:["#ff9e6e","#ffc9ad"]};
+const FOOTER_ACCENT={so:["#53d7bd","#86e9d4"],da:["#6ea8ff","#b5d2ff"],en:["#b79ad0","#dccaec"],ar:["#e0ac52","#f3d79e"]};
 function footerCategories(language){
  const {items,subtitles}=getIndexData(),seen=new Set(),out=[];
  for(const {slug} of items){

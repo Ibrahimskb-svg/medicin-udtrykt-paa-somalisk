@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
@@ -12,7 +13,7 @@ import { getDisplayName, uiText, languages } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
-import { BadgeCheck, BookOpen, CircleCheck, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
+import { BadgeCheck, BookOpen, CircleCheck, Moon, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { LevelBadge } from "./level-badge";
@@ -94,6 +95,12 @@ const GLOSSARY_LINK_TEXT = {
 };
 // Samme titler som Min medicinliste-modalen selv bruger (my-list-modal.jsx),
 // genbrugt her til hero-forhåndsvisningen i stedet for at opfinde ny tekst.
+const FRONT_TEXT = {
+  so: { title:"Fahan daawadaada, afkaaga hooyo", lead:"Macluumaad fudud oo ku saabsan 25 daawo, uuna qoray farmakonom.", placeholder:"Qor magaca daawada", examples:"Tusaale:", severity:"Qor waxa aad dareemayso", mylist:"Hubi isdhexgalka daawooyinkaaga", pharmacy:"Shaqaale ku hadla afkaaga", list:"Dhammaan daawooyinka", name:"Ibraahim Dahir Xanaf", role:"Farmakonom" },
+  da: { title:"Forstå din medicin på dit eget sprog", lead:"Enkel information om 25 slags medicin, skrevet af en farmakonom.", placeholder:"Skriv navnet på din medicin", examples:"Prøv:", severity:"Skriv, hvad du mærker", mylist:"Tjek, om din medicin passer sammen", pharmacy:"Personale, der taler dit sprog", list:"Al medicin", name:"Ibrahim Dahir Hanaf", role:"Farmakonom" },
+  en: { title:"Understand your medicine in your own language", lead:"Simple information about 25 medicines, written by a pharmaconomist.", placeholder:"Type the name of your medicine", examples:"Try:", severity:"Type what you are feeling", mylist:"Check if your medicines go together", pharmacy:"Staff who speak your language", list:"All medicines", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist" },
+  ar: { title:"افهم دواءك بلغتك", lead:"معلومات بسيطة عن 25 دواءً، كتبها فني صيدلي.", placeholder:"اكتب اسم دوائك", examples:"جرّب:", severity:"اكتب ما تشعر به", mylist:"تحقق من توافق أدويتك", pharmacy:"موظفون يتحدثون لغتك", list:"جميع الأدوية", name:"إبراهيم ظاهر حنف", role:"فني صيدلي" },
+};
 const MYLIST_CARD_TEXT = {
   da: "Min medicinliste",
   en: "My medicine list",
@@ -876,6 +883,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   const text=useMemo(()=>indexData.translations[language]||indexData.translations.so,[language]);
   const chromeText=useMemo(()=>uiText[language]||uiText.so,[language]);
   const isRtl=language==="ar";
+  const front=FRONT_TEXT[language]??FRONT_TEXT.so;
   const navLabels=useMemo(()=>NAV_LABELS[language]??NAV_LABELS.so,[language]);
   const iconColors=useMemo(()=>NAV_ICON_COLORS[language]??NAV_ICON_COLORS.so,[language]);
 
@@ -949,8 +957,10 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
     return () => clearTimeout(handle);
   }, [searchTerm, activeCategory, filteredItems.length]);
 
+  const searching=Boolean(search.slugs);
+
   return(
-    <div style={{background:"var(--bg)",color:"var(--text)"}} className="min-h-screen">
+    <div style={{background:"#fff",color:"var(--text)"}} className="min-h-screen">
 
       {/* ── Modals ─────────────────────────────────────────────────────── */}
       {(modalTab==="me"||modalTab==="site")&&<AboutModal tab={modalTab} language={language} onClose={()=>changeModalTab(null)}/>}
@@ -974,250 +984,49 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         <SeverityCheckModal language={language} onClose={()=>setSeverityModalOpen(false)} />
       )}
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <div className="mx-auto max-w-6xl px-4 pt-3 sm:pt-4">
-        <div className="hero-aurora rounded-[28px] sm:rounded-[32px]" dir={isRtl?"rtl":"ltr"}>
-          <div className="hero-grid-pattern" aria-hidden="true" />
-          <div className="hero-orb" aria-hidden="true" style={{width:360,height:360,background:"#1B85B0",top:-140,insetInlineEnd:-90}} />
-          <div className="hero-orb" aria-hidden="true" style={{width:260,height:260,background:"#0B6E63",bottom:-90,insetInlineStart:-70}} />
-          <span className="hero-spark" aria-hidden="true" style={{top:"14%",insetInlineStart:"46%"}}>+</span>
-          <span className="hero-spark" aria-hidden="true" style={{top:"62%",insetInlineStart:"40%",fontSize:12}}>+</span>
-          {/* hero-aurora-gradienten bliver næsten hvid i bunden — hvid tekst
-              i kortene dernede (fx "Tani ma halis ah?") har ellers alt for
-              lav kontrast. Mørkner kun den nederste del, bag kortene. */}
-          <div className="hero-aurora-shade" aria-hidden="true" />
-
-          <div className="relative grid grid-cols-1 gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:py-16">
-            {/* Tekst */}
-            <div className="min-w-0">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-teal-700 shadow-sm">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
-                {chromeText.heroEyebrow}
-              </div>
-              <h1 className="max-w-xl font-extrabold tracking-tight text-white" style={{fontSize:"clamp(28px,3.3vw,44px)",lineHeight:1.08,letterSpacing:"-0.02em",overflowWrap:"break-word",hyphens:"auto"}}>{"da"===language?"Lægemiddelinformation på dansk":text.hdrTitle}</h1>
-              <p className="mt-4 max-w-lg text-base leading-7 text-white/95 sm:text-lg">{language==="da"?"Find din medicin, læs om virkningen, og se, hvad du skal være opmærksom på.":text.hdrSubtitle}</p>
-              <div className="sm-hero-links">
-                <a href="#medSearch"><SearchIcon/>{language==="da"?"Find din medicin":chromeText.searchLabel}</a>
-                <a href="#medCategories">{chromeText.categoryLabel} ↓</a>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-white/85">
-                <span className="flex items-center gap-1.5"><span className="text-lg font-black text-white">{indexData.items.length}</span>{chromeText.medicinesStat}</span>
-                <span className="flex items-center gap-1.5"><span className="text-lg font-black text-white">4</span>{chromeText.languagesStat}</span>
-                <span>{chromeText.heroFormatValue}</span>
+      {/* ── Top: søgning først, afsender ved siden af ─────────────────────── */}
+      <section className="fp-hero" dir={isRtl?"rtl":"ltr"}>
+        <div className="fp-wrap fp-hero-in">
+          <div className="min-w-0">
+            <h1>{front.title}</h1>
+            <p className="fp-lead">{front.lead}</p>
+            <div className="fp-search sm-search">
+              <label htmlFor="medSearch" className="sr-only">{chromeText.searchLabel}</label>
+              <div>
+                <SearchIcon/>
+                <input id="medSearch" enterKeyHint="search" autoComplete="off" onKeyDown={(e)=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.currentTarget.blur();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}} onChange={(e)=>updateSearch(e.target.value)} placeholder={front.placeholder} value={searchTerm}/>
+                {searchTerm?<button type="button" className="fp-clear" onClick={()=>setSearchTerm("")}>{chromeText.clearFilters}</button>:null}
+                <VoiceSearchButton language={language} onResult={updateSearch} text={chromeText} />
+                <MedicinePhotoButton language={language} text={chromeText} />
               </div>
             </div>
-
-            {/* Funktions-genveje (glas-kort) — samlet i én række under hinanden, ens størrelse */}
-            <div className="sm-actions hidden w-full gap-3 lg:grid lg:justify-self-end">
-              <button
-                type="button"
-                onClick={()=>changeModalTab("findPharmacy")}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#6D28D9,#4C1D95)"}}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s7-7.58 7-13A7 7 0 0 0 5 9c0 5.42 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                </span>
-                <p className="text-[14px] font-bold leading-snug text-white">{navLabels.findPharmacy}</p>
-              </button>
-
-              <button
-                type="button"
-                onClick={()=>changeModalTab("mylist")}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#1E9E8F,#1B6FB8)"}}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>
-                </span>
-                <p className="text-[14px] font-bold leading-snug text-white">{MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so}</p>
-              </button>
-
-              <Link
-                href={{ pathname: "/ordliste", query: { lang: language } }}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#D97706,#B45309)"}}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                </span>
-                <p className="text-[14px] font-bold leading-snug text-white">{(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so).label}</p>
-              </Link>
-
-              <button
-                type="button"
-                onClick={()=>changeModalTab("counterCards")}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#BE123C,#9F1239)"}}>
-                  <SpeechBubbleIcon size={16} />
-                </span>
-                <p className="text-[14px] font-bold leading-snug text-white">{(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so).label}</p>
-              </button>
-
-              <button
-                type="button"
-                onClick={()=>setPrayerModalOpen(true)}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#4338CA,#312E81)"}}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-                </span>
-                <p className="text-[14px] font-bold leading-snug text-white">{(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).label}</p>
-              </button>
-
-              <button
-                type="button"
-                onClick={()=>setSeverityModalOpen(true)}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <LevelBadge level="red" size={36} />
-                <p className="text-[14px] font-bold leading-snug text-white">{(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so).label}</p>
-              </button>
-
-              <button
-                type="button"
-                onClick={()=>document.getElementById("tak-vaeg")?.scrollIntoView({behavior:"smooth",block:"start"})}
-                className="glass-card-lite strong flex min-h-[72px] items-center gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{padding:"14px 18px",cursor:"pointer"}}
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#0F766E,#134E4A)"}}>
-                  <ChatIcon size={16} color="#fff"/>
-                </span>
-                <p className="text-[14px] font-bold leading-snug text-white">{(READ_TESTIMONIALS_CARD_TEXT[language]??READ_TESTIMONIALS_CARD_TEXT.so).label}</p>
-              </button>
-            </div>
+            {!searching&&<p className="fp-try">{front.examples} {["Panodil","Metformin","Marevan"].map((name)=><button key={name} type="button" onClick={()=>{updateSearch(name);document.getElementById("medResults")?.scrollIntoView({block:"start"});}}>{name}</button>)}</p>}
           </div>
-
+          <figure className={searching?"fp-hide-mobile":undefined}>
+            <Image src="/Ibrahim-avatar-large.jpg" alt={front.name} width={340} height={340} priority />
+            <figcaption><b>{front.name}</b><span>{front.role}</span></figcaption>
+          </figure>
         </div>
-      </div>
+      </section>
 
-      {/* ── Ordliste-banner — skal ses med det samme, derfor lige under hero'en ── */}
-      <div className="mx-auto max-w-6xl px-4 lg:hidden pt-5 sm:pt-6">
-        <Link
-          href={{ pathname: "/ordliste", query: { lang: language } }}
-          data-sm-bubble-avoid="true"
-          className="reveal-on-scroll flex flex-col items-start gap-3 rounded-2xl px-5 py-5 no-underline transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6"
-          style={{ background: "linear-gradient(120deg,#B45309,#D97706 55%,#F59E0B)", boxShadow: "0 8px 28px rgba(180,83,9,0.28)" }}
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl sm:h-14 sm:w-14"
-          >
-            <BookOpen size={26} color="#fff" />
-          </span>
-          <span className="flex-1">
-            <span className="block text-base font-extrabold text-white sm:text-lg">
-              {(GLOSSARY_LINK_TEXT[language] ?? GLOSSARY_LINK_TEXT.so).label}
-            </span>
-            <span className="mt-1 block text-sm leading-6 text-white/90">
-              {(GLOSSARY_LINK_TEXT[language] ?? GLOSSARY_LINK_TEXT.so).desc}
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-lg font-bold text-white sm:h-10 sm:w-10"
-          >
-            {language === "ar" ? "←" : "→"}
-          </span>
-        </Link>
-      </div>
-
-      {/* ── Skranke-kort-banner — samme synlighed som ordliste-banneret ── */}
-      <div className="mx-auto max-w-6xl px-4 lg:hidden pt-3 sm:pt-4">
-        <button
-          type="button"
-          data-sm-bubble-avoid="true"
-          onClick={() => changeModalTab("counterCards")}
-          className="reveal-on-scroll flex w-full flex-col items-start gap-3 rounded-2xl px-5 py-5 text-start transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6"
-          style={{ background: "linear-gradient(120deg,#9F1239,#BE123C 55%,#E11D48)", boxShadow: "0 8px 28px rgba(159,18,57,0.28)" }}
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 sm:h-14 sm:w-14"
-          >
-            <SpeechBubbleIcon size={26} />
-          </span>
-          <span className="flex-1">
-            <span className="block text-base font-extrabold text-white sm:text-lg">
-              {(COUNTER_CARDS_LINK_TEXT[language] ?? COUNTER_CARDS_LINK_TEXT.so).label}
-            </span>
-            <span className="mt-1 block text-sm leading-6 text-white/90">
-              {(COUNTER_CARDS_LINK_TEXT[language] ?? COUNTER_CARDS_LINK_TEXT.so).desc}
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-lg font-bold text-white sm:h-10 sm:w-10"
-          >
-            {language === "ar" ? "←" : "→"}
-          </span>
-        </button>
-      </div>
-
-      {/* ── Alvorligheds-tjek-banner — rødt/orange for at signalere sikkerhed ── */}
-      <div className="mx-auto max-w-6xl px-4 lg:hidden pt-3 sm:pt-4">
-        <button
-          type="button"
-          data-sm-bubble-avoid="true"
-          onClick={() => setSeverityModalOpen(true)}
-          className="reveal-on-scroll flex w-full flex-col items-start gap-3 rounded-2xl px-5 py-5 text-start transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6"
-          style={{ background: "linear-gradient(120deg,#B91C1C,#DC2626 55%,#F97316)", boxShadow: "0 8px 28px rgba(185,28,28,0.30)" }}
-        >
-          <span aria-hidden="true" className="shrink-0" style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.22))" }}>
-            <LevelBadge level="red" size={52} />
-          </span>
-          <span className="flex-1">
-            <span className="block text-base font-extrabold text-white sm:text-lg">
-              {(SEVERITY_BANNER_TEXT[language] ?? SEVERITY_BANNER_TEXT.so).label}
-            </span>
-            <span className="mt-1 block text-sm leading-6 text-white/90">
-              {(SEVERITY_BANNER_TEXT[language] ?? SEVERITY_BANNER_TEXT.so).desc}
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-lg font-bold text-white sm:h-10 sm:w-10"
-          >
-            {language === "ar" ? "←" : "→"}
-          </span>
-        </button>
-      </div>
-
-      {/* ── Suhoor/Iftar-påmindelse-banner — samme synlighed som de andre genveje ── */}
-      <div className="mx-auto max-w-6xl px-4 lg:hidden pt-3 sm:pt-4">
-        <button
-          type="button"
-          data-sm-bubble-avoid="true"
-          onClick={() => setPrayerModalOpen(true)}
-          className="reveal-on-scroll flex w-full flex-col items-start gap-3 rounded-2xl px-5 py-5 text-start transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6"
-          style={{ background: "linear-gradient(120deg,#312E81,#4338CA 55%,#6366F1)", boxShadow: "0 8px 28px rgba(49,46,129,0.30)" }}
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 sm:h-14 sm:w-14"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-          </span>
-          <span className="flex-1">
-            <span className="block text-base font-extrabold text-white sm:text-lg">
-              {(PRAYER_CARD_TEXT[language] ?? PRAYER_CARD_TEXT.so).label}
-            </span>
-            <span className="mt-1 block text-sm leading-6 text-white/90">
-              {(PRAYER_CARD_TEXT[language] ?? PRAYER_CARD_TEXT.so).desc}
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-lg font-bold text-white sm:h-10 sm:w-10"
-          >
-            {language === "ar" ? "←" : "→"}
-          </span>
-        </button>
-      </div>
+      {/* Skjules under søgning, så resultatet kan ses over tastaturet på mobil. */}
+      {!searching&&(
+        <div className="fp-wrap" dir={isRtl?"rtl":"ltr"}>
+          <div className="fp-tools">
+            <button type="button" className="fp-alert" onClick={()=>setSeverityModalOpen(true)}><b>{(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so).label}</b><span>{front.severity}</span></button>
+            <button type="button" onClick={()=>changeModalTab("mylist")}><b>{MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so}</b><span>{front.mylist}</span></button>
+            <button type="button" onClick={()=>changeModalTab("findPharmacy")}><b>{navLabels.findPharmacy}</b><span>{front.pharmacy}</span></button>
+          </div>
+          <button type="button" className="fp-ramadan" onClick={()=>setPrayerModalOpen(true)}>
+            <Moon size={26} aria-hidden="true" />
+            <span><b>{(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).label}</b><span>{(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).desc}</span></span>
+          </button>
+          <div className="fp-more">
+            <Link href={{ pathname:"/ordliste", query:{ lang: language } }}>{(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so).label}</Link>
+            <button type="button" onClick={()=>changeModalTab("counterCards")}>{(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so).label}</button>
+          </div>
+        </div>
+      )}
 
       {/* ── Delt medicinliste (?list=-link, se my-list-modal.jsx) ─────────── */}
       {(sharedListSlugs.length > 0 || sharedListAdded) && (() => {
@@ -1271,41 +1080,25 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         );
       })()}
 
-      {/* ── Video Guide ──────────────────────────────────────────────────── */}
-      <VideoGuide chromeText={chromeText} language={language} />
-
-      {/* ── Tak-væg: rigtige beskeder fra brugere ───────────────────────── */}
-      <TestimonialWall language={language} isRtl={isRtl} />
-
       {/* ── Main ─────────────────────────────────────────────────────────── */}
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:pt-8">
-        <div className="reveal-on-scroll mb-5 sm:mb-6">
-          <div className="sm-search">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}><label htmlFor="medSearch">{chromeText.searchLabel}</label></span>
-            <div className="group flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 shadow-sm transition duration-200 focus-within:-translate-y-0.5 focus-within:shadow-xl" style={{borderColor:"var(--border)"}}>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{background:"var(--bg)",color:"var(--accent)"}}><SearchIcon/></span>
-              <input id="medSearch" className="flex-1 bg-transparent outline-none placeholder:text-slate-500" style={{color:"var(--text)",fontSize:"16px"}} enterKeyHint="search" onKeyDown={(e)=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.currentTarget.blur();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}} onChange={(e)=>updateSearch(e.target.value)} placeholder={chromeText.searchPlaceholder} value={searchTerm}/>
-              <VoiceSearchButton language={language} onResult={updateSearch} text={chromeText} />
-              <MedicinePhotoButton language={language} text={chromeText} />
-              {searchTerm?(<button type="button" className="hover-lift shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:opacity-90" style={{background:"var(--bg)",color:"var(--text-muted)",minHeight:"36px"}} onClick={()=>setSearchTerm("")}>{chromeText.clearFilters}</button>):null}
-            </div>
+        <div id="medResults" className="reveal-on-scroll mb-4 sm:mb-5 flex scroll-mt-28 items-end justify-between gap-4">
+          <div>
+                        <h2 className="fp-h2">{searching?chromeText.libraryEyebrow:front.list}</h2>
           </div>
+          {filteredItems.length>0&&<span className="shrink-0 text-sm" style={{color:"var(--text-muted)"}}>{filteredItems.length} {chromeText.medicinesStat.toLowerCase()}</span>}
         </div>
 
         {/* Skjules under søgning, så resultatet kan ses over tastaturet på mobil. */}
         <div id="medCategories" tabIndex={-1} hidden={Boolean(search.slugs)} className="reveal-on-scroll mb-6 sm:mb-7">
-          <span className="mb-3 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.categoryLabel}</span>
-          <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0" style={{scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
-            <button type="button" className="hover-lift" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"} style={{display:"inline-flex",alignItems:"center",gap:"8px",borderRadius:"999px",border:"1.5px solid",padding:"9px 18px",fontSize:"14px",fontWeight:600,lineHeight:1,cursor:"pointer",transition:"all 0.2s",whiteSpace:"nowrap",flexShrink:0,minHeight:"44px",...(activeCategory==="all"?{background:"#1a1a1a",color:"#ffffff",borderColor:"#1a1a1a",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}:{background:"var(--surface,#fff)",color:"var(--text)",borderColor:"var(--border)"})}}>
-              <span style={{width:10,height:10,borderRadius:"50%",display:"inline-block",flexShrink:0,background:activeCategory==="all"?"#fff":"#888"}}/>
+                    <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0" style={{scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
+            <button type="button" className="fp-chip" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"}>
               {capitalize(chromeText.allCategories)}
             </button>
             {categoryPills.map(({label})=>{
               const isActive=activeCategory===label;
-              const meta=getPillMeta(label);
               return(
-                <button key={label} type="button" className="hover-lift" onClick={()=>setActiveCategory(isActive?"all":label)} aria-pressed={isActive} style={{display:"inline-flex",alignItems:"center",gap:"8px",borderRadius:"999px",border:"1.5px solid",padding:"9px 18px",fontSize:"14px",fontWeight:600,lineHeight:1,cursor:"pointer",transition:"all 0.2s",whiteSpace:"nowrap",flexShrink:0,minHeight:"44px",...(isActive?{background:meta.color,color:"#ffffff",borderColor:meta.color,boxShadow:`0 2px 12px ${meta.color}50`}:{background:meta.bg,color:meta.color,borderColor:`${meta.color}40`})}}>
-                  <img src={`${ICON_BASE}${meta.icon}`} alt="" style={{width:20,height:20,objectFit:"contain",flexShrink:0,filter:isActive?"brightness(0) invert(1)":"none",mixBlendMode:isActive?"normal":"multiply"}} onError={(e)=>{e.currentTarget.style.display="none";}}/>
+                <button key={label} type="button" className="fp-chip" onClick={()=>setActiveCategory(isActive?"all":label)} aria-pressed={isActive}>
                   {capitalize(label)}
                 </button>
               );
@@ -1313,98 +1106,20 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           </div>
         </div>
 
-        <div id="medResults" className="reveal-on-scroll mb-4 sm:mb-5 flex scroll-mt-28 items-end justify-between gap-4">
-          <div>
-            <p className="mb-0.5 text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.libraryEyebrow}</p>
-            <h2 className="text-xl font-extrabold sm:text-2xl" style={{color:"var(--text)"}}>{text.pickTitle}</h2>
-          </div>
-          {filteredItems.length>0&&<span className="shrink-0 text-sm" style={{color:"var(--text-muted)"}}>{filteredItems.length} {chromeText.medicinesStat.toLowerCase()}</span>}
-        </div>
-
         {search.approximate&&filteredItems.length>0&&(
           <p role="status" className="mb-4 rounded-2xl border px-4 py-3 text-[15px] font-semibold" style={{borderColor:"var(--border)",background:"var(--surface)",color:"var(--text)"}}>{chromeText.didYouMean}</p>
         )}
         {filteredItems.length?(
-          <ul className="sm-med-grid grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
-            {filteredItems.map((item,index)=>{
+          <ul className="fp-list" dir={isRtl?"rtl":"ltr"}>
+            {filteredItems.map((item)=>{
               const subtitle=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";
-              const style=SLUG_STYLE[item.slug]||DEFAULT_STYLE;
-              const iconFile=SLUG_ICON[item.slug]||"download.png";
-              const displayName=getDisplayName(item.slug,language,item.name);
-              const introBox=medicineIntroBoxes?.[item.slug]?.[language]||medicineIntroBoxes?.[item.slug]?.so||"";
-              const isExpanded=expandedSlug===item.slug;
-              const introId=`med-intro-${item.slug}`;
               return(
-                <li className="reveal-on-scroll" key={item.slug} style={{transitionDelay:`${Math.min(index*40,200)}ms`}}>
-                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg" style={{borderColor:"var(--border)"}}>
-                    <div className="flex flex-1">
-                      <div className="w-1.5 shrink-0" style={{background:style.color}}/>
-                      <div className="flex flex-1 flex-col p-4 sm:p-5">
-                        <button
-                          type="button"
-                          className="hover-lift flex items-center gap-3 text-left"
-                          onClick={()=>setExpandedSlug(isExpanded?null:item.slug)}
-                          aria-expanded={isExpanded}
-                          aria-controls={introId}
-                          aria-label={`${displayName}: ${isExpanded?chromeText.quickInfoHide:chromeText.quickInfoToggle}`}
-                        >
-                          <span className="flex shrink-0 items-center justify-center rounded-2xl border shadow-[0_10px_24px_rgba(15,23,42,0.08)]" style={{width:56,height:56,background:style.bg,borderColor:`${style.color}22`}}>
-                            <img src={`${ICON_BASE}${iconFile}`} alt="" style={{width:38,height:38,objectFit:"contain",mixBlendMode:"multiply"}} onError={(e)=>{e.currentTarget.style.display="none";}}/>
-                          </span>
-                          {activeCategory==="all"&&(
-                            <span className="rounded-full font-semibold" style={{background:style.bg,color:style.color,fontSize:"13px",padding:"6px 13px"}}>
-                              {capitalize(subtitle)||capitalize(chromeText.medicinePill)}
-                            </span>
-                          )}
-                          {introBox&&(
-                            <span
-                              aria-hidden="true"
-                              className="ms-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform duration-300"
-                              style={{background:"var(--bg)",color:"var(--text-muted)",transform:isExpanded?"rotate(180deg)":"rotate(0deg)"}}
-                            >
-                              <CardChevronIcon size={15}/>
-                            </span>
-                          )}
-                        </button>
-
-                        <button
-                          type="button"
-                          className="mt-3 text-start text-lg font-bold sm:text-xl"
-                          style={{color:"var(--text)"}}
-                          onClick={()=>setExpandedSlug(isExpanded?null:item.slug)}
-                          aria-expanded={isExpanded}
-                          aria-controls={introId}
-                        >
-                          {displayName}
-                        </button>
-
-                        {introBox&&(
-                          <div
-                            id={introId}
-                            style={{
-                              display:isExpanded?"block":"none",
-                              opacity:isExpanded?1:0,
-                              overflow:"hidden",
-                              transition:"max-height 0.32s ease, opacity 0.24s ease, margin-top 0.32s ease",
-                              marginTop:isExpanded?"8px":"0px",
-                            }}
-                          >
-                            <p className="text-sm leading-6" style={{color:"var(--text-muted)"}}>{introBox}</p>
-                          </div>
-                        )}
-
-                        <Link
-                          aria-label={chromeText.openDetails+": "+displayName}
-                          className="group hover-lift mt-auto flex items-center justify-between border-t pt-3 sm:pt-4"
-                          style={{borderColor:"var(--border)",marginTop:"0.875rem"}}
-                          href={{pathname:`/${item.href}`,query:{lang:language}}}
-                        >
-                          <span className="text-sm font-medium" style={{color:"var(--text-muted)"}}>{chromeText.openDetails}</span>
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full text-sm text-white transition duration-300 group-hover:scale-110" style={{background:style.color}}>{isRtl ? "←" : "→"}</span>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
+                <li key={item.slug}>
+                  <Link href={{pathname:`/${item.href}`,query:{lang:language}}}>
+                    <img src={`${ICON_BASE}${SLUG_ICON[item.slug]||"download.png"}`} alt="" width={34} height={34} loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/>
+                    <b>{getDisplayName(item.slug,language,item.name)}</b>
+                    <span>{capitalize(subtitle)}</span>
+                  </Link>
                 </li>
               );
             })}
@@ -1417,6 +1132,12 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           </section>
         )}
       </main>
+
+      {/* ── Video Guide ──────────────────────────────────────────────────── */}
+      <VideoGuide chromeText={chromeText} language={language} />
+
+      {/* ── Tak-væg: rigtige beskeder fra brugere ───────────────────────── */}
+      <TestimonialWall language={language} isRtl={isRtl} />
 
     </div>
   );
