@@ -1,15 +1,15 @@
 import "./globals.css";
+import "./look.css";
 import Script from "next/script";
 import { LayoutShell } from "../src/components/layout-shell";
 import { ConsentManager } from "../src/components/consent-manager";
-import TextZoomControl from "../src/components/text-zoom-control";
 import ChatBubble from "../src/components/chat-bubble";
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0D9488",
+  themeColor: "#0a5a45",
 };
 
 export const metadata = {
@@ -77,8 +77,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="so">
+    <html lang="so" suppressHydrationWarning>
       <head>
+        {/* Sætter sproget, før siden tegnes, så den ikke først blinker i den somaliske farve. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var l=new URLSearchParams(location.search).get("lang"),v=["so","da","en","ar"];if(v.indexOf(l)<0)l=localStorage.getItem("selectedLanguage");if(v.indexOf(l)>=0){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"}}catch(e){}` }} />
+        <link rel="preload" href="/fonts/readex-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* GA4 + Crisp loaded by ConsentManager after cookie consent */}
 
         <Script
@@ -103,7 +106,6 @@ export default function RootLayout({ children }) {
       <body>
         <LayoutShell>{children}</LayoutShell>
         <ConsentManager />
-        <TextZoomControl />
 
         <ChatBubble />
 
@@ -119,7 +121,7 @@ export default function RootLayout({ children }) {
                 try {
                   var root = document.getElementById("crisp-chatbox");
                   if (!root) return;
-                  var navEl = document.querySelector("nav.fixed.bottom-0");
+                  var navEl = document.querySelector("nav.sl-bn");
                   var navVisible = navEl && getComputedStyle(navEl).display !== "none" && navEl.offsetHeight > 0;
                   var divs = root.querySelectorAll("div");
                   for (var i = 0; i < divs.length; i++) {

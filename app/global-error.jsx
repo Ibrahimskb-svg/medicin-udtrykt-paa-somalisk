@@ -47,7 +47,7 @@ export default function GlobalError({ error, reset }) {
             <button
               type="button"
               onClick={() => reset()}
-              style={{ padding: "12px 22px", borderRadius: "999px", background: "#0D9488", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", cursor: "pointer" }}
+              style={{ padding: "12px 22px", borderRadius: "999px", background: "#0a5a45", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", cursor: "pointer" }}
             >
               {t.retry}
             </button>
@@ -57,7 +57,7 @@ export default function GlobalError({ error, reset }) {
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/"
-              style={{ padding: "12px 22px", borderRadius: "999px", background: "#fff", color: "#0D9488", border: "1.5px solid #0D9488", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+              style={{ padding: "12px 22px", borderRadius: "999px", background: "#fff", color: "#0a5a45", border: "1.5px solid #0a5a45", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
             >
               {t.home}
             </a>

@@ -26,10 +26,10 @@ const MESSAGES = {
 const NAMES = { so: "Ibraahim", da: "Ibrahim", en: "Ibrahim", ar: "إبراهيم" };
 const CLOSE_LABELS = { so: "Xir", da: "Luk", en: "Close", ar: "إغلاق" };
 const COLORS = {
-  so: { bg: "linear-gradient(135deg,#0D9488,#0F766E)", tail: "#0F766E", shadow: "rgba(13,148,136,0.45)" },
-  da: { bg: "linear-gradient(135deg,#2563EB,#1D4ED8)", tail: "#1D4ED8", shadow: "rgba(37,99,235,0.45)" },
-  en: { bg: "linear-gradient(135deg,#92400E,#B45309)", tail: "#B45309", shadow: "rgba(146,64,14,0.45)" },
-  ar: { bg: "linear-gradient(135deg,#D97706,#B45309)", tail: "#B45309", shadow: "rgba(217,119,6,0.45)" },
+  so: { bg: "#0a5a45", tail: "#0a5a45", shadow: "rgba(0,0,0,0.28)" },
+  da: { bg: "#1a49b0", tail: "#1a49b0", shadow: "rgba(0,0,0,0.28)" },
+  en: { bg: "#6b2470", tail: "#6b2470", shadow: "rgba(0,0,0,0.28)" },
+  ar: { bg: "#944011", tail: "#944011", shadow: "rgba(0,0,0,0.28)" },
 };
 
 function isDismissed() {

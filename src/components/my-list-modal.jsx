@@ -344,7 +344,7 @@ export function MyListModal({ language, onClose }) {
       <meta charset="utf-8">
       <style>
         body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px;color:#0f172a;direction:${isRtl ? "rtl" : "ltr"};}
-        h1{font-size:19px;margin:0 0 4px;color:#0D9488;}
+        h1{font-size:19px;margin:0 0 4px;color:#0a5a45;}
         p.sub{font-size:12px;color:#64748b;margin:0 0 22px;}
         ul{list-style:none;padding:0;margin:0;}
         li{padding:13px 0;border-bottom:1px solid #e2e8f0;font-size:16px;}

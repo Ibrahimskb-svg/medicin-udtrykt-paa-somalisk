@@ -1,9 +1,9 @@
 "use client";
+import { languageThemes } from "../lib/site";
 import { useLanguageRouting } from "../hooks/use-language-routing";
 import { formatRevisedDate } from "../lib/format-revised-date";
 import { COOKIE_REVISED_ISO } from "../data/legal-revised.generated";
-import { LegalLangNav } from "./legal-lang-nav";
-import { Section, SECTION_COLORS } from "./legal-section";
+import { Section } from "./legal-section";
 
 const REVISED_PREFIX = { da: "Sidst revideret", en: "Last revised", so: "La cusbooneysiiyay", ar: "آخر مراجعة" };
 
@@ -69,21 +69,20 @@ const CONTENT = {
 };
 
 export function CookiePolicyContent({ initialLanguage }) {
-  const { language, updateLanguage } = useLanguageRouting({ initialLanguage });
+  const { language } = useLanguageRouting({ initialLanguage });
   const data = CONTENT[language] ?? CONTENT.so;
   const isRtl = language === "ar";
 
   return (
-    <main dir={isRtl ? "rtl" : "ltr"} style={{ maxWidth: "720px", margin: "0 auto", padding: "48px 24px 80px", fontFamily: "system-ui, sans-serif", color: "#1e293b", lineHeight: 1.8 }}>
-      <h1 style={{ fontSize: "26px", fontWeight: 800, color: "#0D9488", marginBottom: "8px" }}>{TITLE[language] ?? TITLE.so}</h1>
+    <main dir={isRtl ? "rtl" : "ltr"} style={{ maxWidth: "720px", margin: "0 auto", padding: "48px 24px 80px", color: "var(--text)", lineHeight: 1.8 }}>
+      <h1 style={{ fontSize: "clamp(1.6rem,4vw,2.2rem)", lineHeight: 1.25, fontWeight: 700, color: "var(--sl-a)", marginBottom: "8px" }}>{TITLE[language] ?? TITLE.so}</h1>
       <p style={{ fontSize: "13px", color: "#556173", marginBottom: "20px" }}>
         {REVISED_PREFIX[language] ?? REVISED_PREFIX.so}: {formatRevisedDate(COOKIE_REVISED_ISO, language)}
       </p>
 
-      <LegalLangNav language={language} onChange={updateLanguage} />
 
       {data.sections.map((s, i) => {
-        const color = SECTION_COLORS[i % SECTION_COLORS.length];
+        const color = languageThemes[language].accent;
         return (
           <Section key={s.title} title={s.title} color={color} index={i + 1}>
             {s.table ? <CookieTable headers={data.tableHeaders} rows={data.rows} color={color} /> : s.body}

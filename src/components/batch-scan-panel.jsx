@@ -70,7 +70,7 @@ const TEXTS = {
 
 function StatusIcon({ status }) {
   if (status === "processing") {
-    return <span aria-hidden="true" className="batch-scan-spinner" style={{ display: "inline-block", width: 12, height: 12, borderRadius: "50%", border: "2px solid #cbd5e1", borderTopColor: "#0D9488", animation: "sm-batch-spin 0.7s linear infinite", flexShrink: 0 }} />;
+    return <span aria-hidden="true" className="batch-scan-spinner" style={{ display: "inline-block", width: 12, height: 12, borderRadius: "50%", border: "2px solid #cbd5e1", borderTopColor: "var(--sl-a)", animation: "sm-batch-spin 0.7s linear infinite", flexShrink: 0 }} />;
   }
   if (status === "found") return <span aria-hidden="true" style={{ flexShrink: 0 }}>✅</span>;
   if (status === "not-found") return <span aria-hidden="true" style={{ flexShrink: 0 }}>➖</span>;

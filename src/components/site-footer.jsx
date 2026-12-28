@@ -6,6 +6,9 @@ import {getStoredLanguage,subscribeToLanguageChange} from "../lib/language";
 import {getSiteEditText} from "../lib/last-revised";
 import {uiText} from "../lib/site";
 import {getIndexData} from "../lib/site-data-access";
+import { COOKIE_SETTINGS_LABEL } from "./consent-manager";
+import { EMERGENCY_LABELS } from "./emergency-numbers";
+import { LogoMark, WeaveEdge } from "./weave";
 const IBRAHIMDH_URL="https://ibrahimdh.dk/";
 const NAV_LABELS = {
   da: { aboutMe:"Om mig", aboutSite:"Om Somalimed", faq:"Ofte stillede spørgsmål", feedback:"Feedback", contact:"Kontakt", tpi:"Inhalationsteknik", findPharmacy:"Find apotek", close:"Luk" },
@@ -115,8 +118,6 @@ function CardsIcon({size=16,color="currentColor"}){return(<svg width={size} heig
 function InstagramIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/></svg>);}
 function TikTokIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16.5 3v9.8a3.7 3.7 0 1 1-3.2-3.66"/><path d="M16.5 3c.3 2.4 1.9 4 4.5 4.2"/></svg>);}
 function FacebookIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8.5h2.5V5.2c-.44-.06-1.95-.2-3-.2-2.97 0-4.5 1.81-4.5 4.55V12H6.5v3.5H9V21h3.5v-5.5h3l.5-3.5h-3.5V9.9c0-.9.3-1.4 1.5-1.4Z"/></svg>);}
-// Lys udgave af sprogets farve, så sidefoden skifter farve med sproget ligesom resten af siden.
-const FOOTER_ACCENT={so:["#53d7bd","#86e9d4"],da:["#6ea8ff","#b5d2ff"],en:["#e8a07c","#f6cdb8"],ar:["#ff9e6e","#ffc9ad"]};
 function footerCategories(language){
  const {items,subtitles}=getIndexData(),seen=new Set(),out=[];
  for(const {slug} of items){
@@ -127,10 +128,10 @@ function footerCategories(language){
  return out;
 }
 const labels={
- da:["Livsfare","Kun i Region Hovedstaden","Ved mistanke om forgiftning","Til toppen","Sprog"],
- en:["Life-threatening emergency","Capital Region only","Suspected poisoning","Back to top","Language"],
- so:["Haddii naftu khatar ku jirto","Kaliya Region Hovedstaden","Haddii aad ka shakisan tahay sumow","Ku noqo korka bogga","Luqadda"],
- ar:["عند وجود خطر على الحياة","فقط في منطقة العاصمة","عند الاشتباه بالتسمم","أعلى الصفحة","اللغة"]
+ da:["Til toppen","Sprog"],
+ en:["Back to top","Language"],
+ so:["Ku noqo korka bogga","Luqadda"],
+ ar:["أعلى الصفحة","اللغة"]
 };
 export function SiteFooter(){
  const path=usePathname();
@@ -142,7 +143,7 @@ export function SiteFooter(){
  },[path]);
  const language=Object.hasOwn(labels,lang)?lang:"so";
  const isRtl=language==="ar",navLabels=NAV_LABELS[language],chromeText=uiText[language],text=getIndexData().translations[language];
- const t=labels[language],home="/?lang="+language;
+ const t=labels[language],sos=EMERGENCY_LABELS[language],home="/?lang="+language;
  function changeModalTab(tab){
    if(path==="/") window.dispatchEvent(new CustomEvent("somalimed-tab",{detail:tab}));
    else location.assign(home+"#sm-"+tab);
@@ -159,11 +160,12 @@ export function SiteFooter(){
    window.dispatchEvent(new CustomEvent("somalimed-category",{detail:slug}));
  }
  return <>
-      <footer className="smf" dir={isRtl?"rtl":"ltr"} style={{"--smf-a":FOOTER_ACCENT[language][0],"--smf-b":FOOTER_ACCENT[language][1]}}>
+      <footer className="smf" dir={isRtl?"rtl":"ltr"}>
+        <WeaveEdge/>
         <div className="smf-wrap">
           <div className="smf-grid">
             <div>
-              <div className="smf-logo"><img src="/somalimed-icon.svg" alt="" width={39} height={39}/>Somali<b>Med</b></div>
+              <div className="smf-logo"><LogoMark/>{chromeText.navbarTitle}</div>
               <strong>{text.footerStrong}</strong>
               <p>{text.footer1}</p>
             </div>
@@ -186,16 +188,16 @@ export function SiteFooter(){
               <a key={slug} href={home+"#cat-"+slug} onClick={(e)=>openCategory(e,slug)}>{label}</a>)}</div>
           </nav>
           <div className="smf-help">
-            <a href="tel:112"><b>112</b>{t[0]}</a>
-            <a href="tel:1813"><b>1813</b>{t[1]}</a>
-            <a href="tel:+4582121212"><b dir="ltr">Giftlinjen · 82 12 12 12</b>{t[2]}</a>
+            <a href="tel:112"><b>112</b>{sos[0]}</a>
+            <a href="tel:1813"><b>1813</b>{sos[1]}</a>
+            <a href="tel:+4582121212"><b dir="ltr">Giftlinjen · 82 12 12 12</b>{sos[2]}</a>
           </div>
           <div className="smf-tools">
-            <select value={language} aria-label={t[4]} onChange={e=>switchLanguage(e.target.value)}>
+            <select value={language} aria-label={t[1]} onChange={e=>switchLanguage(e.target.value)}>
               <option value="so">Af-Soomaali</option><option value="da">Dansk</option>
               <option value="en">English</option><option value="ar">العربية</option>
             </select>
-            <button onClick={()=>{window.scrollTo(0,0);document.querySelector("header a,nav a")?.focus({preventScroll:true})}}>{t[3]} ↑</button>
+            <button onClick={()=>{window.scrollTo(0,0);document.querySelector("header a,nav a")?.focus({preventScroll:true})}}>{t[0]} ↑</button>
           </div>
           <div className="smf-projects">
             <p>{{
@@ -229,7 +231,7 @@ export function SiteFooter(){
                   <img src="/images/hoyga-afka/logo.png" alt="Hoyga Afka" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </span>
                 <span
-                  className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest"
+                  className="inline-flex items-center rounded-full px-3 py-1 text-[12.5px] font-bold uppercase tracking-widest"
                   style={{
                     background: "linear-gradient(135deg,#fde3e7,#fbd0d7)",
                     border: "1px solid #f3b8c0",
@@ -260,7 +262,7 @@ export function SiteFooter(){
                 type="button"
                 onClick={() => setHoygaAfkaExpanded((v) => !v)}
                 aria-expanded={hoygaAfkaExpanded}
-                className="hover-lift mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition hover:shadow-md"
+                className="hover-lift mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition hover:shadow-md"
                 style={{
                   background: "linear-gradient(135deg,#fde3e7,#fbd0d7)",
                   border: "1px solid #f3b8c0",
@@ -311,7 +313,7 @@ export function SiteFooter(){
                   <span className="text-[13px] font-bold" style={{ color: "#5a1620" }}>
                     {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).follow}
                   </span>
-                  <span className="text-[11px]" style={{ color: "#a3717a" }}>{social.handle}</span>
+                  <span className="text-[12.5px]" style={{ color: "#7a3f47" }}>{social.handle}</span>
                 </a>
               ))}
             </div>
@@ -348,39 +350,40 @@ export function SiteFooter(){
             <span>© {new Date().getFullYear()} SomaliMed{text.footer2 ? " — "+text.footer2 : ""}</span>
             <a href={"/persondatapolitik?lang="+language}>{LEGAL_LABELS[language].privacy}</a>
             <a href={"/cookiepolitik?lang="+language}>{LEGAL_LABELS[language].cookie}</a>
+            <button type="button" onClick={()=>window.dispatchEvent(new Event("somalimed-cookie-settings"))}>{COOKIE_SETTINGS_LABEL[language]}</button>
           </div>
         </div>
         <style>{`
-.smf{background:#092c39;color:white;border-top:4px solid var(--smf-a);margin-top:32px}
-.smf-wrap{max-width:1152px;margin:auto;padding:52px 28px 28px}
+.smf{--smf-b:var(--sl-t3);background:var(--sl-deep);color:white}
+.smf-wrap{max-width:1180px;margin:auto;padding:56px 24px 28px}
 .smf-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6%;padding-bottom:36px}
-.smf-logo{font:700 32px/1.2 system-ui;letter-spacing:-1.3px;display:flex;align-items:center;margin-bottom:20px;direction:ltr;width:fit-content}
+.smf-logo{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;margin-bottom:20px;direction:ltr;width:fit-content}
 .smf-logo b,.smf-grid h2{color:var(--smf-b)}
 .smf-grid h2{font-size:17px;font-weight:700;margin:7px 0 12px}
-.smf-grid p,.smf-projects>p{margin:8px 0;color:#d0e3e7;line-height:1.7}
+.smf-grid p,.smf-projects>p{margin:8px 0;color:#ffffffe0;line-height:1.7}
 .smf-grid nav>*:not(h2){min-height:44px;display:block;color:white;text-align:start;padding:9px 0;background:none;border:0;font:inherit;cursor:pointer}
 .smf a:hover,.smf button:hover,.smf summary:hover{text-decoration:underline;text-underline-offset:4px}
-.smf :focus-visible{outline:3px solid #ffcc70;outline-offset:3px}
+.smf :focus-visible{outline:3px solid var(--sl-t2);outline-offset:3px}
 .smf-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.smf-help a{padding:14px 18px;background:#113d49;color:white;border-radius:14px;font-size:15px}
+.smf-help a{padding:14px 18px;background:#ffffff1a;color:white;border-radius:14px;font-size:15px}
 .smf-help b{display:block;color:var(--smf-b);font-size:19px;margin-bottom:4px;text-align:inherit}
 .smf-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0}
-.smf-tools>*{border:1px solid #60848c;background:#092c39;color:white;border-radius:10px;font:inherit;min-height:44px;padding:8px 14px;cursor:pointer}
-.smf-cats{border-top:1px solid #34535e;padding:22px 0 28px}
+.smf-tools>*{border:1px solid #ffffff80;background:var(--sl-deep);color:white;border-radius:10px;font:inherit;min-height:44px;padding:8px 14px;cursor:pointer}
+.smf-cats{border-top:1px solid #ffffff33;padding:22px 0 28px}
 .smf-cats h2{color:var(--smf-b);font-size:17px;font-weight:700;margin:0 0 12px}
 .smf-cats>div{display:flex;flex-wrap:wrap;gap:10px}
-.smf-cats a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #60848c;border-radius:999px;color:white;font-size:15px}
-.smf-cats a:hover{background:#113d49}
-#medCategories{scroll-margin-top:155px}
-.smf-projects{border-block:1px solid #34535e;padding:14px 0;font-size:14px}
+.smf-cats a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #ffffff80;border-radius:999px;color:white;font-size:15px}
+.smf-cats a:hover{background:#ffffff1a}
+#medCategories{scroll-margin-top:110px}
+.smf-projects{border-block:1px solid #ffffff33;padding:14px 0;font-size:14px}
 .smf-projects>p a,.smf-legal a{text-decoration:underline;text-underline-offset:3px;color:white}
 .smf summary{cursor:pointer;color:var(--smf-b);padding:12px 0}
 .smf details section{margin-top:16px;color:#183346}
-.smf-legal a{display:inline-flex;align-items:center;min-height:44px}
-.smf-logo img{margin-right:10px;border-radius:11px}
-.smf-legal{align-items:center;display:flex;flex-wrap:wrap;gap:16px;color:#c0d8dd;font-size:14px;padding-top:22px}
+.smf-legal button{background:none;border:0;padding:0;font:inherit;color:white;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.smf-legal a,.smf-legal button{display:inline-flex;align-items:center;min-height:44px}
+.smf-legal{align-items:center;display:flex;flex-wrap:wrap;gap:16px;color:#ffffffd9;font-size:14px;padding-top:22px}
 .smf-legal span{margin-inline-end:auto}
-#medSearch{scroll-margin-top:155px;min-width:0}
+#medSearch{scroll-margin-top:110px;min-width:0}
 @media(max-width:760px){.smf-grid{grid-template-columns:1fr 1fr;gap:20px}.smf-grid>div{grid-column:1/-1}.smf-wrap{padding:32px 20px 28px}.smf-legal span{width:100%}.smf-grid nav{min-width:0;overflow-wrap:anywhere}.smf-grid nav>*:not(h2){min-height:44px}}
         `}</style>
       </footer>
@@ -388,18 +391,17 @@ export function SiteFooter(){
       {/* ── Revision date bar — bottom of entire page ── */}
       <div style={{
         width:"100%",
-        background:"#072430",
-        borderTop:"1px solid #34535e",
-        padding:"16px 24px 86px",
+        background:"var(--sl-deep)",
+        borderTop:"1px solid #ffffff33",
+        padding:"16px 24px calc(var(--sm-bottom-nav-h, 0px) + 24px)",
         display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"10px",
       }}>
         <span style={{
           display:"inline-flex",alignItems:"center",gap:"8px",
           padding:"6px 20px",borderRadius:"999px",
-          background:"#113d49",
-          border:"1px solid #60848c",
-          boxShadow:"0 1px 6px rgba(13,148,136,0.12)",
-          fontSize:"14px",fontWeight:700,
+          background:"#ffffff1a",
+          border:"1px solid #ffffff80",
+                    fontSize:"14px",fontWeight:700,
           color:"#ffffff",letterSpacing:"0.02em",
         }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -411,11 +413,11 @@ export function SiteFooter(){
           display: "inline-flex", alignItems: "center", gap: "8px",
           padding: "9px 16px", borderRadius: "12px", maxWidth: "440px",
           background: "transparent",
-          color: "#d0e3e7", fontSize: "14px", lineHeight: 1.6,
+          color: "#ffffffe0", fontSize: "14px", lineHeight: 1.6,
           textAlign: language === "ar" ? "right" : "left",
           direction: language === "ar" ? "rtl" : "ltr",
         }}>
-          <ShieldCheckIcon size={18} color="#d0e3e7" />
+          <ShieldCheckIcon size={18} color="#ffffffe0" />
           <span>{QUALITY_NOTE[language] ?? QUALITY_NOTE.so}</span>
         </div>
       </div>

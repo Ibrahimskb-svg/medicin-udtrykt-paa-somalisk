@@ -57,31 +57,26 @@ export function MedicinePhotoButton({ language, text = {} }) {
         onClick={() => inputRef.current?.click()}
         disabled={status === "processing"}
         aria-label={text.photoLabel}
-        title={text.photoLabel}
-        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:scale-95 disabled:cursor-wait"
-        style={{
-          background: status === "processing" ? "var(--accent)" : "var(--bg)",
-          color: status === "processing" ? "#fff" : "var(--accent)",
-          boxShadow: status === "processing" ? "0 2px 12px color-mix(in srgb, var(--accent) 45%, transparent)" : "none",
-        }}
+        className="sl-altbtn"
       >
         {status === "processing" ? (
           <span
             aria-hidden="true"
-            className="block h-3.5 w-3.5 rounded-full border-2 border-white/40 border-t-white"
+            className="block h-3.5 w-3.5 rounded-full border-2 border-current border-t-transparent"
             style={{ animation: "sm-photo-spin 0.7s linear infinite" }}
           />
         ) : (
           <CameraIcon />
         )}
+        {status === "processing" ? text.photoProcessing : text.photoLabel}
       </button>
 
       {status === "not-found" && (
         <div
           role="status"
           dir={isRtl ? "rtl" : "ltr"}
-          className="absolute top-11 z-30 w-64 rounded-2xl border bg-white p-3.5 shadow-xl"
-          style={{ borderColor: "var(--accent)", ...(isRtl ? { left: 0 } : { right: 0 }) }}
+          className="absolute top-full mt-2 z-30 w-64 rounded-2xl border bg-white p-3.5 shadow-xl"
+          style={{ borderColor: "var(--accent)", ...(isRtl ? { right: 0 } : { left: 0 }) }}
         >
           <div className="mb-1.5 flex items-center gap-2">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs" style={{ background: "var(--bg)", color: "var(--accent)" }}>
@@ -109,8 +104,8 @@ export function MedicinePhotoButton({ language, text = {} }) {
         <div
           role="alert"
           dir={isRtl ? "rtl" : "ltr"}
-          className="absolute top-11 z-30 w-max max-w-[220px] rounded-lg px-3 py-2 text-xs font-medium leading-snug shadow-lg"
-          style={{ background: "#1a1a1a", color: "#fff", ...(isRtl ? { left: 0 } : { right: 0 }) }}
+          className="absolute top-full mt-2 z-30 w-max max-w-[220px] rounded-lg px-3 py-2 text-xs font-medium leading-snug shadow-lg"
+          style={{ background: "#1a1a1a", color: "#fff", ...(isRtl ? { right: 0 } : { left: 0 }) }}
         >
           {text.photoErrorGeneric}
         </div>

@@ -39,14 +39,13 @@ export default function NotFoundPage() {
       style={{
         minHeight: "70vh", display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", textAlign: "center", padding: "110px 20px 32px", gap: "14px",
-        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
     >
       <h1 style={{ fontSize: "22px", fontWeight: 800, color: "#0f172a", margin: 0 }}>{t.title}</h1>
       <p style={{ fontSize: "15px", color: "#475569", maxWidth: 420, margin: 0, lineHeight: 1.6 }}>{t.body}</p>
       <Link
         href="/"
-        style={{ marginTop: "8px", padding: "12px 22px", borderRadius: "999px", background: "#0D9488", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+        style={{ marginTop: "8px", padding: "12px 22px", borderRadius: "999px", background: "var(--sl-a)", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
       >
         {t.link}
       </Link>

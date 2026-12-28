@@ -1,11 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { languageThemes } from "../lib/site";
 import { useLanguageRouting } from "../hooks/use-language-routing";
 import { formatRevisedDate } from "../lib/format-revised-date";
 import { LAST_REVISED_ISO } from "../data/last-revised.generated";
-import { LegalLangNav } from "./legal-lang-nav";
-import { SECTION_COLORS } from "./legal-section";
 import { pharmacyGlossary } from "../data/pharmacy-glossary";
 import { PharmacyFlashcards } from "./pharmacy-flashcards";
 
@@ -73,7 +72,7 @@ function CardsIcon({ size = 16, color = "currentColor" }) {
 }
 
 export function PharmacyGlossaryContent({ initialLanguage, initialView }) {
-  const { language, updateLanguage } = useLanguageRouting({ initialLanguage });
+  const { language } = useLanguageRouting({ initialLanguage });
   const isRtl = language === "ar";
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState(initialView === "cards" ? "cards" : "list");
@@ -90,15 +89,15 @@ export function PharmacyGlossaryContent({ initialLanguage, initialView }) {
   }, [query, language]);
 
   return (
-    <main dir={isRtl ? "rtl" : "ltr"} style={{ maxWidth: "720px", margin: "0 auto", padding: "24px 24px 80px", fontFamily: "system-ui, sans-serif", color: "#1e293b", lineHeight: 1.8 }}>
+    <main dir={isRtl ? "rtl" : "ltr"} style={{ maxWidth: "720px", margin: "0 auto", padding: "24px 24px 80px", color: "var(--text)", lineHeight: 1.8 }}>
       <Link
         href={{ pathname: "/", query: { lang: language } }}
-        style={{ display: "inline-block", marginBottom: "20px", fontSize: "13px", fontWeight: 700, color: "#0B7A70", textDecoration: "none" }}
+        style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", marginBottom: "10px", fontSize: "15px", fontWeight: 700, color: "var(--sl-a)", textDecoration: "none" }}
       >
         {BACK_LABEL[language] ?? BACK_LABEL.so}
       </Link>
 
-      <h1 style={{ fontSize: "26px", fontWeight: 800, color: "#0D9488", marginBottom: "8px" }}>{TITLE[language] ?? TITLE.so}</h1>
+      <h1 style={{ fontSize: "clamp(1.6rem,4vw,2.2rem)", lineHeight: 1.25, fontWeight: 700, color: "var(--sl-a)", marginBottom: "8px" }}>{TITLE[language] ?? TITLE.so}</h1>
       <p style={{ fontSize: "13px", color: "#556173", marginBottom: "4px" }}>
         {REVISED_PREFIX[language] ?? REVISED_PREFIX.so}: {formatRevisedDate(LAST_REVISED_ISO, language)}
       </p>
@@ -106,13 +105,12 @@ export function PharmacyGlossaryContent({ initialLanguage, initialView }) {
         {SUBTITLE[language] ?? SUBTITLE.so}
       </p>
 
-      <LegalLangNav language={language} onChange={updateLanguage} />
 
       <div
         role="tablist"
         style={{
-          display: "flex", gap: "6px", borderRadius: "16px", background: "#f0fdfa",
-          border: "1.5px solid #99f6e4", padding: "5px", marginBottom: "22px",
+          display: "flex", gap: "6px", borderRadius: "16px", background: "var(--sl-wash)",
+          border: "1.5px solid var(--softBorder)", padding: "5px", marginBottom: "22px",
         }}
       >
         {[
@@ -132,12 +130,12 @@ export function PharmacyGlossaryContent({ initialLanguage, initialView }) {
                 flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "7px",
                 borderRadius: "12px", border: "none", padding: "10px 12px", fontSize: "13.5px", fontWeight: 700,
                 cursor: "pointer", minHeight: "42px", transition: "all 0.2s",
-                background: active ? "linear-gradient(135deg,#0D9488,#0284C7)" : "transparent",
-                color: active ? "#fff" : "#0f766e",
-                boxShadow: active ? "0 4px 14px rgba(13,148,136,0.30)" : "none",
+                background: active ? "var(--sl-a)" : "transparent",
+                color: active ? "#fff" : "var(--sl-a)",
+                boxShadow: active ? "0 4px 14px rgba(0,0,0,0.12)" : "none",
               }}
             >
-              <Icon size={15} color={active ? "#fff" : "#0f766e"} />
+              <Icon size={15} color={active ? "#fff" : "var(--sl-a)"} />
               {label}
             </button>
           );
@@ -166,8 +164,8 @@ export function PharmacyGlossaryContent({ initialLanguage, initialView }) {
             <p style={{ fontSize: "14px", color: "#5B6B80" }}>{EMPTY_RESULT[language] ?? EMPTY_RESULT.so}</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginBottom: "32px" }}>
-              {filtered.map((entry, i) => {
-                const color = SECTION_COLORS[i % SECTION_COLORS.length];
+              {filtered.map((entry) => {
+                const color = languageThemes[language].accent;
                 return (
                   <div
                     key={entry.id}
@@ -195,7 +193,7 @@ export function PharmacyGlossaryContent({ initialLanguage, initialView }) {
         </div>
       )}
 
-      <p style={{ fontSize: "11.5px", color: "#5B6B80", lineHeight: 1.6, margin: 0 }}>
+      <p style={{ fontSize: "13px", color: "#5B6B80", lineHeight: 1.6, margin: 0 }}>
         {DISCLAIMER[language] ?? DISCLAIMER.so}
       </p>
     </main>
