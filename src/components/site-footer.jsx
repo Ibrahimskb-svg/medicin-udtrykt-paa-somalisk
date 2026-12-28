@@ -8,7 +8,7 @@ import {uiText} from "../lib/site";
 import {getIndexData} from "../lib/site-data-access";
 import { COOKIE_SETTINGS_LABEL } from "./consent-manager";
 import { EMERGENCY_LABELS } from "./emergency-numbers";
-import { LogoMark, WeaveEdge } from "./weave";
+import { LogoMark } from "./icon";
 const IBRAHIMDH_URL="https://ibrahimdh.dk/";
 const NAV_LABELS = {
   da: { aboutMe:"Om mig", aboutSite:"Om Somalimed", faq:"Ofte stillede spørgsmål", feedback:"Feedback", contact:"Kontakt", tpi:"Inhalationsteknik", findPharmacy:"Find apotek", close:"Luk" },
@@ -161,7 +161,6 @@ export function SiteFooter(){
  }
  return <>
       <footer className="smf" dir={isRtl?"rtl":"ltr"}>
-        <WeaveEdge/>
         <div className="smf-wrap">
           <div className="smf-grid">
             <div>
@@ -354,7 +353,7 @@ export function SiteFooter(){
           </div>
         </div>
         <style>{`
-.smf{--smf-b:var(--sl-t3);background:var(--sl-deep);color:white}
+.smf{--mark:#fff;--mark-cross:var(--sl-deep);--smf-b:var(--sl-t3);background:var(--sl-deep);color:white}
 .smf-wrap{max-width:1180px;margin:auto;padding:56px 24px 28px}
 .smf-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6%;padding-bottom:36px}
 .smf-logo{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;margin-bottom:20px;direction:ltr;width:fit-content}

@@ -15,7 +15,7 @@ import { ModalShell, LANG_THEME } from "./modal-shell";
 import { BadgeCheck, BookOpen, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
-import { Icon, Weave } from "./weave";
+import { Icon } from "./icon";
 import { EmergencyNumbers } from "./emergency-numbers";
 import { downloadReminderICS } from "../lib/reminder-ics";
 import { searchMedicines } from "../lib/medicine-search";
@@ -697,7 +697,7 @@ function VideoPlayer({ src, language }) {
       />
       {!started && (
         <button type="button" onClick={handlePlay} aria-label={PLAY_LABEL[language] ?? PLAY_LABEL.so}>
-          <Weave />
+          <img src={`/images/guide-${src.slice(7, 9)}.jpg`} alt="" loading="lazy" />
           <i><Icon name="play" /></i>
         </button>
       )}
@@ -740,6 +740,7 @@ function VideoGuide({ chromeText, language }) {
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────
+const SLUG_ICON={amlodipin:"blood-pressure.png",enalapril:"blood-pressure.png",losartan:"blood-pressure.png",metoprolol:"blood-pressure.png",eliquis:"line.png",marevan:"line.png",xarelto:"line.png",hjertemagnyl:"line.png",atorvastatin:"cholesterol.png",metformin:"blood-test.png",insulin:"blood-test.png",ventoline:"lungs.png",symbicort:"lungs.png",sertralin:"mental-health.png",quetiapin:"mental-health.png",lamotrigin:"brain.png",melatonin:"nighttime.png",zopiclon:"nighttime.png",paracetamol:"download.png",ibuprofen:"download.png",diclofenac:"download.png",naproxen:"download.png",morfin_tablet:"download.png",morfin_injektion:"download.png",pantoprazol:"stomach.png"};
 function getSubtitle(slug,language){return indexData.subtitles[slug]?.[language]||indexData.subtitles[slug]?.so||"";}
 
 function MedicineRows({items,language,columns=false}){
@@ -748,6 +749,7 @@ function MedicineRows({items,language,columns=false}){
       {items.map((item)=>(
         <li key={item.slug}>
           <Link href={{pathname:`/${item.href}`,query:{lang:language}}}>
+            <img src={`/icons/${SLUG_ICON[item.slug]||"download.png"}`} alt="" width={36} height={36} loading="lazy"/>
             <span><b>{getDisplayName(item.slug,language,item.name)}</b><small>{capitalize(getSubtitle(item.slug,language))}</small></span>
             <Icon name="next" flip/>
           </Link>
@@ -937,25 +939,22 @@ export function SiteIndex({initialLang}){
               <MedicinePhotoButton language={language} text={chromeText} />
             </div>
           </div>
-          <div className="sl-cloth">
-            <Weave/>
-            <button type="button" className="sl-by" onClick={()=>changeModalTab("me")}>
-              <img src="/Ibrahim-avatar-large.jpg" alt="" width={290} height={272}/>
-              <b>{text.footerStrong}</b>
-            </button>
-          </div>
+          <button type="button" className="sl-by" onClick={()=>changeModalTab("me")}>
+            <img src="/Ibrahim-avatar-large.jpg" alt="" width={640} height={640}/>
+            <span>{text.footerStrong}<Icon name="next" flip/></span>
+          </button>
         </div>
       </div>
 
       {/* ── Akut hjælp ───────────────────────────────────────────────────── */}
       <div className="sl-sos sl-page" data-sm-bubble-avoid="true">
-        <div className="sl-w">
+        <div className="sl-w"><div className="sl-sosin">
           <button type="button" className="sl-ask" onClick={()=>setSeverityModalOpen(true)}>
             <Icon name="alert"/>
             <span><b>{severity.label}</b><span>{severity.desc}</span></span>
           </button>
           <EmergencyNumbers language={language}/>
-        </div>
+        </div></div>
       </div>
 
       {/* ── Delt medicinliste (?list=-link, se my-list-modal.jsx) ─────────── */}

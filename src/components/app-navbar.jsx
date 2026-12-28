@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { applyLanguageToDocument, getStoredLanguage, isValidLanguage, notifyLanguageChange, subscribeToLanguageChange } from "../lib/language";
 import { uiText } from "../lib/site";
 import TextZoomControl from "./text-zoom-control";
-import { Icon, LogoMark } from "./weave";
+import { Icon, LogoMark } from "./icon";
 
 // Labels skal matche modal-titlerne i SiteIndex
 const NAV_LABELS = {

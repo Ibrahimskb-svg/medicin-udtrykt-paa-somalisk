@@ -10,7 +10,7 @@ import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { ReminderTimeModal } from "./reminder-time-modal";
 import { EmergencyNumbers } from "./emergency-numbers";
-import { Icon, WeaveEdge } from "./weave";
+import { Icon } from "./icon";
 
 // Disse modaler importerer (direkte eller via site-index.jsx) den tunge
 // medicin-database (../lib/site-data-access, ~490KB) — men vises kun, når
@@ -601,7 +601,6 @@ export function MedicinePage({ medicine, initialLang }) {
       <main className="sl-w sl-page">
         {/* ── ETIKETTEN: dosis kort fortalt ── */}
         <section className="sl-lab" aria-label={data.doseTitle}>
-          <WeaveEdge />
           <ul>
             {(medicine.dosagePictogram?.[language] || []).map((chip) => (
               <li key={chip.text} className={chip.type === "warn" ? "sl-warn" : ""}>

@@ -1,29 +1,3 @@
-// Sidens kendetegn: et vævet, ternet mønster inspireret af somalisk bomuldsstof
-// (alindi). Farverne kommer fra sprogets palet i app/look.css, så stoffet
-// skifter farve sammen med resten af siden.
-const WARP = [[0, 34, "t1"], [44, 8, "t3"], [60, 8, "t3"], [92, 54, "deep"], [160, 14, "t2"], [186, 5, "t3"], [212, 64, "t1"], [290, 6, "t3"], [304, 6, "t3"], [330, 40, "deep"], [384, 10, "t2"]];
-const WEFT = [[10, 30, "t1"], [52, 6, "t3"], [66, 6, "t3"], [100, 58, "deep"], [172, 12, "t2"], [204, 52, "t1"], [272, 6, "t3"], [300, 44, "deep"], [356, 10, "t2"], [380, 16, "t1"]];
-const fill = (key) => ({ fill: `var(--sl-${key})` });
-
-export function Weave({ className = "" }) {
-  return (
-    <svg className={className} viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="400" height="400" style={fill("a")} />
-      <g className="sl-warp">{WARP.map(([x, w, k]) => <rect key={x} x={x} width={w} height="400" style={fill(k)} />)}</g>
-      <g className="sl-weft" opacity=".62">{WEFT.map(([y, h, k]) => <rect key={y} y={y} height={h} width="400" style={fill(k)} />)}</g>
-    </svg>
-  );
-}
-
-export function WeaveEdge() {
-  return (
-    <svg className="sl-edge" viewBox="0 0 400 8" preserveAspectRatio="none" aria-hidden="true">
-      <rect width="400" height="8" style={fill("a")} />
-      {WARP.map(([x, w, k]) => <rect key={x} x={x} width={w} height="8" style={fill(k)} />)}
-    </svg>
-  );
-}
-
 const PATHS = {
   search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-5-5",
   next: "M9 5l7 7-7 7",
@@ -65,13 +39,12 @@ export function Icon({ name, flip = false, className = "" }) {
   );
 }
 
-// Samme logo som før (kors med hjerte), men på hvid flise, så det står klart på alle fire sprogfarver.
 export function LogoMark() {
   return (
     <svg className="sl-mark" viewBox="0 0 34 34" aria-hidden="true">
-      <rect width="34" height="34" rx="9" fill="#fff" />
-      <path d="M13 7h8v6h6v8h-6v6h-8v-6H7v-8h6z" style={fill("a")} />
-      <path d="M17 21s-4-2.4-4-5.1a2.2 2.2 0 0 1 4-1.3 2.2 2.2 0 0 1 4 1.3C21 18.600 17 21 17 21z" fill="#fff" />
+      <rect width="34" height="34" rx="9" style={{ fill: "var(--mark, var(--sl-a))" }} />
+      <path d="M13 7h8v6h6v8h-6v6h-8v-6H7v-8h6z" style={{ fill: "var(--mark-cross, #fff)" }} />
+      <path d="M17 21s-4-2.4-4-5.1a2.2 2.2 0 0 1 4-1.3 2.2 2.2 0 0 1 4 1.3C21 18.600 17 21 17 21z" style={{ fill: "var(--mark, var(--sl-a))" }} />
     </svg>
   );
 }
