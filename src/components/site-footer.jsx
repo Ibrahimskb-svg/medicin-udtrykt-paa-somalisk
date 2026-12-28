@@ -1,6 +1,7 @@
 "use client";
 import {useState,useEffect} from "react";
 import Link from "next/link";
+import { Globe } from "lucide-react";
 
 import {usePathname} from "next/navigation";
 import {getStoredLanguage,subscribeToLanguageChange} from "../lib/language";
@@ -134,6 +135,7 @@ function IdhPanel({ language, isRtl }) {
 }
 
 const HOYGA_AFKA_SOCIALS = [
+  { key:"web", url:"https://www.hoygaafka.com/", handle:"hoygaafka.com", qr:"/images/hoyga-afka/qr-web.png", color:"#7a1f2b", bg:"#7a1f2b" },
   {
     key: "instagram",
     url: "https://www.instagram.com/hoyga_afka/",
@@ -358,7 +360,7 @@ export function SiteFooter(){
               </button>
             </div>
 
-            <div className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-3 lg:w-[420px]">
+            <div className="grid shrink-0 grid-cols-2 gap-3 lg:w-[420px]">
               {HOYGA_AFKA_SOCIALS.map((social) => (
                 <a
                   key={social.key}
@@ -373,6 +375,7 @@ export function SiteFooter(){
                     className="flex h-10 w-10 items-center justify-center rounded-full"
                     style={{ background: social.bg, boxShadow: `0 3px 10px ${social.color}40` }}
                   >
+                    {social.key === "web" && <Globe size={20} color="#fff" />}
                     {social.key === "instagram" && <InstagramIcon size={18} />}
                     {social.key === "tiktok" && <TikTokIcon size={18} />}
                     {social.key === "facebook" && <FacebookIcon size={18} />}
@@ -380,13 +383,13 @@ export function SiteFooter(){
                   <img
                     src={social.qr}
                     alt={`${(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).scan}: ${social.handle}`}
-                    className="h-16 w-16 rounded-lg"
+                    className="h-[78px] w-[78px] rounded-lg"
                     style={{ border: "1px solid #f3c9cf" }}
                   />
                   <span className="text-[13px] font-bold" style={{ color: "#5a1620" }}>
-                    {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).follow}
+                    {social.key==="web" ? (IDH_TEXT[language] ?? IDH_TEXT.so).website : (HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).follow}
                   </span>
-                  <span className="text-[11px]" style={{ color: "#a3717a" }}>{social.handle}</span>
+                  <span dir="ltr" className="text-[11px]" style={{ color: "#79454e", overflowWrap:"anywhere",maxWidth:"100%" }}>{social.handle}</span>
                 </a>
               ))}
             </div>
