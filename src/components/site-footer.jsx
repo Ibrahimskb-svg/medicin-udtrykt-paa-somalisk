@@ -186,7 +186,7 @@ function InstagramIcon({size=20,color="#fff"}){return(<svg width={size} height={
 function TikTokIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16.5 3v9.8a3.7 3.7 0 1 1-3.2-3.66"/><path d="M16.5 3c.3 2.4 1.9 4 4.5 4.2"/></svg>);}
 function FacebookIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8.5h2.5V5.2c-.44-.06-1.95-.2-3-.2-2.97 0-4.5 1.81-4.5 4.55V12H6.5v3.5H9V21h3.5v-5.5h3l.5-3.5h-3.5V9.9c0-.9.3-1.4 1.5-1.4Z"/></svg>);}
 // Lys udgave af sprogets farve, så sidefoden skifter farve med sproget ligesom resten af siden.
-const FOOTER_ACCENT={so:["#53d7bd","#86e9d4"],da:["#6ea8ff","#b5d2ff"],en:["#b79ad0","#dccaec"],ar:["#e0ac52","#f3d79e"]};
+const FOOTER_ACCENT={so:["#7ce3c0","#7ce3c0"],da:["#86d9ec","#86d9ec"],en:["#ffb79c","#ffb79c"],ar:["#ffd166","#ffd166"]};
 function footerCategories(language){
  const {items,subtitles}=getIndexData(),seen=new Set(),out=[];
  for(const {slug} of items){
@@ -422,7 +422,7 @@ export function SiteFooter(){
           </div>
         </div>
         <style>{`
-.smf{background:#092c39;color:white;border-top:4px solid var(--smf-a);margin-top:32px}
+.smf{background:#0b3b33;color:white;border-top:4px solid var(--smf-a);margin-top:32px}
 .smf-wrap{max-width:1152px;margin:auto;padding:52px 28px 28px}
 .smf-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6%;padding-bottom:36px}
 .smf-logo{font:700 32px/1.2 system-ui;letter-spacing:-1.3px;display:flex;align-items:center;margin-bottom:20px;direction:ltr;width:fit-content}
@@ -433,17 +433,17 @@ export function SiteFooter(){
 .smf a:hover,.smf button:hover,.smf summary:hover{text-decoration:underline;text-underline-offset:4px}
 .smf :focus-visible{outline:3px solid #ffcc70;outline-offset:3px}
 .smf-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.smf-help a{padding:14px 18px;background:#113d49;color:white;border-radius:14px;font-size:15px}
+.smf-help a{padding:14px 18px;background:#154a40;color:white;border-radius:14px;font-size:15px}
 .smf-help b{display:block;color:var(--smf-b);font-size:19px;margin-bottom:4px;text-align:inherit}
 .smf-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:18px 0}
-.smf-tools>*{border:1px solid #60848c;background:#092c39;color:white;border-radius:10px;font:inherit;min-height:44px;padding:8px 14px;cursor:pointer}
-.smf-cats{border-top:1px solid #34535e;padding:22px 0 28px}
+.smf-tools>*{border:1px solid #5d8f83;background:#0b3b33;color:white;border-radius:10px;font:inherit;min-height:44px;padding:8px 14px;cursor:pointer}
+.smf-cats{border-top:1px solid #2c5d52;padding:22px 0 28px}
 .smf-cats h2{color:var(--smf-b);font-size:17px;font-weight:700;margin:0 0 12px}
 .smf-cats>div{display:flex;flex-wrap:wrap;gap:10px}
-.smf-cats a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #60848c;border-radius:999px;color:white;font-size:15px}
-.smf-cats a:hover{background:#113d49}
+.smf-cats a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #5d8f83;border-radius:999px;color:white;font-size:15px}
+.smf-cats a:hover{background:#154a40}
 #medCategories{scroll-margin-top:155px}
-.smf-projects{border-block:1px solid #34535e;padding:14px 0;font-size:14px}
+.smf-projects{border-block:1px solid #2c5d52;padding:14px 0;font-size:14px}
 .smf-projects>p a,.smf-legal a{text-decoration:underline;text-underline-offset:3px;color:white}
 .smf summary{cursor:pointer;color:var(--smf-b);padding:12px 0}
 .smf details section{margin-top:16px;color:#183346}
@@ -471,16 +471,16 @@ export function SiteFooter(){
       {/* ── Revision date bar — bottom of entire page ── */}
       <div style={{
         width:"100%",
-        background:"#072430",
-        borderTop:"1px solid #34535e",
+        background:"#082e28",
+        borderTop:"1px solid #2c5d52",
         padding:"16px 24px 86px",
         display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"10px",
       }}>
         <span style={{
           display:"inline-flex",alignItems:"center",gap:"8px",
           padding:"6px 20px",borderRadius:"999px",
-          background:"#113d49",
-          border:"1px solid #60848c",
+          background:"#154a40",
+          border:"1px solid #5d8f83",
           boxShadow:"0 1px 6px rgba(13,148,136,0.12)",
           fontSize:"14px",fontWeight:700,
           color:"#ffffff",letterSpacing:"0.02em",

@@ -18,27 +18,27 @@ export function pickerAccent(code, theme) {
   return theme.accent1;
 }
 
-// Én rolig farve pr. sprog uden farveovergange. Rød bruges kun til advarsler.
+// Samme mørkegrønne i alle sprog. Sproget styrer den lyse flade og fremhævningen (hi).
 export const languageThemes = {
   so: {
-    accent1: "#0b5d4e", accent2: "#2f7d6d", accent: "#0b5d4e", flash: "#e6f0ea", badgeBg: "#e6f0ea", badgeText: "#0b5d4e",
-    soft: "#e6f0ea", softBorder: "#b9d3c8", link: "#0b5d4e", drugIconBg: "#e6f0ea", drugIconBorder: "#b9d3c8",
-    langBarAccent: "#0b5d4e", sourceBorderAccent: "#0b5d4e", heroBg: "#0b5d4e",
+    accent1: "#0a5a4a", accent2: "#2c7a68", accent: "#0a5a4a", flash: "#e3f2ec", badgeBg: "#e3f2ec", badgeText: "#0a5a4a",
+    soft: "#e3f2ec", softBorder: "#bfe0d4", link: "#0a5a4a", drugIconBg: "#e3f2ec", drugIconBorder: "#bfe0d4",
+    langBarAccent: "#0a5a4a", sourceBorderAccent: "#0a5a4a", heroBg: "#0b3b33", hi: "#7ce3c0",
   },
   da: {
-    accent1: "#1b4f8a", accent2: "#3f73ae", accent: "#1b4f8a", flash: "#e8eef6", badgeBg: "#e8eef6", badgeText: "#1b4f8a",
-    soft: "#e8eef6", softBorder: "#bccde2", link: "#1b4f8a", drugIconBg: "#e8eef6", drugIconBorder: "#bccde2",
-    langBarAccent: "#1b4f8a", sourceBorderAccent: "#1b4f8a", heroBg: "#1b4f8a",
+    accent1: "#0a5a4a", accent2: "#2c7a68", accent: "#0a5a4a", flash: "#e2f0f3", badgeBg: "#e2f0f3", badgeText: "#0a5a4a",
+    soft: "#e2f0f3", softBorder: "#bbdce3", link: "#0a5a4a", drugIconBg: "#e2f0f3", drugIconBorder: "#bbdce3",
+    langBarAccent: "#0a5a4a", sourceBorderAccent: "#0a5a4a", heroBg: "#0b3b33", hi: "#86d9ec",
   },
   en: {
-    accent1: "#573a72", accent2: "#7a5b97", accent: "#573a72", flash: "#f0ebf5", badgeBg: "#f0ebf5", badgeText: "#573a72",
-    soft: "#f0ebf5", softBorder: "#d0c3dd", link: "#573a72", drugIconBg: "#f0ebf5", drugIconBorder: "#d0c3dd",
-    langBarAccent: "#573a72", sourceBorderAccent: "#573a72", heroBg: "#573a72",
+    accent1: "#0a5a4a", accent2: "#2c7a68", accent: "#0a5a4a", flash: "#f8ebe5", badgeBg: "#f8ebe5", badgeText: "#0a5a4a",
+    soft: "#f8ebe5", softBorder: "#ecd0c4", link: "#0a5a4a", drugIconBg: "#f8ebe5", drugIconBorder: "#ecd0c4",
+    langBarAccent: "#0a5a4a", sourceBorderAccent: "#0a5a4a", heroBg: "#0b3b33", hi: "#ffb79c",
   },
   ar: {
-    accent1: "#855000", accent2: "#a76c14", accent: "#855000", flash: "#f8f0e0", badgeBg: "#f8f0e0", badgeText: "#855000",
-    soft: "#f8f0e0", softBorder: "#e3cfa6", link: "#855000", drugIconBg: "#f8f0e0", drugIconBorder: "#e3cfa6",
-    langBarAccent: "#855000", sourceBorderAccent: "#855000", heroBg: "#855000",
+    accent1: "#0a5a4a", accent2: "#2c7a68", accent: "#0a5a4a", flash: "#f8f0dc", badgeBg: "#f8f0dc", badgeText: "#0a5a4a",
+    soft: "#f8f0dc", softBorder: "#ead9b0", link: "#0a5a4a", drugIconBg: "#f8f0dc", drugIconBorder: "#ead9b0",
+    langBarAccent: "#0a5a4a", sourceBorderAccent: "#0a5a4a", heroBg: "#0b3b33", hi: "#ffd166",
   },
 };
 

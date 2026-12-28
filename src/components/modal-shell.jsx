@@ -4,10 +4,10 @@ import { useEffect, useId, useLayoutEffect, useRef } from "react";
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), audio[controls], [tabindex]:not([tabindex="-1"])';
 
 export const LANG_THEME = {
-  so: { primary:"#0b5d4e", soft:"#e6f0ea", border:"#b9d3c8", tagBg:"#e6f0ea" },
-  da: { primary:"#1b4f8a", soft:"#e8eef6", border:"#bccde2", tagBg:"#e8eef6" },
-  en: { primary:"#573a72", soft:"#f0ebf5", border:"#d0c3dd", tagBg:"#f0ebf5" },
-  ar: { primary:"#855000", soft:"#f8f0e0", border:"#e3cfa6", tagBg:"#f8f0e0" },
+  so: { primary:"#0a5a4a", soft:"#e3f2ec", border:"#bfe0d4", tagBg:"#e3f2ec" },
+  da: { primary:"#0a5a4a", soft:"#e2f0f3", border:"#bbdce3", tagBg:"#e2f0f3" },
+  en: { primary:"#0a5a4a", soft:"#f8ebe5", border:"#ecd0c4", tagBg:"#f8ebe5" },
+  ar: { primary:"#0a5a4a", soft:"#f8f0dc", border:"#ead9b0", tagBg:"#f8f0dc" },
 };
 
 export function ModalShell({title,iconEl,onClose,children,isRtl,wide,closeLabel}){

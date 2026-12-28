@@ -13,7 +13,7 @@ import { getDisplayName, uiText, languages } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
-import { BadgeCheck, BookOpen, CircleCheck, Moon, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
+import { BadgeCheck, BookOpen, CircleCheck, ListChecks, MapPin, MessagesSquare, Moon, TriangleAlert, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { LevelBadge } from "./level-badge";
@@ -96,10 +96,10 @@ const GLOSSARY_LINK_TEXT = {
 // Samme titler som Min medicinliste-modalen selv bruger (my-list-modal.jsx),
 // genbrugt her til hero-forhåndsvisningen i stedet for at opfinde ny tekst.
 const FRONT_TEXT = {
-  so: { title:"Fahan daawadaada, afkaaga hooyo", lead:"Macluumaad fudud oo ku saabsan 25 daawo, uuna qoray farmakonom.", placeholder:"Qor magaca daawada", examples:"Tusaale:", severity:"Qor waxa aad dareemayso", mylist:"Hubi isdhexgalka daawooyinkaaga", pharmacy:"Shaqaale ku hadla afkaaga", list:"Dhammaan daawooyinka", name:"Ibraahim Dahir Xanaf", role:"Farmakonom" },
-  da: { title:"Forstå din medicin på dit eget sprog", lead:"Enkel information om 25 slags medicin, skrevet af en farmakonom.", placeholder:"Skriv navnet på din medicin", examples:"Prøv:", severity:"Skriv, hvad du mærker", mylist:"Tjek, om din medicin passer sammen", pharmacy:"Personale, der taler dit sprog", list:"Al medicin", name:"Ibrahim Dahir Hanaf", role:"Farmakonom" },
-  en: { title:"Understand your medicine in your own language", lead:"Simple information about 25 medicines, written by a pharmaconomist.", placeholder:"Type the name of your medicine", examples:"Try:", severity:"Type what you are feeling", mylist:"Check if your medicines go together", pharmacy:"Staff who speak your language", list:"All medicines", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist" },
-  ar: { title:"افهم دواءك بلغتك", lead:"معلومات بسيطة عن 25 دواءً، كتبها فني صيدلي.", placeholder:"اكتب اسم دوائك", examples:"جرّب:", severity:"اكتب ما تشعر به", mylist:"تحقق من توافق أدويتك", pharmacy:"موظفون يتحدثون لغتك", list:"جميع الأدوية", name:"إبراهيم ظاهر حنف", role:"فني صيدلي" },
+  so: { h1:"Fahan daawada", words:["dhiig-karka","sonkorowga","neefta","xanuunka"], lead:"Farmakonom ayaa kuugu sharraxaya daawadaada, si fudud oo afkaaga ah.", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo.", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom" },
+  da: { h1:"Forstå din medicin mod", words:["forhøjet blodtryk","diabetes","astma","smerter"], lead:"En farmakonom forklarer din medicin enkelt og på dit eget sprog.", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen.", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom" },
+  en: { h1:"Understand your medicine for", words:["high blood pressure","diabetes","asthma","pain"], lead:"A pharmaconomist explains your medicine simply and in your own language.", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together.", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist" },
+  ar: { h1:"افهم دواء", words:["ضغط الدم","السكري","الربو","الألم"], lead:"فني صيدلي يشرح لك دواءك ببساطة وبلغتك.", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا.", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي" },
 };
 const MYLIST_CARD_TEXT = {
   da: "Min medicinliste",
@@ -884,6 +884,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   const chromeText=useMemo(()=>uiText[language]||uiText.so,[language]);
   const isRtl=language==="ar";
   const front=FRONT_TEXT[language]??FRONT_TEXT.so;
+  const [showAll,setShowAll]=useState(false);
   const navLabels=useMemo(()=>NAV_LABELS[language]??NAV_LABELS.so,[language]);
   const iconColors=useMemo(()=>NAV_ICON_COLORS[language]??NAV_ICON_COLORS.so,[language]);
 
@@ -958,6 +959,16 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   }, [searchTerm, activeCategory, filteredItems.length]);
 
   const searching=Boolean(search.slugs);
+  const visibleItems=showAll||searching||activeCategory!=="all"?filteredItems:filteredItems.slice(0,8);
+  const tools=[
+    { Icon:TriangleAlert, ...(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so), onClick:()=>setSeverityModalOpen(true) },
+    { Icon:ListChecks, label:MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so, desc:front.mylist, onClick:()=>changeModalTab("mylist") },
+    { Icon:MapPin, label:navLabels.findPharmacy, desc:front.pharmacy, onClick:()=>changeModalTab("findPharmacy") },
+    { Icon:Moon, ...(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so), onClick:()=>setPrayerModalOpen(true) },
+    { Icon:BookOpen, ...(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so), href:{ pathname:"/ordliste", query:{ lang: language } } },
+    { Icon:MessagesSquare, ...(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so), onClick:()=>changeModalTab("counterCards") },
+  ];
+  const faqItems=(FAQ_DATA[language]??FAQ_DATA.so).items.slice(0,5);
 
   return(
     <div style={{background:"#fff",color:"var(--text)"}} className="min-h-screen">
@@ -984,49 +995,36 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         <SeverityCheckModal language={language} onClose={()=>setSeverityModalOpen(false)} />
       )}
 
-      {/* ── Top: søgning først, afsender ved siden af ─────────────────────── */}
+      {/* ── Top ─────────────────────────────────────────────────────────── */}
       <section className="fp-hero" dir={isRtl?"rtl":"ltr"}>
-        <div className="fp-wrap fp-hero-in">
+        <div className="fp-hero-in">
           <div className="min-w-0">
-            <h1>{front.title}</h1>
+            <h1 aria-label={`${front.h1} ${front.words[0]}`}>{front.h1} <span key={language} className="fp-words" aria-hidden="true">{front.words.map((word,i)=><span key={word} style={{animationDelay:`${i*2.6}s`}}>{word}</span>)}</span></h1>
             <p className="fp-lead">{front.lead}</p>
-            <div className="fp-search sm-search">
+            <form className="fp-search sm-search" role="search" onSubmit={(e)=>{e.preventDefault();document.activeElement?.blur?.();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}>
               <label htmlFor="medSearch" className="sr-only">{chromeText.searchLabel}</label>
               <div>
-                <SearchIcon/>
-                <input id="medSearch" enterKeyHint="search" autoComplete="off" onKeyDown={(e)=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){e.currentTarget.blur();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}} onChange={(e)=>updateSearch(e.target.value)} placeholder={front.placeholder} value={searchTerm}/>
+                <input id="medSearch" type="text" enterKeyHint="search" autoComplete="off" onChange={(e)=>updateSearch(e.target.value)} placeholder={front.placeholder} value={searchTerm}/>
                 {searchTerm?<button type="button" className="fp-clear" onClick={()=>setSearchTerm("")}>{chromeText.clearFilters}</button>:null}
                 <VoiceSearchButton language={language} onResult={updateSearch} text={chromeText} />
                 <MedicinePhotoButton language={language} text={chromeText} />
+                <button type="submit" className="fp-go" aria-label={front.find}><SearchIcon/><span>{front.find}</span></button>
               </div>
-            </div>
-            {!searching&&<p className="fp-try">{front.examples} {["Panodil","Metformin","Marevan"].map((name)=><button key={name} type="button" onClick={()=>{updateSearch(name);document.getElementById("medResults")?.scrollIntoView({block:"start"});}}>{name}</button>)}</p>}
+            </form>
+            {!searching&&(
+              <div className="fp-pills">
+                <button type="button" onClick={()=>setSeverityModalOpen(true)}><TriangleAlert size={18} aria-hidden="true"/>{(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so).label}</button>
+                <button type="button" onClick={()=>changeModalTab("mylist")}><ListChecks size={18} aria-hidden="true"/>{MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so}</button>
+                <button type="button" onClick={()=>changeModalTab("findPharmacy")}><MapPin size={18} aria-hidden="true"/>{navLabels.findPharmacy}</button>
+              </div>
+            )}
           </div>
           <figure className={searching?"fp-hide-mobile":undefined}>
-            <Image src="/Ibrahim-avatar-large.jpg" alt={front.name} width={340} height={340} priority />
-            <figcaption><b>{front.name}</b><span>{front.role}</span></figcaption>
+            <Image src="/Ibrahim-avatar-large.jpg" alt={front.name} width={640} height={640} sizes="(max-width:760px) 92vw, 440px" priority />
+            <figcaption><span><b>{front.name}</b>{front.role}</span><button type="button" onClick={()=>changeModalTab("me")}>{front.about}</button></figcaption>
           </figure>
         </div>
       </section>
-
-      {/* Skjules under søgning, så resultatet kan ses over tastaturet på mobil. */}
-      {!searching&&(
-        <div className="fp-wrap" dir={isRtl?"rtl":"ltr"}>
-          <div className="fp-tools">
-            <button type="button" className="fp-alert" onClick={()=>setSeverityModalOpen(true)}><b>{(SEVERITY_BANNER_TEXT[language]??SEVERITY_BANNER_TEXT.so).label}</b><span>{front.severity}</span></button>
-            <button type="button" onClick={()=>changeModalTab("mylist")}><b>{MYLIST_CARD_TEXT[language]??MYLIST_CARD_TEXT.so}</b><span>{front.mylist}</span></button>
-            <button type="button" onClick={()=>changeModalTab("findPharmacy")}><b>{navLabels.findPharmacy}</b><span>{front.pharmacy}</span></button>
-          </div>
-          <button type="button" className="fp-ramadan" onClick={()=>setPrayerModalOpen(true)}>
-            <Moon size={26} aria-hidden="true" />
-            <span><b>{(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).label}</b><span>{(PRAYER_CARD_TEXT[language]??PRAYER_CARD_TEXT.so).desc}</span></span>
-          </button>
-          <div className="fp-more">
-            <Link href={{ pathname:"/ordliste", query:{ lang: language } }}>{(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so).label}</Link>
-            <button type="button" onClick={()=>changeModalTab("counterCards")}>{(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so).label}</button>
-          </div>
-        </div>
-      )}
 
       {/* ── Delt medicinliste (?list=-link, se my-list-modal.jsx) ─────────── */}
       {(sharedListSlugs.length > 0 || sharedListAdded) && (() => {
@@ -1110,20 +1108,23 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           <p role="status" className="mb-4 rounded-2xl border px-4 py-3 text-[15px] font-semibold" style={{borderColor:"var(--border)",background:"var(--surface)",color:"var(--text)"}}>{chromeText.didYouMean}</p>
         )}
         {filteredItems.length?(
-          <ul className="fp-list" dir={isRtl?"rtl":"ltr"}>
-            {filteredItems.map((item)=>{
+          <>
+          <ul className="fp-cards" dir={isRtl?"rtl":"ltr"}>
+            {visibleItems.map((item)=>{
               const subtitle=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";
               return(
                 <li key={item.slug}>
                   <Link href={{pathname:`/${item.href}`,query:{lang:language}}}>
-                    <img src={`${ICON_BASE}${SLUG_ICON[item.slug]||"download.png"}`} alt="" width={34} height={34} loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/>
+                    <span className="fp-tile"><img src={`${ICON_BASE}${SLUG_ICON[item.slug]||"download.png"}`} alt="" width={76} height={76} loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/></span>
+                    <span className="fp-cat">{capitalize(subtitle)}</span>
                     <b>{getDisplayName(item.slug,language,item.name)}</b>
-                    <span>{capitalize(subtitle)}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
+          {visibleItems.length<filteredItems.length&&<p className="fp-all"><button type="button" className="fp-btn" onClick={()=>setShowAll(true)}>{front.showAll(filteredItems.length)}</button></p>}
+          </>
         ):(
           <section className="reveal-on-scroll rounded-2xl border bg-white px-6 py-10 text-center sm:px-8 sm:py-12" style={{borderColor:"var(--border)"}}>
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl" style={{background:"var(--bg)"}}><SearchIcon/></div>
@@ -1132,6 +1133,27 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           </section>
         )}
       </main>
+
+      {/* ── Funktionerne samlet i ét felt ─────────────────────────────────── */}
+      <section className="fp-panel fp-dark" dir={isRtl?"rtl":"ltr"}>
+        <h2 className="fp-h2">{front.tools}</h2>
+        <ul className="fp-tools">
+          {tools.map(({Icon,label,desc,onClick,href})=>{
+            const inner=<><Icon size={32} strokeWidth={1.8} aria-hidden="true"/><b>{label}</b><span>{desc}</span></>;
+            return <li key={label}>{href?<Link href={href}>{inner}</Link>:<button type="button" onClick={onClick}>{inner}</button>}</li>;
+          })}
+        </ul>
+      </section>
+
+      {/* ── Ofte stillede spørgsmål ───────────────────────────────────────── */}
+      <section className="fp-panel fp-light fp-faq" dir={isRtl?"rtl":"ltr"}>
+        <div><h2 className="fp-h2">{front.faq}</h2><button type="button" className="fp-btn" onClick={()=>changeModalTab("faq")}>{front.allFaq}</button></div>
+        <div>
+          {faqItems.map(({q,bullets})=>(
+            <details key={q}><summary>{q}</summary><ul>{bullets.map((line)=><li key={line}>{line}</li>)}</ul></details>
+          ))}
+        </div>
+      </section>
 
       {/* ── Video Guide ──────────────────────────────────────────────────── */}
       <VideoGuide chromeText={chromeText} language={language} />
