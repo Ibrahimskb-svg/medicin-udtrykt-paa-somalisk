@@ -96,10 +96,10 @@ const GLOSSARY_LINK_TEXT = {
 // Samme titler som Min medicinliste-modalen selv bruger (my-list-modal.jsx),
 // genbrugt her til hero-forhåndsvisningen i stedet for at opfinde ny tekst.
 const FRONT_TEXT = {
-  so: { h1:"Wax ka weydii daawadaada. Hel jawaab aad", em:"fahmi karto", lead:"Af-Soomaali, Af-Deenish, Af-Ingiriis iyo Af-Carabi.", severity:"Qor waxa aad dareemayso, oo ogow goorta la waco 112.", ramadan:"Hel xasuusin ku habboon Suxuurta iyo Afurka.", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo.", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom · Aasaasaha SomaliMed" },
-  da: { h1:"Spørg om din medicin. Få svar, du", em:"forstår", lead:"På somalisk, dansk, engelsk og arabisk.", severity:"Skriv, hvad du mærker, og se, hvornår du skal ringe 112.", ramadan:"Få en påmindelse, der passer til suhoor og iftar.", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen.", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom · Stifter af SomaliMed" },
-  en: { h1:"Ask about your medicine. Get answers you", em:"understand", lead:"In Somali, Danish, English and Arabic.", severity:"Type what you feel and see when to call 112.", ramadan:"Get a reminder that fits Suhoor and Iftar.", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together.", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist · Founder of SomaliMed" },
-  ar: { h1:"اسأل عن دوائك، واحصل على جواب", em:"تفهمه", lead:"بالصومالية والدنماركية والإنجليزية والعربية.", severity:"اكتب ما تشعر به، واعرف متى تتصل بالرقم 112.", ramadan:"احصل على تذكير يناسب السحور والإفطار.", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا.", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي · مؤسس SomaliMed" },
+  so: { h1:"Wax ka weydii daawadaada oo hel jawaab aad", em:"fahmi karto", lead:"Af-Soomaali, Af-Deenish, Af-Ingiriis iyo Af-Carabi", severity:"Qor waxa aad dareemayso, oo ogow goorta la waco 112", ramadan:"Hel xasuusin ku habboon Suxuurta iyo Afurka", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom iyo aasaasaha SomaliMed" },
+  da: { h1:"Spørg om din medicin og få svar, du", em:"forstår", lead:"På somalisk, dansk, engelsk og arabisk", severity:"Skriv, hvad du mærker, og se, hvornår du skal ringe 112", ramadan:"Få en påmindelse, der passer til suhoor og iftar", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom og stifter af SomaliMed" },
+  en: { h1:"Ask about your medicine and get answers you", em:"understand", lead:"In Somali, Danish, English and Arabic", severity:"Type what you feel and see when to call 112", ramadan:"Get a reminder that fits Suhoor and Iftar", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist and founder of SomaliMed" },
+  ar: { h1:"اسأل عن دوائك، واحصل على جواب", em:"تفهمه", lead:"بالصومالية والدنماركية والإنجليزية والعربية", severity:"اكتب ما تشعر به، واعرف متى تتصل بالرقم 112", ramadan:"احصل على تذكير يناسب السحور والإفطار", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي ومؤسس SomaliMed" },
 };
 const MYLIST_CARD_TEXT = {
   da: "Min medicinliste",
@@ -316,7 +316,7 @@ const CATEGORY_PILL_ICON={"forhøjet blodtryk":{icon:"blood-pressure.png",color:
 
 function getPillMeta(l){return CATEGORY_PILL_ICON[l]||{icon:"download.png",color:"#0b7e74",bg:"#F0FDFA"};}
 function capitalize(s){if(!s)return s;return s.charAt(0).toUpperCase()+s.slice(1);}
-function buildCategoryPills(language){const seen=new Set(),pills=[];for(const item of indexData.items){const label=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";if(!label||seen.has(label))continue;seen.add(label);pills.push({label,language});}return pills;}
+function buildCategoryPills(language){const seen=new Set(),pills=[];for(const item of indexData.items){const label=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";if(!label||seen.has(label))continue;seen.add(label);pills.push({label,language,icon:SLUG_ICON[item.slug]||"download.png"});}return pills;}
 
 // ── SVG Icons ──────────────────────────────────────────────────────────────
 function SearchIcon(){return(<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-4.2-4.2"/></svg>);}
@@ -1023,6 +1023,19 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                 <button type="submit" className="fp-go" aria-label={front.find}><SearchIcon/><span>{front.find}</span></button>
               </div>
             </form>
+            <div className="sm-quick">
+              {categoryPills.slice(0,3).map(({label})=>
+                <button key={label} type="button" aria-pressed={activeCategory===label} onClick={()=>{
+                  updateSearch("");
+                  setSearchDebounced("");
+                  setActiveCategory(label);
+                  requestAnimationFrame(()=>{
+                    const el=document.getElementById("medCategories");
+                    el?.scrollIntoView({block:"start"});
+                    el?.querySelector(window.innerWidth<=980?"select":"[aria-pressed=true]")?.focus({preventScroll:true});
+                  });
+                }}>{capitalize(label)}</button>)}
+            </div>
           </div>
           <figure className={searching?"fp-hide-mobile":undefined}>
             <Image src="/ibrahim-somalimed.webp" alt={front.name} width={1086} height={1448} sizes="(max-width:760px) 96vw, 590px" priority />
@@ -1113,11 +1126,11 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             <button type="button" className="fp-chip" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"}>
               {capitalize(chromeText.allCategories)}
             </button>
-            {categoryPills.map(({label})=>{
+            {categoryPills.map(({label,icon})=>{
               const isActive=activeCategory===label;
               return(
                 <button key={label} type="button" className="fp-chip" onClick={()=>setActiveCategory(isActive?"all":label)} aria-pressed={isActive}>
-                  {capitalize(label)}
+                  <img src={ICON_BASE+icon} alt="" width={22} height={22}/>{capitalize(label)}
                 </button>
               );
             })}
@@ -1139,9 +1152,9 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             {visibleItems.map((item)=>{
               const subtitle=indexData.subtitles[item.slug]?.[language]||indexData.subtitles[item.slug]?.so||"";
               return(
-                <li key={item.slug}>
+                <li key={item.slug} style={{"--med-color":(SLUG_STYLE[item.slug]||DEFAULT_STYLE).color,"--med-bg":(SLUG_STYLE[item.slug]||DEFAULT_STYLE).bg}}>
                   <Link href={{pathname:`/${item.href}`,query:{lang:language}}}>
-                    <span className="fp-tile"><img src={`${ICON_BASE}${SLUG_ICON[item.slug]||"download.png"}`} alt="" width={76} height={76} loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/></span>
+                    <span className="fp-tile"><img src={`${ICON_BASE}${SLUG_ICON[item.slug]||"download.png"}`} alt="" width={38} height={38} loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/></span>
                     <span className="fp-cat">{capitalize(subtitle)}</span>
                     <b>{getDisplayName(item.slug,language,item.name)}</b>
                   </Link>
