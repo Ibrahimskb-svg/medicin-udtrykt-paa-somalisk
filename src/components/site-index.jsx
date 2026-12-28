@@ -24,7 +24,6 @@ import { downloadReminderICS } from "../lib/reminder-ics";
 const MyListModal = dynamic(() => import("./my-list-modal").then((m) => m.MyListModal), { ssr: false });
 const CounterCardsModal = dynamic(() => import("./counter-cards-modal").then((m) => m.CounterCardsModal), { ssr: false });
 const SeverityCheckModal = dynamic(() => import("./severity-check-modal").then((m) => m.SeverityCheckModal), { ssr: false });
-import { getSiteEditText } from "../lib/last-revised";
 import { FAQ_DATA } from "../data/faq-data";
 import { VoiceSearchButton } from "./voice-search-button";
 import { MedicinePhotoButton } from "./medicine-photo-button";
@@ -126,75 +125,6 @@ const READ_TESTIMONIALS_CARD_TEXT = {
   ar: { label: "اقرأ ما يقوله الآخرون" },
 };
 
-const HOYGA_AFKA_TEXT = {
-  da: {
-    eyebrow: "Fra samme afsender",
-    heading: "Vil du lære eller blive bedre til somalisk?",
-    body: "Bag SomaliMed står en dansk farmakonom, der ved siden af også underviser i somalisk sammen med sit team, Hoyga Afka. Det er et helt separat projekt — men følger du dem, kan du øve dit somalisk, mens du bruger SomaliMed til dit helbred.",
-    follow: "Følg",
-    scan: "Scan koden",
-    readMore: "Læs mere",
-    collapse: "Luk",
-    glossaryLink: "Prøv vores medicinske ordforråds-flashcards",
-  },
-  en: {
-    eyebrow: "From the same person",
-    heading: "Want to learn or improve your Somali?",
-    body: "SomaliMed is built by a Danish pharmaconomist who also teaches Somali alongside their team, Hoyga Afka. It's a fully separate project — but if you follow them, you can practice your Somali while using SomaliMed for your health.",
-    follow: "Follow",
-    scan: "Scan the code",
-    readMore: "Read more",
-    collapse: "Close",
-    glossaryLink: "Try our medical vocabulary flashcards",
-  },
-  so: {
-    eyebrow: "Isla qofkii ayaa ka dambeeya",
-    heading: "Ma rabtaa inaad barato Af-Soomaaliga ama aad sii horumariso?",
-    body: "SomaliMed waxaa ka dambeeya farmashiiste reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan — laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
-    follow: "La soco",
-    scan: "Koodhka iskaan samee",
-    readMore: "Sii akhri",
-    collapse: "Xir",
-    glossaryLink: "Isku day kaararka barashada ereyada caafimaadka",
-  },
-  ar: {
-    eyebrow: "من نفس الشخص",
-    heading: "هل تريد تعلّم أو تحسين لغتك الصومالية؟",
-    body: "SomaliMed من إنشاء فني صيدلي دنماركي يقوم أيضًا بتدريس اللغة الصومالية مع فريقه، Hoyga Afka. إنه مشروع منفصل تمامًا — لكن إن تابعته يمكنك التدرب على الصومالية بينما تستخدم SomaliMed من أجل صحتك.",
-    follow: "تابع",
-    scan: "امسح الرمز",
-    readMore: "اقرأ المزيد",
-    collapse: "إغلاق",
-    glossaryLink: "جرّب بطاقاتنا التعليمية للمفردات الطبية",
-  },
-};
-
-const HOYGA_AFKA_SOCIALS = [
-  {
-    key: "instagram",
-    url: "https://www.instagram.com/hoyga_afka/",
-    handle: "@hoyga_afka",
-    qr: "/images/hoyga-afka/qr-instagram.png",
-    color: "#C13584",
-    bg: "linear-gradient(135deg,#F58529,#DD2A7B 45%,#8134AF)",
-  },
-  {
-    key: "tiktok",
-    url: "https://www.tiktok.com/@hoyga_afka",
-    handle: "@hoyga_afka",
-    qr: "/images/hoyga-afka/qr-tiktok.png",
-    color: "#111111",
-    bg: "linear-gradient(135deg,#111111,#25F4EE 130%)",
-  },
-  {
-    key: "facebook",
-    url: "https://www.facebook.com/HoygaAfka/",
-    handle: "Hoyga Afka",
-    qr: "/images/hoyga-afka/qr-facebook.png",
-    color: "#1877F2",
-    bg: "linear-gradient(135deg,#1877F2,#0C4EA8)",
-  },
-];
 
 // ── Color themes ───────────────────────────────────────────────────────────
 const NAV_ICON_COLORS = {
@@ -360,21 +290,6 @@ const ABOUT_SITE_BULLETS = {
 };
 
 // ── Revision date ──────────────────────────────────────────────────────────
-const QUALITY_NOTE = {
-  da: "Denne side gennemgås og opdateres løbende for at rette fejl og mangler.",
-  en: "This site is continuously reviewed and updated to correct errors and gaps.",
-  so: "Boggan waa la dib-eegaa oo la cusboonaysiiyaa si joogto ah si loo saxo khaladaad iyo waxa maqan.",
-  ar: "تتم مراجعة هذا الموقع وتحديثه باستمرار لتصحيح الأخطاء والنواقص.",
-};
-
-function ShieldCheckIcon({ size = 14, color = "#94a3b8" }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  );
-}
 
 // ── Feedback data ──────────────────────────────────────────────────────────
 const FEEDBACK_DATA = {
@@ -384,12 +299,6 @@ const FEEDBACK_DATA = {
   ar: { formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء 👍", criticism:"نقد 👎", suggestion:"اقتراح 💡", placeholder:"اكتب رسالتك هنا...", send:"إرسال الرسالة", sent:"شكرا على رسالتك! 🙏", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
 };
 
-const LEGAL_LABELS = {
-  da: { cookie: "Cookiepolitik", privacy: "Persondatapolitik" },
-  en: { cookie: "Cookie Policy", privacy: "Privacy Policy" },
-  so: { cookie: "Siyaasadda Cookies", privacy: "Siyaasadda Xogta Shakhsiga" },
-  ar: { cookie: "سياسة ملفات تعريف الارتباط", privacy: "سياسة الخصوصية" },
-};
 
 // ── Medicine maps ──────────────────────────────────────────────────────────
 const SLUG_ICON={amlodipin:"blood-pressure.png",enalapril:"blood-pressure.png",losartan:"blood-pressure.png",metoprolol:"blood-pressure.png",eliquis:"line.png",marevan:"line.png",xarelto:"line.png",hjertemagnyl:"line.png",atorvastatin:"cholesterol.png",metformin:"blood-test.png",insulin:"blood-test.png",ventoline:"lungs.png",symbicort:"lungs.png",sertralin:"mental-health.png",quetiapin:"mental-health.png",lamotrigin:"brain.png",melatonin:"nighttime.png",zopiclon:"nighttime.png",paracetamol:"download.png",ibuprofen:"download.png",diclofenac:"download.png",naproxen:"download.png",morfin_tablet:"download.png",morfin_injektion:"download.png",pantoprazol:"stomach.png"};
@@ -411,9 +320,6 @@ function ChatIcon({size=18,color="currentColor"}){return(<svg width={size} heigh
 function CardChevronIcon({size=16,color="currentColor"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>);}
 function CardsIcon({size=16,color="currentColor"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="13" height="16" rx="2.5" transform="rotate(-8 9.5 13)"/><rect x="7" y="3" width="13" height="16" rx="2.5"/></svg>);}
 
-function InstagramIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/></svg>);}
-function TikTokIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16.5 3v9.8a3.7 3.7 0 1 1-3.2-3.66"/><path d="M16.5 3c.3 2.4 1.9 4 4.5 4.2"/></svg>);}
-function FacebookIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8.5h2.5V5.2c-.44-.06-1.95-.2-3-.2-2.97 0-4.5 1.81-4.5 4.55V12H6.5v3.5H9V21h3.5v-5.5h3l.5-3.5h-3.5V9.9c0-.9.3-1.4 1.5-1.4Z"/></svg>);}
 function LinkedinIcon({size=20,color="#fff"}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="2" ry="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>);}
 
 
@@ -912,7 +818,7 @@ function VideoGuide({ chromeText, language }) {
 
 // ── Main ───────────────────────────────────────────────────────────────────
 export function SiteIndex({initialLang,medicineIntroBoxes}){
-  const{language,updateLanguage}=useLanguageRouting({initialLanguage:initialLang});
+  const{language}=useLanguageRouting({initialLanguage:initialLang});
   const router=useRouter();
   const[searchTerm,setSearchTerm]=useState("");
   // Selve inputfeltet skal reagere instant (searchTerm/value ovenfor), men
@@ -931,7 +837,6 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   const[expandedSlug,setExpandedSlug]=useState(null);
   const[prayerModalOpen,setPrayerModalOpen]=useState(false);
   const[severityModalOpen,setSeverityModalOpen]=useState(false);
-  const[hoygaAfkaExpanded,setHoygaAfkaExpanded]=useState(false);
   const[sharedListSlugs,setSharedListSlugs]=useState([]);
   const[sharedListAdded,setSharedListAdded]=useState(false);
 
@@ -985,6 +890,11 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
     // åbne igen, fordi AppNavbars activeTab stod fast på den gamle fane.
     const handler=(e)=>setModalTab(e.detail);
     window.addEventListener("somalimed-tab",handler);
+    const key=window.location.hash.slice(4);
+    if(window.location.hash.startsWith("#sm-") && ["mylist","site","me","faq","contact","findPharmacy"].includes(key)){
+      setModalTab(key);
+      window.history.replaceState(window.history.state,"",location.pathname+location.search);
+    }
     return()=>window.removeEventListener("somalimed-tab",handler);
   },[]);
 
@@ -1390,7 +1300,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           </label>
         </div>
 
-        <div className="reveal-on-scroll mb-6 sm:mb-7">
+        <div id="medCategories" className="reveal-on-scroll mb-6 sm:mb-7">
           <span className="mb-3 block text-xs font-semibold uppercase tracking-widest" style={{color:"var(--text-muted)"}}>{chromeText.categoryLabel}</span>
           <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0" style={{scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
             <button type="button" className="hover-lift" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"} style={{display:"inline-flex",alignItems:"center",gap:"8px",borderRadius:"999px",border:"1.5px solid",padding:"9px 18px",fontSize:"14px",fontWeight:600,lineHeight:1,cursor:"pointer",transition:"all 0.2s",whiteSpace:"nowrap",flexShrink:0,minHeight:"44px",...(activeCategory==="all"?{background:"#1a1a1a",color:"#ffffff",borderColor:"#1a1a1a",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}:{background:"var(--surface,#fff)",color:"var(--text)",borderColor:"var(--border)"})}}>
@@ -1511,237 +1421,6 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
         )}
       </main>
 
-      <footer className="smf" dir={isRtl?"rtl":"ltr"}>
-        <div className="smf-wrap">
-          <div className="smf-grid">
-            <div>
-              <div className="smf-logo"><span aria-hidden="true">+</span>Somali<b>Med</b></div>
-              <strong>{text.footerStrong}</strong>
-              <p>{text.footer1}</p>
-            </div>
-            <nav aria-label={chromeText.libraryEyebrow}>
-              <h2>{chromeText.libraryEyebrow}</h2>
-              <a href="#medSearch">{chromeText.searchLabel}</a>
-              <button onClick={()=>changeModalTab("mylist")}>{MYLIST_CARD_TEXT[language]}</button>
-              <button onClick={()=>changeModalTab("findPharmacy")}>{navLabels.findPharmacy}</button>
-              <Link href={"/ordliste?lang="+language+"&view=cards"}>{HOYGA_AFKA_TEXT[language].glossaryLink}</Link>
-            </nav>
-            <nav aria-label={navLabels.aboutSite}>
-              <h2>SomaliMed</h2>
-              {[["site","aboutSite"],["me","aboutMe"],["faq","faq"],["contact","contact"]].map(([key,label])=>
-                <button key={key} onClick={()=>changeModalTab(key)}>{navLabels[label]}</button>)}
-            </nav>
-          </div>
-          <div className="smf-projects">
-            <p>{{
-              da:"Farmakonom Ibrahim Dahir Hanaf har stiftet SomaliMed og",
-              en:"Ibrahim Dahir Hanaf, a pharmaconomist, founded SomaliMed and",
-              so:"Ibraahim Dahir Xanaf ayaa aasaasay SomaliMed iyo",
-              ar:"أسس إبراهيم ظاهر حنف موقعَي SomaliMed و"
-            }[language]} <a href={IBRAHIMDH_URL}>Ibrahimdh.dk</a>. {{
-              da:"Sammen med tre andre har han også stiftet",
-              en:"Together with three others, he also founded",
-              so:"Isaga iyo saddex qof oo kale ayaa sidoo kale aasaasay",
-              ar:"كما شارك مع ثلاثة آخرين في تأسيس"
-            }[language]} <a href="https://hoygaafka.com/">Hoyga Afka</a>.</p>
-            <details><summary>Hoyga Afka</summary>
-              <section
-          dir={isRtl ? "rtl" : "ltr"}
-          className="overflow-hidden rounded-[28px]"
-          style={{
-            background: "linear-gradient(135deg,#fdf4f0,#fff 55%,#fbeef0)",
-            border: "1.5px solid #f3c9cf",
-            boxShadow: "0 14px 40px rgba(122,31,43,0.16)",
-          }}
-        >
-          <div className="flex flex-col gap-6 px-6 py-7 sm:px-9 sm:py-9 lg:flex-row lg:items-center lg:gap-10">
-            <div className="flex-1">
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5"
-                  style={{ border: "1.5px solid #f3c9cf", boxShadow: "0 4px 14px rgba(122,31,43,0.10)" }}
-                >
-                  <img src="/images/hoyga-afka/logo.png" alt="Hoyga Afka" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-                </span>
-                <span
-                  className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest"
-                  style={{
-                    background: "linear-gradient(135deg,#fde3e7,#fbd0d7)",
-                    border: "1px solid #f3b8c0",
-                    color: "#7a1f2b",
-                    boxShadow: "0 2px 8px rgba(122,31,43,0.10)",
-                  }}
-                >
-                  {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).eyebrow}
-                </span>
-              </div>
-              <h2 className="mt-4 text-xl font-extrabold leading-snug sm:text-2xl" style={{ color: "#5a1620" }}>
-                {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).heading}
-              </h2>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateRows: hoygaAfkaExpanded ? "1fr" : "0fr",
-                  transition: "grid-template-rows 0.35s ease",
-                }}
-              >
-                <div style={{ overflow: "hidden" }}>
-                  <p className="max-w-xl pt-2 text-sm leading-6 sm:text-[15px]" style={{ color: "#7a3f47", whiteSpace: "pre-line" }}>
-                    {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).body}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setHoygaAfkaExpanded((v) => !v)}
-                aria-expanded={hoygaAfkaExpanded}
-                className="hover-lift mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition hover:shadow-md"
-                style={{
-                  background: "linear-gradient(135deg,#fde3e7,#fbd0d7)",
-                  border: "1px solid #f3b8c0",
-                  color: "#7a1f2b",
-                }}
-              >
-                {hoygaAfkaExpanded
-                  ? (HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).collapse
-                  : (HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).readMore}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: "inline-flex",
-                    transform: hoygaAfkaExpanded ? "rotate(180deg)" : "none",
-                    transition: "transform 0.3s ease",
-                  }}
-                >
-                  <CardChevronIcon size={13} color="#7a1f2b" />
-                </span>
-              </button>
-            </div>
-
-            <div className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-3 lg:w-[420px]">
-              {HOYGA_AFKA_SOCIALS.map((social) => (
-                <a
-                  key={social.key}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-sm-bubble-avoid="true"
-                  className="hover-lift flex flex-col items-center gap-2.5 rounded-2xl px-3 py-4 text-center transition hover:shadow-lg"
-                  style={{ background: "#fff", border: "1.5px solid #f3c9cf", boxShadow: "0 4px 14px rgba(122,31,43,0.10)" }}
-                >
-                  <span
-                    className="flex h-10 w-10 items-center justify-center rounded-full"
-                    style={{ background: social.bg, boxShadow: `0 3px 10px ${social.color}40` }}
-                  >
-                    {social.key === "instagram" && <InstagramIcon size={18} />}
-                    {social.key === "tiktok" && <TikTokIcon size={18} />}
-                    {social.key === "facebook" && <FacebookIcon size={18} />}
-                  </span>
-                  <img
-                    src={social.qr}
-                    alt={`${(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).scan} — ${social.handle}`}
-                    className="h-16 w-16 rounded-lg"
-                    style={{ border: "1px solid #f3c9cf" }}
-                  />
-                  <span className="text-[13px] font-bold" style={{ color: "#5a1620" }}>
-                    {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).follow}
-                  </span>
-                  <span className="text-[11px]" style={{ color: "#a3717a" }}>{social.handle}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className="border-t px-6 py-5 sm:px-9"
-            style={{ borderColor: "#f3c9cf", background: "rgba(255,255,255,0.5)" }}
-          >
-            <Link
-              href={{ pathname: "/ordliste", query: { lang: language, view: "cards" } }}
-              className="hover-lift inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-[13.5px] font-extrabold transition hover:shadow-lg"
-              style={{
-                background: "linear-gradient(135deg,#7a1f2b,#9d3a4a)",
-                color: "#fff",
-                boxShadow: "0 8px 22px rgba(122,31,43,0.35)",
-              }}
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
-                style={{ background: "rgba(255,255,255,0.22)" }}
-              >
-                <CardsIcon size={15} color="#fff" />
-              </span>
-              {(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).glossaryLink}
-              <span aria-hidden="true" style={{ fontSize: 16 }}>{isRtl ? "←" : "→"}</span>
-            </Link>
-          </div>
-        </section>
-            </details>
-          </div>
-          <div className="smf-legal">
-            <span>© {new Date().getFullYear()} SomaliMed{text.footer2 ? " — "+text.footer2 : ""}</span>
-            <a href={"/persondatapolitik?lang="+language}>{LEGAL_LABELS[language].privacy}</a>
-            <a href={"/cookiepolitik?lang="+language}>{LEGAL_LABELS[language].cookie}</a>
-          </div>
-        </div>
-        <style>{`
-.smf{background:#092c39;color:white;border-top:4px solid #53d7bd;margin-top:32px}
-.smf-wrap{max-width:1152px;margin:auto;padding:52px 28px 28px}
-.smf-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6%;padding-bottom:36px}
-.smf-logo{font:700 32px/1.2 system-ui;letter-spacing:-1.3px;display:flex;align-items:center;margin-bottom:20px;direction:ltr;width:fit-content}
-.smf-logo b,.smf-grid h2{color:#86e9d4}
-.smf-logo span{background:#85ead6;color:#092c39;width:39px;height:39px;border-radius:13px;text-align:center;margin-right:10px;font:700 34px/37px system-ui}
-.smf-grid h2{font-size:17px;font-weight:700;margin:7px 0 12px}
-.smf-grid p,.smf-projects>p{margin:8px 0;color:#d0e3e7;line-height:1.7}
-.smf-grid nav>*:not(h2){display:block;color:white;text-align:start;padding:9px 0;background:none;border:0;font:inherit;cursor:pointer}
-.smf a:hover,.smf button:hover,.smf summary:hover{text-decoration:underline;text-underline-offset:4px}
-.smf :focus-visible{outline:3px solid #ffcc70;outline-offset:3px}
-.smf-projects{border-block:1px solid #34535e;padding:14px 0;font-size:14px}
-.smf-projects>p a,.smf-legal a{text-decoration:underline;text-underline-offset:3px;color:white}
-.smf summary{cursor:pointer;color:#86e9d4;padding:6px 0}
-.smf details section{margin-top:16px;color:#183346}
-.smf-legal{display:flex;flex-wrap:wrap;gap:16px;color:#c0d8dd;font-size:14px;padding-top:22px}
-.smf-legal span{margin-inline-end:auto}
-#medSearch{scroll-margin-top:155px;min-width:0}
-@media(max-width:760px){.smf-grid{grid-template-columns:1fr 1fr;gap:20px}.smf-grid>div{grid-column:1/-1}.smf-wrap{padding:32px 20px 28px}.smf-legal span{width:100%}.smf-grid nav{min-width:0;overflow-wrap:anywhere}.smf-grid nav>*:not(h2){min-height:44px}}
-        `}</style>
-      </footer>
-
-      {/* ── Revision date bar — bottom of entire page ── */}
-      <div style={{
-        width:"100%",
-        background:"linear-gradient(90deg,#e6faf6 0%,#ccf5ec 50%,#e6faf6 100%)",
-        borderTop:"2px solid #5eead4",
-        padding:"16px 24px 86px",
-        display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"10px",
-      }}>
-        <span style={{
-          display:"inline-flex",alignItems:"center",gap:"8px",
-          padding:"6px 20px",borderRadius:"999px",
-          background:"#ffffff",
-          border:"1.5px solid #5eead4",
-          boxShadow:"0 1px 6px rgba(13,148,136,0.12)",
-          fontSize:"12px",fontWeight:700,
-          color:"#0f766e",letterSpacing:"0.02em",
-        }}>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0f766e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-          </svg>
-          {getSiteEditText(language)}
-        </span>
-        <div style={{
-          display: "inline-flex", alignItems: "center", gap: "8px",
-          padding: "9px 16px", borderRadius: "12px", maxWidth: "440px",
-          background: "rgba(255,255,255,0.6)", border: "1px solid rgba(94,234,212,0.5)",
-          color: "#0f766e", fontSize: "12px", lineHeight: 1.6,
-          textAlign: language === "ar" ? "right" : "left",
-          direction: language === "ar" ? "rtl" : "ltr",
-        }}>
-          <ShieldCheckIcon size={15} color="#0f766e" />
-          <span>{QUALITY_NOTE[language] ?? QUALITY_NOTE.so}</span>
-        </div>
-      </div>
     </div>
   );
 }
