@@ -1,4 +1,5 @@
 "use client";
+import { AlertTriangle, Camera } from "lucide-react";
 import { useRef, useState } from "react";
 import { getDisplayName } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
@@ -74,7 +75,7 @@ function StatusIcon({ status }) {
   }
   if (status === "found") return <span aria-hidden="true" style={{ flexShrink: 0 }}>✅</span>;
   if (status === "not-found") return <span aria-hidden="true" style={{ flexShrink: 0 }}>➖</span>;
-  return <span aria-hidden="true" style={{ flexShrink: 0 }}>⚠️</span>;
+  return <AlertTriangle size={17} aria-hidden="true" color="#9a3412" style={{ flexShrink: 0 }} />;
 }
 
 // Serie-scan: brugeren tager billeder ét ad gangen, i rækkefølge — hvert
@@ -153,7 +154,7 @@ export function BatchScanPanel({ language }) {
             background: "#f8fafc", cursor: "pointer", textAlign: isRtl ? "right" : "left",
           }}
         >
-          <span aria-hidden="true" style={{ fontSize: "18px", flexShrink: 0 }}>📷</span>
+          <Camera size={22} aria-hidden="true" color={theme.primary} style={{ flexShrink: 0 }} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontWeight: 700, fontSize: "14px", color: "#0f172a" }}>{t.startTitle}</span>
             <span style={{ display: "block", fontSize: "12.5px", color: "#64748b", marginTop: "2px", lineHeight: 1.5 }}>{t.startIntro}</span>

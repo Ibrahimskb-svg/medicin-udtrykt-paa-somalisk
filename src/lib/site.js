@@ -336,6 +336,22 @@ export const SLUG_DISPLAY_NAMES = {
   ventoline:        { da:"Ventoline (Salbutamol)",                en:"Ventolin (Salbutamol)",               ar:"فنتولين (سالبوتامول)",                   so:"Ventoline (Salbutamol)" },
   morfin_injektion: { da:"Morfin (injektion)",                    en:"Morphine (injection)",                ar:"مورفين (حقن)",                           so:"Morfin (irbad)" },
   morfin_tablet:    { da:"Morfin (tablet)",                       en:"Morphine (tablet)",                   ar:"مورفين (قرص)",                           so:"Morfin (kiniin)" },
+  // Hedder det samme på dansk, somalisk og engelsk — kun arabisk skrives anderledes.
+  atorvastatin:     { ar:"أتورفاستاتين" },
+  diclofenac:       { ar:"ديكلوفيناك" },
+  eliquis:          { ar:"إليكويس (أبيكسابان)" },
+  enalapril:        { ar:"إنالابريل" },
+  ibuprofen:        { ar:"إيبوبروفين" },
+  insulin:          { ar:"إنسولين" },
+  losartan:         { ar:"لوسارتان" },
+  marevan:          { ar:"ماريفان (وارفارين)" },
+  melatonin:        { ar:"ميلاتونين" },
+  metformin:        { ar:"ميتفورمين" },
+  metoprolol:       { ar:"ميتوبرولول" },
+  naproxen:         { ar:"نابروكسين" },
+  paracetamol:      { ar:"باراسيتامول" },
+  symbicort:        { ar:"سيمبيكورت (بوديزونيد/فورموتيرول)" },
+  xarelto:          { ar:"زاريلتو (ريفاروكسابان)" },
 };
 
 export function getDisplayName(slug, language, fallback) {

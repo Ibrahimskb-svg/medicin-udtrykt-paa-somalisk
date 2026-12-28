@@ -1,30 +1,196 @@
-// Manually verified against Lægemiddelstyrelsens Interaktionsdatabase (interaktionsdatabasen.dk).
-// Each entry below was looked up individually on the date shown — this is a small, growing
-// list, not full coverage. Key = the two medicine slugs sorted alphabetically, joined by "|".
-export const CHECKED_DATE = "2026-12-20";
+// Interaktioner mellem de lægemidler, der findes på Somalimed.dk.
+// Hver tekst siger, hvad der kan ske, og hvad man skal gøre. Bygger på kilden i sourceUrl.
+export const CHECKED_DATE = "2026-12-28";
+
+export const interactionTexts = {
+  nsaidBlood: {
+    da: { what: "Sammen kan de give farlige blødninger.", action: "Tag dem ikke sammen, medmindre din læge har bestemt det. Spørg apoteket om anden smertestillende medicin. Søg hjælp med det samme ved blødning eller sort afføring." },
+    so: { what: "Marka la isla qaato waxay keeni karaan dhiig-bax halis ah.", action: "Ha isla qaadan, haddii uusan dhakhtarkaagu go'aamin. Farmashiyaha weydii daawo kale oo xanuun-baabi'iye ah. Isla markiiba raadi gargaar haddii aad aragto dhiig-bax ama saxaro madow." },
+    en: { what: "Together they can cause dangerous bleeding.", action: "Do not take them together unless your doctor has decided it. Ask the pharmacy about another painkiller. Get help straight away if you bleed or have black stools." },
+    ar: { what: "تناولهما معًا قد يسبب نزيفًا خطيرًا.", action: "لا تتناولهما معًا إلا إذا قرر طبيبك ذلك. اسأل الصيدلية عن مسكن آخر. اطلب المساعدة فورًا عند حدوث نزيف أو براز أسود." },
+  },
+  twoNsaid: {
+    da: { what: "De to ligner hinanden. Sammen giver de flere bivirkninger, men ikke bedre virkning.", action: "Tag kun den ene. Har du stadig ondt, så spørg lægen eller apoteket." },
+    so: { what: "Labadan daawo way isku eg yihiin. Marka la isla qaato waxyeelladu way badataa, laakiin saameyntu ma fiicnaato.", action: "Mid keliya qaado. Haddii xanuunku weli ku hayo, weydii dhakhtarka ama farmashiyaha." },
+    en: { what: "The two are similar. Together they cause more side effects, but do not work better.", action: "Take only one of them. If you are still in pain, ask your doctor or the pharmacy." },
+    ar: { what: "الدواءان متشابهان. تناولهما معًا يزيد الآثار الجانبية ولا يعطي تأثيرًا أفضل.", action: "تناول واحدًا منهما فقط. إذا استمر الألم، فاسأل الطبيب أو الصيدلية." },
+  },
+  twoThinners: {
+    da: { what: "Begge er blodfortyndende. Sammen kan de give farlige blødninger.", action: "Tag ikke begge dele, medmindre lægen er ved at skifte din medicin. Ring til lægen med det samme, hvis du får begge." },
+    so: { what: "Labaduba waa daawooyin dhiig-khafiifiye ah. Marka la isla qaato waxay keeni karaan dhiig-bax halis ah.", action: "Ha qaadan labadaba, haddii uusan dhakhtarku kuu beddelayn daawada. Isla markiiba wac dhakhtarka haddii aad labadaba qaadato." },
+    en: { what: "Both are blood thinners. Together they can cause dangerous bleeding.", action: "Do not take both unless your doctor is switching your medicine. Call your doctor straight away if you take both." },
+    ar: { what: "كلاهما من مميعات الدم. تناولهما معًا قد يسبب نزيفًا خطيرًا.", action: "لا تتناولهما معًا إلا إذا كان الطبيب يغير دواءك. اتصل بالطبيب فورًا إذا كنت تتناول الاثنين." },
+  },
+  bleed: {
+    da: { what: "Sammen øger de risikoen for blødning.", action: "Brug kun begge dele, hvis din læge ved det. Stop ikke selv. Søg hjælp med det samme ved blødning eller sort afføring." },
+    so: { what: "Marka la isla qaato waxay kordhiyaan halista dhiig-baxa.", action: "Labadaba isticmaal oo keliya haddii dhakhtarkaagu ogyahay. Ha joojin adigoon la tashan. Isla markiiba raadi gargaar haddii aad aragto dhiig-bax ama saxaro madow." },
+    en: { what: "Together they increase the risk of bleeding.", action: "Only use both if your doctor knows. Do not stop on your own. Get help straight away if you bleed or have black stools." },
+    ar: { what: "تناولهما معًا يزيد خطر النزيف.", action: "استخدمهما معًا فقط إذا كان طبيبك يعلم بذلك. لا توقف الدواء من تلقاء نفسك. اطلب المساعدة فورًا عند حدوث نزيف أو براز أسود." },
+  },
+  stomach: {
+    da: { what: "Sammen øger de risikoen for blødning, især i maven.", action: "Spørg lægen eller apoteket, før du tager smertestillende medicin. Søg hjælp med det samme ved sort afføring eller blodigt opkast." },
+    so: { what: "Marka la isla qaato waxay kordhiyaan halista dhiig-baxa, gaar ahaan caloosha.", action: "Weydii dhakhtarka ama farmashiyaha ka hor intaadan qaadan daawo xanuun-baabi'iye ah. Isla markiiba raadi gargaar haddii aad aragto saxaro madow ama dhiig ku jira mataggaaga." },
+    en: { what: "Together they increase the risk of bleeding, especially in the stomach.", action: "Ask your doctor or the pharmacy before you take a painkiller. Get help straight away for black stools or vomiting blood." },
+    ar: { what: "تناولهما معًا يزيد خطر النزيف، وخاصة في المعدة.", action: "اسأل الطبيب أو الصيدلية قبل تناول المسكن. اطلب المساعدة فورًا عند براز أسود أو تقيؤ دم." },
+  },
+  ibuMagnyl: {
+    da: { what: "Ibuprofen kan gøre Hjertemagnyl svagere. Sammen øger de også risikoen for mavesår og blødning.", action: "Spørg lægen eller apoteket, før du tager ibuprofen. Søg hjælp med det samme ved sort afføring eller blodigt opkast." },
+    so: { what: "Ibuprofen wuxuu daciifin karaa saameynta Hjertemagnyl. Marka la isla qaato waxay sidoo kale kordhiyaan halista boogta caloosha iyo dhiig-baxa.", action: "Weydii dhakhtarka ama farmashiyaha ka hor intaadan qaadan ibuprofen. Isla markiiba raadi gargaar haddii aad aragto saxaro madow ama dhiig ku jira mataggaaga." },
+    en: { what: "Ibuprofen can make Hjertemagnyl weaker. Together they also increase the risk of stomach ulcers and bleeding.", action: "Ask your doctor or the pharmacy before you take ibuprofen. Get help straight away for black stools or vomiting blood." },
+    ar: { what: "قد يضعف الإيبوبروفين تأثير Hjertemagnyl. كما أن تناولهما معًا يزيد خطر قرحة المعدة والنزيف.", action: "اسأل الطبيب أو الصيدلية قبل تناول الإيبوبروفين. اطلب المساعدة فورًا عند براز أسود أو تقيؤ دم." },
+  },
+  kidney: {
+    da: { what: "Blodtryksmedicinen kan virke dårligere, og nyrerne kan blive belastet.", action: "Spørg lægen eller apoteket, før du tager smertestillende medicin. Det er ekstra vigtigt, hvis du er ældre, har en nyresygdom eller får vanddrivende medicin." },
+    so: { what: "Daawada dhiig-karka saameynteedu way yaraan kartaa, kelyuhuna way dhibtoon karaan.", action: "Weydii dhakhtarka ama farmashiyaha ka hor intaadan qaadan daawo xanuun-baabi'iye ah. Aad bay muhiim u tahay haddii aad da' weyn tahay, aad qabto cudur kelyaha ah ama aad qaadato daawada kaadida badisa." },
+    en: { what: "Your blood pressure medicine may work less well, and your kidneys may be strained.", action: "Ask your doctor or the pharmacy before you take a painkiller. This is extra important if you are older, have kidney disease or take water tablets." },
+    ar: { what: "قد يضعف تأثير دواء ضغط الدم، وقد تتأثر الكلى.", action: "اسأل الطبيب أو الصيدلية قبل تناول المسكن. وهذا مهم جدًا إذا كنت كبيرًا في السن أو لديك مرض في الكلى أو تتناول مدرات البول." },
+  },
+  bpWeaker: {
+    da: { what: "Blodtryksmedicinen kan virke dårligere.", action: "Spørg lægen eller apoteket, før du tager smertestillende medicin." },
+    so: { what: "Daawada dhiig-karka saameynteedu way yaraan kartaa.", action: "Weydii dhakhtarka ama farmashiyaha ka hor intaadan qaadan daawo xanuun-baabi'iye ah." },
+    en: { what: "Your blood pressure medicine may work less well.", action: "Ask your doctor or the pharmacy before you take a painkiller." },
+    ar: { what: "قد يضعف تأثير دواء ضغط الدم.", action: "اسأل الطبيب أو الصيدلية قبل تناول المسكن." },
+  },
+  twoBp: {
+    da: { what: "Sammen kan de give for lavt blodtryk, for meget kalium i blodet og dårligere nyrer.", action: "Ring til lægen, og spørg, om du skal have begge dele. Stop ikke selv." },
+    so: { what: "Marka la isla qaato waxay keeni karaan dhiig-karka oo aad u hooseeya, potassium badan oo dhiigga ku jira iyo kelyaha oo si liidata u shaqeeya.", action: "Wac dhakhtarka oo weydii inay tahay inaad labadaba qaadato. Ha joojin adigoon la tashan." },
+    en: { what: "Together they can cause low blood pressure, too much potassium in the blood and reduced kidney function.", action: "Call your doctor and ask if you should take both. Do not stop on your own." },
+    ar: { what: "تناولهما معًا قد يسبب انخفاض ضغط الدم وارتفاع البوتاسيوم في الدم وضعف وظائف الكلى.", action: "اتصل بالطبيب واسأله إن كان عليك تناول الاثنين. لا توقف الدواء من تلقاء نفسك." },
+  },
+  asthma: {
+    da: { what: "Metoprolol kan gøre din astmamedicin svagere.", action: "Sørg for, at lægen ved, at du får begge dele. Virker din inhalator ikke, som den plejer, så søg hjælp med det samme." },
+    so: { what: "Metoprolol wuxuu daciifin karaa daawadaada neefta.", action: "Hubi in dhakhtarku ogyahay inaad labadaba qaadato. Haddii buufintaadu aysan u shaqayn sidii caadiga ahayd, isla markiiba raadi gargaar." },
+    en: { what: "Metoprolol can make your asthma medicine weaker.", action: "Make sure your doctor knows you take both. If your inhaler does not work as usual, get help straight away." },
+    ar: { what: "قد يضعف ميتوبرولول تأثير دواء الربو.", action: "تأكد من أن الطبيب يعلم أنك تتناول الاثنين. إذا لم تعمل البخاخة كالمعتاد، فاطلب المساعدة فورًا." },
+  },
+  maskSugar: {
+    da: { what: "Metoprolol kan skjule tegnene på lavt blodsukker.", action: "Mål dit blodsukker, hvis du føler dig utilpas. Aftal med lægen, hvor tit du skal måle." },
+    so: { what: "Metoprolol wuxuu qarin karaa calaamadaha sonkorta hoos u dhacday.", action: "Cabbir sonkorta dhiiggaaga haddii aad dareento inaadan fiicnayn. La heshii dhakhtarka inta jeer ee ay tahay inaad cabbirto." },
+    en: { what: "Metoprolol can hide the signs of low blood sugar.", action: "Measure your blood sugar if you feel unwell. Agree with your doctor how often to measure." },
+    ar: { what: "قد يخفي ميتوبرولول علامات انخفاض السكر في الدم.", action: "قس سكر الدم إذا شعرت بتوعك. اتفق مع الطبيب على عدد مرات القياس." },
+  },
+  lowSugar: {
+    da: { what: "Enalapril kan få dit blodsukker til at falde mere.", action: "Mål dit blodsukker oftere, når du begynder eller stopper med enalapril. Spørg lægen, hvor tit." },
+    so: { what: "Enalapril wuxuu keeni karaa in sonkorta dhiiggaagu sii hoos u dhacdo.", action: "Sonkorta dhiiggaaga cabbir marar badan marka aad bilowdo ama joojiso enalapril. Dhakhtarka weydii inta jeer." },
+    en: { what: "Enalapril can make your blood sugar drop more.", action: "Measure your blood sugar more often when you start or stop enalapril. Ask your doctor how often." },
+    ar: { what: "قد يؤدي إنالابريل إلى انخفاض أكبر في سكر الدم.", action: "قس سكر الدم أكثر من المعتاد عند بدء إنالابريل أو إيقافه. اسأل الطبيب عن عدد المرات." },
+  },
+  metoSert: {
+    da: { what: "Sertralin kan gøre virkningen af metoprolol stærkere.", action: "Ring til lægen, hvis du bliver svimmel eller får langsom puls. Stop ikke selv." },
+    so: { what: "Sertralin waxay xoojin kartaa saameynta metoprolol.", action: "Wac dhakhtarka haddii aad dareento wareer ama garaaca wadnahaagu gaabiyo. Ha joojin adigoon la tashan." },
+    en: { what: "Sertraline can make the effect of metoprolol stronger.", action: "Call your doctor if you feel dizzy or your pulse becomes slow. Do not stop on your own." },
+    ar: { what: "قد يزيد السيرترالين من تأثير ميتوبرولول.", action: "اتصل بالطبيب إذا شعرت بدوخة أو أصبح نبضك بطيئًا. لا توقف الدواء من تلقاء نفسك." },
+  },
+  inr: {
+    da: { what: "Din INR kan ændre sig, så du lettere bløder.", action: "Få målt din INR, når du begynder, stopper eller får en ny dosis. Søg hjælp med det samme ved blødning eller sort afføring." },
+    so: { what: "INR-kaagu wuu isbeddeli karaa, markaas si fudud ayaad u dhiig-bixi kartaa.", action: "INR-kaaga ha la cabbiro marka aad bilowdo, joojiso ama qiyaasta laguu beddelo. Isla markiiba raadi gargaar haddii aad aragto dhiig-bax ama saxaro madow." },
+    en: { what: "Your INR may change, so you bleed more easily.", action: "Have your INR measured when you start, stop or change dose. Get help straight away if you bleed or have black stools." },
+    ar: { what: "قد تتغير نتيجة INR لديك، فتنزف بسهولة أكبر.", action: "احرص على قياس INR عند البدء أو التوقف أو تغيير الجرعة. اطلب المساعدة فورًا عند حدوث نزيف أو براز أسود." },
+  },
+  inrPara: {
+    da: { what: "Paracetamol flere dage i træk kan gøre Marevan stærkere, så du lettere bløder.", action: "Ring til lægen eller apoteket, hvis du har brug for paracetamol flere dage i træk. Din INR skal måske måles." },
+    so: { what: "Paracetamol oo dhowr maalmood oo isku xigta la qaato wuxuu xoojin karaa Marevan, markaas si fudud ayaad u dhiig-bixi kartaa.", action: "Wac dhakhtarka ama farmashiyaha haddii aad u baahan tahay paracetamol dhowr maalmood oo isku xigta. Waxaa laga yaabaa in INR-kaaga la cabbiro." },
+    en: { what: "Paracetamol for several days in a row can make Marevan stronger, so you bleed more easily.", action: "Call your doctor or the pharmacy if you need paracetamol for several days in a row. Your INR may need to be measured." },
+    ar: { what: "تناول الباراسيتامول عدة أيام متتالية قد يزيد من تأثير ماريفان، فتنزف بسهولة أكبر.", action: "اتصل بالطبيب أو الصيدلية إذا احتجت إلى الباراسيتامول عدة أيام متتالية. قد يلزم قياس INR." },
+  },
+  melaBlood: {
+    da: { what: "Melatonin kan påvirke, hvordan din blodfortyndende medicin virker.", action: "Spørg lægen eller apoteket, før du begynder på melatonin. Søg hjælp med det samme ved blødning eller sort afføring." },
+    so: { what: "Melatonin wuxuu saameyn karaa sida ay daawadaada dhiig-khafiifiyaha ahi u shaqayso.", action: "Weydii dhakhtarka ama farmashiyaha ka hor intaadan bilaabin melatonin. Isla markiiba raadi gargaar haddii aad aragto dhiig-bax ama saxaro madow." },
+    en: { what: "Melatonin can affect how your blood thinner works.", action: "Ask your doctor or the pharmacy before you start melatonin. Get help straight away if you bleed or have black stools." },
+    ar: { what: "قد يؤثر الميلاتونين في طريقة عمل مميع الدم لديك.", action: "اسأل الطبيب أو الصيدلية قبل البدء بالميلاتونين. اطلب المساعدة فورًا عند حدوث نزيف أو براز أسود." },
+  },
+  opioidSleep: {
+    da: { what: "Sammen kan de gøre dig meget sløv og få dig til at trække vejret for langsomt. Det kan være livsfarligt.", action: "Tag dem kun sammen, hvis din læge har bestemt det. Ring 112, hvis en person er svær at vække eller trækker vejret langsomt." },
+    so: { what: "Marka la isla qaato waxay keeni karaan lulmo aad u daran iyo neefsasho aad u gaabis ah. Taasi waxay noqon kartaa mid nafta halis gelisa.", action: "Isla qaado oo keliya haddii dhakhtarkaagu go'aamiyay. Wac 112 haddii qofka ay adag tahay in la kiciyo ama uu si gaabis ah u neefsado." },
+    en: { what: "Together they can make you very drowsy and slow your breathing. This can be life-threatening.", action: "Only take them together if your doctor has decided it. Call 112 if a person is hard to wake or is breathing slowly." },
+    ar: { what: "تناولهما معًا قد يسبب نعاسًا شديدًا وبطئًا في التنفس، وقد يهدد ذلك الحياة.", action: "لا تتناولهما معًا إلا إذا قرر طبيبك ذلك. اتصل بالرقم 112 إذا كان من الصعب إيقاظ الشخص أو كان تنفسه بطيئًا." },
+  },
+  drowsy: {
+    da: { what: "Sammen kan de gøre dig mere sløv og døsig.", action: "Kør ikke bil, hvis du er sløv. Tal med lægen om det. Ring 112, hvis en person er svær at vække eller trækker vejret langsomt." },
+    so: { what: "Marka la isla qaato waxay kordhin karaan lulmada iyo daalka.", action: "Baabuur ha wadin haddii aad lulmaysan tahay. Dhakhtarka kala hadal. Wac 112 haddii qofka ay adag tahay in la kiciyo ama uu si gaabis ah u neefsado." },
+    en: { what: "Together they can make you more drowsy.", action: "Do not drive if you feel drowsy. Talk to your doctor about it. Call 112 if a person is hard to wake or is breathing slowly." },
+    ar: { what: "تناولهما معًا قد يزيد النعاس.", action: "لا تقد السيارة إذا شعرت بالنعاس. تحدث مع الطبيب عن ذلك. اتصل بالرقم 112 إذا كان من الصعب إيقاظ الشخص أو كان تنفسه بطيئًا." },
+  },
+  rhythm: {
+    da: { what: "Sammen kan de påvirke hjerterytmen.", action: "Sørg for, at lægen ved, at du får begge dele. Ring til lægen, hvis du får hjertebanken eller besvimer. Stop ikke selv." },
+    so: { what: "Marka la isla qaato waxay saameyn karaan garaaca wadnaha.", action: "Hubi in dhakhtarku ogyahay inaad labadaba qaadato. Wac dhakhtarka haddii wadnuhu si xoog leh kuu garaaco ama aad suuxdo. Ha joojin adigoon la tashan." },
+    en: { what: "Together they can affect your heart rhythm.", action: "Make sure your doctor knows you take both. Call your doctor if you get palpitations or faint. Do not stop on your own." },
+    ar: { what: "تناولهما معًا قد يؤثر في نظم القلب.", action: "تأكد من أن الطبيب يعلم أنك تتناول الاثنين. اتصل بالطبيب إذا شعرت بخفقان أو أغمي عليك. لا توقف الدواء من تلقاء نفسك." },
+  },
+  lamoPara: {
+    da: { what: "Paracetamol kan gøre lamotrigin lidt svagere.", action: "Fortæl lægen, hvis du tit tager paracetamol, især hvis du har epilepsi." },
+    so: { what: "Paracetamol wuxuu in yar daciifin karaa lamotrigin.", action: "U sheeg dhakhtarka haddii aad inta badan qaadato paracetamol, gaar ahaan haddii aad qabto suuxdin (epilepsi)." },
+    en: { what: "Paracetamol can make lamotrigine slightly weaker.", action: "Tell your doctor if you often take paracetamol, especially if you have epilepsy." },
+    ar: { what: "قد يضعف الباراسيتامول تأثير لاموتريجين قليلًا.", action: "أخبر الطبيب إذا كنت تتناول الباراسيتامول كثيرًا، خاصة إذا كنت مصابًا بالصرع." },
+  },
+  okTogether: {
+    da: { what: "Der er ikke fundet noget problem mellem de to.", action: "Tag dem, som lægen har sagt." },
+    so: { what: "Lama helin dhibaato u dhaxaysa labadan daawo.", action: "U qaado sida dhakhtarku kuu sheegay." },
+    en: { what: "No problem has been found between the two.", action: "Take them as your doctor has told you." },
+    ar: { what: "لم يتم العثور على مشكلة بين الدواءين.", action: "تناولهما كما أخبرك الطبيب." },
+  },
+};
 
 export const knownInteractions = {
-  "amlodipin|atorvastatin": {
-    level: "green",
-    sourceUrl: "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=28104881411,28105722916",
-  },
-  "ibuprofen|marevan": {
-    level: "red",
-    sourceUrl:
-      "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=6ffed40b-fbad-4c7f-a9ce-a4bd88668338,429d2ab4-bc0f-4fe4-ad40-b2a16e874bc6",
-  },
-  "quetiapin|sertralin": {
-    // Medicin.dk (sertralin): forsigtighed sammen med quetiapin pga. forlænget QT-interval.
-    level: "orange",
-    sourceName: "Medicin.dk",
-    checkedDate: "2026-12-28",
-    sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1681",
-  },
-  "marevan|paracetamol": {
-    level: "orange",
-    sourceUrl:
-      "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=d18ead6e-0d17-4d7a-b5c5-e27efabfbc5a,429d2ab4-bc0f-4fe4-ad40-b2a16e874bc6",
-  },
+  "ibuprofen|marevan": { level: "red", text: "nsaidBlood", sourceName: "Interaktionsdatabasen.dk", checkedDate: "2026-12-20", sourceUrl: "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=6ffed40b-fbad-4c7f-a9ce-a4bd88668338,429d2ab4-bc0f-4fe4-ad40-b2a16e874bc6" },
+  "eliquis|ibuprofen": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/6441" },
+  "ibuprofen|xarelto": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "marevan|naproxen": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/168" },
+  "eliquis|naproxen": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/6441" },
+  "naproxen|xarelto": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "diclofenac|marevan": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/168" },
+  "diclofenac|eliquis": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/6441" },
+  "diclofenac|xarelto": { level: "red", text: "nsaidBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "ibuprofen|naproxen": { level: "red", text: "twoNsaid", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Laegemiddelgrupper/Grupper/213010" },
+  "diclofenac|ibuprofen": { level: "red", text: "twoNsaid", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Laegemiddelgrupper/Grupper/213010" },
+  "diclofenac|naproxen": { level: "red", text: "twoNsaid", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Laegemiddelgrupper/Grupper/213010" },
+  "eliquis|marevan": { level: "red", text: "twoThinners", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/6441" },
+  "marevan|xarelto": { level: "red", text: "twoThinners", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "eliquis|xarelto": { level: "red", text: "twoThinners", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "marevan|sertralin": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/168" },
+  "eliquis|sertralin": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/6441" },
+  "sertralin|xarelto": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "hjertemagnyl|marevan": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/168" },
+  "eliquis|hjertemagnyl": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/6441" },
+  "hjertemagnyl|xarelto": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4568" },
+  "hjertemagnyl|sertralin": { level: "orange", text: "bleed", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1400" },
+  "ibuprofen|sertralin": { level: "orange", text: "stomach", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1681" },
+  "naproxen|sertralin": { level: "orange", text: "stomach", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1681" },
+  "diclofenac|sertralin": { level: "orange", text: "stomach", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1681" },
+  "hjertemagnyl|naproxen": { level: "orange", text: "stomach", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1400" },
+  "diclofenac|hjertemagnyl": { level: "orange", text: "stomach", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1400" },
+  "hjertemagnyl|ibuprofen": { level: "orange", text: "ibuMagnyl", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1400" },
+  "enalapril|ibuprofen": { level: "orange", text: "kidney", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/2061" },
+  "ibuprofen|losartan": { level: "orange", text: "kidney", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4894" },
+  "enalapril|naproxen": { level: "orange", text: "kidney", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/2061" },
+  "losartan|naproxen": { level: "orange", text: "kidney", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4894" },
+  "diclofenac|enalapril": { level: "orange", text: "kidney", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/2061" },
+  "diclofenac|losartan": { level: "orange", text: "kidney", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4894" },
+  "ibuprofen|metoprolol": { level: "orange", text: "bpWeaker", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1082" },
+  "metoprolol|naproxen": { level: "orange", text: "bpWeaker", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1082" },
+  "diclofenac|metoprolol": { level: "orange", text: "bpWeaker", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1082" },
+  "enalapril|losartan": { level: "orange", text: "twoBp", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4894" },
+  "metoprolol|ventoline": { level: "orange", text: "asthma", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/404" },
+  "metoprolol|symbicort": { level: "orange", text: "asthma", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/2789" },
+  "insulin|metoprolol": { level: "orange", text: "maskSugar", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/3234" },
+  "enalapril|insulin": { level: "orange", text: "lowSugar", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/3234" },
+  "enalapril|metformin": { level: "orange", text: "lowSugar", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/10355" },
+  "metoprolol|sertralin": { level: "orange", text: "metoSert", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1082" },
+  "marevan|pantoprazol": { level: "orange", text: "inr", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/4712" },
+  "atorvastatin|marevan": { level: "orange", text: "inr", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/2088" },
+  "marevan|paracetamol": { level: "orange", text: "inrPara", sourceName: "Interaktionsdatabasen.dk", checkedDate: "2026-12-20", sourceUrl: "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=d18ead6e-0d17-4d7a-b5c5-e27efabfbc5a,429d2ab4-bc0f-4fe4-ad40-b2a16e874bc6" },
+  "marevan|melatonin": { level: "orange", text: "melaBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/9320" },
+  "eliquis|melatonin": { level: "orange", text: "melaBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/9320" },
+  "melatonin|xarelto": { level: "orange", text: "melaBlood", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/9320" },
+  "morfin_tablet|zopiclon": { level: "red", text: "opioidSleep", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/3662" },
+  "morfin_injektion|zopiclon": { level: "red", text: "opioidSleep", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/3662" },
+  "morfin_tablet|quetiapin": { level: "orange", text: "drowsy", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/921" },
+  "morfin_injektion|quetiapin": { level: "orange", text: "drowsy", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/921" },
+  "quetiapin|zopiclon": { level: "orange", text: "drowsy", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/3662" },
+  "melatonin|zopiclon": { level: "orange", text: "drowsy", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/9320" },
+  "quetiapin|sertralin": { level: "orange", text: "rhythm", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1681" },
+  "lamotrigin|paracetamol": { level: "orange", text: "lamoPara", sourceName: "Medicin.dk", sourceUrl: "https://pro.medicin.dk/Medicin/Praeparater/1684" },
+  "amlodipin|atorvastatin": { level: "green", text: "okTogether", sourceName: "Interaktionsdatabasen.dk", checkedDate: "2026-12-20", sourceUrl: "https://interaktionsdatabasen.dk/SearchResult.aspx?pids=28104881411,28105722916" },
 };
 
 export function pairKey(slugA, slugB) {

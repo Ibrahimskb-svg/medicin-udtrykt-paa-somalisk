@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { AlertTriangle, Ban, Check, ExternalLink } from "lucide-react";
 import { getDisplayName, getAccentColor } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { getMedicine } from "../lib/medicine-data-access";
 import { getMyList, addToMyList, removeFromMyList, subscribeMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
-import { knownInteractions, pairKey, CHECKED_DATE } from "../data/interactions";
+import { knownInteractions, interactionTexts, pairKey, CHECKED_DATE } from "../data/interactions";
 import { BatchScanPanel } from "./batch-scan-panel";
 import { DoseSchedulePanel } from "./dose-schedule-panel";
 import { searchMedicines } from "../lib/medicine-search";
@@ -31,16 +32,16 @@ const TEXTS = {
     interactionsEmpty: "Ingen interaktions- eller advarselsoplysninger fundet for denne medicin.",
     interactLabel: "Interaktioner",
     warnLabel: "Advarsler",
-    officialCheckLabel: "Tjek din kombination på Lægemiddelstyrelsens officielle Interaktionsdatabase ↗",
-    pairCheckTitle: "Kombinationstjek",
-    pairCheckIntro: "Disse specifikke kombinationer er slået op hos en dansk fagkilde. Kilden står ved hver:",
+    officialCheckLabel: "Slå din medicin op i Interaktionsdatabasen",
+    pairCheckTitle: "Interaktioner mellem din medicin",
     levelGreen: "Kan bruges sammen",
     levelOrange: "Kan bruges med forsigtighed",
     levelRed: "Bør undgås sammen",
-    uncheckedTitle: "Ikke tjekket",
-    uncheckedText: "Disse kombinationer har vi ikke tjekket. Det betyder ikke, at de er sikre sammen. Spørg lægen eller apoteket.",
+    adviceTitle: "Tal med apoteket om hele din liste",
+    adviceText: "Siden viser de vigtigste interaktioner mellem lægemidlerne på Somalimed. Vis din liste på apoteket eller til lægen, så kan de se på al din medicin samlet.",
+    whatToDo: "Hvad skal du gøre",
     pairSourceLabel: "Kilde",
-    pairViewSource: "Se opslaget ↗",
+    pairViewSource: "Se opslaget",
     symptomTitle: "Er det en bivirkning?",
     symptomIntro: "Skriv det du mærker (f.eks. \"kvalme\" eller \"svimmelhed\"), så tjekker jeg om det allerede står som en kendt bivirkning på et af dine gemte medicin.",
     symptomPlaceholder: "Skriv et symptom…",
@@ -67,16 +68,16 @@ const TEXTS = {
     interactionsEmpty: "No interaction or warning information found for this medicine.",
     interactLabel: "Interactions",
     warnLabel: "Warnings",
-    officialCheckLabel: "Check your combination on the Danish Medicines Agency's official Interaction Database ↗",
-    pairCheckTitle: "Combination check",
-    pairCheckIntro: "These specific combinations have been looked up in a Danish professional source. The source is shown for each one:",
+    officialCheckLabel: "Look up your medicines in Interaktionsdatabasen",
+    pairCheckTitle: "Interactions between your medicines",
     levelGreen: "Can be used together",
     levelOrange: "Can be used with caution",
     levelRed: "Should be avoided together",
-    uncheckedTitle: "Not checked",
-    uncheckedText: "We have not checked these combinations. That does not mean they are safe together. Ask your doctor or pharmacy.",
+    adviceTitle: "Ask the pharmacy about your whole list",
+    adviceText: "This page shows the most important interactions between the medicines on Somalimed. Show your list to the pharmacy or your doctor, so they can look at all your medicines together.",
+    whatToDo: "What to do",
     pairSourceLabel: "Source",
-    pairViewSource: "View the lookup ↗",
+    pairViewSource: "View the lookup",
     symptomTitle: "Is this a side effect?",
     symptomIntro: "Type what you're feeling (e.g. \"nausea\" or \"dizziness\"), and I'll check if it's already listed as a known side effect of one of your saved medicines.",
     symptomPlaceholder: "Type a symptom…",
@@ -103,16 +104,16 @@ const TEXTS = {
     interactionsEmpty: "Lama helin macluumaad isdhexgal ama digniin ah oo ku saabsan daawadan.",
     interactLabel: "Isdhexgalka",
     warnLabel: "Digniinaha",
-    officialCheckLabel: "Ku hubi isdhexgalka daawooyinkaaga bogga rasmiga ah ee Interaktionsdatabasen ↗",
-    pairCheckTitle: "Hubinta Isku-darka",
-    pairCheckIntro: "Isku-darrada hoos ku qoran waxaa laga hubiyay il Danish ah oo xirfadeed. Isha waxay ku qoran tahay mid kasta:",
+    officialCheckLabel: "Daawooyinkaaga ka raadi Interaktionsdatabasen",
+    pairCheckTitle: "Isdhexgalka daawooyinkaaga",
     levelGreen: "Waa la isticmaali karaa labadaba",
     levelOrange: "Waa la isticmaali karaa si taxadar leh",
     levelRed: "Waa in laga fogaado isku-darkooda",
-    uncheckedTitle: "Lama hubin",
-    uncheckedText: "Isku-darradan ma aannaan hubin. Taas macnaheedu maaha inay ammaan yihiin marka la isla qaato. Weydii dhakhtarka ama farmashiyaha.",
+    adviceTitle: "Farmashiyaha kala hadal liiskaaga oo dhan",
+    adviceText: "Boggani wuxuu muujinayaa isdhexgalka ugu muhiimsan ee daawooyinka ku jira Somalimed. Liiskaaga tus farmashiyaha ama dhakhtarka, si ay daawooyinkaaga oo dhan isku mar u eegaan.",
+    whatToDo: "Maxaad samaynaysaa",
     pairSourceLabel: "Isha",
-    pairViewSource: "Eeg raadinta ↗",
+    pairViewSource: "Eeg raadinta",
     symptomTitle: "Waxyeello ma tahay?",
     symptomIntro: "Qor waxa aad dareemayso (tusaale: \"lallabo\" ama \"madax wareer\"), oo aan hubiyo haddii ay horey ugu qoran tahay sidii waxyeello la yaqaan oo ku socota mid ka mid ah daawooyinka aad ku darsatay liiskaaga.",
     symptomPlaceholder: "Qor calaamad…",
@@ -139,16 +140,16 @@ const TEXTS = {
     interactionsEmpty: "لم يتم العثور على معلومات تفاعل أو تحذير لهذا الدواء.",
     interactLabel: "التفاعلات",
     warnLabel: "التحذيرات",
-    officialCheckLabel: "تحقّق من مجموعتك الدوائية على قاعدة بيانات التفاعلات الدوائية الرسمية التابعة لهيئة الأدوية الدنماركية ↗",
-    pairCheckTitle: "فحص التوليفة",
-    pairCheckIntro: "تم البحث عن هذه التوليفات المحددة في مصدر دنماركي متخصص. المصدر مذكور عند كل توليفة:",
+    officialCheckLabel: "ابحث عن أدويتك في Interaktionsdatabasen",
+    pairCheckTitle: "التداخلات بين أدويتك",
     levelGreen: "يمكن استخدامهما معًا",
     levelOrange: "يمكن استخدامهما بحذر",
     levelRed: "يجب تجنب الجمع بينهما",
-    uncheckedTitle: "لم يتم التحقق",
-    uncheckedText: "لم نتحقق من هذه التوليفات. وهذا لا يعني أن تناولها معًا آمن. اسأل الطبيب أو الصيدلي.",
+    adviceTitle: "تحدث مع الصيدلية عن قائمتك كاملة",
+    adviceText: "يعرض هذا الموقع أهم التداخلات بين الأدوية الموجودة في Somalimed. اعرض قائمتك على الصيدلية أو الطبيب لمراجعة جميع أدويتك معًا.",
+    whatToDo: "ماذا تفعل",
     pairSourceLabel: "المصدر",
-    pairViewSource: "عرض نتيجة البحث ↗",
+    pairViewSource: "عرض نتيجة البحث",
     symptomTitle: "هل هذا عرض جانبي؟",
     symptomIntro: "اكتب ما تشعر به (مثلاً \"غثيان\" أو \"دوخة\")، وسأتحقق مما إذا كان مذكورًا بالفعل كعرض جانبي معروف لأحد أدويتك المحفوظة.",
     symptomPlaceholder: "اكتب عرضًا…",
@@ -231,19 +232,19 @@ export function MyListModal({ language, onClose }) {
     [list]
   );
 
-  const [pairChecks, uncheckedPairs] = useMemo(() => {
+  // Kun kombinationer, der er slået op hos en fagkilde — de alvorligste først.
+  const pairChecks = useMemo(() => {
     const results = [];
-    const unchecked = [];
     for (let i = 0; i < selectedItems.length; i++) {
       for (let j = i + 1; j < selectedItems.length; j++) {
         const a = selectedItems[i];
         const b = selectedItems[j];
         const known = knownInteractions[pairKey(a.slug, b.slug)];
         if (known) results.push({ a, b, ...known });
-        else unchecked.push({ a, b });
       }
     }
-    return [results, unchecked];
+    const order = ["red", "orange", "green"];
+    return results.sort((x, y) => order.indexOf(x.level) - order.indexOf(y.level));
   }, [selectedItems]);
 
   const interactionNotes = useMemo(() => {
@@ -599,46 +600,46 @@ export function MyListModal({ language, onClose }) {
 
       {selectedItems.length >= 2 && (
         <div style={{ marginBottom: "22px" }}>
-          <p style={{ fontWeight: 700, fontSize: "13px", color: "#5B6B80", textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 8px", textAlign: isRtl ? "right" : "left" }}>
-            {t.interactionsTitle}
-          </p>
-          <p style={{ fontSize: "13.5px", color: "#475569", lineHeight: 1.6, margin: "0 0 14px", textAlign: isRtl ? "right" : "left" }}>
-            {t.interactionsIntro}
-          </p>
-
           {pairChecks.length > 0 && (
-            <div style={{ marginBottom: "14px" }}>
-              <p style={{ fontWeight: 700, fontSize: "13px", color: "#0f172a", margin: "0 0 6px", textAlign: isRtl ? "right" : "left" }}>
+            <div style={{ marginBottom: "12px" }}>
+              <p style={{ fontWeight: 800, fontSize: "16px", color: "#0f172a", margin: "0 0 10px", textAlign: isRtl ? "right" : "left" }}>
                 {t.pairCheckTitle}
               </p>
-              <p style={{ fontSize: "12.5px", color: "#475569", lineHeight: 1.5, margin: "0 0 10px", textAlign: isRtl ? "right" : "left" }}>
-                {t.pairCheckIntro}
-              </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                {pairChecks.map(({ a, b, level, sourceUrl, sourceName, checkedDate }) => {
-                  const colors = {
-                    green: { bg: "#f0fdf4", border: "#bbf7d0", text: "#166534", dot: "#16a34a", emoji: "🟢" },
-                    orange: { bg: "#fff7ed", border: "#fed7aa", text: "#9a3412", dot: "#ea580c", emoji: "🟠" },
-                    red: { bg: "#fef2f2", border: "#fecaca", text: "#991b1b", dot: "#dc2626", emoji: "🔴" },
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                {pairChecks.map(({ a, b, level, sourceUrl, sourceName, checkedDate, text }) => {
+                  const { color, soft, label, Icon } = {
+                    green: { color: "#166534", soft: "#dcfce7", label: t.levelGreen, Icon: Check },
+                    orange: { color: "#9a3412", soft: "#ffedd5", label: t.levelOrange, Icon: AlertTriangle },
+                    red: { color: "#991b1b", soft: "#fee2e2", label: t.levelRed, Icon: Ban },
                   }[level];
-                  const levelLabel = { green: t.levelGreen, orange: t.levelOrange, red: t.levelRed }[level];
+                  const info = interactionTexts[text][language];
                   return (
                     <div
                       key={`${a.slug}-${b.slug}`}
-                      style={{ borderRadius: "12px", border: `1.5px solid ${colors.border}`, background: colors.bg, padding: "10px 12px", textAlign: isRtl ? "right" : "left" }}
+                      style={{ borderRadius: "16px", border: "1px solid #e2e8f0", borderInlineStart: `5px solid ${color}`, background: "#fff", padding: "14px", display: "flex", gap: "12px", textAlign: isRtl ? "right" : "left" }}
                     >
-                      <p style={{ fontWeight: 700, fontSize: "13px", color: "#0f172a", margin: "0 0 4px" }}>
-                        {getDisplayName(a.slug, language, a.name)} + {getDisplayName(b.slug, language, b.name)}
-                      </p>
-                      <p style={{ fontSize: "12.5px", fontWeight: 700, color: colors.text, margin: "0 0 6px" }}>
-                        {colors.emoji} {levelLabel}
-                      </p>
-                      <p style={{ fontSize: "11px", color: "#5B6B80", margin: 0 }}>
-                        {t.pairSourceLabel}: <bdi>{sourceName || "Interaktionsdatabasen.dk"}</bdi> (<bdi dir="ltr">{checkedDate || CHECKED_DATE}</bdi>) ·{" "}
-                        <a href={sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: theme.primary, fontWeight: 700 }}>
-                          {t.pairViewSource}
-                        </a>
-                      </p>
+                      <span aria-hidden="true" style={{ width: 38, height: 38, borderRadius: "50%", background: soft, color, display: "grid", placeItems: "center", flexShrink: 0 }}>
+                        <Icon size={19} strokeWidth={2.4} />
+                      </span>
+                      <div style={{ minWidth: 0 }}>
+                        <p style={{ fontWeight: 700, fontSize: "15px", color: "#0f172a", lineHeight: 1.4, margin: 0 }}>
+                          {getDisplayName(a.slug, language, a.name)} + {getDisplayName(b.slug, language, b.name)}
+                        </p>
+                        <p style={{ fontSize: "14.5px", fontWeight: 700, color, lineHeight: 1.45, margin: "2px 0 8px" }}>{label}</p>
+                        <p style={{ fontSize: "14.5px", color: "#334155", lineHeight: 1.6, margin: "0 0 8px" }}>{info.what}</p>
+                        <p style={{ fontSize: "14.5px", color: "#0f172a", lineHeight: 1.6, margin: "0 0 8px" }}>
+                          <strong>{t.whatToDo}:</strong> {info.action}
+                        </p>
+                        <p style={{ fontSize: "12.5px", color: "#5B6B80", lineHeight: 1.6, margin: 0 }}>
+                          {t.pairSourceLabel}: <bdi>{sourceName}</bdi>,{" "}
+                          <bdi dir="ltr">{(checkedDate || CHECKED_DATE).split("-").reverse().join(".")}</bdi>
+                          <br />
+                          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "5px", minHeight: "32px", fontSize: "13.5px", color: theme.primary, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                            {t.pairViewSource}
+                            <ExternalLink size={13} aria-hidden="true" />
+                          </a>
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
@@ -646,34 +647,27 @@ export function MyListModal({ language, onClose }) {
             </div>
           )}
 
-          {uncheckedPairs.length > 0 && (
-            <div style={{ borderRadius: "12px", border: "1.5px solid #fed7aa", background: "#fff7ed", padding: "12px 14px", marginBottom: "14px", textAlign: isRtl ? "right" : "left" }}>
-              <p style={{ fontWeight: 800, fontSize: "14px", color: "#9a3412", margin: "0 0 4px" }}>{t.uncheckedTitle} ({uncheckedPairs.length})</p>
-              <p style={{ fontSize: "14px", color: "#334155", lineHeight: 1.55, margin: "0 0 8px" }}>{t.uncheckedText}</p>
-              <ul style={{ margin: 0, paddingInlineStart: "18px", listStyle: "disc", maxHeight: "180px", overflowY: "auto" }}>
-                {uncheckedPairs.map(({ a, b }) => (
-                  <li key={`${a.slug}-${b.slug}`} style={{ fontSize: "13.5px", color: "#334155", lineHeight: 1.6 }}>
-                    {getDisplayName(a.slug, language, a.name)} + {getDisplayName(b.slug, language, b.name)}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div style={{ borderRadius: "16px", border: `1px solid ${theme.border}`, background: theme.soft, padding: "16px", marginBottom: "18px", textAlign: isRtl ? "right" : "left" }}>
+            <p style={{ fontWeight: 800, fontSize: "15.5px", color: "#0f172a", lineHeight: 1.4, margin: "0 0 4px" }}>{t.adviceTitle}</p>
+            <p style={{ fontSize: "14.5px", color: "#334155", lineHeight: 1.6, margin: "0 0 12px" }}>{t.adviceText}</p>
+            <a
+              href="https://interaktionsdatabasen.dk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover-lift"
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", minHeight: "46px", padding: "8px 14px", borderRadius: "12px", border: `1px solid ${theme.border}`, background: "#fff", fontSize: "14px", fontWeight: 700, color: theme.primary, lineHeight: 1.4, textDecoration: "none" }}
+            >
+              {t.officialCheckLabel}
+              <ExternalLink size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+            </a>
+          </div>
 
-          <a
-            href="https://interaktionsdatabasen.dk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "flex", alignItems: "center", gap: "10px",
-              borderRadius: "14px", border: `1.5px solid ${theme.border}`, background: theme.soft,
-              padding: "12px 14px", marginBottom: "14px", textDecoration: "none",
-              fontSize: "13px", fontWeight: 700, color: theme.primary, lineHeight: 1.5,
-              textAlign: isRtl ? "right" : "left",
-            }}
-          >
-            🔗 {t.officialCheckLabel}
-          </a>
+          <p style={{ fontWeight: 700, fontSize: "13px", color: "#5B6B80", textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 8px", textAlign: isRtl ? "right" : "left" }}>
+            {t.interactionsTitle}
+          </p>
+          <p style={{ fontSize: "13.5px", color: "#475569", lineHeight: 1.6, margin: "0 0 14px", textAlign: isRtl ? "right" : "left" }}>
+            {t.interactionsIntro}
+          </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {interactionNotes.map(({ slug, name, interact, warn }) => {
@@ -699,18 +693,6 @@ export function MyListModal({ language, onClose }) {
                     }}
                   >
                     <span style={{ fontWeight: 700, fontSize: "14px", color: "#0f172a", flex: 1 }}>{name}</span>
-                    {warn.bullets.length > 0 && (
-                      <span
-                        aria-hidden="true"
-                        style={{ width: 9, height: 9, borderRadius: "50%", background: "#dc2626", flexShrink: 0 }}
-                      />
-                    )}
-                    {interact.bullets.length > 0 && (
-                      <span
-                        aria-hidden="true"
-                        style={{ width: 9, height: 9, borderRadius: "50%", background: "#ea580c", flexShrink: 0 }}
-                      />
-                    )}
                     <span
                       aria-hidden="true"
                       style={{
@@ -728,7 +710,7 @@ export function MyListModal({ language, onClose }) {
 
                       {warn.bullets.length > 0 && (
                         <div style={{ borderRadius: "10px", border: "1.5px solid #fecaca", background: "#fef2f2", padding: "9px 11px", marginBottom: interact.bullets.length > 0 ? "8px" : 0 }}>
-                          <p style={{ fontWeight: 700, fontSize: "12px", color: "#991b1b", margin: "0 0 5px" }}>⚠️ {warn.title || t.warnLabel}</p>
+                          <p style={{ fontWeight: 700, fontSize: "12px", color: "#991b1b", margin: "0 0 5px" }}>{warn.title || t.warnLabel}</p>
                           <ul style={{ margin: 0, padding: isRtl ? 0 : "0 0 0 16px", paddingRight: isRtl ? "16px" : 0, display: "flex", flexDirection: "column", gap: "3px" }}>
                             {warn.bullets.map((bullet, i) => (
                               <li key={i} style={{ fontSize: "12.5px", color: "#334155", lineHeight: 1.5 }}>{bullet}</li>
