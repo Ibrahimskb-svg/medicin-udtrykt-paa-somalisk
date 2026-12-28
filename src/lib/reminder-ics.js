@@ -56,7 +56,7 @@ export function downloadReminderICS(medicineName, language, times) {
   // Én begivenhed pr. dag med alarm. Tiden står i UTC, så alle kalendere viser den ens.
   const utc = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
   const datedEvent = (entry, i) => {
-    const summary = escapeText(`${PRAYER_PERIOD_LABEL[entry.period][language] || PRAYER_PERIOD_LABEL[entry.period].da} – ${baseSummary}`);
+    const summary = escapeText(`${PRAYER_PERIOD_LABEL[entry.period][language] || PRAYER_PERIOD_LABEL[entry.period].da}: ${baseSummary}`);
     return [
       "BEGIN:VEVENT",
       `UID:somalimed-${Date.now()}-${i}@somalimed.dk`,
@@ -78,7 +78,7 @@ export function downloadReminderICS(medicineName, language, times) {
     if (entry.at) return datedEvent(entry, i);
     const start = `${pad(entry.hour)}${pad(entry.minute)}00`;
     const periodLabel = entry.period ? PRAYER_PERIOD_LABEL[entry.period]?.[language] : null;
-    const summary = periodLabel ? `${periodLabel} – ${baseSummary}` : baseSummary;
+    const summary = periodLabel ? `${periodLabel}: ${baseSummary}` : baseSummary;
     return [
       "BEGIN:VEVENT",
       `UID:somalimed-${Date.now()}-${i}@somalimed.dk`,
@@ -98,7 +98,7 @@ export function downloadReminderICS(medicineName, language, times) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Somalimed-paamindelse${medicineName ? `-${medicineName.replace(/\s+/g, "-")}` : ""}.ics`;
+  a.download = `Somalimed-paamindelse${medicineName ? `-${medicineName.replace(/[:/,]/g, "").replace(/\s+/g, "-")}` : ""}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

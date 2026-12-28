@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { CircleCheck } from "lucide-react";
 import { pharmacyGlossary } from "../data/pharmacy-glossary";
 import { SECTION_COLORS } from "./legal-section";
 import { getLanguageName, languageThemes, pickerAccent } from "../lib/site";
@@ -338,7 +339,7 @@ export function PharmacyFlashcards({ language }) {
             boxShadow: "0 16px 40px rgba(13,148,136,0.14)",
           }}
         >
-          <span style={{ fontSize: 40 }} aria-hidden="true">🎉</span>
+          <CircleCheck size={40} color="#0f766e" aria-hidden="true" style={{ margin: "0 auto" }} />
           <h3 style={{ marginTop: 10, fontSize: 18, fontWeight: 800, color: "#0f766e" }}>{t.doneTitle}</h3>
           <p style={{ marginTop: 6, fontSize: 13.5, color: "#0B7A70" }}>{t.doneDesc}</p>
           <button

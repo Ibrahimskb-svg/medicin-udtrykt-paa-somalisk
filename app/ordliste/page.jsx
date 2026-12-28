@@ -7,7 +7,7 @@ export async function generateMetadata({ searchParams }) {
   const canonicalPath = lang === "so" ? "/ordliste" : `/ordliste?lang=${lang}`;
 
   return {
-    title: "Forstå dit apoteksbesøg — ordliste",
+    title: "Forstå dit apoteksbesøg: ordliste",
     description: "Ordliste over danske apoteks- og receptord (recept, tilskud, generisk substitution m.fl.) forklaret på somalisk, dansk, engelsk og arabisk.",
     alternates: {
       canonical: canonicalPath,

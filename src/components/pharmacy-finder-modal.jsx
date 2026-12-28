@@ -6,8 +6,8 @@ import { ModalShell, LANG_THEME } from "./modal-shell";
 const TEXTS = {
   da: {
     title: "Find apotek",
-    intro: "Apoteker hvor personalet taler dit sprog — så du kan tale direkte med dem om din medicin, uden tolk.",
-    searchPlaceholder: "Søg by eller postnummer…",
+    intro: "Apoteker hvor personalet taler dit sprog, så du kan tale direkte med dem om din medicin, uden tolk.",
+    searchPlaceholder: "Søg by eller postnummer",
     filterAll: "Alle sprog",
     empty: "Ingen apoteker fundet endnu. Listen udvides løbende.",
     call: "Ring",
@@ -17,8 +17,8 @@ const TEXTS = {
   },
   en: {
     title: "Find a pharmacy",
-    intro: "Pharmacies where staff speak your language — so you can talk directly to them about your medicine, without an interpreter.",
-    searchPlaceholder: "Search city or postal code…",
+    intro: "Pharmacies where staff speak your language, so you can talk directly to them about your medicine, without an interpreter.",
+    searchPlaceholder: "Search city or postal code",
     filterAll: "All languages",
     empty: "No pharmacies added yet. The list is growing.",
     call: "Call",
@@ -28,8 +28,8 @@ const TEXTS = {
   },
   so: {
     title: "Raadi farmashiye",
-    intro: "Farmashiyada shaqaalaha ku hadla afkaaga — si aad ugu hadasho tooska ah daawadaada, adigoon turjubaan u baahnayn.",
-    searchPlaceholder: "Raadi magaalada ama koodhka boostada…",
+    intro: "Farmashiyada shaqaalaha ku hadla afkaaga, si aad ugu hadasho tooska ah daawadaada, adigoon turjubaan u baahnayn.",
+    searchPlaceholder: "Raadi magaalada ama koodhka boostada",
     filterAll: "Dhammaan luqadaha",
     empty: "Wali lama darin farmashi. Liiska si joogto ah ayaa loo balaadhinayaa.",
     call: "Wac",
@@ -39,8 +39,8 @@ const TEXTS = {
   },
   ar: {
     title: "ابحث عن صيدلية",
-    intro: "صيدليات يتحدث موظفوها لغتك — لتتمكن من التحدث معهم مباشرة عن دوائك، دون الحاجة لمترجم.",
-    searchPlaceholder: "ابحث بالمدينة أو الرمز البريدي…",
+    intro: "صيدليات يتحدث موظفوها لغتك، لتتمكن من التحدث معهم مباشرة عن دوائك، دون الحاجة لمترجم.",
+    searchPlaceholder: "ابحث بالمدينة أو الرمز البريدي",
     filterAll: "كل اللغات",
     empty: "لم تتم إضافة أي صيدليات بعد. القائمة تتوسع باستمرار.",
     call: "اتصال",
@@ -156,7 +156,7 @@ export function PharmacyFinderModal({ language, onClose }) {
                 fontSize: "13px", color: "#64748b", margin: "0 0 12px",
               }}>
                 <PinIcon size={12} color="#94a3b8" />
-                {p.city}{p.postalCode ? ` — ${p.postalCode}` : ""}
+                {p.city}{p.postalCode ? `, ${p.postalCode}` : ""}
               </p>
               {p.phone && (
                 <a

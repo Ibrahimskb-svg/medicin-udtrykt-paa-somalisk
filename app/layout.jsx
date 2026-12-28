@@ -14,7 +14,7 @@ export const viewport = {
 
 export const metadata = {
   title: {
-    default: "SomaliMed – Lægemiddelinformation på somalisk",
+    default: "SomaliMed | Lægemiddelinformation på somalisk",
     template: "%s | SomaliMed",
   },
   description:
@@ -40,15 +40,15 @@ export const metadata = {
     type: "website",
     url: "https://www.somalimed.dk",
     siteName: "Somalimed",
-    title: "Somalimed — Lægemiddelinformation på somalisk, dansk, engelsk og arabisk",
-    description: "Gratis og pålidelig medicininformation på 4 sprog — somalisk, dansk, engelsk og arabisk. Skabt af en uddannet Farmakonom for patienter og pårørende.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Somalimed — lægemiddelinformation på somalisk, dansk, engelsk og arabisk" }],
+    title: "Somalimed | Lægemiddelinformation på somalisk, dansk, engelsk og arabisk",
+    description: "Gratis og pålidelig medicininformation på 4 sprog: somalisk, dansk, engelsk og arabisk. Skabt af en uddannet Farmakonom for patienter og pårørende.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Somalimed, lægemiddelinformation på somalisk, dansk, engelsk og arabisk" }],
     locale: "so_SO",
     alternateLocale: ["da_DK", "en_GB", "ar_SA"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Somalimed — Lægemiddelinformation på 4 sprog",
+    title: "Somalimed | Lægemiddelinformation på 4 sprog",
     description: "Gratis medicininformation på somalisk, dansk, engelsk og arabisk. Skabt af en uddannet Farmakonom.",
     images: ["/og-image.png"],
   },

@@ -24,5 +24,5 @@ export function getUsualDosingHint(slug, language) {
   const medicine = getMedicine(slug);
   const pictogram = medicine?.dosagePictogram?.[language] || medicine?.dosagePictogram?.so;
   if (!pictogram || pictogram.length === 0) return null;
-  return pictogram.map((p) => p.text).join(" — ");
+  return pictogram.map((p) => p.text).join(", ");
 }

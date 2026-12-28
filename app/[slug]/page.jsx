@@ -9,13 +9,13 @@ export async function generateStaticParams() {
   return getMedicineSlugs().map((slug) => ({ slug }));
 }
 
-// A few languages' drugName already has " – <subtitle>" baked in (data
+// A few languages' drugName already has ": <subtitle>" baked in (data
 // inconsistency in site-data.js) — append the subtitle only when it isn't
 // already part of the name, so titles never duplicate it.
 function buildPageTitle(drugName, subtitle) {
   if (!subtitle) return drugName;
   if (drugName.toLowerCase().includes(subtitle.toLowerCase())) return drugName;
-  return `${drugName} – ${subtitle}`;
+  return `${drugName}: ${subtitle}`;
 }
 
 export async function generateMetadata({ params, searchParams }) {

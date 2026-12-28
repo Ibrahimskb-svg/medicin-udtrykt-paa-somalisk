@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Camera } from "lucide-react";
 import { recognizeMedicineFromFile, reportNoMatch } from "../lib/medicine-ocr";
 
 function CameraIcon() {
@@ -85,7 +86,7 @@ export function MedicinePhotoButton({ language, text = {} }) {
         >
           <div className="mb-1.5 flex items-center gap-2">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs" style={{ background: "var(--bg)", color: "var(--accent)" }}>
-              📷
+              <Camera size={14} aria-hidden="true" />
             </span>
             <p className="text-[13px] font-bold leading-tight" style={{ color: "var(--text)" }}>
               {text.photoNotFoundTitle}

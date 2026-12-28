@@ -364,7 +364,7 @@ export const siteIndex = {
 export const siteMedicines = [
     {
       "slug": "amlodipin",
-      "title": "Amlodipin – dhiig-karka",
+      "title": "Amlodipin: dhiig-karka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Amlodipin.mp3",
@@ -444,12 +444,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Amlodipin – dhiig-karka",
-          "hdrTitle": "Amlodipin – dhiig-karka",
+          "pageTitle": "Amlodipin: dhiig-karka",
+          "hdrTitle": "Amlodipin: dhiig-karka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Amlodipin – dhiig-karka",
+          "drugName": "Amlodipin: dhiig-karka",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Dhiig-karka marar badan lama dareemo, laakiin si tartiib ah ayuu jirka u daaliyaa. Amlodipin waxay ka caawisaa xididdada dhiigga inay nastaan, si dhiiggu ugu socdo si deggan oo aan cadaadis badan u saarnayn.",
@@ -509,23 +509,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Amlodipin",
+              "text": "pro.medicin.dk: Amlodipin",
               "href": "https://pro.medicin.dk/medicin/praeparater/5314"
             },
             {
-              "text": "sundhed.dk – Dhiig-karka, daaweynta",
+              "text": "sundhed.dk: Dhiig-karka, daaweynta",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – Dhiig-karka, guudmarka",
+              "text": "sundhed.dk: Dhiig-karka, guudmarka",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Amlodipin – mod forhøjet blodtryk",
-          "hdrTitle": "Amlodipin – mod forhøjet blodtryk",
+          "pageTitle": "Amlodipin: mod forhøjet blodtryk",
+          "hdrTitle": "Amlodipin: mod forhøjet blodtryk",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
@@ -589,23 +589,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Amlodipin",
+              "text": "pro.medicin.dk: Amlodipin",
               "href": "https://pro.medicin.dk/medicin/praeparater/5314"
             },
             {
-              "text": "sundhed.dk – Forhøjet blodtryk, behandling",
+              "text": "sundhed.dk: Forhøjet blodtryk, behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – Forhøjet blodtryk, oversigt",
+              "text": "sundhed.dk: Forhøjet blodtryk, oversigt",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Amlodipine – for high blood pressure",
-          "hdrTitle": "Amlodipine – for high blood pressure",
+          "pageTitle": "Amlodipine: for high blood pressure",
+          "hdrTitle": "Amlodipine: for high blood pressure",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
@@ -669,23 +669,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Amlodipin",
+              "text": "pro.medicin.dk: Amlodipin",
               "href": "https://pro.medicin.dk/medicin/praeparater/5314"
             },
             {
-              "text": "sundhed.dk – High blood pressure, treatment",
+              "text": "sundhed.dk: High blood pressure, treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – High blood pressure, overview",
+              "text": "sundhed.dk: High blood pressure, overview",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "أملوديبين – لارتفاع ضغط الدم",
-          "hdrTitle": "أملوديبين – لارتفاع ضغط الدم",
+          "pageTitle": "أملوديبين: لارتفاع ضغط الدم",
+          "hdrTitle": "أملوديبين: لارتفاع ضغط الدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
@@ -749,15 +749,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Amlodipin",
+              "text": "pro.medicin.dk: Amlodipin",
               "href": "https://pro.medicin.dk/medicin/praeparater/5314"
             },
             {
-              "text": "sundhed.dk – علاج ارتفاع ضغط الدم",
+              "text": "sundhed.dk: علاج ارتفاع ضغط الدم",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – نظرة عامة على ارتفاع ضغط الدم",
+              "text": "sundhed.dk: نظرة عامة على ارتفاع ضغط الدم",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             }
           ],
@@ -767,7 +767,7 @@ export const siteMedicines = [
     },
     {
       "slug": "atorvastatin",
-      "title": "Atorvastatin – kolestarool",
+      "title": "Atorvastatin: kolestarool",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Atorvastatin.mp3",
@@ -851,12 +851,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Atorvastatin – kolestarool",
-          "hdrTitle": "Atorvastatin – kolestarool",
+          "pageTitle": "Atorvastatin: kolestarool",
+          "hdrTitle": "Atorvastatin: kolestarool",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Atorvastatin – kolestarool",
+          "drugName": "Atorvastatin: kolestarool",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Kolestaroolka badan badanaa xanuun ma keeno, mana aha wax si degdeg ah loo dareemo. Laakiin marba in yar ayuu dufan ugu reebi karaa gudaha xididdada dhiigga. Atorvastatin waxay ka shaqaysaa in culayskaas la yareeyo, si wadnaha iyo dhiiggu u helaan marin ka nabdoon oo deggan mustaqbalka.",
@@ -915,23 +915,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Atorvastatin",
+              "text": "pro.medicin.dk: Atorvastatin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2257"
             },
             {
-              "text": "sundhed.dk – Kolestarool sare (dyslipidemia)",
+              "text": "sundhed.dk: Kolestarool sare (dyslipidemia)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/kolesterolforstyrrelser/hoejt-kolesterol-hyperlipidaemi/"
             },
             {
-              "text": "sundhed.dk – Cudurka wadnaha, ka hortagga xaddibaanka xididdada wadnaha",
+              "text": "sundhed.dk: Cudurka wadnaha, ka hortagga xaddibaanka xididdada wadnaha",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Atorvastatin – kolesterol",
-          "hdrTitle": "Atorvastatin – kolesterol",
+          "pageTitle": "Atorvastatin: kolesterol",
+          "hdrTitle": "Atorvastatin: kolesterol",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
@@ -994,23 +994,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Atorvastatin",
+              "text": "pro.medicin.dk: Atorvastatin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2257"
             },
             {
-              "text": "sundhed.dk – Højt kolesterol (dyslipidæmi)",
+              "text": "sundhed.dk: Højt kolesterol (dyslipidæmi)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/kolesterolforstyrrelser/hoejt-kolesterol-hyperlipidaemi/"
             },
             {
-              "text": "sundhed.dk – Hjertesygdom, forebyg åreforkalkning i hjertets kranspulsårer",
+              "text": "sundhed.dk: Hjertesygdom, forebyg åreforkalkning i hjertets kranspulsårer",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Atorvastatin – cholesterol",
-          "hdrTitle": "Atorvastatin – cholesterol",
+          "pageTitle": "Atorvastatin: cholesterol",
+          "hdrTitle": "Atorvastatin: cholesterol",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
@@ -1048,7 +1048,7 @@ export const siteMedicines = [
           "warnTitle": "Important warnings",
           "warnList": [
             "If you have liver problems or drink a lot of alcohol, extra caution may be needed.",
-            "Do not ignore significant muscle pain or weakness—contact your doctor.",
+            "Do not ignore significant muscle pain or weakness. Contact your doctor.",
             "Blood tests may sometimes be needed to check that the treatment is still suitable for you."
           ],
           "ramadanTitle": "Ramadan and fasting",
@@ -1073,23 +1073,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Atorvastatin",
+              "text": "pro.medicin.dk: Atorvastatin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2257"
             },
             {
-              "text": "sundhed.dk – High cholesterol (dyslipidaemia)",
+              "text": "sundhed.dk: High cholesterol (dyslipidaemia)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/kolesterolforstyrrelser/hoejt-kolesterol-hyperlipidaemi/"
             },
             {
-              "text": "sundhed.dk – Heart disease, preventing atherosclerosis in the coronary arteries",
+              "text": "sundhed.dk: Heart disease, preventing atherosclerosis in the coronary arteries",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "أتورفاستاتين – الكوليسترول",
-          "hdrTitle": "أتورفاستاتين – الكوليسترول",
+          "pageTitle": "أتورفاستاتين: الكوليسترول",
+          "hdrTitle": "أتورفاستاتين: الكوليسترول",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
@@ -1152,15 +1152,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Atorvastatin",
+              "text": "pro.medicin.dk: Atorvastatin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2257"
             },
             {
-              "text": "sundhed.dk – ارتفاع الكوليسترول",
+              "text": "sundhed.dk: ارتفاع الكوليسترول",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/kolesterolforstyrrelser/hoejt-kolesterol-hyperlipidaemi/"
             },
             {
-              "text": "sundhed.dk – الوقاية من تصلب الشرايين في الشرايين التاجية",
+              "text": "sundhed.dk: الوقاية من تصلب الشرايين في الشرايين التاجية",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
@@ -1170,7 +1170,7 @@ export const siteMedicines = [
     },
     {
       "slug": "diclofenac",
-      "title": "Diclofenac – xanuun & barar",
+      "title": "Diclofenac: xanuun & barar",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Diclofenac.mp3",
@@ -1250,12 +1250,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Diclofenac – xanuun & barar",
-          "hdrTitle": "Diclofenac – xanuun & barar",
+          "pageTitle": "Diclofenac: xanuun & barar",
+          "hdrTitle": "Diclofenac: xanuun & barar",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Diclofenac – xanuun & barar",
+          "drugName": "Diclofenac: xanuun & barar",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Diclofenac waa daawo xanuunka iyo bararka dejisa, laakiin sidoo kale waxay culays saari kartaa caloosha, wadnaha ama kelyaha dadka qaarkood. Sidaas darteed waa daawo faa'iido leh marka si sax ah loo isticmaalo, laakiin aan ahayn mid lagu qaato si iska caadi ah muddo dheer.",
@@ -1315,23 +1315,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Diclofenac",
+              "text": "pro.medicin.dk: Diclofenac",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/368"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – Boog calool ah oo ay keento NSAID",
+              "text": "sundhed.dk: Boog calool ah oo ay keento NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Diclofenac – smerter og betændelse",
-          "hdrTitle": "Diclofenac – smerter og betændelse",
+          "pageTitle": "Diclofenac: smerter og betændelse",
+          "hdrTitle": "Diclofenac: smerter og betændelse",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
@@ -1395,23 +1395,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Diclofenac",
+              "text": "pro.medicin.dk: Diclofenac",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/368"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – Mavesår forårsaget af NSAID",
+              "text": "sundhed.dk: Mavesår forårsaget af NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Diclofenac – pain and inflammation",
-          "hdrTitle": "Diclofenac – pain and inflammation",
+          "pageTitle": "Diclofenac: pain and inflammation",
+          "hdrTitle": "Diclofenac: pain and inflammation",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
@@ -1475,23 +1475,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Diclofenac",
+              "text": "pro.medicin.dk: Diclofenac",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/368"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – NSAID-induced ulcer",
+              "text": "sundhed.dk: NSAID-induced ulcer",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "ديكلوفيناك – الألم والالتهاب",
-          "hdrTitle": "ديكلوفيناك – الألم والالتهاب",
+          "pageTitle": "ديكلوفيناك: الألم والالتهاب",
+          "hdrTitle": "ديكلوفيناك: الألم والالتهاب",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
@@ -1555,15 +1555,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Diclofenac",
+              "text": "pro.medicin.dk: Diclofenac",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/368"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – قرحة المعدة بسبب NSAID",
+              "text": "sundhed.dk: قرحة المعدة بسبب NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
@@ -1573,7 +1573,7 @@ export const siteMedicines = [
     },
     {
       "slug": "eliquis",
-      "title": "Eliquis (apixaban) – dhiig-khafiifiye",
+      "title": "Eliquis (apixaban): dhiig-khafiifiye",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Eliquis.mp3",
@@ -1653,12 +1653,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Eliquis (apixaban) – dhiig-khafiifiye",
-          "hdrTitle": "Eliquis (apixaban) – dhiig-khafiifiye",
+          "pageTitle": "Eliquis (apixaban): dhiig-khafiifiye",
+          "hdrTitle": "Eliquis (apixaban): dhiig-khafiifiye",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Eliquis (apixaban) – dhiig-khafiifiye",
+          "drugName": "Eliquis (apixaban): dhiig-khafiifiye",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Eliquis waa daawo dhiigga ka dhigta mid aan si sahlan u xinjiroobin. Tani waxay kaa caawin kartaa ka hortagga xinjiro halis ah, laakiin sidoo kale waxay ka dhigan tahay in jirku si fudud u dhiigi karo haddii dhaawac ama dhibaato timaaddo.",
@@ -1721,23 +1721,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Apixaban",
+              "text": "pro.medicin.dk: Apixaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3517"
             },
             {
-              "text": "sundhed.dk – Daawaynta dhiig-khafiifiyaha (daawooyinka khafiifiya dhiigga)",
+              "text": "sundhed.dk: Daawaynta dhiig-khafiifiyaha (daawooyinka khafiifiya dhiigga)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Eliquis (apixaban) – blodfortyndende",
-          "hdrTitle": "Eliquis (apixaban) – blodfortyndende",
+          "pageTitle": "Eliquis (apixaban): blodfortyndende",
+          "hdrTitle": "Eliquis (apixaban): blodfortyndende",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Eliquis (apixaban) – blodfortyndende",
+          "drugName": "Eliquis (apixaban): blodfortyndende",
           "drugForm": "Tablet",
           "badgeText": "Kort og letlæselig",
           "introBox": "Eliquis er en medicin, som gør det sværere for blodet at størkne. Det kan beskytte mod farlige blodpropper, men betyder også, at kroppen lettere kan bløde, hvis der opstår skade eller irritation.",
@@ -1774,7 +1774,7 @@ export const siteMedicines = [
             "Søg hurtigt hjælp, hvis du får blod i urinen eller afføringen, sort afføring, blodigt opkast eller mange uforklarlige blå mærker.",
             "Fortæl læge eller tandlæge, at du tager Eliquis, før operation eller tandbehandling.",
             "Hvis du slår hovedet eller falder hårdt, mens du er i behandling, er det vigtigt at blive vurderet.",
-            "Stop ikke medicinen pludseligt uden lægens råd — det kan øge risikoen for blodpropper eller blodprop i hjernen."
+            "Stop ikke medicinen pludseligt uden lægens råd. Det kan øge risikoen for blodpropper eller blodprop i hjernen."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -1800,23 +1800,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Apixaban",
+              "text": "pro.medicin.dk: Apixaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3517"
             },
             {
-              "text": "sundhed.dk – Antikoagulationsbehandling (blodfortyndende medicin)",
+              "text": "sundhed.dk: Antikoagulationsbehandling (blodfortyndende medicin)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Eliquis (apixaban) – blood thinner",
-          "hdrTitle": "Eliquis (apixaban) – blood thinner",
+          "pageTitle": "Eliquis (apixaban): blood thinner",
+          "hdrTitle": "Eliquis (apixaban): blood thinner",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Eliquis (apixaban) – blood thinner",
+          "drugName": "Eliquis (apixaban): blood thinner",
           "drugForm": "Tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Eliquis helps prevent harmful blood clots by making it harder for the blood to clot. This can protect against dangerous clots, but it also means the body may bleed more easily if an injury or irritation occurs.",
@@ -1853,7 +1853,7 @@ export const siteMedicines = [
             "Seek help quickly if you get blood in the urine or stool, black stools, vomiting blood, or unusual bruising.",
             "Tell doctors or dentists that you take Eliquis before surgery or dental treatment.",
             "If you hit your head or have a hard fall while taking Eliquis, it is important to be assessed.",
-            "Do not stop the medicine suddenly without medical advice — stopping abruptly can increase the risk of blood clots or stroke."
+            "Do not stop the medicine suddenly without medical advice. Stopping abruptly can increase the risk of blood clots or stroke."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -1879,23 +1879,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Apixaban",
+              "text": "pro.medicin.dk: Apixaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3517"
             },
             {
-              "text": "sundhed.dk – Anticoagulation treatment (blood-thinning medicine)",
+              "text": "sundhed.dk: Anticoagulation treatment (blood-thinning medicine)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "إليكويس (أبيكسابان) – مميع للدم",
-          "hdrTitle": "إليكويس (أبيكسابان) – مميع للدم",
+          "pageTitle": "إليكويس (أبيكسابان): مميع للدم",
+          "hdrTitle": "إليكويس (أبيكسابان): مميع للدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "إليكويس (أبيكسابان) – مميع للدم",
+          "drugName": "إليكويس (أبيكسابان): مميع للدم",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "يجعل إليكويس الدم أقل ميلا لتكوين الجلطات، مما يساعد على الوقاية من الجلطات الخطيرة. لكنه قد يعني أيضا أن الجسم قد ينزف بسهولة أكبر إذا حدثت إصابة أو مشكلة.",
@@ -1932,7 +1932,7 @@ export const siteMedicines = [
             "اطلب المساعدة بسرعة إذا كان هناك دم في البول أو البراز، أو براز أسود، أو تقيؤ دم، أو كدمات غير معتادة.",
             "أخبر الطبيب أو طبيب الأسنان أنك تستخدم إليكويس قبل أي عملية أو علاج أسنان.",
             "إذا تعرضت لضربة على الرأس أو سقوط قوي أثناء استعمال إليكويس، فمن المهم تقييم حالتك.",
-            "لا توقف الدواء فجأة دون نصيحة طبية — فالتوقف المفاجئ قد يزيد من خطر الجلطات الدموية أو السكتة الدماغية."
+            "لا توقف الدواء فجأة دون نصيحة طبية، فالتوقف المفاجئ قد يزيد من خطر الجلطات الدموية أو السكتة الدماغية."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -1958,11 +1958,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Apixaban",
+              "text": "pro.medicin.dk: Apixaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3517"
             },
             {
-              "text": "sundhed.dk – مضادات التخثر (الأدوية المميعة للدم)",
+              "text": "sundhed.dk: مضادات التخثر (الأدوية المميعة للدم)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
@@ -1972,7 +1972,7 @@ export const siteMedicines = [
     },
     {
       "slug": "enalapril",
-      "title": "Enalapril – dhiig-karka",
+      "title": "Enalapril: dhiig-karka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Enalapril.mp3",
@@ -2052,12 +2052,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Enalapril – dhiig-karka",
-          "hdrTitle": "Enalapril – dhiig-karka",
+          "pageTitle": "Enalapril: dhiig-karka",
+          "hdrTitle": "Enalapril: dhiig-karka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Enalapril – dhiig-karka",
+          "drugName": "Enalapril: dhiig-karka",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Enalapril waa daawo loo isticmaalo dhiig-karka iyo mararka qaarkood wadne daciifnimo. Waxay ka caawisaa xididdada dhiigga inay nastaan, si dhiiggu u maro si deggan oo culayska wadnaha iyo xididdada loo yareeyo.",
@@ -2120,27 +2120,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Enalapril",
+              "text": "pro.medicin.dk: Enalapril",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/401"
             },
             {
-              "text": "sundhed.dk – Dhiig-karka",
+              "text": "sundhed.dk: Dhiig-karka",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             },
             {
-              "text": "sundhed.dk – Fashilka Wadnaha",
+              "text": "sundhed.dk: Fashilka Wadnaha",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Enalapril – forhøjet blodtryk",
-          "hdrTitle": "Enalapril – forhøjet blodtryk",
+          "pageTitle": "Enalapril: forhøjet blodtryk",
+          "hdrTitle": "Enalapril: forhøjet blodtryk",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Enalapril – forhøjet blodtryk",
+          "drugName": "Enalapril: forhøjet blodtryk",
           "drugForm": "Tablet",
           "badgeText": "Kort og letlæselig",
           "introBox": "Enalapril bruges mod forhøjet blodtryk og i nogle tilfælde ved hjertesvigt. Den hjælper blodkarrene med at slappe af, så blodet kan løbe mere roligt, og belastningen på hjertet og kredsløbet bliver mindre.",
@@ -2203,27 +2203,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Enalapril",
+              "text": "pro.medicin.dk: Enalapril",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/401"
             },
             {
-              "text": "sundhed.dk – Forhøjet blodtryk",
+              "text": "sundhed.dk: Forhøjet blodtryk",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             },
             {
-              "text": "sundhed.dk – Hjertesvigt",
+              "text": "sundhed.dk: Hjertesvigt",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Enalapril – high blood pressure",
-          "hdrTitle": "Enalapril – high blood pressure",
+          "pageTitle": "Enalapril: high blood pressure",
+          "hdrTitle": "Enalapril: high blood pressure",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Enalapril – high blood pressure",
+          "drugName": "Enalapril: high blood pressure",
           "drugForm": "Tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Enalapril is used for high blood pressure and, in some cases, for heart failure. It helps the blood vessels relax so that blood can flow more easily and the strain on the heart and circulation becomes lower.",
@@ -2286,27 +2286,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Enalapril",
+              "text": "pro.medicin.dk: Enalapril",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/401"
             },
             {
-              "text": "sundhed.dk – High blood pressure",
+              "text": "sundhed.dk: High blood pressure",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             },
             {
-              "text": "sundhed.dk – Heart failure",
+              "text": "sundhed.dk: Heart failure",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "إنالابريل – ارتفاع ضغط الدم",
-          "hdrTitle": "إنالابريل – ارتفاع ضغط الدم",
+          "pageTitle": "إنالابريل: ارتفاع ضغط الدم",
+          "hdrTitle": "إنالابريل: ارتفاع ضغط الدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "إنالابريل – ارتفاع ضغط الدم",
+          "drugName": "إنالابريل: ارتفاع ضغط الدم",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "يستخدم إنالابريل لارتفاع ضغط الدم، وفي بعض الحالات لقصور القلب. وهو يساعد الأوعية الدموية على الاسترخاء، حتى يتحرك الدم بسهولة أكبر ويخف العبء على القلب والدورة الدموية.",
@@ -2369,15 +2369,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Enalapril",
+              "text": "pro.medicin.dk: Enalapril",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/401"
             },
             {
-              "text": "sundhed.dk – ارتفاع ضغط الدم",
+              "text": "sundhed.dk: ارتفاع ضغط الدم",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             },
             {
-              "text": "sundhed.dk – قصور القلب",
+              "text": "sundhed.dk: قصور القلب",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
@@ -2387,7 +2387,7 @@ export const siteMedicines = [
     },
     {
       "slug": "hjertemagnyl",
-      "title": "Hjertemagnyl – dhiig-xinjir ka hortag",
+      "title": "Hjertemagnyl: dhiig-xinjir ka hortag",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRedHM\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellowHM\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShineHM\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClipHM\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClipHM)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRedHM)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellowHM)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShineHM)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Hjertemagnyl.mp3",
@@ -2467,12 +2467,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Hjertemagnyl – dhiig-xinjir ka hortag",
-          "hdrTitle": "Hjertemagnyl – dhiig-xinjir ka hortag",
+          "pageTitle": "Hjertemagnyl: dhiig-xinjir ka hortag",
+          "hdrTitle": "Hjertemagnyl: dhiig-xinjir ka hortag",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Hjertemagnyl – dhiig-xinjir ka hortag",
+          "drugName": "Hjertemagnyl: dhiig-xinjir ka hortag",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Hjertemagnyl waa daawo qiyaas yar ah oo ka dhigta dhiiggu inuusan si fudud u xinjiroobin. Looma isticmaalo xanuun baabi'iye ahaan xaaladdan, balse waxaa loo isticmaalaa ka hortagga xinjiro dhiig ee dadka u baahan.",
@@ -2533,27 +2533,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Acetylsalicylsyre",
+              "text": "pro.medicin.dk: Acetylsalicylsyre",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
-              "text": "sundhed.dk – Daawaynta dhiig-khafiifiyaha",
+              "text": "sundhed.dk: Daawaynta dhiig-khafiifiyaha",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             },
             {
-              "text": "sundhed.dk – Laab-xanuun iyo xinjirowga dhiigga ee wadnaha",
+              "text": "sundhed.dk: Laab-xanuun iyo xinjirowga dhiigga ee wadnaha",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Hjertemagnyl – blodpropforebyggelse",
-          "hdrTitle": "Hjertemagnyl – blodpropforebyggelse",
+          "pageTitle": "Hjertemagnyl: blodpropforebyggelse",
+          "hdrTitle": "Hjertemagnyl: blodpropforebyggelse",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Hjertemagnyl – blodpropforebyggelse",
+          "drugName": "Hjertemagnyl: blodpropforebyggelse",
           "drugForm": "Tablet",
           "badgeText": "Kort og letlæselig",
           "introBox": "Hjertemagnyl er acetylsalicylsyre i lav dosis, som gør blodpladerne mindre tilbøjelige til at klumpe sammen. Det bruges ikke som almindelig smertestillende i denne sammenhæng, men som beskyttelse mod blodpropper hos personer, der har behov for det.",
@@ -2614,27 +2614,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Acetylsalicylsyre",
+              "text": "pro.medicin.dk: Acetylsalicylsyre",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
-              "text": "sundhed.dk – Blodfortyndende behandling",
+              "text": "sundhed.dk: Blodfortyndende behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             },
             {
-              "text": "sundhed.dk – Hjertekrampe og blodprop i hjertet",
+              "text": "sundhed.dk: Hjertekrampe og blodprop i hjertet",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Hjertemagnyl – blood clot prevention",
-          "hdrTitle": "Hjertemagnyl – blood clot prevention",
+          "pageTitle": "Hjertemagnyl: blood clot prevention",
+          "hdrTitle": "Hjertemagnyl: blood clot prevention",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Hjertemagnyl – blood clot prevention",
+          "drugName": "Hjertemagnyl: blood clot prevention",
           "drugForm": "Tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Hjertemagnyl is low-dose acetylsalicylic acid that makes blood platelets less likely to stick together. In this setting, it is not used as an ordinary painkiller, but as protection against blood clots in people who need it.",
@@ -2695,27 +2695,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Acetylsalicylic acid",
+              "text": "pro.medicin.dk: Acetylsalicylic acid",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
-              "text": "sundhed.dk – Blood-thinning treatment",
+              "text": "sundhed.dk: Blood-thinning treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             },
             {
-              "text": "sundhed.dk – Angina and heart attack",
+              "text": "sundhed.dk: Angina and heart attack",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "هيارتماغنيل – الوقاية من الجلطات",
-          "hdrTitle": "هيارتماغنيل – الوقاية من الجلطات",
+          "pageTitle": "هيارتماغنيل: الوقاية من الجلطات",
+          "hdrTitle": "هيارتماغنيل: الوقاية من الجلطات",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "هيارتماغنيل – الوقاية من الجلطات",
+          "drugName": "هيارتماغنيل: الوقاية من الجلطات",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "هيارتماغنيل هو دواء منخفض الجرعة من حمض الأسيتيل ساليسيليك، ويجعل الصفائح الدموية أقل ميلا للالتصاق ببعضها. في هذا الاستخدام لا يقصد به تسكين الألم المعتاد، بل الوقاية من الجلطات عند الأشخاص الذين يحتاجون إلى ذلك.",
@@ -2776,15 +2776,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Acetylsalicylsyre",
+              "text": "pro.medicin.dk: Acetylsalicylsyre",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/77"
             },
             {
-              "text": "sundhed.dk – العلاج المميع للدم",
+              "text": "sundhed.dk: العلاج المميع للدم",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             },
             {
-              "text": "sundhed.dk – الذبحة الصدرية والنوبة القلبية",
+              "text": "sundhed.dk: الذبحة الصدرية والنوبة القلبية",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
@@ -2794,7 +2794,7 @@ export const siteMedicines = [
     },
     {
       "slug": "ibuprofen",
-      "title": "Ibuprofen – xanuun, barar & qandho",
+      "title": "Ibuprofen: xanuun, barar & qandho",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRedIB\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellowIB\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShineIB\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClipIB\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClipIB)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRedIB)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellowIB)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShineIB)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Ibuprofen.mp3",
@@ -2878,12 +2878,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Ibuprofen – xanuun, barar & qandho",
-          "hdrTitle": "Ibuprofen – xanuun, barar & qandho",
+          "pageTitle": "Ibuprofen: xanuun, barar & qandho",
+          "hdrTitle": "Ibuprofen: xanuun, barar & qandho",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Ibuprofen – xanuun, barar & qandho",
+          "drugName": "Ibuprofen: xanuun, barar & qandho",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Ibuprofen waa daawo loo isticmaalo xanuun, barar, iyo qandho. Waxay ka tirsan tahay koox daawooyin ah oo dejin kara xanuunka isla markaana yareyn kara caabuqa. Laakiin sida daawooyinka noocan ah badankood, waxay caloosha, kelyaha, ama wadnaha culays saari kartaa dadka qaarkood haddii si khaldan loo isticmaalo.",
@@ -2943,27 +2943,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ibuprofen",
+              "text": "pro.medicin.dk: Ibuprofen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/551"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – Boog calool ah oo ay keento NSAID",
+              "text": "sundhed.dk: Boog calool ah oo ay keento NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Ibuprofen – smerter, betændelse og feber",
-          "hdrTitle": "Ibuprofen – smerter, betændelse og feber",
+          "pageTitle": "Ibuprofen: smerter, betændelse og feber",
+          "hdrTitle": "Ibuprofen: smerter, betændelse og feber",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Ibuprofen – smerter, betændelse og feber",
+          "drugName": "Ibuprofen: smerter, betændelse og feber",
           "drugForm": "Tablet",
           "badgeText": "Kort og letlæselig",
           "introBox": "Ibuprofen er medicin mod smerter, betændelse og feber. Det tilhører en gruppe lægemidler, som både kan dæmpe smerte og inflammation. Men som andre NSAID'er kan det også belaste maven, nyrerne eller hjertet hos nogle personer, hvis det bruges forkert eller for længe.",
@@ -3023,27 +3023,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ibuprofen",
+              "text": "pro.medicin.dk: Ibuprofen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/551"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – Mavesår forårsaget af NSAID",
+              "text": "sundhed.dk: Mavesår forårsaget af NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Ibuprofen – pain, inflammation and fever",
-          "hdrTitle": "Ibuprofen – pain, inflammation and fever",
+          "pageTitle": "Ibuprofen: pain, inflammation and fever",
+          "hdrTitle": "Ibuprofen: pain, inflammation and fever",
           "hdrSubtitle": "A clear and patient-friendly explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Ibuprofen – pain, inflammation and fever",
+          "drugName": "Ibuprofen: pain, inflammation and fever",
           "drugForm": "Tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Ibuprofen is used for pain, inflammation, and fever. It belongs to a group of medicines that can reduce both pain and inflammation. But like other NSAIDs, it can also put strain on the stomach, kidneys, or heart in some people if used incorrectly or for too long.",
@@ -3103,27 +3103,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a simple and personal style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ibuprofen",
+              "text": "pro.medicin.dk: Ibuprofen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/551"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – NSAID-induced ulcer",
+              "text": "sundhed.dk: NSAID-induced ulcer",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "إيبوبروفين – الألم والالتهاب والحمى",
-          "hdrTitle": "إيبوبروفين – الألم والالتهاب والحمى",
+          "pageTitle": "إيبوبروفين: الألم والالتهاب والحمى",
+          "hdrTitle": "إيبوبروفين: الألم والالتهاب والحمى",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "إيبوبروفين – الألم والالتهاب والحمى",
+          "drugName": "إيبوبروفين: الألم والالتهاب والحمى",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "الإيبوبروفين دواء يستخدم لعلاج الألم والالتهاب والحمى. وهو من مجموعة أدوية يمكنها تقليل الألم والالتهاب معا. لكن مثل غيره من أدوية NSAID، قد يسبب إجهادا للمعدة أو الكلى أو القلب عند بعض الأشخاص إذا استخدم بطريقة غير صحيحة أو لمدة طويلة.",
@@ -3183,15 +3183,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ibuprofen",
+              "text": "pro.medicin.dk: Ibuprofen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/551"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             },
             {
-              "text": "sundhed.dk – قرحة المعدة بسبب NSAID",
+              "text": "sundhed.dk: قرحة المعدة بسبب NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
@@ -3201,7 +3201,7 @@ export const siteMedicines = [
     },
     {
       "slug": "insulin",
-      "title": "Insulin – daaweynta sonkorowga",
+      "title": "Insulin: daaweynta sonkorowga",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"penBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8fbff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"penCap\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#93c5fd\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#2563eb\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"penWindow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#e5eefc\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-35 32 32)\">\r\n              <rect x=\"21\" y=\"11\" width=\"22\" height=\"9\" rx=\"4.5\" fill=\"url(#penCap)\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"></rect>\r\n              <rect x=\"23\" y=\"18\" width=\"18\" height=\"28\" rx=\"7\" fill=\"url(#penBody)\" stroke=\"#6b7280\" stroke-width=\"1.3\"></rect>\r\n              <rect x=\"26\" y=\"23\" width=\"12\" height=\"10\" rx=\"2.5\" fill=\"url(#penWindow)\" stroke=\"#cbd5e1\" stroke-width=\"1\"></rect>\r\n              <line x1=\"29\" y1=\"35\" x2=\"35\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <line x1=\"29\" y1=\"38\" x2=\"35\" y2=\"38\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"25.5\" y=\"45\" width=\"13\" height=\"4.5\" rx=\"2.2\" fill=\"#e5e7eb\" stroke=\"#9ca3af\" stroke-width=\"1\"></rect>\r\n              <line x1=\"32\" y1=\"49.5\" x2=\"32\" y2=\"57\" stroke=\"#6b7280\" stroke-width=\"1.4\"></line>\r\n              <circle cx=\"32\" cy=\"57.8\" r=\"1.2\" fill=\"#6b7280\"></circle>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Insulin.mp3",
@@ -3281,12 +3281,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Insulin – daaweynta sonkorowga",
-          "hdrTitle": "Insulin – daaweynta sonkorowga",
+          "pageTitle": "Insulin: daaweynta sonkorowga",
+          "hdrTitle": "Insulin: daaweynta sonkorowga",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Insulin – daaweynta sonkorowga",
+          "drugName": "Insulin: daaweynta sonkorowga",
           "drugForm": "Cirbad hoosta maqaarka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Insulin waa daawo ka caawisa jirka inuu sonkorta dhiigga si sax ah u maareeyo. Marka insulin-ku yaraado ama uusan si fiican u shaqayn, sonkorta dhiigga way kordhi kartaa. Daawadani waxay ka caawisaa sonkorta inay gasho unugyada jirka si tamar loogu helo.",
@@ -3349,31 +3349,31 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Insulin (humant)",
+              "text": "pro.medicin.dk: Insulin (humant)",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/566"
             },
             {
-              "text": "sundhed.dk – Sonkorowga nooca 1aad",
+              "text": "sundhed.dk: Sonkorowga nooca 1aad",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/type-1-diabetes/"
             },
             {
-              "text": "sundhed.dk – Sonkorowga nooca 2aad",
+              "text": "sundhed.dk: Sonkorowga nooca 2aad",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – Sonkorta hoosaysa (hypoglycemia) ee la xiriirta sonkorowga",
+              "text": "sundhed.dk: Sonkorta hoosaysa (hypoglycemia) ee la xiriirta sonkorowga",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/hypoglykaemi-ved-diabetes-mellitus-lavt-blodsukker/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Insulin – behandling af diabetes",
-          "hdrTitle": "Insulin – behandling af diabetes",
+          "pageTitle": "Insulin: behandling af diabetes",
+          "hdrTitle": "Insulin: behandling af diabetes",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Insulin – behandling af diabetes",
+          "drugName": "Insulin: behandling af diabetes",
           "drugForm": "Injektion under huden",
           "badgeText": "Kort og letlæselig",
           "introBox": "Insulin hjælper kroppen med at regulere blodsukkeret. Når kroppen mangler insulin, eller når insulin ikke virker godt nok, bliver sukkeret i blodet for højt. Denne medicin hjælper sukkeret ind i kroppens celler, så det kan bruges som energi.",
@@ -3436,31 +3436,31 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Insulin (humant)",
+              "text": "pro.medicin.dk: Insulin (humant)",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/566"
             },
             {
-              "text": "sundhed.dk – Type 1-diabetes",
+              "text": "sundhed.dk: Type 1-diabetes",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/type-1-diabetes/"
             },
             {
-              "text": "sundhed.dk – Type 2-diabetes",
+              "text": "sundhed.dk: Type 2-diabetes",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – Hypoglykæmi ved diabetes mellitus",
+              "text": "sundhed.dk: Hypoglykæmi ved diabetes mellitus",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/hypoglykaemi-ved-diabetes-mellitus-lavt-blodsukker/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Insulin – treatment of diabetes",
-          "hdrTitle": "Insulin – treatment of diabetes",
+          "pageTitle": "Insulin: treatment of diabetes",
+          "hdrTitle": "Insulin: treatment of diabetes",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Insulin – treatment of diabetes",
+          "drugName": "Insulin: treatment of diabetes",
           "drugForm": "Injection under the skin",
           "badgeText": "Short and easy to read",
           "introBox": "Insulin helps the body regulate blood sugar properly. When the body does not have enough insulin, or when insulin does not work well enough, sugar remains too high in the blood. This medicine helps sugar move into the body's cells so it can be used for energy.",
@@ -3523,31 +3523,31 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Human insulin",
+              "text": "pro.medicin.dk: Human insulin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/566"
             },
             {
-              "text": "sundhed.dk – Type 1 diabetes",
+              "text": "sundhed.dk: Type 1 diabetes",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/type-1-diabetes/"
             },
             {
-              "text": "sundhed.dk – Type 2 diabetes",
+              "text": "sundhed.dk: Type 2 diabetes",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – Hypoglycaemia in diabetes mellitus",
+              "text": "sundhed.dk: Hypoglycaemia in diabetes mellitus",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/hypoglykaemi-ved-diabetes-mellitus-lavt-blodsukker/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "الإنسولين – علاج السكري",
-          "hdrTitle": "الإنسولين – علاج السكري",
+          "pageTitle": "الإنسولين: علاج السكري",
+          "hdrTitle": "الإنسولين: علاج السكري",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "الإنسولين – علاج السكري",
+          "drugName": "الإنسولين: علاج السكري",
           "drugForm": "حقن تحت الجلد",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "الإنسولين يساعد الجسم على تنظيم سكر الدم بشكل صحيح. عندما لا يكون هناك ما يكفي من الإنسولين أو عندما لا يعمل بشكل جيد، يبقى السكر مرتفعا في الدم. هذا العلاج يساعد السكر على الدخول إلى خلايا الجسم ليستخدم كمصدر للطاقة.",
@@ -3610,19 +3610,19 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Insulin (بشري)",
+              "text": "pro.medicin.dk: Insulin (بشري)",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/566"
             },
             {
-              "text": "sundhed.dk – السكري من النوع الأول",
+              "text": "sundhed.dk: السكري من النوع الأول",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/type-1-diabetes/"
             },
             {
-              "text": "sundhed.dk – السكري من النوع الثاني",
+              "text": "sundhed.dk: السكري من النوع الثاني",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – انخفاض السكر في الدم عند السكري",
+              "text": "sundhed.dk: انخفاض السكر في الدم عند السكري",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/hypoglykaemi-ved-diabetes-mellitus-lavt-blodsukker/"
             }
           ],
@@ -3632,7 +3632,7 @@ export const siteMedicines = [
     },
     {
       "slug": "lamotrigin",
-      "title": "Lamotrigin – suuxdin iyo laba-cirifood",
+      "title": "Lamotrigin: suuxdin iyo laba-cirifood",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Lamotrigin.mp3",
@@ -3708,12 +3708,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Lamotrigin – suuxdin iyo laba-cirifood",
-          "hdrTitle": "Lamotrigin – suuxdin iyo laba-cirifood",
+          "pageTitle": "Lamotrigin: suuxdin iyo laba-cirifood",
+          "hdrTitle": "Lamotrigin: suuxdin iyo laba-cirifood",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Lamotrigin – suuxdin iyo laba-cirifood",
+          "drugName": "Lamotrigin: suuxdin iyo laba-cirifood",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Lamotrigin waa daawo saameysa fariimaha korontada ee maskaxda. Waxaa loo isticmaalaa suuxdinta, mararka qaarkoodna laba-cirifoodka, si maskaxdu u noqoto mid deggan oo xasilloon. Daawadan si tartiib ah ayaa loo bilaabaa, sababtoo ah jirku wuxuu u baahan yahay waqti uu ula qabsado.",
@@ -3774,27 +3774,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Lamotrigin",
+              "text": "pro.medicin.dk: Lamotrigin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2035"
             },
             {
-              "text": "sundhed.dk – Suuxdinta, daaweynta",
+              "text": "sundhed.dk: Suuxdinta, daaweynta",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerne-og-nerver/sygdomme/epilepsi/epilepsi-behandling/"
             },
             {
-              "text": "sundhed.dk – Xamaasad xad-dhaaf ah iyo cudurka laba-cirifka ah",
+              "text": "sundhed.dk: Xamaasad xad-dhaaf ah iyo cudurka laba-cirifka ah",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/mani-og-bipolar-lidelse/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Lamotrigin – epilepsi og bipolar lidelse",
-          "hdrTitle": "Lamotrigin – epilepsi og bipolar lidelse",
+          "pageTitle": "Lamotrigin: epilepsi og bipolar lidelse",
+          "hdrTitle": "Lamotrigin: epilepsi og bipolar lidelse",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Lamotrigin – epilepsi og bipolar lidelse",
+          "drugName": "Lamotrigin: epilepsi og bipolar lidelse",
           "drugForm": "Tabletter",
           "badgeText": "Kort og letlæselig",
           "introBox": "Lamotrigin er en medicin, der påvirker de elektriske signaler i hjernen. Den bruges ved epilepsi og i nogle tilfælde ved bipolar lidelse for at skabe mere ro og stabilitet. Medicinen startes langsomt op, fordi kroppen skal have tid til at vænne sig til den.",
@@ -3855,27 +3855,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Lamotrigin",
+              "text": "pro.medicin.dk: Lamotrigin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2035"
             },
             {
-              "text": "sundhed.dk – Epilepsi, behandling",
+              "text": "sundhed.dk: Epilepsi, behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerne-og-nerver/sygdomme/epilepsi/epilepsi-behandling/"
             },
             {
-              "text": "sundhed.dk – Mani og bipolar lidelse",
+              "text": "sundhed.dk: Mani og bipolar lidelse",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/mani-og-bipolar-lidelse/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Lamotrigine – epilepsy and bipolar disorder",
-          "hdrTitle": "Lamotrigine – epilepsy and bipolar disorder",
+          "pageTitle": "Lamotrigine: epilepsy and bipolar disorder",
+          "hdrTitle": "Lamotrigine: epilepsy and bipolar disorder",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Lamotrigine – epilepsy and bipolar disorder",
+          "drugName": "Lamotrigine: epilepsy and bipolar disorder",
           "drugForm": "Tablets",
           "badgeText": "Short and easy to read",
           "introBox": "Lamotrigine is a medicine that affects electrical signaling in the brain. It is used for epilepsy and sometimes for bipolar disorder to create more stability and calm. This medicine is started slowly because the body needs time to get used to it.",
@@ -3936,27 +3936,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Lamotrigine",
+              "text": "pro.medicin.dk: Lamotrigine",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2035"
             },
             {
-              "text": "sundhed.dk – Epilepsy, treatment",
+              "text": "sundhed.dk: Epilepsy, treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerne-og-nerver/sygdomme/epilepsi/epilepsi-behandling/"
             },
             {
-              "text": "sundhed.dk – Bipolar disorder",
+              "text": "sundhed.dk: Bipolar disorder",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/mani-og-bipolar-lidelse/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "لاموتريجين – الصرع والاضطراب ثنائي القطب",
-          "hdrTitle": "لاموتريجين – الصرع والاضطراب ثنائي القطب",
+          "pageTitle": "لاموتريجين: الصرع والاضطراب ثنائي القطب",
+          "hdrTitle": "لاموتريجين: الصرع والاضطراب ثنائي القطب",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "لاموتريجين – الصرع والاضطراب ثنائي القطب",
+          "drugName": "لاموتريجين: الصرع والاضطراب ثنائي القطب",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "لاموتريجين دواء يؤثر في الإشارات الكهربائية في الدماغ. يستخدم لعلاج الصرع وأحيانا في الاضطراب ثنائي القطب للمساعدة على الاستقرار والهدوء. ويبدأ هذا الدواء بشكل تدريجي لأن الجسم يحتاج إلى وقت ليتأقلم معه.",
@@ -4017,15 +4017,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Lamotrigin",
+              "text": "pro.medicin.dk: Lamotrigin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2035"
             },
             {
-              "text": "sundhed.dk – علاج الصرع",
+              "text": "sundhed.dk: علاج الصرع",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerne-og-nerver/sygdomme/epilepsi/epilepsi-behandling/"
             },
             {
-              "text": "sundhed.dk – الاضطراب ثنائي القطب",
+              "text": "sundhed.dk: الاضطراب ثنائي القطب",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/mani-og-bipolar-lidelse/"
             }
           ],
@@ -4035,7 +4035,7 @@ export const siteMedicines = [
     },
     {
       "slug": "losartan",
-      "title": "Losartan – dhiig-karka",
+      "title": "Losartan: dhiig-karka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Losartan.mp3",
@@ -4115,12 +4115,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Losartan – dhiig-karka",
-          "hdrTitle": "Losartan – dhiig-karka",
+          "pageTitle": "Losartan: dhiig-karka",
+          "hdrTitle": "Losartan: dhiig-karka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Losartan – dhiig-karka",
+          "drugName": "Losartan: dhiig-karka",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Dhiig-karka marar badan lama dareemo, laakiin gudaha ayuu si tartiib ah u waxyeelleeyaa wadnaha, maskaxda iyo kelyaha. Losartan waxay ka caawisaa xakameynta dhiig-karka, si cadaadiska dhiiggu u noqdo mid deggan oo culaysku u yaraado.",
@@ -4179,27 +4179,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Losartankalium",
+              "text": "pro.medicin.dk: Losartankalium",
               "href": "https://pro.medicin.dk/medicin/praeparater/4894"
             },
             {
-              "text": "pro.medicin.dk – Xannibayaasha Receptor-ka Angiotensin II",
+              "text": "pro.medicin.dk: Xannibayaasha Receptor-ka Angiotensin II",
               "href": "https://pro.medicin.dk/Laegemiddelgrupper/grupper/97038"
             },
             {
-              "text": "sundhed.dk – Dhiig-karka, daaweynta",
+              "text": "sundhed.dk: Dhiig-karka, daaweynta",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Losartan – forhøjet blodtryk",
-          "hdrTitle": "Losartan – forhøjet blodtryk",
+          "pageTitle": "Losartan: forhøjet blodtryk",
+          "hdrTitle": "Losartan: forhøjet blodtryk",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Losartan – forhøjet blodtryk",
+          "drugName": "Losartan: forhøjet blodtryk",
           "drugForm": "Tabletter",
           "badgeText": "Kort og letlæselig",
           "introBox": "Forhøjet blodtryk kan være stille i hverdagen, men det belaster over tid både hjerte, hjerne og nyrer. Losartan hjælper blodkarrene med at slappe mere af, så blodet kan løbe roligere og med mindre pres.",
@@ -4258,27 +4258,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Losartankalium",
+              "text": "pro.medicin.dk: Losartankalium",
               "href": "https://pro.medicin.dk/medicin/praeparater/4894"
             },
             {
-              "text": "pro.medicin.dk – Angiotensin II-receptorblokkere",
+              "text": "pro.medicin.dk: Angiotensin II-receptorblokkere",
               "href": "https://pro.medicin.dk/Laegemiddelgrupper/grupper/97038"
             },
             {
-              "text": "sundhed.dk – Forhøjet blodtryk, behandling",
+              "text": "sundhed.dk: Forhøjet blodtryk, behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Losartan – high blood pressure",
-          "hdrTitle": "Losartan – high blood pressure",
+          "pageTitle": "Losartan: high blood pressure",
+          "hdrTitle": "Losartan: high blood pressure",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Losartan – high blood pressure",
+          "drugName": "Losartan: high blood pressure",
           "drugForm": "Tablets",
           "badgeText": "Short and easy to read",
           "introBox": "High blood pressure often stays quiet, but over time it can put strain on the heart, brain, and kidneys. Losartan helps the blood vessels relax more, so the blood can move with less pressure.",
@@ -4337,27 +4337,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Losartankalium",
+              "text": "pro.medicin.dk: Losartankalium",
               "href": "https://pro.medicin.dk/medicin/praeparater/4894"
             },
             {
-              "text": "pro.medicin.dk – Angiotensin II receptor blockers",
+              "text": "pro.medicin.dk: Angiotensin II receptor blockers",
               "href": "https://pro.medicin.dk/Laegemiddelgrupper/grupper/97038"
             },
             {
-              "text": "sundhed.dk – High blood pressure, treatment",
+              "text": "sundhed.dk: High blood pressure, treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "لوسارتان – ارتفاع ضغط الدم",
-          "hdrTitle": "لوسارتان – ارتفاع ضغط الدم",
+          "pageTitle": "لوسارتان: ارتفاع ضغط الدم",
+          "hdrTitle": "لوسارتان: ارتفاع ضغط الدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "لوسارتان – ارتفاع ضغط الدم",
+          "drugName": "لوسارتان: ارتفاع ضغط الدم",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "ارتفاع ضغط الدم قد يمر من دون أعراض واضحة، لكنه مع الوقت يرهق القلب والدماغ والكلى. يساعد لوسارتان الأوعية الدموية على الاسترخاء أكثر، حتى يتحرك الدم بضغط أقل وبهدوء أكبر.",
@@ -4416,15 +4416,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Losartankalium",
+              "text": "pro.medicin.dk: Losartankalium",
               "href": "https://pro.medicin.dk/medicin/praeparater/4894"
             },
             {
-              "text": "pro.medicin.dk – حاصرات مستقبلات الأنجيوتنسين 2",
+              "text": "pro.medicin.dk: حاصرات مستقبلات الأنجيوتنسين 2",
               "href": "https://pro.medicin.dk/Laegemiddelgrupper/grupper/97038"
             },
             {
-              "text": "sundhed.dk – علاج ارتفاع ضغط الدم",
+              "text": "sundhed.dk: علاج ارتفاع ضغط الدم",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             }
           ],
@@ -4434,7 +4434,7 @@ export const siteMedicines = [
     },
     {
       "slug": "marevan",
-      "title": "Marevan – dhiig-khafiifiye",
+      "title": "Marevan: dhiig-khafiifiye",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Marevan.mp3",
@@ -4514,12 +4514,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Marevan – dhiig-khafiifiye",
-          "hdrTitle": "Marevan – dhiig-khafiifiye",
+          "pageTitle": "Marevan: dhiig-khafiifiye",
+          "hdrTitle": "Marevan: dhiig-khafiifiye",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Marevan – dhiig-khafiifiye",
+          "drugName": "Marevan: dhiig-khafiifiye",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Marevan waa daawo dhiigga ka dhigta mid aan si sahlan u xinjiroobin. Waxay ka hortagtaa xinjiro halis ah, laakiin sidoo kale waxay kordhin kartaa khatarta dhiig-baxa haddii qiyaasta aan si sax ah loo qaadan ama daawo kale lala isku daro.",
@@ -4584,28 +4584,28 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Warfarin",
+              "text": "pro.medicin.dk: Warfarin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1042"
             },
             {
-              "text": "sundhed.dk – Daawaynta dhiig-khafiifiyaha (daawooyinka khafiifiya dhiigga)",
+              "text": "sundhed.dk: Daawaynta dhiig-khafiifiyaha (daawooyinka khafiifiya dhiigga)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Marevan – blodfortyndende",
-          "hdrTitle": "Marevan – blodfortyndende",
+          "pageTitle": "Marevan: blodfortyndende",
+          "hdrTitle": "Marevan: blodfortyndende",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Marevan – blodfortyndende",
+          "drugName": "Marevan: blodfortyndende",
           "drugForm": "Tablet",
           "badgeText": "Kort og letlæselig",
           "introBox": "Marevan gør det sværere for blodet at størkne. Det kan beskytte mod farlige blodpropper, men betyder også, at man lettere kan bløde, hvis dosis bliver for kraftig, eller hvis anden medicin påvirker behandlingen.",
           "ibrahimTitle": "Ibrahims forklaring fra apoteket",
-          "ibrahimText": "Jeg plejer at forklare det sådan: Marevan er en medicin, hvor dosis skal ramme meget præcist. Er virkningen for svag, kan der komme blodpropper. Er den for stærk, kan man få blødning. Derfor er det ikke bare en tablet, man tager fast – det er en behandling, man skal følge tæt med dosis, kost og INR-kontrol.",
+          "ibrahimText": "Jeg plejer at forklare det sådan: Marevan er en medicin, hvor dosis skal ramme meget præcist. Er virkningen for svag, kan der komme blodpropper. Er den for stærk, kan man få blødning. Derfor er det ikke bare en tablet, man tager fast. Det er en behandling, man skal følge tæt med dosis, kost og INR-kontrol.",
           "useTitle": "Anvendelse",
           "useList": [
             "Marevan bruges til at mindske risikoen for blodpropper.",
@@ -4665,28 +4665,28 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Warfarin",
+              "text": "pro.medicin.dk: Warfarin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1042"
             },
             {
-              "text": "sundhed.dk – Antikoagulationsbehandling (blodfortyndende medicin)",
+              "text": "sundhed.dk: Antikoagulationsbehandling (blodfortyndende medicin)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Marevan – blood thinner",
-          "hdrTitle": "Marevan – blood thinner",
+          "pageTitle": "Marevan: blood thinner",
+          "hdrTitle": "Marevan: blood thinner",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Marevan – blood thinner",
+          "drugName": "Marevan: blood thinner",
           "drugForm": "Tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Marevan makes it harder for the blood to clot. This can protect against dangerous clots, but it also means bleeding can happen more easily if the dose becomes too strong or if another medicine changes the effect.",
           "ibrahimTitle": "Ibrahim's pharmacy advice",
-          "ibrahimText": "I often explain it like this: Marevan works best when it stays in balance. If the effect is too weak, clots may form. If it is too strong, bleeding may happen. So this is not just a tablet you take every day without thinking — it is a treatment that needs respect for the dose, the diet, and the INR checks.",
+          "ibrahimText": "I often explain it like this: Marevan works best when it stays in balance. If the effect is too weak, clots may form. If it is too strong, bleeding may happen. So this is not just a tablet you take every day without thinking. It is a treatment that needs respect for the dose, the diet, and the INR checks.",
           "useTitle": "Use",
           "useList": [
             "Marevan is used to reduce the risk of blood clots.",
@@ -4746,23 +4746,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Warfarin",
+              "text": "pro.medicin.dk: Warfarin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1042"
             },
             {
-              "text": "sundhed.dk – Anticoagulation treatment (blood-thinning medicine)",
+              "text": "sundhed.dk: Anticoagulation treatment (blood-thinning medicine)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "ماريفان – مميع للدم",
-          "hdrTitle": "ماريفان – مميع للدم",
+          "pageTitle": "ماريفان: مميع للدم",
+          "hdrTitle": "ماريفان: مميع للدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "ماريفان – مميع للدم",
+          "drugName": "ماريفان: مميع للدم",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "ماريفان يجعل الدم أقل ميلا إلى التجلط. هذا قد يحمي من الجلطات الخطيرة، لكنه يعني أيضا أن النزيف قد يحدث بسهولة أكبر إذا أصبحت الجرعة قوية أكثر من اللازم أو إذا غير دواء آخر مفعوله.",
@@ -4827,11 +4827,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Warfarin",
+              "text": "pro.medicin.dk: Warfarin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1042"
             },
             {
-              "text": "sundhed.dk – مضادات التخثر (الأدوية المميعة للدم)",
+              "text": "sundhed.dk: مضادات التخثر (الأدوية المميعة للدم)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
@@ -4841,7 +4841,7 @@ export const siteMedicines = [
     },
     {
       "slug": "melatonin",
-      "title": "Melatonin – hurdo la'aan",
+      "title": "Melatonin: hurdo la'aan",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Melatonin.mp3",
@@ -4917,12 +4917,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Melatonin – hurdo la'aan",
-          "hdrTitle": "Melatonin – hurdo la'aan",
+          "pageTitle": "Melatonin: hurdo la'aan",
+          "hdrTitle": "Melatonin: hurdo la'aan",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Melatonin – hurdo la'aan",
+          "drugName": "Melatonin: hurdo la'aan",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Mararka qaar jidhku wuu daalaa, laakiin saacadda hurdadu si fiican uma shaqayso. Melatonin waxay jirka ka caawisaa inuu helo fariinta habeenka, si hurdadu u noqoto mid dabiici ah oo deggan.",
@@ -4981,27 +4981,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Melatonin",
+              "text": "pro.medicin.dk: Melatonin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3339"
             },
             {
-              "text": "sundhed.dk – Dhibaatooyinka hurdada iyo hurdo la'aanta",
+              "text": "sundhed.dk: Dhibaatooyinka hurdada iyo hurdo la'aanta",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/soevnproblemer/soevnproblemer-og-soevnloeshed/"
             },
             {
-              "text": "sundhed.dk – Jetlag – isbeddelka hurdada ee socdaalka dheer",
+              "text": "sundhed.dk: Jetlag, isbeddelka hurdada ee socdaalka dheer",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/rejsemedicin/jetlag/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Melatonin – søvnbesvær",
-          "hdrTitle": "Melatonin – søvnbesvær",
+          "pageTitle": "Melatonin: søvnbesvær",
+          "hdrTitle": "Melatonin: søvnbesvær",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Melatonin – søvnbesvær",
+          "drugName": "Melatonin: søvnbesvær",
           "drugForm": "Tabletter",
           "badgeText": "Kort og letlæselig",
           "introBox": "Nogle gange er kroppen træt, men søvnrytmen kommer ikke helt på plads. Melatonin hjælper kroppen med at genkende, at det er aften, så det bliver lettere at falde til ro.",
@@ -5060,27 +5060,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Melatonin",
+              "text": "pro.medicin.dk: Melatonin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3339"
             },
             {
-              "text": "sundhed.dk – Søvnproblemer og søvnløshed",
+              "text": "sundhed.dk: Søvnproblemer og søvnløshed",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/soevnproblemer/soevnproblemer-og-soevnloeshed/"
             },
             {
-              "text": "sundhed.dk – Jetlag",
+              "text": "sundhed.dk: Jetlag",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/rejsemedicin/jetlag/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Melatonin – sleep problems",
-          "hdrTitle": "Melatonin – sleep problems",
+          "pageTitle": "Melatonin: sleep problems",
+          "hdrTitle": "Melatonin: sleep problems",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Melatonin – sleep problems",
+          "drugName": "Melatonin: sleep problems",
           "drugForm": "Tablets",
           "badgeText": "Short and easy to read",
           "introBox": "Sometimes the body feels tired, but the sleep rhythm does not settle properly. Melatonin helps the body recognise that it is night, so sleep can come more naturally.",
@@ -5139,27 +5139,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Melatonin",
+              "text": "pro.medicin.dk: Melatonin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3339"
             },
             {
-              "text": "sundhed.dk – Sleep problems and insomnia",
+              "text": "sundhed.dk: Sleep problems and insomnia",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/soevnproblemer/soevnproblemer-og-soevnloeshed/"
             },
             {
-              "text": "sundhed.dk – Jet lag",
+              "text": "sundhed.dk: Jet lag",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/rejsemedicin/jetlag/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "الميلاتونين – صعوبة النوم",
-          "hdrTitle": "الميلاتونين – صعوبة النوم",
+          "pageTitle": "الميلاتونين: صعوبة النوم",
+          "hdrTitle": "الميلاتونين: صعوبة النوم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "الميلاتونين – صعوبة النوم",
+          "drugName": "الميلاتونين: صعوبة النوم",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "أحيانا يكون الجسم متعبا لكن إيقاع النوم لا ينتظم كما ينبغي. يساعد الميلاتونين الجسم على فهم أن وقت الليل قد حان، فيسهل الدخول في النوم بشكل أكثر هدوءا.",
@@ -5218,15 +5218,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Melatonin",
+              "text": "pro.medicin.dk: Melatonin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3339"
             },
             {
-              "text": "sundhed.dk – مشاكل النوم والأرق",
+              "text": "sundhed.dk: مشاكل النوم والأرق",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/soevnproblemer/soevnproblemer-og-soevnloeshed/"
             },
             {
-              "text": "sundhed.dk – اضطراب الرحلات الجوية",
+              "text": "sundhed.dk: اضطراب الرحلات الجوية",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/rejsemedicin/jetlag/"
             }
           ],
@@ -5236,7 +5236,7 @@ export const siteMedicines = [
     },
     {
       "slug": "metformin",
-      "title": "Metformin – sonkorowga nooca 2",
+      "title": "Metformin: sonkorowga nooca 2",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Metformin.mp3",
@@ -5316,12 +5316,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Metformin – sonkorowga nooca 2",
-          "hdrTitle": "Metformin – sonkorowga nooca 2",
+          "pageTitle": "Metformin: sonkorowga nooca 2",
+          "hdrTitle": "Metformin: sonkorowga nooca 2",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Metformin – sonkorowga nooca 2",
+          "drugName": "Metformin: sonkorowga nooca 2",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Metformin waa daawo ka caawisa jirka inuu sonkorta dhiigga si ka wanaagsan u maareeyo. Dad badan waxaa loo bilaabaa marka sonkorowga nooca 2 la ogaado, sababtoo ah waxay ka caawisaa jirka inuu si fiican uga jawaabo insulin-ka, isla markaana hoos u dhigto sonkorta dhiigga.",
@@ -5386,27 +5386,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metformin",
+              "text": "pro.medicin.dk: Metformin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/684"
             },
             {
-              "text": "sundhed.dk – Sonkorowga nooca 2aad",
+              "text": "sundhed.dk: Sonkorowga nooca 2aad",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – Sonkorowga nooca 2aad, guudmarka",
+              "text": "sundhed.dk: Sonkorowga nooca 2aad, guudmarka",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Metformin – type 2-diabetes",
-          "hdrTitle": "Metformin – type 2-diabetes",
+          "pageTitle": "Metformin: type 2-diabetes",
+          "hdrTitle": "Metformin: type 2-diabetes",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Metformin – type 2-diabetes",
+          "drugName": "Metformin: type 2-diabetes",
           "drugForm": "Tablet",
           "badgeText": "Kort og letlæselig",
           "introBox": "Metformin hjælper kroppen med at regulere blodsukkeret mere roligt og stabilt. Mange starter med denne medicin, når type 2-diabetes opdages, fordi den støtter kroppen uden typisk at give et pludseligt kraftigt fald i blodsukkeret.",
@@ -5471,27 +5471,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metformin",
+              "text": "pro.medicin.dk: Metformin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/684"
             },
             {
-              "text": "sundhed.dk – Type 2-diabetes",
+              "text": "sundhed.dk: Type 2-diabetes",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – Type 2-diabetes, oversigt",
+              "text": "sundhed.dk: Type 2-diabetes, oversigt",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Metformin – type 2 diabetes",
-          "hdrTitle": "Metformin – type 2 diabetes",
+          "pageTitle": "Metformin: type 2 diabetes",
+          "hdrTitle": "Metformin: type 2 diabetes",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Metformin – type 2 diabetes",
+          "drugName": "Metformin: type 2 diabetes",
           "drugForm": "Tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Metformin helps the body manage blood sugar in a steadier and more balanced way. Many people start this medicine when type 2 diabetes is diagnosed because it supports the body without usually causing a sudden strong drop in blood sugar.",
@@ -5556,27 +5556,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metformin",
+              "text": "pro.medicin.dk: Metformin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/684"
             },
             {
-              "text": "sundhed.dk – Type 2 diabetes",
+              "text": "sundhed.dk: Type 2 diabetes",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – Type 2 diabetes, overview",
+              "text": "sundhed.dk: Type 2 diabetes, overview",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "ميتفورمين – السكري من النوع الثاني",
-          "hdrTitle": "ميتفورمين – السكري من النوع الثاني",
+          "pageTitle": "ميتفورمين: السكري من النوع الثاني",
+          "hdrTitle": "ميتفورمين: السكري من النوع الثاني",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "ميتفورمين – السكري من النوع الثاني",
+          "drugName": "ميتفورمين: السكري من النوع الثاني",
           "drugForm": "قرص فموي",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "الميتفورمين يساعد الجسم على تنظيم سكر الدم بطريقة أكثر هدوءا وثباتا. كثير من الناس يبدأون بهذا الدواء عند تشخيص السكري من النوع الثاني لأنه يدعم الجسم من دون أن يسبب عادة هبوطا مفاجئا وقويا في السكر.",
@@ -5641,15 +5641,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metformin",
+              "text": "pro.medicin.dk: Metformin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/684"
             },
             {
-              "text": "sundhed.dk – السكري من النوع الثاني",
+              "text": "sundhed.dk: السكري من النوع الثاني",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/type-2-diabetes/"
             },
             {
-              "text": "sundhed.dk – نظرة عامة على السكري من النوع الثاني",
+              "text": "sundhed.dk: نظرة عامة على السكري من النوع الثاني",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/"
             }
           ],
@@ -5659,7 +5659,7 @@ export const siteMedicines = [
     },
     {
       "slug": "metoprolol",
-      "title": "Metoprolol – wadnaha & dhiig-karka",
+      "title": "Metoprolol: wadnaha & dhiig-karka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Metoprolol.mp3",
@@ -5739,12 +5739,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Metoprolol – wadnaha & dhiig-karka",
-          "hdrTitle": "Metoprolol – wadnaha & dhiig-karka",
+          "pageTitle": "Metoprolol: wadnaha & dhiig-karka",
+          "hdrTitle": "Metoprolol: wadnaha & dhiig-karka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Metoprolol – wadnaha & dhiig-karka",
+          "drugName": "Metoprolol: wadnaha & dhiig-karka",
           "drugForm": "Kiniin afka ah",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Metoprolol waa daawo ka caawisa wadnaha inuu si deggan u shaqeeyo. Waxay yareyn kartaa garaaca wadnaha, culayska wadnaha saaran iyo cadaadiska dhiigga, sidaas darteed waxaa badanaa loo isticmaalaa marka wadnuhu aad u degdegayo ama dhiig-karku sareeyo.",
@@ -5809,27 +5809,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metoprolol",
+              "text": "pro.medicin.dk: Metoprolol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/707"
             },
             {
-              "text": "sundhed.dk – Dhiig-karka, daaweynta",
+              "text": "sundhed.dk: Dhiig-karka, daaweynta",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – Fashilka Wadnaha",
+              "text": "sundhed.dk: Fashilka Wadnaha",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Metoprolol – hjerte & blodtryk",
-          "hdrTitle": "Metoprolol – hjerte & blodtryk",
+          "pageTitle": "Metoprolol: hjerte & blodtryk",
+          "hdrTitle": "Metoprolol: hjerte & blodtryk",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Metoprolol – hjerte & blodtryk",
+          "drugName": "Metoprolol: hjerte & blodtryk",
           "drugForm": "Tabletter",
           "badgeText": "Kort og letlæselig",
           "introBox": "Metoprolol hjælper hjertet med at arbejde mere roligt. Det kan sænke pulsen, mindske belastningen på hjertet og dæmpe blodtrykket, og derfor bruges det ofte, når hjertet slår for hurtigt, eller blodtrykket er for højt.",
@@ -5894,27 +5894,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metoprolol",
+              "text": "pro.medicin.dk: Metoprolol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/707"
             },
             {
-              "text": "sundhed.dk – Forhøjet blodtryk, behandling",
+              "text": "sundhed.dk: Forhøjet blodtryk, behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – Hjertesvigt",
+              "text": "sundhed.dk: Hjertesvigt",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Metoprolol – heart & blood pressure",
-          "hdrTitle": "Metoprolol – heart & blood pressure",
+          "pageTitle": "Metoprolol: heart & blood pressure",
+          "hdrTitle": "Metoprolol: heart & blood pressure",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Metoprolol – heart & blood pressure",
+          "drugName": "Metoprolol: heart & blood pressure",
           "drugForm": "Tablets",
           "badgeText": "Short and easy to read",
           "introBox": "Metoprolol helps the heart work in a calmer way. It can slow the heart rate, reduce strain on the heart, and lower blood pressure, so it is often used when the heart is beating too fast or when blood pressure is too high.",
@@ -5979,27 +5979,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metoprolol",
+              "text": "pro.medicin.dk: Metoprolol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/707"
             },
             {
-              "text": "sundhed.dk – High blood pressure, treatment",
+              "text": "sundhed.dk: High blood pressure, treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – Heart failure",
+              "text": "sundhed.dk: Heart failure",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "ميتوبرولول – القلب وضغط الدم",
-          "hdrTitle": "ميتوبرولول – القلب وضغط الدم",
+          "pageTitle": "ميتوبرولول: القلب وضغط الدم",
+          "hdrTitle": "ميتوبرولول: القلب وضغط الدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "ميتوبرولول – القلب وضغط الدم",
+          "drugName": "ميتوبرولول: القلب وضغط الدم",
           "drugForm": "أقراص",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "ميتوبرولول يساعد القلب على العمل بطريقة أهدأ. يمكنه إبطاء النبض وتقليل العبء على القلب وخفض ضغط الدم، لذلك يستخدم كثيرا عندما يكون النبض سريعا أو عندما يكون ضغط الدم مرتفعا.",
@@ -6064,15 +6064,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Metoprolol",
+              "text": "pro.medicin.dk: Metoprolol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/707"
             },
             {
-              "text": "sundhed.dk – علاج ارتفاع ضغط الدم",
+              "text": "sundhed.dk: علاج ارتفاع ضغط الدم",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             },
             {
-              "text": "sundhed.dk – قصور القلب",
+              "text": "sundhed.dk: قصور القلب",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
@@ -6082,7 +6082,7 @@ export const siteMedicines = [
     },
     {
       "slug": "morfin_injektion",
-      "title": "Morfiin (irbad) – daaweynta xanuunka daran",
+      "title": "Morfiin (irbad): daaweynta xanuunka daran",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"syringeBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"syringeBlue\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#93c5fd\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#2563eb\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-35 32 32)\">\r\n              <rect x=\"18\" y=\"25\" width=\"24\" height=\"12\" rx=\"3\" fill=\"url(#syringeBody)\" stroke=\"#64748b\" stroke-width=\"1.5\"></rect>\r\n              <rect x=\"15\" y=\"27.5\" width=\"5\" height=\"7\" rx=\"1.4\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"1.2\"></rect>\r\n              <rect x=\"42\" y=\"27\" width=\"7\" height=\"8\" rx=\"2\" fill=\"url(#syringeBlue)\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"49\" y1=\"31\" x2=\"57\" y2=\"31\" stroke=\"#64748b\" stroke-width=\"1.4\"></line>\r\n              <line x1=\"57\" y1=\"31\" x2=\"61\" y2=\"31\" stroke=\"#64748b\" stroke-width=\"1\"></line>\r\n              <line x1=\"60.5\" y1=\"31\" x2=\"63\" y2=\"29.5\" stroke=\"#64748b\" stroke-width=\"1\"></line>\r\n              <line x1=\"60.5\" y1=\"31\" x2=\"63\" y2=\"32.5\" stroke=\"#64748b\" stroke-width=\"1\"></line>\r\n              <line x1=\"25\" y1=\"27\" x2=\"25\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1\"></line>\r\n              <line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1\"></line>\r\n              <line x1=\"35\" y1=\"27\" x2=\"35\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Morfin.mp3",
@@ -6162,12 +6162,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Morfiin – daaweynta xanuunka daran",
-          "hdrTitle": "Morfiin – daaweynta xanuunka daran",
+          "pageTitle": "Morfiin: daaweynta xanuunka daran",
+          "hdrTitle": "Morfiin: daaweynta xanuunka daran",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Morfiin – daaweynta xanuunka daran",
+          "drugName": "Morfiin: daaweynta xanuunka daran",
           "drugForm": "Duritaan / cirbad",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Morfiin waa daawo xanuun-joojiye aad u xooggan oo ka tirsan kooxda opioid-ka. Waxaa loo isticmaalaa xanuun daran marka dawooyin kale aysan ku filnayn. Duritaankiisa inta badan waxaa bixiya shaqaalaha caafimaadka ama waxaa loo isticmaalaa iyadoo la raacayo qorshe caafimaad oo si taxaddar leh loo dejiyey.",
@@ -6229,23 +6229,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphin",
+              "text": "pro.medicin.dk: Morphin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – Opioid-yada",
+              "text": "sundhed.dk: Opioid-yada",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/narkotiske-stoffer/heroin-og-andre-opiater/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Morfin – behandling af stærke smerter",
-          "hdrTitle": "Morfin – behandling af stærke smerter",
+          "pageTitle": "Morfin: behandling af stærke smerter",
+          "hdrTitle": "Morfin: behandling af stærke smerter",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Morfin – behandling af stærke smerter",
+          "drugName": "Morfin: behandling af stærke smerter",
           "drugForm": "Injektion",
           "badgeText": "Kort og let at læse",
           "introBox": "Morfin er et stærkt smertestillende lægemiddel i opioidgruppen. Det bruges ved stærke smerter, når anden smertestillende behandling ikke er tilstrækkelig. Som injektion gives det ofte af sundhedspersonale eller efter en nøje aftalt behandlingsplan.",
@@ -6307,23 +6307,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphin",
+              "text": "pro.medicin.dk: Morphin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – Opioider",
+              "text": "sundhed.dk: Opioider",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/narkotiske-stoffer/heroin-og-andre-opiater/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Morphine – treatment of severe pain",
-          "hdrTitle": "Morphine – treatment of severe pain",
+          "pageTitle": "Morphine: treatment of severe pain",
+          "hdrTitle": "Morphine: treatment of severe pain",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Morphine – treatment of severe pain",
+          "drugName": "Morphine: treatment of severe pain",
           "drugForm": "Injection",
           "badgeText": "Short and easy to read",
           "introBox": "Morphine is a strong pain medicine in the opioid group. It is used for severe pain when other pain relief is not enough. As an injection, it is often given by healthcare professionals or according to a carefully planned treatment schedule.",
@@ -6385,23 +6385,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphine",
+              "text": "pro.medicin.dk: Morphine",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – Opioids",
+              "text": "sundhed.dk: Opioids",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/narkotiske-stoffer/heroin-og-andre-opiater/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "المورفين – علاج الألم الشديد",
-          "hdrTitle": "المورفين – علاج الألم الشديد",
+          "pageTitle": "المورفين: علاج الألم الشديد",
+          "hdrTitle": "المورفين: علاج الألم الشديد",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "المورفين – علاج الألم الشديد",
+          "drugName": "المورفين: علاج الألم الشديد",
           "drugForm": "حقن",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "المورفين دواء قوي لتسكين الألم من مجموعة الأفيونات. يستخدم لعلاج الألم الشديد عندما لا تكفي المسكنات الأخرى. وعندما يعطى على شكل حقن، فإنه يكون غالبا بواسطة الطاقم الصحي أو وفق خطة علاجية دقيقة.",
@@ -6463,11 +6463,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphine",
+              "text": "pro.medicin.dk: Morphine",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – المواد الأفيونية",
+              "text": "sundhed.dk: المواد الأفيونية",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/narkotiske-stoffer/heroin-og-andre-opiater/"
             }
           ],
@@ -6477,7 +6477,7 @@ export const siteMedicines = [
     },
     {
       "slug": "morfin_tablet",
-      "title": "Morfiin (kiniin) – daaweynta xanuunka daran",
+      "title": "Morfiin (kiniin): daaweynta xanuunka daran",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"tabletTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"tabletBottom\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#bfdbfe\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#60a5fa\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-20 32 32)\">\r\n              <rect x=\"14\" y=\"18\" width=\"36\" height=\"14\" rx=\"7\" fill=\"url(#tabletTop)\" stroke=\"#64748b\" stroke-width=\"1.4\"></rect>\r\n              <line x1=\"32\" y1=\"19.8\" x2=\"32\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"18\" y=\"34\" width=\"28\" height=\"12\" rx=\"6\" fill=\"url(#tabletBottom)\" stroke=\"#2563eb\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"32\" y1=\"35.5\" x2=\"32\" y2=\"44.5\" stroke=\"#dbeafe\" stroke-width=\"1.1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Morfin2.mp3",
@@ -6557,12 +6557,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Morfiin – daaweynta xanuunka daran",
-          "hdrTitle": "Morfiin – daaweynta xanuunka daran",
+          "pageTitle": "Morfiin: daaweynta xanuunka daran",
+          "hdrTitle": "Morfiin: daaweynta xanuunka daran",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Morfiin – daaweynta xanuunka daran",
+          "drugName": "Morfiin: daaweynta xanuunka daran",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Morfiin waa daawo xanuun-joojiye xooggan oo ka tirsan kooxda opioid-ka. Waxaa loo isticmaalaa xanuun daran marka daawooyin kale aysan ku filnayn. Noocyo qaar waa kiniinno caadi ah, halka noocyo kalena ay yihiin kiniinno si tartiib ah u sii daaya daawada maalinta oo dhan.",
@@ -6624,23 +6624,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphin",
+              "text": "pro.medicin.dk: Morphin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – Sidee loo daaweeyaa xanuunka?",
+              "text": "sundhed.dk: Sidee loo daaweeyaa xanuunka?",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/kraeft/sygdomme/behandlingsmetoder/hvordan-behandler-man-smerter/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Morfin – behandling af stærke smerter",
-          "hdrTitle": "Morfin – behandling af stærke smerter",
+          "pageTitle": "Morfin: behandling af stærke smerter",
+          "hdrTitle": "Morfin: behandling af stærke smerter",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Morfin – behandling af stærke smerter",
+          "drugName": "Morfin: behandling af stærke smerter",
           "drugForm": "Tablet til oral brug",
           "badgeText": "Kort og let at læse",
           "introBox": "Morfin er et stærkt smertestillende lægemiddel i opioidgruppen. Det bruges ved stærke smerter, når anden smertestillende behandling ikke er tilstrækkelig. Nogle typer er almindelige tabletter, mens andre er depottabletter, som frigiver medicinen langsomt over længere tid.",
@@ -6702,23 +6702,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphin",
+              "text": "pro.medicin.dk: Morphin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – Hvordan behandler man smerter?",
+              "text": "sundhed.dk: Hvordan behandler man smerter?",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/kraeft/sygdomme/behandlingsmetoder/hvordan-behandler-man-smerter/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Morphine – treatment of severe pain",
-          "hdrTitle": "Morphine – treatment of severe pain",
+          "pageTitle": "Morphine: treatment of severe pain",
+          "hdrTitle": "Morphine: treatment of severe pain",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Morphine – treatment of severe pain",
+          "drugName": "Morphine: treatment of severe pain",
           "drugForm": "Oral tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Morphine is a strong pain medicine in the opioid group. It is used for severe pain when other pain relief is not enough. Some types are standard tablets, while others are modified-release tablets that release the medicine slowly over time.",
@@ -6780,23 +6780,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphine",
+              "text": "pro.medicin.dk: Morphine",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – How are pain conditions treated?",
+              "text": "sundhed.dk: How are pain conditions treated?",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/kraeft/sygdomme/behandlingsmetoder/hvordan-behandler-man-smerter/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "المورفين – علاج الألم الشديد",
-          "hdrTitle": "المورفين – علاج الألم الشديد",
+          "pageTitle": "المورفين: علاج الألم الشديد",
+          "hdrTitle": "المورفين: علاج الألم الشديد",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "المورفين – علاج الألم الشديد",
+          "drugName": "المورفين: علاج الألم الشديد",
           "drugForm": "أقراص فموية",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "المورفين دواء قوي لتسكين الألم من مجموعة الأفيونات. يستخدم لعلاج الألم الشديد عندما لا تكفي المسكنات الأخرى. بعض الأنواع تكون أقراصا عادية، وبعضها أقراص ممتدة المفعول تطلق الدواء ببطء على مدى أطول.",
@@ -6858,11 +6858,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Morphine",
+              "text": "pro.medicin.dk: Morphine",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/722"
             },
             {
-              "text": "sundhed.dk – كيف تعالج الآلام؟",
+              "text": "sundhed.dk: كيف تعالج الآلام؟",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/kraeft/sygdomme/behandlingsmetoder/hvordan-behandler-man-smerter/"
             }
           ],
@@ -6872,7 +6872,7 @@ export const siteMedicines = [
     },
     {
       "slug": "naproxen",
-      "title": "Naproxen – daaweynta xanuunka iyo bararka",
+      "title": "Naproxen: daaweynta xanuunka iyo bararka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"tabletTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"tabletBottom\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#bfdbfe\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#60a5fa\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-20 32 32)\">\r\n              <rect x=\"14\" y=\"18\" width=\"36\" height=\"14\" rx=\"7\" fill=\"url(#tabletTop)\" stroke=\"#64748b\" stroke-width=\"1.4\"></rect>\r\n              <line x1=\"32\" y1=\"19.8\" x2=\"32\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"18\" y=\"34\" width=\"28\" height=\"12\" rx=\"6\" fill=\"url(#tabletBottom)\" stroke=\"#2563eb\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"32\" y1=\"35.5\" x2=\"32\" y2=\"44.5\" stroke=\"#dbeafe\" stroke-width=\"1.1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Naproxen.mp3",
@@ -6952,12 +6952,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Naproxen – daaweynta xanuunka iyo bararka",
-          "hdrTitle": "Naproxen – daaweynta xanuunka iyo bararka",
+          "pageTitle": "Naproxen: daaweynta xanuunka iyo bararka",
+          "hdrTitle": "Naproxen: daaweynta xanuunka iyo bararka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Naproxen – daaweynta xanuunka iyo bararka",
+          "drugName": "Naproxen: daaweynta xanuunka iyo bararka",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Naproxen waa daawo ka tirsan kooxda NSAID. Waxay yareysaa xanuunka, bararka iyo mararka qaarkood qandhada. Waxaa loo isticmaalaa xaalado badan sida xanuunka murqaha, kala-goysyada, dhabarka iyo xanuunka caadada.",
@@ -7019,23 +7019,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Naproxen",
+              "text": "pro.medicin.dk: Naproxen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/733"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Naproxen – behandling af smerter og betændelse",
-          "hdrTitle": "Naproxen – behandling af smerter og betændelse",
+          "pageTitle": "Naproxen: behandling af smerter og betændelse",
+          "hdrTitle": "Naproxen: behandling af smerter og betændelse",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Naproxen – behandling af smerter og betændelse",
+          "drugName": "Naproxen: behandling af smerter og betændelse",
           "drugForm": "Tablet til oral brug",
           "badgeText": "Kort og let at læse",
           "introBox": "Naproxen er et lægemiddel i NSAID-gruppen. Det dæmper smerter, betændelse og i nogle tilfælde feber. Det bruges blandt andet ved muskel- og ledsmerter, rygsmerter og menstruationssmerter.",
@@ -7069,7 +7069,7 @@ export const siteMedicines = [
           "warnTitle": "Vigtige advarsler",
           "warnList": [
             "Tag ikke naproxen, hvis du har mavesår, har haft et blødende mavesår før eller har svært hjertesvigt. Tag det heller ikke, hvis du har fået astma, nældefeber eller hævelse af smertestillende medicin som ibuprofen. Har du en hjertesygdom, dårlige nyrer eller dårlig lever, så tal med lægen først.",
-            "Stop behandlingen og søg akut hjælp ved sort afføring, blodig opkast, åndenød, hævelse i ansigtet eller brystsmerter.",
+            "Stop behandlingen og søg akut hjælp ved sort afføring, blodigt opkast, åndenød, hævelse i ansigtet eller brystsmerter.",
             "Ældre og personer med kroniske sygdomme kan have større risiko for bivirkninger.",
             "Langvarig brug bør ikke fortsætte uden medicinsk vurdering.",
             "Er du gravid, eller prøver du at blive det? Tag ikke naproxen, uden at lægen har sagt ja. De sidste 3 måneder må du slet ikke tage det."
@@ -7097,23 +7097,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Naproxen",
+              "text": "pro.medicin.dk: Naproxen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/733"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Naproxen – treatment of pain and inflammation",
-          "hdrTitle": "Naproxen – treatment of pain and inflammation",
+          "pageTitle": "Naproxen: treatment of pain and inflammation",
+          "hdrTitle": "Naproxen: treatment of pain and inflammation",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Naproxen – treatment of pain and inflammation",
+          "drugName": "Naproxen: treatment of pain and inflammation",
           "drugForm": "Oral tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Naproxen is a medicine in the NSAID group. It reduces pain, inflammation, and sometimes fever. It is used for conditions such as muscle pain, joint pain, back pain, and menstrual pain.",
@@ -7175,23 +7175,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Naproxen",
+              "text": "pro.medicin.dk: Naproxen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/733"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "نابروكسين – علاج الألم والالتهاب",
-          "hdrTitle": "نابروكسين – علاج الألم والالتهاب",
+          "pageTitle": "نابروكسين: علاج الألم والالتهاب",
+          "hdrTitle": "نابروكسين: علاج الألم والالتهاب",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "نابروكسين – علاج الألم والالتهاب",
+          "drugName": "نابروكسين: علاج الألم والالتهاب",
           "drugForm": "أقراص فموية",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "نابروكسين دواء من مجموعة مضادات الالتهاب غير الستيرويدية. يخفف الألم والالتهاب، وأحيانا الحمى. يستخدم في حالات مثل آلام العضلات والمفاصل والظهر وآلام الدورة الشهرية.",
@@ -7253,11 +7253,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Naproxen",
+              "text": "pro.medicin.dk: Naproxen",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/733"
             },
             {
-              "text": "sundhed.dk – NSAID",
+              "text": "sundhed.dk: NSAID",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             }
           ],
@@ -7267,7 +7267,7 @@ export const siteMedicines = [
     },
     {
       "slug": "pantoprazol",
-      "title": "Pantoprazol – aashitada caloosha iyo laab-jeexa",
+      "title": "Pantoprazol: aashitada caloosha iyo laab-jeexa",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"tabletTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"tabletBottom\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#bfdbfe\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#60a5fa\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-20 32 32)\">\r\n              <rect x=\"14\" y=\"18\" width=\"36\" height=\"14\" rx=\"7\" fill=\"url(#tabletTop)\" stroke=\"#64748b\" stroke-width=\"1.4\"></rect>\r\n              <line x1=\"32\" y1=\"19.8\" x2=\"32\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"18\" y=\"34\" width=\"28\" height=\"12\" rx=\"6\" fill=\"url(#tabletBottom)\" stroke=\"#2563eb\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"32\" y1=\"35.5\" x2=\"32\" y2=\"44.5\" stroke=\"#dbeafe\" stroke-width=\"1.1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Pantoprazol.mp3",
@@ -7286,7 +7286,7 @@ export const siteMedicines = [
         ],
         "so": [
           { "type": "frequency", "text": "Badanaa hal jeer maalintii" },
-          { "type": "morning", "text": "Waxaa fiican in cuntada/quraacda ka hor la qaato — 15-30 min ka hor" },
+          { "type": "morning", "text": "Waxaa fiican in cuntada/quraacda ka hor la qaato, 15-30 min ka hor" },
           { "type": "warn", "text": "Ha ruugin ama kala-goyn" }
         ],
         "ar": [
@@ -7347,12 +7347,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Pantoprazol – aashitada caloosha iyo laab-jeexa",
-          "hdrTitle": "Pantoprazol – aashitada caloosha iyo laab-jeexa",
+          "pageTitle": "Pantoprazol: aashitada caloosha iyo laab-jeexa",
+          "hdrTitle": "Pantoprazol: aashitada caloosha iyo laab-jeexa",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Pantoprazol – aashitada caloosha iyo laab-jeexa",
+          "drugName": "Pantoprazol: aashitada caloosha iyo laab-jeexa",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Pantoprazol waa daawo yareysa aashitada caloosha. Waxaa loo isticmaalaa laab-jeex, dib-u-soo-noqoshada aashitada caloosha, boogo caloosha ah iyo xaalado kale oo la xiriira aashito badan. Kiniinka waa in la liqaa isagoo dhan.",
@@ -7411,28 +7411,28 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Pantoprazol",
+              "text": "pro.medicin.dk: Pantoprazol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2167"
             },
             {
-              "text": "sundhed.dk – Dib-u-soo-noqoshada aashitada caloosha iyo hunguriga",
+              "text": "sundhed.dk: Dib-u-soo-noqoshada aashitada caloosha iyo hunguriga",
               "href": "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/mave-tarm/tilstande-og-sygdomme/spiseroer/gastrooesofageal-reflukssygdom/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Pantoprazol – mavesyre og refluks",
-          "hdrTitle": "Pantoprazol – mavesyre og refluks",
+          "pageTitle": "Pantoprazol: mavesyre og refluks",
+          "hdrTitle": "Pantoprazol: mavesyre og refluks",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Pantoprazol – mavesyre og refluks",
+          "drugName": "Pantoprazol: mavesyre og refluks",
           "drugForm": "Enterotablet / tablet til oral brug",
           "badgeText": "Kort og let at læse",
           "introBox": "Pantoprazol er en medicin, der nedsætter mavesyre. Den bruges ved refluks, halsbrand, mavesår og andre syrerelaterede problemer. Tabletformen er ofte en enterotablet, og derfor skal den sluges hel.",
           "ibrahimTitle": "Ibrahims forklaring fra apoteket",
-          "ibrahimText": "Jeg plejer at forklare det sådan: Pantoprazol er ikke en smertestillende tablet, men en medicin, der giver ro i maven og spiserøret ved at dæmpe syren. Mit vigtigste råd er ofte at tage tabletten hel og ikke tygge eller knuse den, og gerne tage den før et måltid. Sort afføring, blodig opkast eller synkebesvær skal altid tages alvorligt.",
+          "ibrahimText": "Jeg plejer at forklare det sådan: Pantoprazol er ikke en smertestillende tablet, men en medicin, der giver ro i maven og spiserøret ved at dæmpe syren. Mit vigtigste råd er ofte at tage tabletten hel og ikke tygge eller knuse den, og gerne tage den før et måltid. Sort afføring, blodigt opkast eller synkebesvær skal altid tages alvorligt.",
           "useTitle": "Anvendelse",
           "useList": [
             "Pantoprazol bruges til at nedsætte mavesyren.",
@@ -7486,23 +7486,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Pantoprazol",
+              "text": "pro.medicin.dk: Pantoprazol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2167"
             },
             {
-              "text": "sundhed.dk – Gastroøsofageal reflukssygdom",
+              "text": "sundhed.dk: Gastroøsofageal reflukssygdom",
               "href": "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/mave-tarm/tilstande-og-sygdomme/spiseroer/gastrooesofageal-reflukssygdom/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Pantoprazole – stomach acid and reflux",
-          "hdrTitle": "Pantoprazole – stomach acid and reflux",
+          "pageTitle": "Pantoprazole: stomach acid and reflux",
+          "hdrTitle": "Pantoprazole: stomach acid and reflux",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Pantoprazole – stomach acid and reflux",
+          "drugName": "Pantoprazole: stomach acid and reflux",
           "drugForm": "Gastro-resistant / oral tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Pantoprazole is a medicine that reduces stomach acid. It is used for reflux, heartburn, ulcers, and other acid-related problems. The tablet is often gastro-resistant, so it should be swallowed whole.",
@@ -7561,23 +7561,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Pantoprazol",
+              "text": "pro.medicin.dk: Pantoprazol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2167"
             },
             {
-              "text": "sundhed.dk – Gastro-oesophageal reflux disease",
+              "text": "sundhed.dk: Gastro-oesophageal reflux disease",
               "href": "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/mave-tarm/tilstande-og-sygdomme/spiseroer/gastrooesofageal-reflukssygdom/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "بانتوبرازول – حموضة المعدة والارتجاع",
-          "hdrTitle": "بانتوبرازول – حموضة المعدة والارتجاع",
+          "pageTitle": "بانتوبرازول: حموضة المعدة والارتجاع",
+          "hdrTitle": "بانتوبرازول: حموضة المعدة والارتجاع",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "بانتوبرازول – حموضة المعدة والارتجاع",
+          "drugName": "بانتوبرازول: حموضة المعدة والارتجاع",
           "drugForm": "أقراص فموية / مغلفة معويا",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "بانتوبرازول دواء يقلل حمض المعدة. يستخدم لعلاج الارتجاع وحرقة المعدة والقرحة وغيرها من المشاكل المرتبطة بزيادة الحمض. وغالبا يكون القرص مغلفا معويا، لذلك يجب بلعه كاملا.",
@@ -7636,11 +7636,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Pantoprazol",
+              "text": "pro.medicin.dk: Pantoprazol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2167"
             },
             {
-              "text": "sundhed.dk – مرض الارتجاع المعدي المريئي",
+              "text": "sundhed.dk: مرض الارتجاع المعدي المريئي",
               "href": "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/mave-tarm/tilstande-og-sygdomme/spiseroer/gastrooesofageal-reflukssygdom/"
             }
           ],
@@ -7650,7 +7650,7 @@ export const siteMedicines = [
     },
     {
       "slug": "paracetamol",
-      "title": "Paracetamol – xanuunka iyo qandhada",
+      "title": "Paracetamol: xanuunka iyo qandhada",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"tabletTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"tabletBottom\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#bfdbfe\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#60a5fa\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-20 32 32)\">\r\n              <rect x=\"14\" y=\"18\" width=\"36\" height=\"14\" rx=\"7\" fill=\"url(#tabletTop)\" stroke=\"#64748b\" stroke-width=\"1.4\"></rect>\r\n              <line x1=\"32\" y1=\"19.8\" x2=\"32\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"18\" y=\"34\" width=\"28\" height=\"12\" rx=\"6\" fill=\"url(#tabletBottom)\" stroke=\"#2563eb\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"32\" y1=\"35.5\" x2=\"32\" y2=\"44.5\" stroke=\"#dbeafe\" stroke-width=\"1.1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Paracetamol.mp3",
@@ -7658,22 +7658,22 @@ export const siteMedicines = [
       },
       "dosagePictogram": {
         "da": [
-          { "type": "amount", "text": "Almindelige tabletter · fra 12 år og mindst 50 kg · 500–1000 mg" },
+          { "type": "amount", "text": "Almindelige tabletter, fra 12 år og mindst 50 kg: 500–1000 mg" },
           { "type": "frequency", "text": "Min. 4 timers mellemrum" },
           { "type": "warn", "text": "Maks. 4000 mg i døgnet" }
         ],
         "en": [
-          { "type": "amount", "text": "Immediate-release tablets · age 12+ and at least 50 kg · 500–1000 mg" },
+          { "type": "amount", "text": "Immediate-release tablets, age 12+ and at least 50 kg: 500–1000 mg" },
           { "type": "frequency", "text": "At least 4 hours apart" },
           { "type": "warn", "text": "Max 4000 mg per day" }
         ],
         "so": [
-          { "type": "amount", "text": "Kiniinnada caadiga ah · ugu yaraan 12 sano iyo 50 kg · 500–1000 mg" },
+          { "type": "amount", "text": "Kiniinnada caadiga ah, ugu yaraan 12 sano iyo 50 kg: 500–1000 mg" },
           { "type": "frequency", "text": "Ugu yaraan 4 saacadood dhexdood" },
           { "type": "warn", "text": "Ugu badnaan 4000 mg maalintii" }
         ],
         "ar": [
-          { "type": "amount", "text": "أقراص عادية · من عمر 12 سنة وبوزن 50 كغ على الأقل · 500–1000 ملغ" },
+          { "type": "amount", "text": "أقراص عادية، من عمر 12 سنة وبوزن 50 كغ على الأقل: 500–1000 ملغ" },
           { "type": "frequency", "text": "فاصل 4 ساعات على الأقل" },
           { "type": "warn", "text": "الحد الأقصى 4000 ملغ يوميًا" }
         ]
@@ -7730,12 +7730,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Paracetamol – xanuunka iyo qandhada",
-          "hdrTitle": "Paracetamol – xanuunka iyo qandhada",
+          "pageTitle": "Paracetamol: xanuunka iyo qandhada",
+          "hdrTitle": "Paracetamol: xanuunka iyo qandhada",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Paracetamol – xanuunka iyo qandhada",
+          "drugName": "Paracetamol: xanuunka iyo qandhada",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Paracetamol waa daawo loo isticmaalo xanuun fudud ilaa dhexdhexaad ah iyo qandho. Waxay ka caawin kartaa madax-xanuun, ilko-xanuun, murqo-xanuun iyo calaamadaha qandhada. Waa daawo si badan loo isticmaalo, laakiin qiyaasta saxda ahi aad bay muhiim u tahay.",
@@ -7796,23 +7796,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Paracetamol",
+              "text": "pro.medicin.dk: Paracetamol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/812"
             },
             {
-              "text": "sundhed.dk – Sunta Paracetamol",
+              "text": "sundhed.dk: Sunta Paracetamol",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/sygdomme/forgiftninger/paracetamolforgiftning/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Paracetamol – smerter og feber",
-          "hdrTitle": "Paracetamol – smerter og feber",
+          "pageTitle": "Paracetamol: smerter og feber",
+          "hdrTitle": "Paracetamol: smerter og feber",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Paracetamol – smerter og feber",
+          "drugName": "Paracetamol: smerter og feber",
           "drugForm": "Tablet til oral brug",
           "badgeText": "Kort og let at læse",
           "introBox": "Paracetamol bruges mod lette til moderate smerter og feber. Det kan hjælpe ved hovedpine, tandpine, muskelsmerter og febertilstande. Det er en almindelig medicin, men korrekt dosering er meget vigtig.",
@@ -7873,23 +7873,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Paracetamol",
+              "text": "pro.medicin.dk: Paracetamol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/812"
             },
             {
-              "text": "sundhed.dk – Paracetamolforgiftning",
+              "text": "sundhed.dk: Paracetamolforgiftning",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/sygdomme/forgiftninger/paracetamolforgiftning/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Paracetamol – pain and fever",
-          "hdrTitle": "Paracetamol – pain and fever",
+          "pageTitle": "Paracetamol: pain and fever",
+          "hdrTitle": "Paracetamol: pain and fever",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Paracetamol – pain and fever",
+          "drugName": "Paracetamol: pain and fever",
           "drugForm": "Oral tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Paracetamol is used for mild to moderate pain and fever. It can help with headache, toothache, muscle pain, and fever symptoms. It is a common medicine, but correct dosing is very important.",
@@ -7950,23 +7950,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Paracetamol",
+              "text": "pro.medicin.dk: Paracetamol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/812"
             },
             {
-              "text": "sundhed.dk – Paracetamol poisoning",
+              "text": "sundhed.dk: Paracetamol poisoning",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/sygdomme/forgiftninger/paracetamolforgiftning/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "باراسيتامول – الألم والحمى",
-          "hdrTitle": "باراسيتامول – الألم والحمى",
+          "pageTitle": "باراسيتامول: الألم والحمى",
+          "hdrTitle": "باراسيتامول: الألم والحمى",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "باراسيتامول – الألم والحمى",
+          "drugName": "باراسيتامول: الألم والحمى",
           "drugForm": "أقراص فموية",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "يستخدم الباراسيتامول للألم الخفيف إلى المتوسط والحمى. يمكن أن يساعد في الصداع وألم الأسنان وآلام العضلات وأعراض الحمى. وهو دواء شائع الاستخدام، لكن الجرعة الصحيحة مهمة جدا.",
@@ -8027,11 +8027,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Paracetamol",
+              "text": "pro.medicin.dk: Paracetamol",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/812"
             },
             {
-              "text": "sundhed.dk – التسمم بالباراسيتامول",
+              "text": "sundhed.dk: التسمم بالباراسيتامول",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/sygdomme/forgiftninger/paracetamolforgiftning/"
             }
           ],
@@ -8041,7 +8041,7 @@ export const siteMedicines = [
     },
     {
       "slug": "quetiapin",
-      "title": "Quetiapin – jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
+      "title": "Quetiapin: jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"tabletTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"tabletBottom\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#bfdbfe\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#60a5fa\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-20 32 32)\">\r\n              <rect x=\"14\" y=\"18\" width=\"36\" height=\"14\" rx=\"7\" fill=\"url(#tabletTop)\" stroke=\"#64748b\" stroke-width=\"1.4\"></rect>\r\n              <line x1=\"32\" y1=\"19.8\" x2=\"32\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"18\" y=\"34\" width=\"28\" height=\"12\" rx=\"6\" fill=\"url(#tabletBottom)\" stroke=\"#2563eb\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"32\" y1=\"35.5\" x2=\"32\" y2=\"44.5\" stroke=\"#dbeafe\" stroke-width=\"1.1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Quetiapin.mp3",
@@ -8121,12 +8121,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Quetiapin – jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
-          "hdrTitle": "Quetiapin – jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
+          "pageTitle": "Quetiapin: jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
+          "hdrTitle": "Quetiapin: jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Quetiapin – jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
+          "drugName": "Quetiapin: jahwareer maskaxeed (sikisofireeniya) iyo xanuunka laba-cirifoodka",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Quetiapin waa daawo ka tirsan daawooyinka dejisa calaamadaha xanuunka dhimirka. Waxaa loo isticmaalaa xanuunka dhimirka sida sikisofireeniya (jahwareer maskaxeed) iyo xanuunka laba-cirifoodka. Waxay yareyn kartaa maqalka ama aragga wax aan jirin, shaki badan, fikir isku dhex yaacsan, ama isbeddello xooggan oo niyadda ah. Waxay ku timaaddaa kiniin caadi ah iyo nooc kiniin ah oo daawada si tartiib ah u sii daaya.",
@@ -8142,7 +8142,7 @@ export const siteMedicines = [
           "doseList": [
             "Qiyaasta waxaa go'aamiya dhakhtarka, waxaana badanaa si tartiib ah loo kordhiyaa maalmaha hore.",
             "Kiniinnada caadiga ah waxaa la qaadan karaa adigoon cunto cunin ama adigoo cunto la qaadanaya.",
-            "Nooca daawada si tartiib ah u sii daaya badanaa waxaa lagu qaataa calool madhan, ugu yaraan hal saac ka hor cuntada, mana aha in la jebiyo ama la calaliyo — waa in la liqaa iyadoo dhan.",
+            "Nooca daawada si tartiib ah u sii daaya badanaa waxaa lagu qaataa calool madhan, ugu yaraan hal saac ka hor cuntada, mana aha in la jebiyo ama la calaliyo. Waa in la liqaa iyadoo dhan.",
             "Ha beddelin qiyaasta adigoon helin talo caafimaad."
           ],
           "sideTitle": "Waxyeellooyinka",
@@ -8187,23 +8187,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Quetiapin",
+              "text": "pro.medicin.dk: Quetiapin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3128"
             },
             {
-              "text": "sundhed.dk – Daawooyinka dejisa calaamadaha xanuunka dhimirka",
+              "text": "sundhed.dk: Daawooyinka dejisa calaamadaha xanuunka dhimirka",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/antipsykotisk-medicin/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Quetiapin – psykose og bipolar lidelse",
-          "hdrTitle": "Quetiapin – psykose og bipolar lidelse",
+          "pageTitle": "Quetiapin: psykose og bipolar lidelse",
+          "hdrTitle": "Quetiapin: psykose og bipolar lidelse",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Quetiapin – psykose og bipolar lidelse",
+          "drugName": "Quetiapin: psykose og bipolar lidelse",
           "drugForm": "Tablet til oral brug / depottablet",
           "badgeText": "Kort og let at læse",
           "introBox": "Quetiapin er en medicin, der bruges ved nogle psykiske sygdomme som skizofreni og bipolar lidelse. Den kan hjælpe ved symptomer som hallucinationer, stærk mistænksomhed, tankeforstyrrelser eller store svingninger i humøret. Den findes som almindelige tabletter og som depottabletter.",
@@ -8264,23 +8264,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Quetiapin",
+              "text": "pro.medicin.dk: Quetiapin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3128"
             },
             {
-              "text": "sundhed.dk – Antipsykotisk medicin",
+              "text": "sundhed.dk: Antipsykotisk medicin",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/antipsykotisk-medicin/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Quetiapine – psychosis and bipolar disorder",
-          "hdrTitle": "Quetiapine – psychosis and bipolar disorder",
+          "pageTitle": "Quetiapine: psychosis and bipolar disorder",
+          "hdrTitle": "Quetiapine: psychosis and bipolar disorder",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Quetiapine – psychosis and bipolar disorder",
+          "drugName": "Quetiapine: psychosis and bipolar disorder",
           "drugForm": "Oral tablet / extended-release tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Quetiapine is a medicine used for some mental health conditions such as schizophrenia and bipolar disorder. It can help with symptoms like hallucinations, strong suspiciousness, disorganised thinking, or major mood changes. It comes as regular tablets and extended-release tablets.",
@@ -8341,23 +8341,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Quetiapin",
+              "text": "pro.medicin.dk: Quetiapin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3128"
             },
             {
-              "text": "sundhed.dk – Antipsychotic medicine",
+              "text": "sundhed.dk: Antipsychotic medicine",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/antipsykotisk-medicin/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "كويتيابين – الذهان والاضطراب ثنائي القطب",
-          "hdrTitle": "كويتيابين – الذهان والاضطراب ثنائي القطب",
+          "pageTitle": "كويتيابين: الذهان والاضطراب ثنائي القطب",
+          "hdrTitle": "كويتيابين: الذهان والاضطراب ثنائي القطب",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "كويتيابين – الذهان والاضطراب ثنائي القطب",
+          "drugName": "كويتيابين: الذهان والاضطراب ثنائي القطب",
           "drugForm": "أقراص فموية / أقراص ممتدة المفعول",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "كويتيابين دواء يستخدم لبعض الأمراض النفسية مثل الفصام والاضطراب ثنائي القطب. قد يساعد في أعراض مثل الهلاوس، والشك الشديد، واضطراب التفكير، أو التغيرات الكبيرة في المزاج. ويوجد على شكل أقراص عادية وأقراص ممتدة المفعول.",
@@ -8418,11 +8418,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Quetiapin",
+              "text": "pro.medicin.dk: Quetiapin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3128"
             },
             {
-              "text": "sundhed.dk – الأدوية المضادة للذهان",
+              "text": "sundhed.dk: الأدوية المضادة للذهان",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/antipsykotisk-medicin/"
             }
           ],
@@ -8432,7 +8432,7 @@ export const siteMedicines = [
     },
     {
       "slug": "sertralin",
-      "title": "Sertralin – niyad-jab iyo welwel",
+      "title": "Sertralin: niyad-jab iyo welwel",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"tabletTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ffffff\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#dbeafe\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"tabletBottom\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#bfdbfe\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#60a5fa\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-20 32 32)\">\r\n              <rect x=\"14\" y=\"18\" width=\"36\" height=\"14\" rx=\"7\" fill=\"url(#tabletTop)\" stroke=\"#64748b\" stroke-width=\"1.4\"></rect>\r\n              <line x1=\"32\" y1=\"19.8\" x2=\"32\" y2=\"30.2\" stroke=\"#94a3b8\" stroke-width=\"1.2\"></line>\r\n              <rect x=\"18\" y=\"34\" width=\"28\" height=\"12\" rx=\"6\" fill=\"url(#tabletBottom)\" stroke=\"#2563eb\" stroke-width=\"1.2\"></rect>\r\n              <line x1=\"32\" y1=\"35.5\" x2=\"32\" y2=\"44.5\" stroke=\"#dbeafe\" stroke-width=\"1.1\"></line>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Sertralin.mp3",
@@ -8512,12 +8512,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Sertralin – niyad-jab iyo welwel",
-          "hdrTitle": "Sertralin – niyad-jab iyo welwel",
+          "pageTitle": "Sertralin: niyad-jab iyo welwel",
+          "hdrTitle": "Sertralin: niyad-jab iyo welwel",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Sertralin – niyad-jab iyo welwel",
+          "drugName": "Sertralin: niyad-jab iyo welwel",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Sertralin waa daawo loo isticmaalo niyad-jabka iyo welwelka. Waxay ka shaqaysaa dheellitirka maaddooyinka maskaxda ee saameeya niyadda iyo welwelka. Daawadani ma shaqayso isla markiiba, waxaana badanaa loo baahan yahay dhowr toddobaad si saameynteedu si fiican u muuqato.",
@@ -8580,23 +8580,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Sertralin",
+              "text": "pro.medicin.dk: Sertralin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2033"
             },
             {
-              "text": "sundhed.dk – SSRI og antidepressiv medicin",
+              "text": "sundhed.dk: SSRI og antidepressiv medicin",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/laegemidler/ssri-antidepressivum/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Sertralin – depression og angst",
-          "hdrTitle": "Sertralin – depression og angst",
+          "pageTitle": "Sertralin: depression og angst",
+          "hdrTitle": "Sertralin: depression og angst",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Sertralin – depression og angst",
+          "drugName": "Sertralin: depression og angst",
           "drugForm": "Tablet til oral brug",
           "badgeText": "Kort og let at læse",
           "introBox": "Sertralin er et antidepressivt lægemiddel, som bruges mod depression og angst. Det hører til gruppen SSRI og virker ved at påvirke serotoninsystemet i hjernen. Effekten kommer ikke med det samme, og der går ofte nogle uger, før den mærkes tydeligt.",
@@ -8659,23 +8659,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Sertralin",
+              "text": "pro.medicin.dk: Sertralin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2033"
             },
             {
-              "text": "sundhed.dk – SSRI, antidepressiv medicin",
+              "text": "sundhed.dk: SSRI, antidepressiv medicin",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/laegemidler/ssri-antidepressivum/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Sertraline – depression and anxiety",
-          "hdrTitle": "Sertraline – depression and anxiety",
+          "pageTitle": "Sertraline: depression and anxiety",
+          "hdrTitle": "Sertraline: depression and anxiety",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Sertraline – depression and anxiety",
+          "drugName": "Sertraline: depression and anxiety",
           "drugForm": "Oral tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Sertraline is an antidepressant used for depression and anxiety. It belongs to the SSRI group and works by affecting the serotonin system in the brain. It does not work immediately, and it often takes a few weeks before the effect is clearly felt.",
@@ -8738,23 +8738,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Sertralin",
+              "text": "pro.medicin.dk: Sertralin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2033"
             },
             {
-              "text": "sundhed.dk – SSRI antidepressant",
+              "text": "sundhed.dk: SSRI antidepressant",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/laegemidler/ssri-antidepressivum/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "سيرترالين – الاكتئاب والقلق",
-          "hdrTitle": "سيرترالين – الاكتئاب والقلق",
+          "pageTitle": "سيرترالين: الاكتئاب والقلق",
+          "hdrTitle": "سيرترالين: الاكتئاب والقلق",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "سيرترالين – الاكتئاب والقلق",
+          "drugName": "سيرترالين: الاكتئاب والقلق",
           "drugForm": "أقراص فموية",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "سيرترالين دواء مضاد للاكتئاب يستخدم لعلاج الاكتئاب والقلق. ينتمي إلى مجموعة SSRI ويؤثر على نظام السيروتونين في الدماغ. لا يعمل بشكل فوري، وغالبا يحتاج إلى عدة أسابيع حتى يظهر تأثيره بوضوح.",
@@ -8817,11 +8817,11 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Sertralin",
+              "text": "pro.medicin.dk: Sertralin",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/2033"
             },
             {
-              "text": "sundhed.dk – SSRI antidepressivum",
+              "text": "sundhed.dk: SSRI antidepressivum",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/laegemidler/ssri-antidepressivum/"
             }
           ],
@@ -8831,7 +8831,7 @@ export const siteMedicines = [
     },
     {
       "slug": "symbicort",
-      "title": "Symbicort – neef-mareenka",
+      "title": "Symbicort: neef-mareenka",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\r\n            <path fill=\"#e8f3ff\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linejoin=\"round\" d=\"M22 18\r\n                                   C22 14, 25 12, 29 12\r\n                                   H39\r\n                                   C43 12, 46 15, 46 19\r\n                                   V26\r\n                                   H34\r\n                                   C31 26, 29 28, 29 31\r\n                                   V46\r\n                                   C29 50, 26 53, 22 53\r\n                                   H18\r\n                                   C14 53, 11 50, 11 46\r\n                                   V25\r\n                                   C11 21, 14 18, 18 18\r\n                                   Z\"/>\r\n            <rect x=\"29\" y=\"26\" width=\"18\" height=\"9\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\r\n            <line x1=\"28\" y1=\"18\" x2=\"40\" y2=\"18\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\r\n            <path d=\"M50 23 C54 23, 56 21, 58 18\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\r\n            <path d=\"M49 29 C54 29, 57 27, 60 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\r\n          </svg>",
       "audio": {
         "so": "audio/Symbicort.mp3",
@@ -8907,12 +8907,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Symbicort – neef-mareenka",
-          "hdrTitle": "Symbicort – neef-mareenka",
+          "pageTitle": "Symbicort: neef-mareenka",
+          "hdrTitle": "Symbicort: neef-mareenka",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Symbicort – neef-mareenka",
+          "drugName": "Symbicort: neef-mareenka",
           "drugForm": "Buufin la neefsado",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Symbicort waa daawo la neefsado oo ka kooban laba walax: budesonid iyo formoterol. Budesonid waxay yareysaa bararka marinnada hawada, formoterol-na waxay furtaa marinnada hawada si neefsashadu u fududaato. Waxaa loo isticmaalaa neefta, dadka qaarkoodna sidoo kale cudurka sambabada ee xaniba neefsashada.",
@@ -8973,27 +8973,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Symbicort",
+              "text": "pro.medicin.dk: Symbicort",
               "href": "https://pro.medicin.dk/medicin/praeparater/2789"
             },
             {
-              "text": "sundhed.dk – Neef-mareenka, daaweynta caafimaad",
+              "text": "sundhed.dk: Neef-mareenka, daaweynta caafimaad",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – Neef-mareenka iyo farsamada buufinta",
+              "text": "sundhed.dk: Neef-mareenka iyo farsamada buufinta",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Symbicort – luftveje",
-          "hdrTitle": "Symbicort – luftveje",
+          "pageTitle": "Symbicort: luftveje",
+          "hdrTitle": "Symbicort: luftveje",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Symbicort – luftveje",
+          "drugName": "Symbicort: luftveje",
           "drugForm": "Inhalator til indånding",
           "badgeText": "Kort og letlæselig",
           "introBox": "Symbicort er inhalationsmedicin med to stoffer: budesonid og formoterol. Budesonid dæmper betændelse i luftvejene, og formoterol udvider luftvejene, så det bliver lettere at trække vejret. Det bruges ved astma og hos nogle også ved KOL.",
@@ -9054,27 +9054,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Symbicort",
+              "text": "pro.medicin.dk: Symbicort",
               "href": "https://pro.medicin.dk/medicin/praeparater/2789"
             },
             {
-              "text": "sundhed.dk – Astma, medicinsk behandling",
+              "text": "sundhed.dk: Astma, medicinsk behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – Astma og inhalationsteknik",
+              "text": "sundhed.dk: Astma og inhalationsteknik",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Symbicort – airways",
-          "hdrTitle": "Symbicort – airways",
+          "pageTitle": "Symbicort: airways",
+          "hdrTitle": "Symbicort: airways",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Symbicort – airways",
+          "drugName": "Symbicort: airways",
           "drugForm": "Inhaler",
           "badgeText": "Short and easy to read",
           "introBox": "Symbicort is an inhaled medicine containing two ingredients: budesonide and formoterol. Budesonide reduces inflammation in the airways, and formoterol opens the airways to make breathing easier. It is used for asthma and, in some people, also for COPD.",
@@ -9135,27 +9135,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Symbicort",
+              "text": "pro.medicin.dk: Symbicort",
               "href": "https://pro.medicin.dk/medicin/praeparater/2789"
             },
             {
-              "text": "sundhed.dk – Asthma, medical treatment",
+              "text": "sundhed.dk: Asthma, medical treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – Asthma and inhaler technique",
+              "text": "sundhed.dk: Asthma and inhaler technique",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "سيمبيكورت – الجهاز التنفسي",
-          "hdrTitle": "سيمبيكورت – الجهاز التنفسي",
+          "pageTitle": "سيمبيكورت: الجهاز التنفسي",
+          "hdrTitle": "سيمبيكورت: الجهاز التنفسي",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "سيمبيكورت – الجهاز التنفسي",
+          "drugName": "سيمبيكورت: الجهاز التنفسي",
           "drugForm": "بخاخ للاستنشاق",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "سيمبيكورت دواء للاستنشاق ويحتوي على مادتين: بوديزونيد وفورموتيرول. يقلل بوديزونيد الالتهاب في الشعب الهوائية، بينما يفتح فورموتيرول الشعب الهوائية لتسهيل التنفس. يستخدم للربو، وعند بعض المرضى أيضا لمرض الانسداد الرئوي المزمن.",
@@ -9216,15 +9216,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Symbicort",
+              "text": "pro.medicin.dk: Symbicort",
               "href": "https://pro.medicin.dk/medicin/praeparater/2789"
             },
             {
-              "text": "sundhed.dk – الربو، العلاج الطبي",
+              "text": "sundhed.dk: الربو، العلاج الطبي",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – الربو وتقنية الاستنشاق",
+              "text": "sundhed.dk: الربو وتقنية الاستنشاق",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
@@ -9234,7 +9234,7 @@ export const siteMedicines = [
     },
     {
       "slug": "ventoline",
-      "title": "Ventoline – marinnada hawada",
+      "title": "Ventoline: marinnada hawada",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\r\n            <path fill=\"#e8f3ff\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linejoin=\"round\" d=\"M22 18 C22 14, 25 12, 29 12 H39 C43 12, 46 15, 46 19 V26 H34 C31 26, 29 28, 29 31 V46 C29 50, 26 53, 22 53 H18 C14 53, 11 50, 11 46 V25 C11 21, 14 18, 18 18 Z\"/>\r\n            <rect x=\"29\" y=\"26\" width=\"18\" height=\"9\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\r\n            <line x1=\"28\" y1=\"18\" x2=\"40\" y2=\"18\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\r\n            <path d=\"M50 23 C54 23, 56 21, 58 18\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\r\n            <path d=\"M49 29 C54 29, 57 27, 60 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\r\n          </svg>",
       "audio": {
         "so": "audio/Ventoline.mp3",
@@ -9310,12 +9310,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Ventoline – marinnada hawada",
-          "hdrTitle": "Ventoline – marinnada hawada",
+          "pageTitle": "Ventoline: marinnada hawada",
+          "hdrTitle": "Ventoline: marinnada hawada",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Ventoline – marinnada hawada",
+          "drugName": "Ventoline: marinnada hawada",
           "drugForm": "Buufin la neefsado",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Ventoline waa daawo degdeg u shaqaysa oo la neefsado. Waxay furtaa marinnada hawada si neefsashadu u fududaato marka neef-qabatinku si kedis ah kuugu soo boodo. Daawadani badanaa waxaa loo isticmaalaa nafis degdeg ah marka calaamadaha xiiqda ama xannibaadda marinnada hawadu soo baxaan.",
@@ -9374,27 +9374,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ventoline",
+              "text": "pro.medicin.dk: Ventoline",
               "href": "https://pro.medicin.dk/medicin/praeparater/404"
             },
             {
-              "text": "sundhed.dk – Neef-mareenka, daaweynta caafimaad",
+              "text": "sundhed.dk: Neef-mareenka, daaweynta caafimaad",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – Neef-mareenka iyo farsamada buufinta",
+              "text": "sundhed.dk: Neef-mareenka iyo farsamada buufinta",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Ventoline – luftveje",
-          "hdrTitle": "Ventoline – luftveje",
+          "pageTitle": "Ventoline: luftveje",
+          "hdrTitle": "Ventoline: luftveje",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Ventoline – luftveje",
+          "drugName": "Ventoline: luftveje",
           "drugForm": "Inhalator til indånding",
           "badgeText": "Kort og let at læse",
           "introBox": "Ventoline er en hurtigtvirkende inhalationsmedicin. Den åbner luftvejene, så det bliver lettere at trække vejret, når åndenød eller pibende vejrtrækning kommer hurtigt. Medicinen bruges især som hurtig lindring ved astmasymptomer eller andre tilfælde med sammentrukne luftveje.",
@@ -9453,27 +9453,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ventoline",
+              "text": "pro.medicin.dk: Ventoline",
               "href": "https://pro.medicin.dk/medicin/praeparater/404"
             },
             {
-              "text": "sundhed.dk – Astma, medicinsk behandling",
+              "text": "sundhed.dk: Astma, medicinsk behandling",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – Astma og inhalationsteknik",
+              "text": "sundhed.dk: Astma og inhalationsteknik",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Ventoline – airways",
-          "hdrTitle": "Ventoline – airways",
+          "pageTitle": "Ventoline: airways",
+          "hdrTitle": "Ventoline: airways",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Ventoline – airways",
+          "drugName": "Ventoline: airways",
           "drugForm": "Inhaler",
           "badgeText": "Short and easy to read",
           "introBox": "Ventoline is a quick-relief inhaled medicine. It opens the airways to make breathing easier when shortness of breath or wheezing comes on quickly. This medicine is mainly used for fast relief of asthma symptoms or other episodes of narrowed airways.",
@@ -9532,27 +9532,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ventoline",
+              "text": "pro.medicin.dk: Ventoline",
               "href": "https://pro.medicin.dk/medicin/praeparater/404"
             },
             {
-              "text": "sundhed.dk – Asthma, medical treatment",
+              "text": "sundhed.dk: Asthma, medical treatment",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – Asthma and inhalation technique",
+              "text": "sundhed.dk: Asthma and inhalation technique",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "فنتولين – الشعب الهوائية",
-          "hdrTitle": "فنتولين – الشعب الهوائية",
+          "pageTitle": "فنتولين: الشعب الهوائية",
+          "hdrTitle": "فنتولين: الشعب الهوائية",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "فنتولين – الشعب الهوائية",
+          "drugName": "فنتولين: الشعب الهوائية",
           "drugForm": "بخاخ للاستنشاق",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "فنتولين دواء استنشاقي سريع المفعول. يفتح الشعب الهوائية ليسهل التنفس عندما يظهر ضيق النفس أو الصفير بسرعة. يستخدم هذا الدواء غالبا كعلاج سريع لتخفيف أعراض الربو أو نوبات تضيق الشعب الهوائية.",
@@ -9611,15 +9611,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Ventoline",
+              "text": "pro.medicin.dk: Ventoline",
               "href": "https://pro.medicin.dk/medicin/praeparater/404"
             },
             {
-              "text": "sundhed.dk – الربو، العلاج الطبي",
+              "text": "sundhed.dk: الربو، العلاج الطبي",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/lunger/sygdomme/astma/astma-medicinsk-behandling/"
             },
             {
-              "text": "sundhed.dk – الربو وتقنية الاستنشاق",
+              "text": "sundhed.dk: الربو وتقنية الاستنشاق",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
@@ -9629,7 +9629,7 @@ export const siteMedicines = [
     },
     {
       "slug": "xarelto",
-      "title": "Xarelto (rivaroxaban) – daawo ka hortagta xinjirowga dhiigga",
+      "title": "Xarelto (rivaroxaban): daawo ka hortagta xinjirowga dhiigga",
       "iconSvg": "<svg viewBox=\"0 0 64 64\">\r\n            <ellipse cx=\"32\" cy=\"32\" rx=\"22\" ry=\"14\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"></ellipse>\r\n            <line x1=\"20\" y1=\"20\" x2=\"44\" y2=\"44\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linecap=\"round\"></line>\r\n          </svg>",
       "audio": {
         "so": "audio/Xarelto.mp3",
@@ -9715,8 +9715,8 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Xarelto (rivaroxaban) – daawo ka hortagta xinjirowga dhiigga",
-          "hdrTitle": "Xarelto (rivaroxaban) – daawo ka hortagta xinjirowga dhiigga",
+          "pageTitle": "Xarelto (rivaroxaban): daawo ka hortagta xinjirowga dhiigga",
+          "hdrTitle": "Xarelto (rivaroxaban): daawo ka hortagta xinjirowga dhiigga",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
@@ -9784,23 +9784,23 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Xarelto",
+              "text": "pro.medicin.dk: Xarelto",
               "href": "https://pro.medicin.dk/medicin/praeparater/4568"
             },
             {
-              "text": "pro.medicin.dk – Rivaroxaban",
+              "text": "pro.medicin.dk: Rivaroxaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3381"
             },
             {
-              "text": "sundhed.dk – Daawaynta dhiig-khafiifiyaha (daawooyinka khafiifiya dhiigga)",
+              "text": "sundhed.dk: Daawaynta dhiig-khafiifiyaha (daawooyinka khafiifiya dhiigga)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Xarelto (rivaroxaban) – blodfortyndende medicin",
-          "hdrTitle": "Xarelto (rivaroxaban) – blodfortyndende medicin",
+          "pageTitle": "Xarelto (rivaroxaban): blodfortyndende medicin",
+          "hdrTitle": "Xarelto (rivaroxaban): blodfortyndende medicin",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
@@ -9868,23 +9868,23 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Xarelto",
+              "text": "pro.medicin.dk: Xarelto",
               "href": "https://pro.medicin.dk/medicin/praeparater/4568"
             },
             {
-              "text": "pro.medicin.dk – Rivaroxaban",
+              "text": "pro.medicin.dk: Rivaroxaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3381"
             },
             {
-              "text": "sundhed.dk – Antikoagulationsbehandling (blodfortyndende medicin)",
+              "text": "sundhed.dk: Antikoagulationsbehandling (blodfortyndende medicin)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Xarelto (rivaroxaban) – blood thinner",
-          "hdrTitle": "Xarelto (rivaroxaban) – blood thinner",
+          "pageTitle": "Xarelto (rivaroxaban): blood thinner",
+          "hdrTitle": "Xarelto (rivaroxaban): blood thinner",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
@@ -9952,23 +9952,23 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Xarelto",
+              "text": "pro.medicin.dk: Xarelto",
               "href": "https://pro.medicin.dk/medicin/praeparater/4568"
             },
             {
-              "text": "pro.medicin.dk – Rivaroxaban",
+              "text": "pro.medicin.dk: Rivaroxaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3381"
             },
             {
-              "text": "sundhed.dk – Anticoagulation treatment (blood-thinning medicine)",
+              "text": "sundhed.dk: Anticoagulation treatment (blood-thinning medicine)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "زاريلتو (ريفاروكسابان) – دواء يمنع تجلط الدم",
-          "hdrTitle": "زاريلتو (ريفاروكسابان) – دواء يمنع تجلط الدم",
+          "pageTitle": "زاريلتو (ريفاروكسابان): دواء يمنع تجلط الدم",
+          "hdrTitle": "زاريلتو (ريفاروكسابان): دواء يمنع تجلط الدم",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
@@ -10036,15 +10036,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Xarelto",
+              "text": "pro.medicin.dk: Xarelto",
               "href": "https://pro.medicin.dk/medicin/praeparater/4568"
             },
             {
-              "text": "pro.medicin.dk – Rivaroxaban",
+              "text": "pro.medicin.dk: Rivaroxaban",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/3381"
             },
             {
-              "text": "sundhed.dk – مضادات التخثر (الأدوية المميعة للدم)",
+              "text": "sundhed.dk: مضادات التخثر (الأدوية المميعة للدم)",
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
@@ -10054,7 +10054,7 @@ export const siteMedicines = [
     },
     {
       "slug": "zopiclon",
-      "title": "Zopiclon – hurdo la'aan",
+      "title": "Zopiclon: hurdo la'aan",
       "iconSvg": "<svg viewBox=\"0 0 64 64\" id=\"drugSvg\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"pillRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#ff8a7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#d63b2e\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillYellow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"#f8df7a\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"#caa61a\"></stop>\r\n              </linearGradient>\r\n              <linearGradient id=\"pillShine\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\r\n                <stop offset=\"0%\" stop-color=\"rgba(255,255,255,0.95)\"></stop>\r\n                <stop offset=\"100%\" stop-color=\"rgba(255,255,255,0)\"></stop>\r\n              </linearGradient>\r\n            </defs>\r\n            <g transform=\"rotate(-45 32 32)\">\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"#ffffff\" opacity=\"0.22\"></rect>\r\n              <clipPath id=\"pillClip\">\r\n                <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\"></rect>\r\n              </clipPath>\r\n              <g clip-path=\"url(#pillClip)\">\r\n                <rect x=\"14\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillRed)\"></rect>\r\n                <rect x=\"32\" y=\"22\" width=\"18\" height=\"20\" fill=\"url(#pillYellow)\"></rect>\r\n                <rect x=\"30.8\" y=\"22\" width=\"2.4\" height=\"20\" fill=\"#ffffff\" opacity=\"0.9\"></rect>\r\n                <ellipse cx=\"24\" cy=\"27.5\" rx=\"10\" ry=\"4.2\" fill=\"url(#pillShine)\" opacity=\"0.55\"></ellipse>\r\n                <ellipse cx=\"40\" cy=\"36.5\" rx=\"8.5\" ry=\"3.5\" fill=\"#000000\" opacity=\"0.05\"></ellipse>\r\n              </g>\r\n              <rect x=\"14\" y=\"22\" width=\"36\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.4\"></rect>\r\n            </g>\r\n          </svg>",
       "audio": {
         "so": "audio/Imozop.mp3",
@@ -10134,12 +10134,12 @@ export const siteMedicines = [
       ],
       "translations": {
         "so": {
-          "pageTitle": "Zopiclon – hurdo la'aan",
-          "hdrTitle": "Zopiclon – hurdo la'aan",
+          "pageTitle": "Zopiclon: hurdo la'aan",
+          "hdrTitle": "Zopiclon: hurdo la'aan",
           "hdrSubtitle": "Waa warbixin sahlan oo ku saabsan daawadan, si bukaanka iyo qoysaskoodu ay si fudud u fahmaan.",
           "backLabel": "Ku laabo liiska daawooyinka",
           "langLabel": "Dooro luqadda:",
-          "drugName": "Zopiclon – hurdo la'aan",
+          "drugName": "Zopiclon: hurdo la'aan",
           "drugForm": "Kiniin afka laga qaato",
           "badgeText": "Akhris fudud oo kooban",
           "introBox": "Zopiclon waa daawo hurdada kaa caawin karta marka hurdo la'aantu noqoto dhibaato muddo gaaban ah. Waxay kaa caawin kartaa inaad si fudud u seexato, laakiin saameynteedu waxay sii jiri kartaa ilaa subaxda xigta dadka qaarkood. Sidaas darteed waa in si taxaddar leh loo isticmaalaa oo aan loo qaadan caado joogto ah.",
@@ -10199,27 +10199,27 @@ export const siteMedicines = [
           "sourcesText": "Qoraalkan waxaa loo qoray si gaar ah oo sahlan, laakiin xogta caafimaadku waxay ku salaysan tahay ilo rasmi ah.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Zopiclon",
+              "text": "pro.medicin.dk: Zopiclon",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Zopiclon",
+              "text": "min.medicin.dk: Zopiclon",
               "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
-              "text": "sundhed.dk – Hurdo la'aan",
+              "text": "sundhed.dk: Hurdo la'aan",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/sjaelland/almen-praksis/patientbehandling/laegemidler/basislisten-sjaelland/basislisten-efter-o-z/soevnloeshed/"
             }
           ],
           "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
-          "pageTitle": "Zopiclon – søvnløshed",
-          "hdrTitle": "Zopiclon – søvnløshed",
+          "pageTitle": "Zopiclon: søvnløshed",
+          "hdrTitle": "Zopiclon: søvnløshed",
           "hdrSubtitle": "En let og personlig forklaring på medicinen, så patienter og familier bedre kan forstå behandlingen.",
           "backLabel": "Tilbage til medicinlisten",
           "langLabel": "Vælg sprog:",
-          "drugName": "Zopiclon – søvnløshed",
+          "drugName": "Zopiclon: søvnløshed",
           "drugForm": "Tablet til oral brug",
           "badgeText": "Kort og letlæselig",
           "introBox": "Zopiclon er en sovemedicin, som kan hjælpe ved kortvarig søvnløshed. Den kan gøre det lettere at falde i søvn, men virkningen kan hos nogle mærkes næste morgen. Derfor skal den bruges med omtanke og helst kun i en begrænset periode.",
@@ -10279,27 +10279,27 @@ export const siteMedicines = [
           "sourcesText": "Teksten er skrevet i et personligt og let sprog, men bygger fagligt på officielle kilder.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Zopiclon",
+              "text": "pro.medicin.dk: Zopiclon",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Zopiclon",
+              "text": "min.medicin.dk: Zopiclon",
               "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
-              "text": "sundhed.dk – Søvnløshed",
+              "text": "sundhed.dk: Søvnløshed",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/sjaelland/almen-praksis/patientbehandling/laegemidler/basislisten-sjaelland/basislisten-efter-o-z/soevnloeshed/"
             }
           ],
           "footerNote": "Denne tekst er udarbejdet af farmakonom: Ibrahim Dahir Hanaf. Teksten er vejledende og erstatter ikke lægens eller apotekets rådgivning."
         },
         "en": {
-          "pageTitle": "Zopiclone – insomnia",
-          "hdrTitle": "Zopiclone – insomnia",
+          "pageTitle": "Zopiclone: insomnia",
+          "hdrTitle": "Zopiclone: insomnia",
           "hdrSubtitle": "A simple and personal explanation of the medicine for patients and families.",
           "backLabel": "Back to medication list",
           "langLabel": "Select language:",
-          "drugName": "Zopiclone – insomnia",
+          "drugName": "Zopiclone: insomnia",
           "drugForm": "Oral tablet",
           "badgeText": "Short and easy to read",
           "introBox": "Zopiclone is a sleeping medicine that may help with short-term insomnia. It can make it easier to fall asleep, but in some people the effect may still be felt the next morning. That is why it should be used carefully and preferably only for a limited period.",
@@ -10359,27 +10359,27 @@ export const siteMedicines = [
           "sourcesText": "This text is written in a personal and simple style, but the medical information is based on official sources.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Zopiclon",
+              "text": "pro.medicin.dk: Zopiclon",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Zopiclon",
+              "text": "min.medicin.dk: Zopiclon",
               "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
-              "text": "sundhed.dk – Insomnia",
+              "text": "sundhed.dk: Insomnia",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/sjaelland/almen-praksis/patientbehandling/laegemidler/basislisten-sjaelland/basislisten-efter-o-z/soevnloeshed/"
             }
           ],
           "footerNote": "This text was prepared by pharmaconomist Ibrahim Dahir Hanaf. It is educational and does not replace advice from your doctor or pharmacist."
         },
         "ar": {
-          "pageTitle": "زوبيكلون – الأرق",
-          "hdrTitle": "زوبيكلون – الأرق",
+          "pageTitle": "زوبيكلون: الأرق",
+          "hdrTitle": "زوبيكلون: الأرق",
           "hdrSubtitle": "شرح مبسط وواضح عن هذا الدواء، لمساعدة المرضى وعائلاتهم على فهم العلاج بسهولة.",
           "backLabel": "العودة إلى قائمة الأدوية",
           "langLabel": "اختر اللغة:",
-          "drugName": "زوبيكلون – الأرق",
+          "drugName": "زوبيكلون: الأرق",
           "drugForm": "أقراص فموية",
           "badgeText": "مختصر وسهل القراءة",
           "introBox": "زوبيكلون دواء مساعد على النوم يمكن استخدامه في حالات الأرق قصيرة المدة. قد يسهّل عليك النوم، لكن بعض الناس قد يشعرون بتأثيره في صباح اليوم التالي. لذلك يجب استخدامه بحذر ولمدة محدودة قدر الإمكان.",
@@ -10439,15 +10439,15 @@ export const siteMedicines = [
           "sourcesText": "هذا النص مكتوب بأسلوب مبسط، لكن المعلومات الطبية فيه تستند إلى مصادر رسمية.",
           "sourcesList": [
             {
-              "text": "pro.medicin.dk – Zopiclon",
+              "text": "pro.medicin.dk: Zopiclon",
               "href": "https://pro.medicin.dk/Medicin/Indholdsstoffer/1055"
             },
             {
-              "text": "min.medicin.dk – Zopiclon",
+              "text": "min.medicin.dk: Zopiclon",
               "href": "https://min.medicin.dk/medicin/praeparater/3662"
             },
             {
-              "text": "sundhed.dk – الأرق",
+              "text": "sundhed.dk: الأرق",
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/sjaelland/almen-praksis/patientbehandling/laegemidler/basislisten-sjaelland/basislisten-efter-o-z/soevnloeshed/"
             }
           ],

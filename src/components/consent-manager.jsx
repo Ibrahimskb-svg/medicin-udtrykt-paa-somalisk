@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { Cookie } from "lucide-react";
 import { LANG_THEME } from "./modal-shell";
 import { collidesWithProtectedElement, debounce } from "../lib/floating-ui-avoid";
 
@@ -28,7 +29,7 @@ const TEXTS = {
   },
   so: {
     title: "Waxaan isticmaalaa cookies",
-    body: "Waxaan isticmaalaa Google Analytics si aan u fahmo sida bogga loo adeegsado, iyo Crisp Chat si aan su'aalahaaga uga jawaabo. Xogta kuma wadaago xisbiyada saddexaad ujeedooyin ganacsiga ah.",
+    body: "Waxaan isticmaalaa Google Analytics si aan u fahmo sida bogga loo adeegsado, iyo Crisp Chat si aan su'aalahaaga uga jawaabo. Xogta kuma wadaago cid saddexaad ujeedooyin ganacsiga ah.",
     accept: "Aqbal oo dhan",
     reject: "Kuwa lagama maarmaanka ah oo keliya",
     policy: "Siyaasadda cookies",
@@ -179,7 +180,7 @@ export function ConsentManager() {
             display: "flex", alignItems: "center", justifyContent: "center",
           }}
         >
-          🍪
+          <Cookie size={19} color="#475569" aria-hidden="true" />
         </button>
       )}
 
@@ -203,7 +204,7 @@ export function ConsentManager() {
         >
           <div style={{ flex: 1, minWidth: "260px", maxWidth: "680px" }}>
             <p style={{ fontWeight: 700, margin: "0 0 4px 0", color: theme.primary, fontSize: "14px" }}>
-              🍪 {t.title}
+              {t.title}
             </p>
             <p style={{ margin: 0, fontSize: "13px", color: "#334155", lineHeight: 1.6 }}>
               {t.body}{" "}

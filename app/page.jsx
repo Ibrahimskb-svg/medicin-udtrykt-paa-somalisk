@@ -19,8 +19,8 @@ export async function generateMetadata({ searchParams }) {
     const ui = uiText[lang];
     if (t?.hdrTitle) {
       localized = {
-        title: `SomaliMed – ${t.hdrTitle}`,
-        ...(t.hdrSubtitle ? { description: `${t.hdrSubtitle} — ${ui?.heroFormatValue ?? ""}`.replace(/ — $/, "") } : {}),
+        title: `SomaliMed | ${t.hdrTitle}`,
+        ...(t.hdrSubtitle ? { description: `${t.hdrSubtitle}. ${ui?.heroFormatValue ?? ""}`.replace(/\. $/, "") } : {}),
       };
     }
   }

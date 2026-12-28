@@ -19,13 +19,13 @@ const TITLE = {
 };
 
 const SUBTITLE = {
-  da: "En ordliste over de danske ord, du møder på recepten og på apoteket — forklaret enkelt, så du ved, hvad de betyder, næste gang du hører dem.",
-  en: "A glossary of the Danish words you'll meet on your prescription and at the pharmacy — explained simply, so you know what they mean next time you hear them.",
-  so: "Waa liis ku saabsan ereyada Deenish ee aad ku arki doonto warqadda daawada iyo farmashiyaha — oo si fudud loo sharaxay, si aad u ogaato waxay macneeyaan markaad mar dambe maqasho.",
-  ar: "قائمة بالكلمات الدنماركية التي ستقابلها في وصفتك الطبية وفي الصيدلية — موضحة ببساطة، لتعرف معناها في المرة القادمة التي تسمعها فيها.",
+  da: "En ordliste over de danske ord, du møder på recepten og på apoteket, forklaret enkelt, så du ved, hvad de betyder, næste gang du hører dem.",
+  en: "A glossary of the Danish words you'll meet on your prescription and at the pharmacy, explained simply, so you know what they mean next time you hear them.",
+  so: "Waa liis ku saabsan ereyada Deenish ee aad ku arki doonto warqadda daawada iyo farmashiyaha, oo si fudud loo sharaxay, si aad u ogaato waxay macneeyaan markaad mar dambe maqasho.",
+  ar: "قائمة بالكلمات الدنماركية التي ستقابلها في وصفتك الطبية وفي الصيدلية، موضحة ببساطة، لتعرف معناها في المرة القادمة التي تسمعها فيها.",
 };
 
-const SEARCH_PLACEHOLDER = { da: "Søg et ord…", en: "Search a word…", so: "Raadi ereyga…", ar: "ابحث عن كلمة…" };
+const SEARCH_PLACEHOLDER = { da: "Søg et ord", en: "Search a word", so: "Raadi ereyga", ar: "ابحث عن كلمة" };
 const EMPTY_RESULT = {
   da: "Ingen ord matcher din søgning.",
   en: "No words match your search.",
@@ -34,10 +34,10 @@ const EMPTY_RESULT = {
 };
 const BACK_LABEL = { da: "← Til forsiden", en: "← To the homepage", so: "← Ku laabo bogga hore", ar: "← إلى الصفحة الرئيسية" };
 const DISCLAIMER = {
-  da: "Denne ordliste er en generel forklaring, ikke en officiel juridisk tekst. Reglerne (fx tilskud) kan ændre sig — spørg altid dit eget apotek om detaljer, der gælder præcis din situation.",
-  en: "This glossary is a general explanation, not an official legal text. The rules (e.g. reimbursement) can change — always ask your own pharmacy about details that apply to your exact situation.",
-  so: "Liiskani waa sharaxaad guud, mana aha qoraal sharci oo rasmi ah. Xeerarka (tusaale, Kaalmada daawada) way is bedbeddeli karaan — had iyo jeer weydii farmashiyahaaga faahfaahin ku saabsan xaaladdaada gaarka ah.",
-  ar: "هذه القائمة شرح عام، وليست نصًا قانونيًا رسميًا. القواعد (مثل الدعم المالي) قد تتغير — اسأل دائمًا صيدليتك عن التفاصيل التي تنطبق على حالتك بالضبط.",
+  da: "Denne ordliste er en generel forklaring, ikke en officiel juridisk tekst. Reglerne (fx tilskud) kan ændre sig. Spørg altid dit eget apotek om detaljer, der gælder præcis din situation.",
+  en: "This glossary is a general explanation, not an official legal text. The rules (e.g. reimbursement) can change. Always ask your own pharmacy about details that apply to your exact situation.",
+  so: "Liiskani waa sharaxaad guud, mana aha qoraal sharci oo rasmi ah. Xeerarka (tusaale, Kaalmada daawada) way is bedbeddeli karaan. Had iyo jeer weydii farmashiyahaaga faahfaahin ku saabsan xaaladdaada gaarka ah.",
+  ar: "هذه القائمة شرح عام، وليست نصًا قانونيًا رسميًا. القواعد (مثل الدعم المالي) قد تتغير. اسأل دائمًا صيدليتك عن التفاصيل التي تنطبق على حالتك بالضبط.",
 };
 
 const TAB_LABELS = {

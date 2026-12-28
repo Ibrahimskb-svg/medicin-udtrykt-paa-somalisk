@@ -8,9 +8,9 @@ import { getUsualDosingHint } from "../lib/medicine-data-access";
 const TEXTS = {
   da: {
     title: "Skranke-kort",
-    intro: "Store, tosidede kort til at spørge eller vise noget direkte til kunden — vælg en kategori, så et kort, og vend det.",
+    intro: "Store, tosidede kort til at spørge eller vise noget direkte til kunden. Vælg en kategori, så et kort, og vend det.",
     pdfBtn: "Gem alle kort som PDF-backup",
-    pdfFileTitle: "Skranke-kort — Somalimed.dk",
+    pdfFileTitle: "Skranke-kort | Somalimed.dk",
     back: "Tilbage",
     tapToReveal: "Tryk for at vise på kundens sprog",
     tapToHide: "Tryk for at vende tilbage",
@@ -27,9 +27,9 @@ const TEXTS = {
   },
   en: {
     title: "Counter cards",
-    intro: "Big, two-sided cards to ask or show something directly to the customer — pick a category, then a card, and flip it.",
+    intro: "Big, two-sided cards to ask or show something directly to the customer. Pick a category, then a card, and flip it.",
     pdfBtn: "Save all cards as PDF backup",
-    pdfFileTitle: "Counter cards — Somalimed.dk",
+    pdfFileTitle: "Counter cards | Somalimed.dk",
     back: "Back",
     tapToReveal: "Tap to show in the customer's language",
     tapToHide: "Tap to flip back",
@@ -46,9 +46,9 @@ const TEXTS = {
   },
   so: {
     title: "Kaararka Su'aalaha Farmashiyaha",
-    intro: "Kaararka waaweyn ee laba-dhinac leh, ee lagu weydiiyo ama lagu tuso wax si toos ah macmiilka — dooro qayb, dooro kaarka, oo rog.",
+    intro: "Kaararka waaweyn ee laba-dhinac leh, ee lagu weydiiyo ama lagu tuso wax si toos ah macmiilka. Dooro qayb, dooro kaarka, oo rog.",
     pdfBtn: "Kaydi dhammaan kaararka sida PDF (backup)",
-    pdfFileTitle: "Kaararka Su'aalaha Farmashiyaha — Somalimed.dk",
+    pdfFileTitle: "Kaararka Su'aalaha Farmashiyaha | Somalimed.dk",
     back: "Dib u noqo",
     tapToReveal: "Riix si loo tuso luuqadda macmiilka",
     tapToHide: "Riix si dib loogu laabto",
@@ -65,9 +65,9 @@ const TEXTS = {
   },
   ar: {
     title: "بطاقات الصيدلية",
-    intro: "بطاقات كبيرة ذات وجهين لسؤال أو إظهار شيء مباشرة للعميل — اختر فئة، ثم بطاقة، واقلبها.",
+    intro: "بطاقات كبيرة ذات وجهين لسؤال أو إظهار شيء مباشرة للعميل. اختر فئة، ثم بطاقة، واقلبها.",
     pdfBtn: "احفظ جميع البطاقات كملف PDF (نسخة احتياطية)",
-    pdfFileTitle: "بطاقات الصيدلية — Somalimed.dk",
+    pdfFileTitle: "بطاقات الصيدلية | Somalimed.dk",
     back: "رجوع",
     tapToReveal: "اضغط للعرض بلغة العميل",
     tapToHide: "اضغط للعودة",
@@ -207,7 +207,7 @@ export function CounterCardsModal({ language, onClose, medicineSlug, medicineNam
     pdf.setTextColor(...primaryRgb);
     pdf.setFontSize(17);
     if (language === "ar") {
-      const arTitle = t.pdfFileTitle.replace(/\s*—\s*Somalimed\.dk$/, "");
+      const arTitle = t.pdfFileTitle.replace(/\s*\|\s*Somalimed\.dk$/, "");
       pdf.setFont("helvetica", "bold");
       pdf.text("Somalimed.dk", margin, y + 14);
       pdf.setFont("Amiri", "normal");

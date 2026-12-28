@@ -216,7 +216,7 @@ export default function TextZoomControl() {
       <button
         type="button"
         onClick={reset}
-        aria-label={`${t.caption} — ${t.reset}`}
+        aria-label={`${t.caption}, ${t.reset}`}
         title={t.reset}
         className="hover-lift"
         style={{

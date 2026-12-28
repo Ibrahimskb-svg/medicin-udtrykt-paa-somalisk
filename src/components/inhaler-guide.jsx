@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Wind } from "lucide-react";
 import { HumanInhalerSVG } from "./human-inhaler-svg";
 
 /* ─── Global keyframes (injected once into DOM) ─────────────────────────── */
@@ -25,24 +26,24 @@ const KF = `
 /* ─── Text / label data ──────────────────────────────────────────────────── */
 
 const TITLE = {
-  da: "Sådan bruger du din inhalator – trin for trin",
-  en: "How to use your inhaler – step by step",
-  so: "Sida loo isticmaalo buufinta – tallaabo tallaabo",
-  ar: "كيفية استخدام البخاخ — خطوة بخطوة",
+  da: "Sådan bruger du din inhalator, trin for trin",
+  en: "How to use your inhaler, step by step",
+  so: "Sida loo isticmaalo buufinta, tallaabo tallaabo",
+  ar: "كيفية استخدام البخاخ، خطوة بخطوة",
 };
 
 const SUBTITLE = {
   ventoline: {
-    da: "Ventoline (Salbutamol) – MDI-spray",
-    en: "Ventoline (Salbutamol) – MDI inhaler",
-    so: "Ventoline (Salbutamol) – buufin la riixo",
-    ar: "فنتولين (سالبوتامول) — بخاخ مضغوط",
+    da: "Ventoline (Salbutamol), MDI-spray",
+    en: "Ventoline (Salbutamol), MDI inhaler",
+    so: "Ventoline (Salbutamol), buufin la riixo",
+    ar: "فنتولين (سالبوتامول)، بخاخ مضغوط",
   },
   symbicort: {
-    da: "Symbicort – Turbuhaler (tørt pulver)",
-    en: "Symbicort – Turbuhaler (dry powder)",
-    so: "Symbicort – Turbuhaler (budo qallalan)",
-    ar: "سيمبيكورت — توربوهيلر (مسحوق جاف)",
+    da: "Symbicort Turbuhaler (tørt pulver)",
+    en: "Symbicort Turbuhaler (dry powder)",
+    so: "Symbicort Turbuhaler (budo qallalan)",
+    ar: "سيمبيكورت توربوهيلر (مسحوق جاف)",
   },
 };
 
@@ -121,18 +122,18 @@ const STEPS = {
   ventoline: {
     da: [
       { title: "Tag låget af og ryst",             body: "Tag låget af og ryst inhalatoren kraftigt 4–5 gange. Har du ikke brugt den i over 3 dage, afgiv ét pust i luften først." },
-      { title: "Pust lungerne tomme",               body: "Pust roligt og helt ud – hold inhalatoren væk fra munden under udåndingen." },
-      { title: "Luk læberne om mundstykket",        body: "Sæt mundstykket i munden og luk læberne tæt – tungen må ikke blokere åbningen." },
-      { title: "Tryk ned og træk vejret langsomt ind", body: "Tryk bunden ned og træk vejret langsomt og dybt ind ad munden på samme tid – 3 til 5 sekunder." },
-      { title: "Hold vejret i 10 sekunder",         body: "Hold vejret i 10 sekunder – giv medicinen tid til at sætte sig i lungerne." },
+      { title: "Pust lungerne tomme",               body: "Pust roligt og helt ud. Hold inhalatoren væk fra munden under udåndingen." },
+      { title: "Luk læberne om mundstykket",        body: "Sæt mundstykket i munden og luk læberne tæt. Tungen må ikke blokere åbningen." },
+      { title: "Tryk ned og træk vejret langsomt ind", body: "Tryk bunden ned og træk vejret langsomt og dybt ind ad munden på samme tid, 3 til 5 sekunder." },
+      { title: "Hold vejret i 10 sekunder",         body: "Hold vejret i 10 sekunder. Giv medicinen tid til at sætte sig i lungerne." },
       { title: "Pust ud og vent",                   body: "Pust langsomt ud og vent 30–60 sekunder, inden du tager endnu et pust. Sæt låget på igen." },
     ],
     en: [
       { title: "Remove cap and shake",              body: "Remove the cap and shake the inhaler firmly 4–5 times. If unused for more than 3 days, release one puff into the air first." },
-      { title: "Breathe out fully",                 body: "Breathe out slowly and completely – keep the inhaler away from your mouth while doing so." },
-      { title: "Seal lips around mouthpiece",       body: "Place the mouthpiece in your mouth and close your lips firmly – tongue must not block the opening." },
-      { title: "Press down and breathe in slowly",  body: "Press the canister down and breathe in slowly and deeply through your mouth at the same time – 3 to 5 seconds." },
-      { title: "Hold your breath for 10 seconds",   body: "Hold your breath for 10 seconds – give the medicine time to settle in the lungs." },
+      { title: "Breathe out fully",                 body: "Breathe out slowly and completely. Keep the inhaler away from your mouth while doing so." },
+      { title: "Seal lips around mouthpiece",       body: "Place the mouthpiece in your mouth and close your lips firmly. Your tongue must not block the opening." },
+      { title: "Press down and breathe in slowly",  body: "Press the canister down and breathe in slowly and deeply through your mouth at the same time, 3 to 5 seconds." },
+      { title: "Hold your breath for 10 seconds",   body: "Hold your breath for 10 seconds. Give the medicine time to settle in the lungs." },
       { title: "Breathe out and wait",              body: "Breathe out slowly and wait 30–60 seconds before taking another puff. Replace the cap." },
     ],
     so: [
@@ -145,29 +146,29 @@ const STEPS = {
     ],
     ar: [
       { title: "أزل الغطاء وارجّ",                  body: "أزل الغطاء وارجّ البخاخ بقوة 4–5 مرات. إذا لم تستخدمه أكثر من 3 أيام، أطلق بخة واحدة في الهواء أولًا." },
-      { title: "أفرغ رئتيك تمامًا",                  body: "أخرج نفسك ببطء وبالكامل – أبعد البخاخ عن فمك أثناء ذلك." },
-      { title: "أغلق شفتيك حول الفوهة",              body: "ضع الفوهة في فمك وأغلق شفتيك بإحكام – لا تسدّ المنفذ بلسانك." },
-      { title: "اضغط واستنشق ببطء",                  body: "اضغط القاع للأسفل وفي نفس الوقت استنشق ببطء وعمق من فمك – 3 إلى 5 ثوانٍ." },
-      { title: "احبس نفسك 10 ثوانٍ",                 body: "احبس نفسك 10 ثوانٍ – أتح للدواء وقتًا كافيًا للاستقرار في الرئتين." },
+      { title: "أفرغ رئتيك تمامًا",                  body: "أخرج نفسك ببطء وبالكامل. أبعد البخاخ عن فمك أثناء ذلك." },
+      { title: "أغلق شفتيك حول الفوهة",              body: "ضع الفوهة في فمك وأغلق شفتيك بإحكام. لا تسدّ المنفذ بلسانك." },
+      { title: "اضغط واستنشق ببطء",                  body: "اضغط القاع للأسفل وفي نفس الوقت استنشق ببطء وعمق من فمك، 3 إلى 5 ثوانٍ." },
+      { title: "احبس نفسك 10 ثوانٍ",                 body: "احبس نفسك 10 ثوانٍ. أتح للدواء وقتًا كافيًا للاستقرار في الرئتين." },
       { title: "أخرج نفسك وانتظر",                   body: "أخرج نفسك ببطء وانتظر 30–60 ثانية قبل أخذ بخة أخرى. أعد الغطاء." },
     ],
   },
   symbicort: {
     da: [
       { title: "Hold opret og lad den",                  body: "Hold Turbuhaler opret. Drej den røde ring helt til højre, derefter helt til venstre, til der klikker. Enheden er nu ladet." },
-      { title: "Pust ud – væk fra inhalatoren",           body: "Pust roligt og helt ud – hold inhalatoren væk fra munden. Pust aldrig ind i en Turbuhaler." },
-      { title: "Luk læberne om mundstykket",              body: "Sæt mundstykket i munden og luk læberne tæt og fast – tungen må ikke blokere åbningen." },
-      { title: "Træk vejret hurtigt og dybt ind",         body: "Træk vejret kraftigt og hurtigt ind – Turbuhaler kræver et stærkere åndedræt end en spraydåse for at frigøre pulveret." },
-      { title: "Hold vejret i 10 sekunder",               body: "Hold vejret i 10 sekunder – giv medicinen tid til at nå de små luftveje." },
-      { title: "Skyl munden – vigtigt!",                  body: "Spyt ud og skyl munden grundigt med vand. Dette forebygger svamp i munden og hæshed." },
+      { title: "Pust ud, væk fra inhalatoren",           body: "Pust roligt og helt ud. Hold inhalatoren væk fra munden. Pust aldrig ind i en Turbuhaler." },
+      { title: "Luk læberne om mundstykket",              body: "Sæt mundstykket i munden og luk læberne tæt og fast. Tungen må ikke blokere åbningen." },
+      { title: "Træk vejret hurtigt og dybt ind",         body: "Træk vejret kraftigt og hurtigt ind. Turbuhaler kræver et stærkere åndedræt end en spraydåse for at frigøre pulveret." },
+      { title: "Hold vejret i 10 sekunder",               body: "Hold vejret i 10 sekunder. Giv medicinen tid til at nå de små luftveje." },
+      { title: "Skyl munden. Vigtigt!",                  body: "Spyt ud og skyl munden grundigt med vand. Dette forebygger svamp i munden og hæshed." },
     ],
     en: [
       { title: "Hold upright and load",                   body: "Hold the Turbuhaler upright. Twist the red ring fully to the right, then fully to the left, until it clicks. The device is now loaded." },
-      { title: "Breathe out – away from the inhaler",     body: "Breathe out slowly and completely – keep the inhaler away from your mouth. Never breathe out into a Turbuhaler." },
-      { title: "Seal lips around mouthpiece",             body: "Place the mouthpiece in your mouth and close your lips firmly – tongue must not block the opening." },
-      { title: "Breathe in fast and deep",                body: "Breathe in quickly and forcefully – the Turbuhaler requires a stronger breath than a spray inhaler to release the powder." },
-      { title: "Hold your breath for 10 seconds",         body: "Hold your breath for 10 seconds – give the medicine time to reach the small airways." },
-      { title: "Rinse your mouth – important!",           body: "Spit out and rinse your mouth thoroughly with water. This prevents oral thrush and hoarseness." },
+      { title: "Breathe out, away from the inhaler",     body: "Breathe out slowly and completely. Keep the inhaler away from your mouth. Never breathe out into a Turbuhaler." },
+      { title: "Seal lips around mouthpiece",             body: "Place the mouthpiece in your mouth and close your lips firmly. Your tongue must not block the opening." },
+      { title: "Breathe in fast and deep",                body: "Breathe in quickly and forcefully. The Turbuhaler requires a stronger breath than a spray inhaler to release the powder." },
+      { title: "Hold your breath for 10 seconds",         body: "Hold your breath for 10 seconds. Give the medicine time to reach the small airways." },
+      { title: "Rinse your mouth. Important!",           body: "Spit out and rinse your mouth thoroughly with water. This prevents oral thrush and hoarseness." },
     ],
     so: [
       { title: "Si toosan u qabo oo diyaari",            body: "Buufinta si toosan u qabo. Giraanta casaanka ah si buuxda ugu wareeji midig, dabadeedna bidix ilaa aad ka maqasho cod gujin ah. Hadda waa diyaar." },
@@ -179,11 +180,11 @@ const STEPS = {
     ],
     ar: [
       { title: "أمسكه عموديًا وحمّله",               body: "أمسك الجهاز عموديًا. أدر الحلقة الحمراء تمامًا إلى اليمين ثم إلى اليسار حتى تسمع صوتًا. الجهاز الآن محمّل." },
-      { title: "أخرج نفسك – بعيدًا عن الجهاز",       body: "أخرج نفسك ببطء وبالكامل – أبعد الجهاز عن فمك. لا تنفخ أبدًا داخل الجهاز." },
-      { title: "أغلق شفتيك حول الفوهة",              body: "ضع الفوهة في فمك وأغلق شفتيك بإحكام – لا تسدّ المنفذ بلسانك." },
-      { title: "استنشق بسرعة وبعمق",                 body: "استنشق بسرعة وبقوة – يحتاج هذا الجهاز شهيقًا أقوى من البخاخ العادي لتحرير المسحوق." },
-      { title: "احبس نفسك 10 ثوانٍ",                 body: "احبس نفسك 10 ثوانٍ – أتح للدواء وقتًا كافيًا للوصول إلى الشعب الهوائية الصغيرة." },
-      { title: "اغسل فمك – مهم جدًا!",              body: "ابصق واغسل فمك جيدًا بالماء. هذا يمنع ظهور فطريات الفم وبحة الصوت." },
+      { title: "أخرج نفسك، بعيدًا عن الجهاز",       body: "أخرج نفسك ببطء وبالكامل. أبعد الجهاز عن فمك. لا تنفخ أبدًا داخل الجهاز." },
+      { title: "أغلق شفتيك حول الفوهة",              body: "ضع الفوهة في فمك وأغلق شفتيك بإحكام. لا تسدّ المنفذ بلسانك." },
+      { title: "استنشق بسرعة وبعمق",                 body: "استنشق بسرعة وبقوة. يحتاج هذا الجهاز شهيقًا أقوى من البخاخ العادي لتحرير المسحوق." },
+      { title: "احبس نفسك 10 ثوانٍ",                 body: "احبس نفسك 10 ثوانٍ. أتح للدواء وقتًا كافيًا للوصول إلى الشعب الهوائية الصغيرة." },
+      { title: "اغسل فمك. مهم جدًا!",              body: "ابصق واغسل فمك جيدًا بالماء. هذا يمنع ظهور فطريات الفم وبحة الصوت." },
     ],
   },
 };
@@ -431,7 +432,7 @@ function VS3({ language }) {
       {/* SLOW badge */}
       <rect x={188} y={68} width={66} height={28} rx={9} fill="#dbeafe" />
       <text x={221} y={87} textAnchor="middle" fill="#0284c7" fontSize={13} fontWeight="800">
-        {`${SCENE_COPY.slow[language] ?? SCENE_COPY.slow.en} 🐢`}
+        {`${SCENE_COPY.slow[language] ?? SCENE_COPY.slow.en}`}
       </text>
       {/* Step badge */}
       <circle cx={32} cy={32} r={20} fill="#0284c7" />
@@ -484,7 +485,7 @@ function VS5({ language }) {
       {/* Cap-on indicator */}
       <rect x={166} y={166} width={84} height={26} rx={9} fill="#dbeafe" />
       <text x={208} y={183} textAnchor="middle" fill="#0284c7" fontSize={11} fontWeight={800}>
-        {`🔒 ${SCENE_COPY.replaceCap[language] ?? SCENE_COPY.replaceCap.en}`}
+        {`${SCENE_COPY.replaceCap[language] ?? SCENE_COPY.replaceCap.en}`}
       </text>
       {/* Step badge */}
       <circle cx={32} cy={32} r={20} fill="#0284c7" />
@@ -678,7 +679,7 @@ export function InhalerGuide({ slug, language }) {
       {/* ── Header ── */}
       <div style={{ background: theme.bg, borderBottom: `2px solid ${theme.border}`, padding: "16px 20px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ fontSize: 24 }}>{isVent ? "💨" : "🌀"}</span>
+          <Wind size={24} color={theme.primary} aria-hidden="true" />
           <div>
             <h2 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: theme.primary, lineHeight: 1.2 }}>
               {TITLE[language] ?? TITLE.so}

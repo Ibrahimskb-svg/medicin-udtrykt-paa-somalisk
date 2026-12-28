@@ -22,8 +22,8 @@ const MYLIST_CARD_TEXT = {
 const HOYGA_AFKA_TEXT = {
   da: {
     eyebrow: "Fra samme afsender",
-    heading: "Vil du lære eller blive bedre til somalisk?",
-    body: "Bag SomaliMed står en dansk farmakonom, der ved siden af også underviser i somalisk sammen med sit team, Hoyga Afka. Det er et helt separat projekt — men følger du dem, kan du øve dit somalisk, mens du bruger SomaliMed til dit helbred.",
+    heading: "Vil du lære somalisk eller blive bedre til det?",
+    body: "Bag SomaliMed står en dansk farmakonom, der ved siden af også underviser i somalisk sammen med sit team, Hoyga Afka. Det er et helt separat projekt, men følger du dem, kan du øve dit somalisk, mens du bruger SomaliMed til dit helbred.",
     follow: "Følg",
     scan: "Scan koden",
     readMore: "Læs mere",
@@ -33,7 +33,7 @@ const HOYGA_AFKA_TEXT = {
   en: {
     eyebrow: "From the same person",
     heading: "Want to learn or improve your Somali?",
-    body: "SomaliMed is built by a Danish pharmaconomist who also teaches Somali alongside their team, Hoyga Afka. It's a fully separate project — but if you follow them, you can practice your Somali while using SomaliMed for your health.",
+    body: "SomaliMed is built by a Danish pharmaconomist who also teaches Somali alongside their team, Hoyga Afka. It's a fully separate project, but if you follow them, you can practice your Somali while using SomaliMed for your health.",
     follow: "Follow",
     scan: "Scan the code",
     readMore: "Read more",
@@ -43,7 +43,7 @@ const HOYGA_AFKA_TEXT = {
   so: {
     eyebrow: "Isla qofkii ayaa ka dambeeya",
     heading: "Ma rabtaa inaad barato Af-Soomaaliga ama aad sii horumariso?",
-    body: "SomaliMed waxaa ka dambeeya farmashiiste reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan — laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
+    body: "SomaliMed waxaa ka dambeeya farmashiiste reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan, laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
     follow: "La soco",
     scan: "Koodhka iskaan samee",
     readMore: "Sii akhri",
@@ -53,7 +53,7 @@ const HOYGA_AFKA_TEXT = {
   ar: {
     eyebrow: "من نفس الشخص",
     heading: "هل تريد تعلّم أو تحسين لغتك الصومالية؟",
-    body: "SomaliMed من إنشاء فني صيدلي دنماركي يقوم أيضًا بتدريس اللغة الصومالية مع فريقه، Hoyga Afka. إنه مشروع منفصل تمامًا — لكن إن تابعته يمكنك التدرب على الصومالية بينما تستخدم SomaliMed من أجل صحتك.",
+    body: "SomaliMed من إنشاء فني صيدلي دنماركي يقوم أيضًا بتدريس اللغة الصومالية مع فريقه، Hoyga Afka. إنه مشروع منفصل تمامًا، لكن إن تابعته يمكنك التدرب على الصومالية بينما تستخدم SomaliMed من أجل صحتك.",
     follow: "تابع",
     scan: "امسح الرمز",
     readMore: "اقرأ المزيد",
@@ -188,7 +188,7 @@ export function SiteFooter(){
           <div className="smf-help">
             <a href="tel:112"><b>112</b>{t[0]}</a>
             <a href="tel:1813"><b>1813</b>{t[1]}</a>
-            <a href="tel:+4582121212"><b dir="ltr">Giftlinjen · 82 12 12 12</b>{t[2]}</a>
+            <a href="tel:+4582121212"><b><bdi>Giftlinjen</bdi> <bdi dir="ltr" style={{whiteSpace:"nowrap"}}>82 12 12 12</bdi></b>{t[2]}</a>
           </div>
           <div className="smf-tools">
             <select value={language} aria-label={t[4]} onChange={e=>switchLanguage(e.target.value)}>
@@ -304,7 +304,7 @@ export function SiteFooter(){
                   </span>
                   <img
                     src={social.qr}
-                    alt={`${(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).scan} — ${social.handle}`}
+                    alt={`${(HOYGA_AFKA_TEXT[language] ?? HOYGA_AFKA_TEXT.so).scan}: ${social.handle}`}
                     className="h-16 w-16 rounded-lg"
                     style={{ border: "1px solid #f3c9cf" }}
                   />
@@ -345,7 +345,7 @@ export function SiteFooter(){
             </details>
           </div>
           <div className="smf-legal">
-            <span>© {new Date().getFullYear()} SomaliMed{text.footer2 ? " — "+text.footer2 : ""}</span>
+            <span>© {new Date().getFullYear()} SomaliMed{text.footer2 ? ". "+text.footer2 : ""}</span>
             <a href={"/persondatapolitik?lang="+language}>{LEGAL_LABELS[language].privacy}</a>
             <a href={"/cookiepolitik?lang="+language}>{LEGAL_LABELS[language].cookie}</a>
           </div>

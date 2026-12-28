@@ -26,7 +26,7 @@ const LABELS = {
     confirm: "Brug disse tidspunkter",
     cancel: "Annuller",
     disclaimer:
-      "Beregnet ud fra solens position for den valgte by (Muslim World League-metoden) — ikke en specifik moskés officielle skema.",
+      "Beregnet ud fra solens position for den valgte by (Muslim World League-metoden), ikke en specifik moskés officielle skema.",
     close: "Luk",
   },
   en: {
@@ -52,7 +52,7 @@ const LABELS = {
     confirm: "Use these times",
     cancel: "Cancel",
     disclaimer:
-      "Calculated from the sun's position for the chosen city (Muslim World League method) — not a specific mosque's official schedule.",
+      "Calculated from the sun's position for the chosen city (Muslim World League method), not a specific mosque's official schedule.",
     close: "Close",
   },
   so: {
@@ -78,7 +78,7 @@ const LABELS = {
     confirm: "Isticmaal waqtiyadan",
     cancel: "Jooji",
     disclaimer:
-      "Waxaa lagu xisaabiyay meesha qorraxdu ka muuqato ee magaalada la doortay (habka Muslim World League) — mana aha jadwalka rasmiga ah ee masaajid gaar ah.",
+      "Waxaa lagu xisaabiyay meesha qorraxdu ka muuqato ee magaalada la doortay (habka Muslim World League), mana aha jadwalka rasmiga ah ee masaajid gaar ah.",
     close: "Xir",
   },
   ar: {
@@ -104,7 +104,7 @@ const LABELS = {
     confirm: "استخدم هذه الأوقات",
     cancel: "إلغاء",
     disclaimer:
-      "محسوبة بناءً على موضع الشمس للمدينة المختارة (طريقة رابطة العالم الإسلامي) — وليست الجدول الرسمي لمسجد معين.",
+      "محسوبة بناءً على موضع الشمس للمدينة المختارة (طريقة رابطة العالم الإسلامي)، وليست الجدول الرسمي لمسجد معين.",
     close: "إغلاق",
   },
 };

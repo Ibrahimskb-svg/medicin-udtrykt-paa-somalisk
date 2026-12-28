@@ -8,10 +8,10 @@ import Link from "next/link";
 // detaljer. Samme sprog-genkendelse som app/error.jsx, plus nok
 // top-afstand til at undgå at kollidere med zoom-widgettens faste position.
 const TEXT = {
-  da: { title: "Siden blev ikke fundet", body: "Den side, du leder efter, findes ikke — den kan være flyttet eller slettet.", link: "Til forsiden" },
-  en: { title: "Page not found", body: "The page you're looking for doesn't exist — it may have been moved or removed.", link: "Go to homepage" },
-  so: { title: "Boggan lama helin", body: "Boggaad raadinayso ma jiro — waa laga yaabaa in la beddelay ama la tirtiray.", link: "Tag bogga hore" },
-  ar: { title: "الصفحة غير موجودة", body: "الصفحة التي تبحث عنها غير موجودة — ربما تم نقلها أو حذفها.", link: "الصفحة الرئيسية" },
+  da: { title: "Siden blev ikke fundet", body: "Den side, du leder efter, findes ikke. Den kan være flyttet eller slettet.", link: "Til forsiden" },
+  en: { title: "Page not found", body: "The page you're looking for doesn't exist. It may have been moved or removed.", link: "Go to homepage" },
+  so: { title: "Boggan lama helin", body: "Boggaad raadinayso ma jiro. Waa laga yaabaa in la beddelay ama la tirtiray.", link: "Tag bogga hore" },
+  ar: { title: "الصفحة غير موجودة", body: "الصفحة التي تبحث عنها غير موجودة. ربما تم نقلها أو حذفها.", link: "الصفحة الرئيسية" },
 };
 
 export default function NotFoundPage() {

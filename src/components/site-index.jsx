@@ -12,7 +12,7 @@ import { getDisplayName, uiText, languages } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
-import { BadgeCheck, BookOpen, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
+import { BadgeCheck, BookOpen, CircleCheck, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { LevelBadge } from "./level-badge";
@@ -48,8 +48,8 @@ const NAV_LABELS = {
 };
 
 const FAQ_MODAL_TITLE = {
-  da: "FAQ — Ofte stillede spørgsmål",
-  en: "FAQ — Frequently Asked Questions",
+  da: "Ofte stillede spørgsmål",
+  en: "Frequently asked questions",
   so: "Su'aalaha inta badan la isweydiiyo",
   ar: "الأسئلة الشائعة",
 };
@@ -58,28 +58,28 @@ const FAQ_MODAL_TITLE = {
 const SHARED_LIST_TEXT = {
   da: {
     title: (n) => `En medicinliste med ${n} ${n === 1 ? "medicinnavn" : "medicinnavne"} er delt med dig`,
-    body: "Vil du tilføje den til din egen liste? Den lægges oven i det, du allerede har — intet bliver overskrevet.",
+    body: "Vil du tilføje den til din egen liste? Den lægges oven i det, du allerede har. Intet bliver overskrevet.",
     add: "Tilføj til min liste",
     dismiss: "Nej tak",
     added: "Tilføjet til din medicinliste!",
   },
   en: {
     title: (n) => `A medicine list with ${n} ${n === 1 ? "medicine" : "medicines"} has been shared with you`,
-    body: "Add it to your own list? It's added on top of what you already have — nothing gets overwritten.",
+    body: "Add it to your own list? It's added on top of what you already have. Nothing gets overwritten.",
     add: "Add to my list",
     dismiss: "No thanks",
     added: "Added to your medicine list!",
   },
   so: {
     title: (n) => `Liis daawooyin ah oo ${n} ${n === 1 ? "daawo" : "daawooyin"} ku jiraan ayaa lagula wadaagay`,
-    body: "Ma rabtaa inaad ku darto liiskaaga gaarka ah? Waxay ku dari doontaa wixii aad hore u haysatay — waxba lama tirtiri doono.",
+    body: "Ma rabtaa inaad ku darto liiskaaga gaarka ah? Waxay ku dari doontaa wixii aad hore u haysatay. Waxba lama tirtiri doono.",
     add: "Ku dar liiskayga",
     dismiss: "Maya mahadsanid",
     added: "Waxaa lagu daray liiskaaga daawooyinka!",
   },
   ar: {
     title: (n) => `تمت مشاركة قائمة أدوية تحتوي على ${n} ${n === 1 ? "دواء" : "أدوية"} معك`,
-    body: "هل تريد إضافتها إلى قائمتك الخاصة؟ ستُضاف إلى ما لديك بالفعل — لن يُحذف شيء.",
+    body: "هل تريد إضافتها إلى قائمتك الخاصة؟ ستُضاف إلى ما لديك بالفعل. لن يُحذف شيء.",
     add: "أضف إلى قائمتي",
     dismiss: "لا شكرًا",
     added: "تمت الإضافة إلى قائمة أدويتك!",
@@ -87,10 +87,10 @@ const SHARED_LIST_TEXT = {
 };
 
 const GLOSSARY_LINK_TEXT = {
-  da: { label: "Forstå dit apoteksbesøg", desc: "En kort ordliste over apoteksord — recept, tilskud m.fl." },
-  en: { label: "Understand your pharmacy visit", desc: "A short glossary of Danish pharmacy words — prescription, reimbursement and more." },
-  so: { label: "Faham booqashadaada farmashiyaha", desc: "Liis kooban oo ku saabsan ereyada Deenishka ah ee farmashiyaha — warqadda daawada, kaalmada daawada, iwm." },
-  ar: { label: "افهم زيارتك للصيدلية", desc: "قائمة موجزة بمصطلحات الصيدلية الدنماركية — الوصفة الطبية، الدعم المالي وغيرها." },
+  da: { label: "Forstå dit apoteksbesøg", desc: "En kort ordliste over apoteksord: recept, tilskud m.fl." },
+  en: { label: "Understand your pharmacy visit", desc: "A short glossary of Danish pharmacy words: prescription, reimbursement and more." },
+  so: { label: "Faham booqashadaada farmashiyaha", desc: "Liis kooban oo ku saabsan ereyada Deenishka ah ee farmashiyaha: warqadda daawada, kaalmada daawada, iwm." },
+  ar: { label: "افهم زيارتك للصيدلية", desc: "قائمة موجزة بمصطلحات الصيدلية الدنماركية: الوصفة الطبية، الدعم المالي وغيرها." },
 };
 // Samme titler som Min medicinliste-modalen selv bruger (my-list-modal.jsx),
 // genbrugt her til hero-forhåndsvisningen i stedet for at opfinde ny tekst.
@@ -113,10 +113,10 @@ const PRAYER_CARD_TEXT = {
   ar: { label: "تذكير السحور/الإفطار", desc: "احصل على تذكير تقويمي لمواعيد أدويتك، متوافق مع السحور والإفطار في مدينتك." },
 };
 const SEVERITY_BANNER_TEXT = {
-  da: { label: "Er dette alvorligt?", desc: "Skriv et symptom og se med det samme om det er en almindelig bivirkning eller en advarsel — plus hvornår du altid skal ringe 112." },
-  en: { label: "Is this serious?", desc: "Type a symptom and instantly see whether it's a common side effect or a warning — plus when to always call 112." },
-  so: { label: "Tani ma halis ah?", desc: "Qor calaamad oo isla markiiba ogow haddii ay tahay waxyeello caadi ah ama digniin — iyo goorta aad had iyo jeer wici lahayd 112." },
-  ar: { label: "هل هذا خطير؟", desc: "اكتب عرضًا واعرف فورًا إن كان عرضًا جانبيًا شائعًا أو تحذيرًا — بالإضافة إلى متى يجب الاتصال بالرقم 112 دائمًا." },
+  da: { label: "Er dette alvorligt?", desc: "Skriv et symptom og se med det samme om det er en almindelig bivirkning eller en advarsel, plus hvornår du altid skal ringe 112." },
+  en: { label: "Is this serious?", desc: "Type a symptom and instantly see whether it's a common side effect or a warning, plus when to always call 112." },
+  so: { label: "Tani ma halis ah?", desc: "Qor calaamad oo isla markiiba ogow haddii ay tahay waxyeello caadi ah ama digniin, iyo goorta aad had iyo jeer wici lahayd 112." },
+  ar: { label: "هل هذا خطير؟", desc: "اكتب عرضًا واعرف فورًا إن كان عرضًا جانبيًا شائعًا أو تحذيرًا، بالإضافة إلى متى يجب الاتصال بالرقم 112 دائمًا." },
 };
 // Somalisk/arabisk er et førsteudkast (samme forbehold som testimonial-wall.jsx).
 const READ_TESTIMONIALS_CARD_TEXT = {
@@ -138,7 +138,7 @@ const NAV_ICON_COLORS = {
 // ── Contact data ───────────────────────────────────────────────────────────
 const CONTACT_DATA = {
   da: {
-    intro: "Har du spørgsmål om et lægemiddel eller feedback på siden? Du er altid velkommen til at skrive — jeg svarer typisk inden for 1–2 hverdage.",
+    intro: "Har du spørgsmål om et lægemiddel eller feedback på siden? Du er altid velkommen til at skrive. Jeg svarer typisk inden for 1–2 hverdage.",
     chatTitle: "Chat direkte med Ibrahim",
     chatDesc: "Du kan skrive via chat-ikonet nederst til højre.",
     emailLabel: "Eller skriv via e-mail",
@@ -147,7 +147,7 @@ const CONTACT_DATA = {
     topics: ["Spørgsmål om et lægemiddel", "Forslag til nye emner", "Fejl eller mangler", "Generel feedback"],
   },
   en: {
-    intro: "Do you have a question about a medicine or feedback on the site? Feel free to reach out — I usually respond within 1–2 working days.",
+    intro: "Do you have a question about a medicine or feedback on the site? Feel free to reach out. I usually respond within 1–2 working days.",
     chatTitle: "Chat directly with Ibrahim",
     chatDesc: "Use the chat icon in the bottom right corner.",
     emailLabel: "Or send an email",
@@ -156,16 +156,16 @@ const CONTACT_DATA = {
     topics: ["Questions about a medicine", "Suggestions", "Errors", "General feedback"],
   },
   so: {
-    intro: "Ma qabtaa su'aal ku saabsan daawo ama faallo ku saabsan bogga? Ii soo qor — waxaan kuugu jawaabi doonaa 1–2 maalmood gudahood.",
+    intro: "Ma qabtaa su'aal ku saabsan daawo ama faallo ku saabsan bogga? Ii soo qor. Waxaan kuugu jawaabi doonaa 1–2 maalmood oo shaqo gudahood.",
     chatTitle: "La xiriir Ibraahim",
     chatDesc: "Isticmaal chat-ka hoose ee midig.",
     emailLabel: "Ama ii soo dir email",
-    emailNote: "Jawaab 1–2 maalmood gudahood",
+    emailNote: "Jawaab 1–2 maalmood oo shaqo gudahood",
     responseTitle: "Waxaad wax ka qori kartaa:",
     topics: ["Su'aalo ku saabsan daawo", "Talooyin", "Khaladaad", "Faallo"],
   },
   ar: {
-    intro: "هل لديك سؤال حول دواء أو ملاحظة على الموقع؟ يمكنك التواصل معي — أجيب عادة خلال يوم أو يومين عمل.",
+    intro: "هل لديك سؤال حول دواء أو ملاحظة على الموقع؟ يمكنك التواصل معي. أجيب عادة خلال يوم أو يومين عمل.",
     chatTitle: "تواصل مع إبراهيم",
     chatDesc: "استخدم أيقونة المحادثة في أسفل يمين الصفحة.",
     emailLabel: "أو عبر البريد الإلكتروني",
@@ -265,20 +265,20 @@ const ABOUT_SITE_TAGLINE = {
 
 const ABOUT_SITE_BULLETS = {
   da: [
-    { icon:"pills",     text:"25 nøje udvalgte lægemidler – dem jeg oftest møder på apoteket og rådgiver om." },
+    { icon:"pills",     text:"25 nøje udvalgte lægemidler, dem jeg oftest møder på apoteket og rådgiver om." },
     { icon:"school",    text:"Tilgængelig på somalisk, engelsk, dansk og arabisk." },
     { icon:"education", text:"Bygger på faglig og pålidelig viden og er formidlet klart, kortfattet og letforståeligt." },
     { icon:"work",      text:"Der tilføjes løbende nye lægemidler og emner i dialog med apotekspersonale samt patienter og kunder, så indholdet afspejler de reelle behov hos dem, der bruger det." },
   ],
   en: [
-    { icon:"pills",     text:"25 carefully selected medicines – the ones I most often encounter and advise on in the pharmacy." },
+    { icon:"pills",     text:"25 carefully selected medicines, the ones I most often encounter and advise on in the pharmacy." },
     { icon:"school",    text:"Available in Somali, English, Danish and Arabic." },
     { icon:"education", text:"Based on reliable professional knowledge and presented in a clear, concise and easy-to-understand way." },
     { icon:"work",      text:"New medicines and topics are added regularly in dialogue with pharmacy staff, patients and customers, so the content reflects the real needs of the people who use it." },
   ],
   so: [
-    { icon:"pills",     text:"25 dawo oo si taxaddar leh loo xulay — kuwa aan inta badan kula kulmo farmashiyaha oo aan dadka kala taliyo." },
-    { icon:"school",    text:"Waxa lagu heli karaa Af-Soomaali, Af-Ingiriisi, Af-Daanish iyo Af-Carabi." },
+    { icon:"pills",     text:"25 dawo oo si taxaddar leh loo xulay, kuwa aan inta badan kula kulmo farmashiyaha oo aan dadka kala taliyo." },
+    { icon:"school",    text:"Waxa lagu heli karaa Af-Soomaali, Af-Ingiriisi, Af-Deenish iyo Af-Carabi." },
     { icon:"education", text:"Waxay ku dhisan tahay aqoon xirfadeed oo lagu kalsoonaan karo, waxaana loo qoray si cad, kooban oo si fudud loo fahmi karo." },
     { icon:"work",      text:"Si joogto ah ayaa loogu daraa dawooyin iyo mawduucyo cusub, iyadoo lala tashanayo shaqaalaha farmashiyaha iyo bukaannada iyo macaamiisha, si waxa lagu darayo ay uga tarjumaan baahida dhabta ah ee dadka isticmaala." },
   ],
@@ -294,10 +294,10 @@ const ABOUT_SITE_BULLETS = {
 
 // ── Feedback data ──────────────────────────────────────────────────────────
 const FEEDBACK_DATA = {
-  da: { formTitle:"Send mig ris, ros eller forslag", subtitle:"Din mening betyder noget. Del gerne din oplevelse med Somalimed.", praise:"Ros 👍", criticism:"Ris 👎", suggestion:"Forslag 💡", placeholder:"Skriv din besked her...", send:"Send besked", sent:"Tak for din besked! 🙏", nameLabel:"Dit navn", cityLabel:"Din by", emailLabel:"Din e-mail (valgfri)", phoneLabel:"Telefonnummer (valgfri)", requiredHint:"* skal udfyldes" },
-  en: { formTitle:"Send me praise, criticism or suggestions", subtitle:"Your opinion matters. Feel free to share your experience with Somalimed.", praise:"Praise 👍", criticism:"Criticism 👎", suggestion:"Suggestion 💡", placeholder:"Write your message here...", send:"Send message", sent:"Thank you for your message! 🙏", nameLabel:"Your name", cityLabel:"Your city", emailLabel:"Your email (optional)", phoneLabel:"Phone number (optional)", requiredHint:"* required" },
-  so: { formTitle:"Ii dir amaano, dhaleeceyn ama talo", subtitle:"Ra'yaagaagu waa muhiim. Ila wadaag khibradaada Somalimed.", praise:"Amaano 👍", criticism:"Dhaleeceyn 👎", suggestion:"Talooyin 💡", placeholder:"Halkan ku qor fariintaada...", send:"Dir fariinta", sent:"Mahadsanid fariintaada! 🙏", nameLabel:"Magacaaga", cityLabel:"Magaalada aad ku nooshahay", emailLabel:"Emailkaaga (ikhtiyaari)", phoneLabel:"Lambarka taleefanka (ikhtiyaari)", requiredHint:"* waa lagama maarmaan" },
-  ar: { formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء 👍", criticism:"نقد 👎", suggestion:"اقتراح 💡", placeholder:"اكتب رسالتك هنا...", send:"إرسال الرسالة", sent:"شكرا على رسالتك! 🙏", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
+  da: { formTitle:"Send mig ris, ros eller forslag", subtitle:"Din mening betyder noget. Del gerne din oplevelse med Somalimed.", praise:"Ros", criticism:"Ris", suggestion:"Forslag", placeholder:"Skriv din besked her", send:"Send besked", sent:"Tak for din besked", nameLabel:"Dit navn", cityLabel:"Din by", emailLabel:"Din e-mail (valgfri)", phoneLabel:"Telefonnummer (valgfri)", requiredHint:"* skal udfyldes" },
+  en: { formTitle:"Send me praise, criticism or suggestions", subtitle:"Your opinion matters. Feel free to share your experience with Somalimed.", praise:"Praise", criticism:"Criticism", suggestion:"Suggestion", placeholder:"Write your message here", send:"Send message", sent:"Thank you for your message", nameLabel:"Your name", cityLabel:"Your city", emailLabel:"Your email (optional)", phoneLabel:"Phone number (optional)", requiredHint:"* required" },
+  so: { formTitle:"Ii dir amaano, dhaleeceyn ama talo", subtitle:"Ra'yaagaagu waa muhiim. Ila wadaag khibradaada Somalimed.", praise:"Amaano", criticism:"Dhaleeceyn", suggestion:"Talooyin", placeholder:"Halkan ku qor fariintaada", send:"Dir fariinta", sent:"Mahadsanid fariintaada", nameLabel:"Magacaaga", cityLabel:"Magaalada aad ku nooshahay", emailLabel:"Emailkaaga (ikhtiyaari)", phoneLabel:"Lambarka taleefanka (ikhtiyaari)", requiredHint:"* waa lagama maarmaan" },
+  ar: { formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء", criticism:"نقد", suggestion:"اقتراح", placeholder:"اكتب رسالتك هنا", send:"إرسال الرسالة", sent:"شكرا على رسالتك", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
 };
 
 
@@ -563,7 +563,7 @@ export function ContactModal({language,onClose}){
       <div style={{borderTop:"1.5px solid #e5e7eb",paddingTop:"20px"}}>
         {sent?(
           <div style={{textAlign:"center",padding:"24px 0"}}>
-            <div style={{fontSize:"40px",marginBottom:"12px"}}>🙏</div>
+            <CircleCheck size={40} color={theme.primary} aria-hidden="true" style={{margin:"0 auto 12px"}}/>
             <p style={{fontWeight:700,fontSize:"16px",color:"#0f172a"}}>{fb.sent}</p>
           </div>
         ):(
@@ -660,7 +660,7 @@ export function FAQModal({language,onClose}){
           padding: "12px 14px", textDecoration: "none", textAlign: isRtl ? "right" : "left",
         }}
       >
-        <span style={{ fontSize: "20px", flexShrink: 0 }} aria-hidden="true">📖</span>
+        <BookOpen size={20} color={theme.primary} aria-hidden="true" style={{ flexShrink: 0 }} />
         <span>
           <span style={{ display: "block", fontSize: "13px", fontWeight: 800, color: theme.primary }}>
             {(GLOSSARY_LINK_TEXT[language] ?? GLOSSARY_LINK_TEXT.so).label} ↗
@@ -1002,9 +1002,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-white/85">
                 <span className="flex items-center gap-1.5"><span className="text-lg font-black text-white">{indexData.items.length}</span>{chromeText.medicinesStat}</span>
-                <span className="text-white/40 hidden xs:inline">·</span>
                 <span className="flex items-center gap-1.5"><span className="text-lg font-black text-white">4</span>{chromeText.languagesStat}</span>
-                <span className="text-white/40 hidden xs:inline">·</span>
                 <span>{chromeText.heroFormatValue}</span>
               </div>
             </div>
@@ -1109,7 +1107,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             aria-hidden="true"
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-2xl sm:h-14 sm:w-14"
           >
-            📖
+            <BookOpen size={26} color="#fff" />
           </span>
           <span className="flex-1">
             <span className="block text-base font-extrabold text-white sm:text-lg">
@@ -1348,7 +1346,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                           onClick={()=>setExpandedSlug(isExpanded?null:item.slug)}
                           aria-expanded={isExpanded}
                           aria-controls={introId}
-                          aria-label={`${displayName} — ${isExpanded?chromeText.quickInfoHide:chromeText.quickInfoToggle}`}
+                          aria-label={`${displayName}: ${isExpanded?chromeText.quickInfoHide:chromeText.quickInfoToggle}`}
                         >
                           <span className="flex shrink-0 items-center justify-center rounded-2xl border shadow-[0_10px_24px_rgba(15,23,42,0.08)]" style={{width:56,height:56,background:style.bg,borderColor:`${style.color}22`}}>
                             <img src={`${ICON_BASE}${iconFile}`} alt="" style={{width:38,height:38,objectFit:"contain",mixBlendMode:"multiply"}} onError={(e)=>{e.currentTarget.style.display="none";}}/>
@@ -1396,7 +1394,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                         )}
 
                         <Link
-                          aria-label={chromeText.openDetails+" · "+displayName}
+                          aria-label={chromeText.openDetails+": "+displayName}
                           className="group hover-lift mt-auto flex items-center justify-between border-t pt-3 sm:pt-4"
                           style={{borderColor:"var(--border)",marginTop:"0.875rem"}}
                           href={{pathname:`/${item.href}`,query:{lang:language}}}

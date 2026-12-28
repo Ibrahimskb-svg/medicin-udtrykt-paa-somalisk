@@ -3,6 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle } from "lucide-react";
 import QRCode from "qrcode";
 
 import { InhalerGuide } from "./inhaler-guide";
@@ -79,10 +80,10 @@ function ShieldCheckIcon({ size = 14, color = "#94a3b8" }) {
 }
 
 const EMERGENCY = {
-  da: { label: "Nødsituationer", poison: "Giftlinjen – ring ved mistanke om forgiftning", emergency: "Akut nødsituation" },
-  en: { label: "Emergencies", poison: "Poison Helpline – call if you suspect poisoning", emergency: "Emergency" },
-  so: { label: "Xaaladaha degdegga ah", poison: "Khadka Sunta – wac haddii qof sun ku sumoobay", emergency: "Xaalad degdeg ah" },
-  ar: { label: "حالات الطوارئ", poison: "خط السموم – اتصل عند الاشتباه بالتسمم", emergency: "طوارئ" },
+  da: { label: "Nødsituationer", poison: "Giftlinjen, ring ved mistanke om forgiftning", emergency: "Akut nødsituation" },
+  en: { label: "Emergencies", poison: "Poison Helpline, call if you suspect poisoning", emergency: "Emergency" },
+  so: { label: "Xaaladaha degdegga ah", poison: "Khadka Sunta, wac haddii qof sun ku sumoobay", emergency: "Xaalad degdeg ah" },
+  ar: { label: "حالات الطوارئ", poison: "خط السموم، اتصل عند الاشتباه بالتسمم", emergency: "طوارئ" },
 };
 
 // Skal tælles op, når lydfilerne laves om. Ellers afspiller telefoner, der har
@@ -90,10 +91,10 @@ const EMERGENCY = {
 const AUDIO_VERSION = 3;
 
 const SHARE_LABELS = {
-  da: { whatsapp: "Del på WhatsApp", print: "Udskriv siden", pdf: "Gem som PDF", qr: "QR-kode", addToList: "Tilføj til min liste", onList: "På din liste", remind: "Påmind mig", reminded: "Påmindelse hentet", alignPrayer: "Bønnetider", counterCards: "Skranke-kort til denne medicin", checkSeverity: "Er dette alvorligt?", checkSeverityDesc: "Skriv et symptom og se om det er en almindelig bivirkning eller en advarsel for denne medicin — plus hvornår du altid skal ringe 112." },
-  en: { whatsapp: "Share on WhatsApp", print: "Print page", pdf: "Save as PDF", qr: "QR code", addToList: "Add to my list", onList: "On your list", remind: "Remind me", reminded: "Reminder downloaded", alignPrayer: "Prayer times", counterCards: "Counter cards for this medicine", checkSeverity: "Is this serious?", checkSeverityDesc: "Type a symptom and see whether it's a common side effect or a warning for this medicine — plus when to always call 112." },
-  so: { whatsapp: "La wadaag WhatsApp", print: "Daabac bogga", pdf: "Keyd sida PDF", qr: "Koodhka QR", addToList: "Ku dar liiskaaga", onList: "Wuxuu ku jiraa liiskaaga", remind: "I xasuusi", reminded: "Xasuusintii waa la soo dejiyay", alignPrayer: "Waqtiyada salaadda", counterCards: "Kaararka daawadan", checkSeverity: "Tani ma halis ah?", checkSeverityDesc: "Qor calaamad oo ogow haddii ay tahay waxyeello caadi ah ama digniin la xiriirta daawadan — iyo goorta aad had iyo jeer wici lahayd 112." },
-  ar: { whatsapp: "مشاركة عبر واتساب", print: "طباعة الصفحة", pdf: "احفظ كملف PDF", qr: "رمز QR", addToList: "أضف إلى قائمتي", onList: "في قائمتك", remind: "ذكّرني", reminded: "تم تنزيل التذكير", alignPrayer: "أوقات الصلاة", counterCards: "بطاقات هذا الدواء", checkSeverity: "هل هذا خطير؟", checkSeverityDesc: "اكتب عرضًا واعرف إن كان عرضًا جانبيًا شائعًا أو تحذيرًا لهذا الدواء — بالإضافة إلى متى يجب الاتصال بالرقم 112 دائمًا." },
+  da: { whatsapp: "Del på WhatsApp", print: "Udskriv siden", pdf: "Gem som PDF", qr: "QR-kode", addToList: "Tilføj til min liste", onList: "På din liste", remind: "Påmind mig", reminded: "Påmindelse hentet", alignPrayer: "Bønnetider", counterCards: "Skranke-kort til denne medicin", checkSeverity: "Er dette alvorligt?", checkSeverityDesc: "Skriv et symptom og se om det er en almindelig bivirkning eller en advarsel for denne medicin, plus hvornår du altid skal ringe 112." },
+  en: { whatsapp: "Share on WhatsApp", print: "Print page", pdf: "Save as PDF", qr: "QR code", addToList: "Add to my list", onList: "On your list", remind: "Remind me", reminded: "Reminder downloaded", alignPrayer: "Prayer times", counterCards: "Counter cards for this medicine", checkSeverity: "Is this serious?", checkSeverityDesc: "Type a symptom and see whether it's a common side effect or a warning for this medicine, plus when to always call 112." },
+  so: { whatsapp: "La wadaag WhatsApp", print: "Daabac bogga", pdf: "Keyd sida PDF", qr: "Koodhka QR", addToList: "Ku dar liiskaaga", onList: "Wuxuu ku jiraa liiskaaga", remind: "I xasuusi", reminded: "Xasuusintii waa la soo dejiyay", alignPrayer: "Waqtiyada salaadda", counterCards: "Kaararka daawadan", checkSeverity: "Tani ma halis ah?", checkSeverityDesc: "Qor calaamad oo ogow haddii ay tahay waxyeello caadi ah ama digniin la xiriirta daawadan, iyo goorta aad had iyo jeer wici lahayd 112." },
+  ar: { whatsapp: "مشاركة عبر واتساب", print: "طباعة الصفحة", pdf: "احفظ كملف PDF", qr: "رمز QR", addToList: "أضف إلى قائمتي", onList: "في قائمتك", remind: "ذكّرني", reminded: "تم تنزيل التذكير", alignPrayer: "أوقات الصلاة", counterCards: "بطاقات هذا الدواء", checkSeverity: "هل هذا خطير؟", checkSeverityDesc: "اكتب عرضًا واعرف إن كان عرضًا جانبيًا شائعًا أو تحذيرًا لهذا الدواء، بالإضافة إلى متى يجب الاتصال بالرقم 112 دائمًا." },
 };
 
 const QR_LABELS = {
@@ -320,7 +321,7 @@ export function MedicinePage({ medicine, initialLang }) {
         p{font-size:11px;color:#64748b;margin:0;}
       </style>
       </head><body>
-        <img src="${qrDataUrl}" alt="QR – ${data.drugName}" />
+        <img src="${qrDataUrl}" alt="QR: ${data.drugName}" />
         <h1>${data.drugName}</h1>
         <p>Somalimed.dk</p>
         <script>window.onload=function(){window.print();};</script>
@@ -433,10 +434,10 @@ export function MedicinePage({ medicine, initialLang }) {
           </div>
           <p class="pdf-block" style="margin-top:22px;font-size:12px;color:#64748b;line-height:1.6;text-align:center;">${escapeHtml(data.footerNote || "")}</p>
           <div class="pdf-block" style="margin-top:16px;padding:14px 18px;border-radius:10px;background:#fff5f5;border:1.5px solid #fca5a5;">
-            <p style="margin:0 0 6px;font-weight:700;font-size:13px;color:#991b1b;">🚨 ${escapeHtml(emergency.label)}</p>
-            <p style="margin:0;font-size:13px;color:#7f1d1d;line-height:1.7;">${escapeHtml(emergency.poison)}: 82 12 12 12 · ${escapeHtml(emergency.emergency)}: 112</p>
+            <p style="margin:0 0 6px;font-weight:700;font-size:13px;color:#991b1b;">${escapeHtml(emergency.label)}</p>
+            <p style="margin:0;font-size:13px;color:#7f1d1d;line-height:1.7;">${escapeHtml(emergency.poison)}: 82 12 12 12<br>${escapeHtml(emergency.emergency)}: 112</p>
           </div>
-          <p class="pdf-block" style="margin-top:22px;font-size:11px;color:#5B6B80;text-align:center;">${escapeHtml(getSiteEditText(language))} · Somalimed.dk</p>
+          <p class="pdf-block" style="margin-top:22px;font-size:11px;color:#5B6B80;text-align:center;">${escapeHtml(getSiteEditText(language))} | Somalimed.dk</p>
         </div>
       </div>
     `;
@@ -531,7 +532,7 @@ export function MedicinePage({ medicine, initialLang }) {
                 boxShadow:"0 8px 24px rgba(13,148,136,0.15)",
               }}>
                 {qrDataUrl ? (
-                  <img src={qrDataUrl} alt={`QR – ${data.drugName}`} width={220} height={220} style={{ display:"block", width:220, height:220 }} />
+                  <img src={qrDataUrl} alt={`QR: ${data.drugName}`} width={220} height={220} style={{ display:"block", width:220, height:220 }} />
                 ) : (
                   <div style={{ width:220, height:220, display:"flex", alignItems:"center", justifyContent:"center", color:"#5B6B80", fontSize:"13px" }} aria-live="polite">…</div>
                 )}
@@ -595,7 +596,7 @@ export function MedicinePage({ medicine, initialLang }) {
                 </button>
 
                 <a
-                  href={`sms:?body=${encodeURIComponent(`${data.drugName} – Somalimed\n${pageUrl}`)}`}
+                  href={`sms:?body=${encodeURIComponent(`${data.drugName} | Somalimed\n${pageUrl}`)}`}
                   className="hover-lift"
                   style={{
                     display:"flex", alignItems:"center", justifyContent:"center", gap:"8px",
@@ -718,7 +719,7 @@ export function MedicinePage({ medicine, initialLang }) {
           direction: isRtl ? "rtl" : "ltr",
         }}>
           <a
-            href={"https://wa.me/?text=" + encodeURIComponent((data.drugName || medicine.slug) + " – Somalimed\nhttps://www.somalimed.dk/" + medicine.slug)}
+            href={"https://wa.me/?text=" + encodeURIComponent((data.drugName || medicine.slug) + " | Somalimed\nhttps://www.somalimed.dk/" + medicine.slug)}
             target="_blank"
             rel="noopener noreferrer"
             className="hover-lift"
@@ -1042,7 +1043,7 @@ export function MedicinePage({ medicine, initialLang }) {
             textAlign: language === "ar" ? "right" : "left",
             direction: language === "ar" ? "rtl" : "ltr",
           }}>
-            <span style={{ fontSize: "20px", flexShrink: 0 }}>🚨</span>
+            <AlertTriangle size={20} color="#b91c1c" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
             <div>
               <p style={{ margin: "0 0 6px", fontWeight: 700, fontSize: "13px", color: "#991b1b" }}>
                 {(EMERGENCY[language] ?? EMERGENCY.so).label}
@@ -1050,7 +1051,7 @@ export function MedicinePage({ medicine, initialLang }) {
               <p style={{ margin: 0, fontSize: "13px", color: "#7f1d1d", lineHeight: 1.7 }}>
                 {(EMERGENCY[language] ?? EMERGENCY.so).poison}:{" "}
                 <a href="tel:82121212" style={{ fontWeight: 700, color: "#dc2626", textDecoration: "none" }}>82 12 12 12</a>
-                {"  ·  "}
+                <br />
                 {(EMERGENCY[language] ?? EMERGENCY.so).emergency}:{" "}
                 <a href="tel:112" style={{ fontWeight: 700, color: "#dc2626", textDecoration: "none" }}>112</a>
               </p>

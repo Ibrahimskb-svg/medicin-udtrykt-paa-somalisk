@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle, Camera } from "lucide-react";
+import { AlertTriangle, Camera, CircleCheck, CircleMinus } from "lucide-react";
 import { useRef, useState } from "react";
 import { getDisplayName } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
@@ -13,56 +13,56 @@ const indexData = getIndexData();
 const TEXTS = {
   da: {
     startTitle: "Scan flere æsker på én gang",
-    startIntro: "Tag billeder af dine æsker én efter én — hver genkendt æske bliver automatisk tilføjet til listen, i den rækkefølge du scanner dem.",
+    startIntro: "Tag billeder af dine æsker én efter én. Hver genkendt æske bliver automatisk tilføjet til listen, i den rækkefølge du scanner dem.",
     step: (n, max) => `Æske ${n} af ${max}`,
     captureBtn: "Tag foto",
     nextBtn: "Scan næste æske",
-    processing: "Læser æsken…",
-    foundSuffix: "— tilføjet til listen",
-    notFound: "Ikke genkendt — gå videre til næste",
-    error: "Kunne ikke læse billedet — gå videre til næste",
+    processing: "Læser æsken",
+    foundSuffix: "tilføjet til listen",
+    notFound: "Ikke genkendt. Gå videre til næste.",
+    error: "Kunne ikke læse billedet. Gå videre til næste.",
     doneBtn: "Færdig",
     maxReached: "Du har nået grænsen på 5 æsker for én omgang.",
     summary: (n) => `${n} ${n === 1 ? "æske" : "æsker"} tilføjet til listen.`,
   },
   en: {
     startTitle: "Scan multiple boxes at once",
-    startIntro: "Take photos of your boxes one at a time — each recognized box is added to the list automatically, in the order you scan them.",
+    startIntro: "Take photos of your boxes one at a time. Each recognized box is added to the list automatically, in the order you scan them.",
     step: (n, max) => `Box ${n} of ${max}`,
     captureBtn: "Take photo",
     nextBtn: "Scan next box",
-    processing: "Reading the box…",
-    foundSuffix: "— added to the list",
-    notFound: "Not recognized — continue to the next one",
-    error: "Couldn't read the photo — continue to the next one",
+    processing: "Reading the box",
+    foundSuffix: "added to the list",
+    notFound: "Not recognized. Continue to the next one.",
+    error: "Couldn't read the photo. Continue to the next one.",
     doneBtn: "Done",
     maxReached: "You've reached the limit of 5 boxes per round.",
     summary: (n) => `${n} ${n === 1 ? "box" : "boxes"} added to the list.`,
   },
   so: {
     startTitle: "Sawir dhowr baakadood oo daawo mar keliya",
-    startIntro: "Sawir baakadaha midba mid — baakad kasta oo la aqoonsado waxaa si toos ah loogu darayaa liiska, sida aad u sawirto.",
+    startIntro: "Sawir baakadaha midba mid. Baakad kasta oo la aqoonsado waxaa si toos ah loogu darayaa liiska, sida aad u sawirto.",
     step: (n, max) => `Baakad ${n} ee ${max}`,
     captureBtn: "Qaado sawir",
     nextBtn: "Sawir baakadda xigta",
-    processing: "Baakadda waa la akhrinayaa…",
-    foundSuffix: "— waa lagu daray liiska",
-    notFound: "Lama aqoonsan — sii wad tan xigta",
-    error: "Sawirka lama akhrin karin — sii wad tan xigta",
+    processing: "Baakadda waa la akhrinayaa",
+    foundSuffix: "waa lagu daray liiska",
+    notFound: "Lama aqoonsan. Sii wad tan xigta.",
+    error: "Sawirka lama akhrin karin. Sii wad tan xigta.",
     doneBtn: "Dhammayso",
     maxReached: "Waxaad gaartay xadka 5 baakadood ee hal wareeg.",
     summary: (n) => `${n} baakadood ayaa lagu daray liiska.`,
   },
   ar: {
     startTitle: "مسح عدة علب دفعة واحدة",
-    startIntro: "التقط صورًا لعلبك واحدة تلو الأخرى — تُضاف كل علبة يتم التعرف عليها تلقائيًا إلى القائمة، بحسب ترتيب التصوير.",
+    startIntro: "التقط صورًا لعلبك واحدة تلو الأخرى. تُضاف كل علبة يتم التعرف عليها تلقائيًا إلى القائمة، بحسب ترتيب التصوير.",
     step: (n, max) => `العلبة ${n} من ${max}`,
     captureBtn: "التقاط صورة",
     nextBtn: "تصوير العلبة التالية",
-    processing: "جارٍ قراءة العلبة…",
-    foundSuffix: "— أُضيفت إلى القائمة",
-    notFound: "لم يتم التعرف عليها — الانتقال إلى التالية",
-    error: "تعذّرت قراءة الصورة — الانتقال إلى التالية",
+    processing: "جارٍ قراءة العلبة",
+    foundSuffix: "أُضيفت إلى القائمة",
+    notFound: "لم يتم التعرف عليها. الانتقال إلى التالية.",
+    error: "تعذّرت قراءة الصورة. الانتقال إلى التالية.",
     doneBtn: "إنهاء",
     maxReached: "بلغت الحد الأقصى وهو 5 علب لكل جولة.",
     summary: (n) => `تمت إضافة ${n} ${n === 1 ? "علبة" : "علب"} إلى القائمة.`,
@@ -73,8 +73,8 @@ function StatusIcon({ status }) {
   if (status === "processing") {
     return <span aria-hidden="true" className="batch-scan-spinner" style={{ display: "inline-block", width: 12, height: 12, borderRadius: "50%", border: "2px solid #cbd5e1", borderTopColor: "#0D9488", animation: "sm-batch-spin 0.7s linear infinite", flexShrink: 0 }} />;
   }
-  if (status === "found") return <span aria-hidden="true" style={{ flexShrink: 0 }}>✅</span>;
-  if (status === "not-found") return <span aria-hidden="true" style={{ flexShrink: 0 }}>➖</span>;
+  if (status === "found") return <CircleCheck size={17} aria-hidden="true" color="#0f766e" style={{ flexShrink: 0 }} />;
+  if (status === "not-found") return <CircleMinus size={17} aria-hidden="true" color="#64748b" style={{ flexShrink: 0 }} />;
   return <AlertTriangle size={17} aria-hidden="true" color="#9a3412" style={{ flexShrink: 0 }} />;
 }
 
