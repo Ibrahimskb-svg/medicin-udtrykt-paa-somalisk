@@ -521,7 +521,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-oversigt/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Amlodipin: mod forhøjet blodtryk",
@@ -927,7 +927,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Atorvastatin: kolesterol",
@@ -1327,7 +1327,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Diclofenac: smerter og betændelse",
@@ -1695,7 +1695,8 @@ export const siteMedicines = [
             "Raadi gargaar degdeg ah haddii aad aragto dhiig ku jira kaadida ama saxarada, saxaro madow, dhiig ku jira mataggaaga ama nabarro badan oo aan caadi ahayn.",
             "U sheeg dhakhtarkaaga ama dhakhtarka ilkaha ka hor qalliin ama daaweynta ilkaha.",
             "Haddii aad si xun u dhacdo ama madaxa ku dhacdo adigoo qaadanaya Eliquis, waa muhiim in dhakhtarkaagu si gaar ah kuu qiimeeyo.",
-            "Haddii Eliquis si kedis ah loo joojiyo, waxay kordhin kartaa khatarta xinjiro dhiig ama istaroog."
+            "Haddii Eliquis si kedis ah loo joojiyo, waxay kordhin kartaa khatarta xinjiro dhiig ama istaroog.",
+            "Haddii aad uur leedahay ama aad naaska nuujiso, la hadal dhakhtarkaaga ka hor intaadan qaadan Eliquis. Waa in aan la isticmaalin xilliga uurka. Haddii aad uur yeelato inta aad daawada qaadanayso, isla markiiba wac dhakhtarkaaga. Iskaa ha u joojin."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -1729,7 +1730,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Eliquis (apixaban): blodfortyndende",
@@ -1774,7 +1775,8 @@ export const siteMedicines = [
             "Søg hurtigt hjælp, hvis du får blod i urinen eller afføringen, sort afføring, blodigt opkast eller mange uforklarlige blå mærker.",
             "Fortæl læge eller tandlæge, at du tager Eliquis, før operation eller tandbehandling.",
             "Hvis du slår hovedet eller falder hårdt, mens du er i behandling, er det vigtigt at blive vurderet.",
-            "Stop ikke medicinen pludseligt uden lægens råd. Det kan øge risikoen for blodpropper eller blodprop i hjernen."
+            "Stop ikke medicinen pludseligt uden lægens råd. Det kan øge risikoen for blodpropper eller blodprop i hjernen.",
+            "Er du gravid, eller ammer du, så tal med lægen, før du tager Eliquis. Det bør ikke bruges under graviditet. Bliver du gravid under behandlingen, så ring til lægen med det samme. Stop ikke selv."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -1853,7 +1855,8 @@ export const siteMedicines = [
             "Seek help quickly if you get blood in the urine or stool, black stools, vomiting blood, or unusual bruising.",
             "Tell doctors or dentists that you take Eliquis before surgery or dental treatment.",
             "If you hit your head or have a hard fall while taking Eliquis, it is important to be assessed.",
-            "Do not stop the medicine suddenly without medical advice. Stopping abruptly can increase the risk of blood clots or stroke."
+            "Do not stop the medicine suddenly without medical advice. Stopping abruptly can increase the risk of blood clots or stroke.",
+            "If you are pregnant or breastfeeding, talk to your doctor before taking Eliquis. It should not be used during pregnancy. If you become pregnant during treatment, call your doctor straight away. Do not stop on your own."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -1932,7 +1935,8 @@ export const siteMedicines = [
             "اطلب المساعدة بسرعة إذا كان هناك دم في البول أو البراز، أو براز أسود، أو تقيؤ دم، أو كدمات غير معتادة.",
             "أخبر الطبيب أو طبيب الأسنان أنك تستخدم إليكويس قبل أي عملية أو علاج أسنان.",
             "إذا تعرضت لضربة على الرأس أو سقوط قوي أثناء استعمال إليكويس، فمن المهم تقييم حالتك.",
-            "لا توقف الدواء فجأة دون نصيحة طبية، فالتوقف المفاجئ قد يزيد من خطر الجلطات الدموية أو السكتة الدماغية."
+            "لا توقف الدواء فجأة دون نصيحة طبية، فالتوقف المفاجئ قد يزيد من خطر الجلطات الدموية أو السكتة الدماغية.",
+            "إذا كنتِ حاملًا أو مرضعًا، فتحدثي مع طبيبك قبل تناول إليكويس. لا ينبغي استعماله أثناء الحمل. وإذا حدث حمل أثناء العلاج، فاتصلي بطبيبك فورًا. لا توقفي الدواء من تلقاء نفسك."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -1980,22 +1984,22 @@ export const siteMedicines = [
       },
       "dosagePictogram": {
         "da": [
-          { "type": "frequency", "text": "Oftest 2 gange dagligt" },
+          { "type": "frequency", "text": "1 eller 2 gange dagligt, se etiketten" },
           { "type": "trending", "text": "Dosis øges gradvist" },
           { "type": "warn", "text": "Rejs dig roligt op" }
         ],
         "en": [
-          { "type": "frequency", "text": "Usually twice daily" },
+          { "type": "frequency", "text": "Once or twice daily, see the label" },
           { "type": "trending", "text": "Dose increased gradually" },
           { "type": "warn", "text": "Stand up slowly" }
         ],
         "so": [
-          { "type": "frequency", "text": "Badanaa 2 jeer maalintii" },
+          { "type": "frequency", "text": "1 ama 2 jeer maalintii, eeg summadda" },
           { "type": "trending", "text": "Qiyaasta si tartiib ah ayaa loo kordhiyaa" },
           { "type": "warn", "text": "Si tartiib ah u kac" }
         ],
         "ar": [
-          { "type": "frequency", "text": "غالبًا مرتين يوميًا" },
+          { "type": "frequency", "text": "مرة أو مرتين يوميًا، انظر الملصق" },
           { "type": "trending", "text": "تُزاد الجرعة تدريجيًا" },
           { "type": "warn", "text": "انهض ببطء" }
         ]
@@ -2071,7 +2075,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Qiyaasta iyo talooyinka Ibraahim",
           "doseList": [
-            "Badanaa enalapril waxaa la qaataa laba jeer maalintii, waxaana inta badan lagu bilaabaa qiyaas hoose. Haddii dhakhtarku kuu qoray hal jeer, sidaas raac.",
+            "Marka dhiig-karka loo qaato, enalapril badanaa waa hal mar maalintii. Marka fashilka wadnaha loo qaatona, badanaa waa laba jeer. Inta badan waxaa lagu bilaabaa qiyaas hoose. Raac summadda ku dhegan baakadkaaga.",
             "Dhakhtarkaagu wuxuu si tartiib ah u beddeli karaa qiyaasta iyadoo lagu salaynayo cadaadiska dhiigga iyo baaritaannada dhiigga.",
             "Haddii aad bilowga dareento wareer, si tartiib ah uga kac sariirta ama kursiga.",
             "Ha joojin daawada adigoon la tashan dhakhtarkaaga."
@@ -2132,7 +2136,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Enalapril: forhøjet blodtryk",
@@ -2154,7 +2158,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosering og Ibrahims råd",
           "doseList": [
-            "Enalapril tages som regel 2 gange om dagen, og man starter ofte med en lav dosis. Har lægen skrevet 1 gang, så følg det.",
+            "Ved forhøjet blodtryk tages enalapril ofte 1 gang om dagen. Ved hjertesvigt tages det ofte 2 gange. Man starter ofte med en lav dosis. Følg etiketten på din pakke.",
             "Lægen kan justere dosis gradvist ud fra blodtryk og blodprøver.",
             "Hvis du føler dig svimmel i starten, så rejs dig roligt op fra seng eller stol.",
             "Stop ikke behandlingen uden at tale med lægen."
@@ -2237,7 +2241,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "Dosage and Ibrahim's advice",
           "doseList": [
-            "Enalapril is usually taken twice a day, and treatment often starts with a low dose. If your doctor has written once a day, follow that.",
+            "For high blood pressure, enalapril is often taken once a day. For heart failure, it is often taken twice a day. Treatment often starts with a low dose. Follow the label on your pack.",
             "Your doctor may adjust the dose gradually based on blood pressure and blood tests.",
             "If you feel dizzy at the start, rise slowly from bed or from a chair.",
             "Do not stop treatment without medical advice."
@@ -2320,7 +2324,7 @@ export const siteMedicines = [
           ],
           "doseTitle": "الجرعة ونصائح إبراهيم",
           "doseList": [
-            "يؤخذ إنالابريل عادة مرتين يوميًا، وغالبًا ما يبدأ العلاج بجرعة منخفضة. وإذا كتب لك الطبيب مرة واحدة، فاتبع ذلك.",
+            "عند ارتفاع ضغط الدم يؤخذ إنالابريل غالبًا مرة واحدة يوميًا، وعند قصور القلب يؤخذ غالبًا مرتين يوميًا. وغالبًا ما يبدأ العلاج بجرعة منخفضة. اتبع الملصق على عبوتك.",
             "قد يعدل الطبيب الجرعة تدريجيا حسب ضغط الدم ونتائج التحاليل.",
             "إذا شعرت بدوخة في البداية، فقم ببطء من السرير أو الكرسي.",
             "لا توقف العلاج دون استشارة طبية."
@@ -2545,7 +2549,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/koronarsygdom/hjertesygdom-forebyg-aareforkalkning-i-hjertetskranspulsaarer/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Hjertemagnyl: blodpropforebyggelse",
@@ -2955,7 +2959,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/mave-og-tarm/sygdomme/mavesaek/mavesaar-foraarsaget-af-nsaid/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Ibuprofen: smerter, betændelse og feber",
@@ -3321,9 +3325,10 @@ export const siteMedicines = [
           "warnList": [
             "Calaamadaha sonkor hoose waxaa ka mid noqon kara dhidid, gariir, gaajo, wadne garaac degdeg ah, wareer, ama jahawareer.",
             "Haddii sonkortu hoos u dhacdo, qaado sonkor degdeg ah sida dhakhtarkaagu kuu sheegay.",
+            "Haddii qofku jahawareersan yahay, uu suuxdin la gariirayo ama uu miyir beelo, wac 112. Weligaa cunto ama cabitaan ha siin qof miyir la'.",
             "Haddii aad isticmaasho laba nooc oo insulin ah, labada qalin kala fogee, mar walbana akhri magaca ku qoran qalinka. Haddii aad qaadato nooca khaldan, cabbir sonkorta dhiiggaaga, isla markiibana wac dhakhtarkaaga ama dhakhtarka heeganka ah (lægevagten).",
             "Ha wadin gaari haddii aad dareemayso calaamadaha sonkor hoose.",
-            "Haddii aad si badan u matagto, aad wax cuni weydo, ama aad aad u xanuunsato, qorshaha insulin-ka wuxuu u baahan karaa dib u qiimayn."
+            "Ma matagaysaa, mise wax ma cuni kartid? Weligaa insulin-ka gebi ahaanba ha joojin. Sonkorta dhiiggaaga si joogto ah u cabbir, isla markiibana wac dhakhtarkaaga ama dhakhtarka heeganka ah (lægevagten). Waxaa kugu dhici kara aashito badan oo dhiigga gasha (ketoacidosis), taas oo nafta khatar gelin karta."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -3365,7 +3370,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-1-hvad-er-det/hypoglykaemi-ved-diabetes-mellitus-lavt-blodsukker/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Insulin: behandling af diabetes",
@@ -3408,9 +3413,10 @@ export const siteMedicines = [
           "warnList": [
             "Tegn på lavt blodsukker kan være sved, rysten, sult, hjertebanken, forvirring eller svimmelhed.",
             "Ved lavt blodsukker skal du tage hurtig sukker efter den plan, du har fået.",
+            "Er personen forvirret, har kramper eller er bevidstløs, så ring 112. Giv aldrig mad eller drikke til en, der er bevidstløs.",
             "Har du to slags insulin, så hold pennene adskilt, og læs navnet på pennen hver gang. Har du taget den forkerte, så mål dit blodsukker, og ring til lægen eller lægevagten med det samme.",
             "Kør ikke bil, hvis du føler dig påvirket af lavt blodsukker.",
-            "Hvis du kaster meget op, ikke kan spise eller bliver alvorligt syg, kan insulinplanen kræve ny vurdering."
+            "Kaster du op, eller kan du ikke spise? Stop aldrig helt med insulin. Mål dit blodsukker ofte, og ring til lægen eller lægevagten med det samme. Du kan få syreforgiftning, som er livsfarligt."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -3495,9 +3501,10 @@ export const siteMedicines = [
           "warnList": [
             "Signs of low blood sugar may include sweating, shaking, hunger, palpitations, confusion, or dizziness.",
             "If blood sugar drops too low, take fast sugar according to your treatment plan.",
+            "If the person is confused, has seizures or is unconscious, call 112. Never give food or drink to someone who is unconscious.",
             "If you use two types of insulin, keep the pens apart and read the name on the pen every time. If you have taken the wrong one, measure your blood sugar and call your doctor or the out-of-hours doctor (lægevagten) straight away.",
             "Do not drive if you feel affected by low blood sugar.",
-            "If you vomit a lot, cannot eat, or become seriously ill, the insulin plan may need review."
+            "Are you vomiting or unable to eat? Never stop insulin completely. Measure your blood sugar often and call your doctor or the out-of-hours doctor (lægevagten) straight away. You can develop ketoacidosis, which is life-threatening."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -3582,9 +3589,10 @@ export const siteMedicines = [
           "warnList": [
             "من علامات انخفاض السكر: التعرق، الرجفة، الجوع، خفقان القلب، الارتباك، أو الدوخة.",
             "إذا انخفض السكر كثيرا، تناول سكرا سريع المفعول حسب خطتك العلاجية.",
+            "إذا كان الشخص مرتبكًا أو لديه تشنجات أو فاقدًا للوعي، فاتصل بالرقم 112. لا تعطِ أبدًا طعامًا أو شرابًا لشخص فاقد للوعي.",
             "إذا كنت تستخدم نوعين من الإنسولين، فاحفظ الأقلام منفصلة، واقرأ الاسم المكتوب على القلم في كل مرة. وإذا أخذت النوع الخطأ، فقس سكر الدم واتصل فورا بطبيبك أو بالطبيب المناوب (lægevagten).",
             "لا تقد السيارة إذا كنت تشعر بتأثر بسبب انخفاض السكر.",
-            "إذا كنت تتقيأ كثيرا، أو لا تستطيع الأكل، أو أصبحت مريضا بشكل شديد، فقد تحتاج خطة الإنسولين إلى مراجعة."
+            "هل تتقيأ أو لا تستطيع الأكل؟ لا توقف الإنسولين تمامًا أبدًا. قس سكر الدم كثيرًا، واتصل فورًا بطبيبك أو بالطبيب المناوب (lægevagten). فقد تصاب بالحماض الكيتوني، وهو خطر على الحياة."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [
@@ -3786,7 +3794,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/mani-og-bipolar-lidelse/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Lamotrigin: epilepsi og bipolar lidelse",
@@ -4191,7 +4199,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/hoejt-blodtryk-hypertension/forhoejet-blodtryk-behandling/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Losartan: forhøjet blodtryk",
@@ -4592,7 +4600,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Marevan: blodfortyndende",
@@ -4993,7 +5001,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/rejsemedicin/jetlag/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Melatonin: søvnbesvær",
@@ -5398,7 +5406,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hormoner-og-stofskifte/sygdomme/diabetes-type-2-hvad-er-det/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Metformin: type 2-diabetes",
@@ -5821,7 +5829,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/oevrige-tilstande/hjertesvigt/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Metoprolol: hjerte & blodtryk",
@@ -6237,7 +6245,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/narkotiske-stoffer/heroin-og-andre-opiater/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Morfin: behandling af stærke smerter",
@@ -6497,7 +6505,7 @@ export const siteMedicines = [
         "so": [
           { "type": "amount", "text": "Qiyaas shakhsi ah" },
           { "type": "warn", "text": "Si taxaddar leh u raac qorshaha daawaynta" },
-          { "type": "warn", "text": "Ha burburin kiniinada daahfurka" }
+          { "type": "warn", "text": "Ha burburin kiniinnada daawada si tartiib ah u sii daaya" }
         ],
         "ar": [
           { "type": "amount", "text": "تختلف من شخص لآخر" },
@@ -6632,7 +6640,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/kraeft/sygdomme/behandlingsmetoder/hvordan-behandler-man-smerter/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Morfin: behandling af stærke smerter",
@@ -7027,7 +7035,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/nsaid/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Naproxen: behandling af smerter og betændelse",
@@ -7276,22 +7284,22 @@ export const siteMedicines = [
       "dosagePictogram": {
         "da": [
           { "type": "frequency", "text": "Ofte 1 gang dagligt" },
-          { "type": "morning", "text": "Bedst 15–30 minutter før et måltid" },
+          { "type": "morning", "text": "Bedst 30–60 minutter før et måltid" },
           { "type": "warn", "text": "Må ikke tygges/deles" }
         ],
         "en": [
           { "type": "frequency", "text": "Often once daily" },
-          { "type": "morning", "text": "Best 15–30 minutes before a meal" },
+          { "type": "morning", "text": "Best 30–60 minutes before a meal" },
           { "type": "warn", "text": "Don't chew or split" }
         ],
         "so": [
           { "type": "frequency", "text": "Badanaa hal jeer maalintii" },
-          { "type": "morning", "text": "Waxaa fiican in cuntada/quraacda ka hor la qaato, 15-30 min ka hor" },
+          { "type": "morning", "text": "Waxaa fiican in cuntada/quraacda ka hor la qaato, 30–60 daqiiqo ka hor" },
           { "type": "warn", "text": "Ha ruugin ama kala-goyn" }
         ],
         "ar": [
           { "type": "frequency", "text": "غالبًا مرة واحدة يوميًا" },
-          { "type": "morning", "text": "يفضل قبل الوجبة بـ15-30 دقيقة" },
+          { "type": "morning", "text": "يفضل قبل الوجبة بـ30–60 دقيقة" },
           { "type": "warn", "text": "لا تمضغ أو تقسم القرص" }
         ]
       },
@@ -7419,7 +7427,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/mave-tarm/tilstande-og-sygdomme/spiseroer/gastrooesofageal-reflukssygdom/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Pantoprazol: mavesyre og refluks",
@@ -7804,7 +7812,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/akutte-sygdomme/sygdomme/forgiftninger/paracetamolforgiftning/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Paracetamol: smerter og feber",
@@ -8195,7 +8203,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/laegemidler/antipsykotisk-medicin/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Quetiapin: psykose og bipolar lidelse",
@@ -8588,7 +8596,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/psyke/sygdomme/laegemidler/ssri-antidepressivum/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Sertralin: depression og angst",
@@ -8985,7 +8993,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Symbicort: luftveje",
@@ -9386,7 +9394,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/syddanmark/almen-praksis/patientbehandling/laegemidler/basislisten/basislisten-indikationer-syddanmark/astma/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Ventoline: luftveje",
@@ -9754,7 +9762,8 @@ export const siteMedicines = [
           "sec4": [
             "La xiriir dhakhtar si degdeg ah haddii aad aragto calaamado <span class='highlight'>dhiig-bax</span>: dhiig kaadida ama saxarada ku jira, saxaro madow, matag dhiig leh, nabarro aan caadi ahayn ama san-dhiig muddo dheer soconaya.",
             "U sheeg dhakhtarka ama <span class='highlight'>dhakhtarka ilkaha</span> in aad qaadato daawo ka hortagta xinjirowga dhiigga ka hor qalliin ama wax faragelin ah.",
-            "<span class='highlight'>Ha joojin</span> daawada adigoon la tashan dhakhtarkaaga, sababtoo ah khatarta xinjirowgu way kordhi kartaa."
+            "<span class='highlight'>Ha joojin</span> daawada adigoon la tashan dhakhtarkaaga, sababtoo ah khatarta xinjirowgu way kordhi kartaa.",
+            "Ha qaadan Xarelto haddii aad uur leedahay ama aad naaska nuujiso. Haddii aad uur yeelato inta aad daawada qaadanayso, isla markiiba wac dhakhtarkaaga. Iskaa ha u joojin."
           ],
           "sec5Title": "Waxyeellooyinka",
           "sec5": [
@@ -9796,7 +9805,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/borger/patienthaandbogen/hjerte-og-blodkar/sygdomme/behandlinger/antikoagulationsbehandling-blodfortyndende-medicin/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Xarelto (rivaroxaban): blodfortyndende medicin",
@@ -9838,7 +9847,8 @@ export const siteMedicines = [
           "sec4": [
             "Kontakt læge straks ved tegn på <span class='highlight'>blødning</span>: blod i urin eller afføring, sort afføring, blodigt opkast, usædvanlige blå mærker eller langvarig næseblod.",
             "Fortæl altid lægen eller tandlægen, at du får blodfortyndende medicin før operation eller indgreb.",
-            "Stop <span class='highlight'>ikke</span> behandlingen uden aftale, da det kan øge risikoen for blodprop."
+            "Stop <span class='highlight'>ikke</span> behandlingen uden aftale, da det kan øge risikoen for blodprop.",
+            "Tag ikke Xarelto, hvis du er gravid eller ammer. Bliver du gravid under behandlingen, så ring til lægen med det samme. Stop ikke selv."
           ],
           "sec5Title": "Bivirkninger",
           "sec5": [
@@ -9922,7 +9932,8 @@ export const siteMedicines = [
           "sec4": [
             "Seek medical help right away for signs of <span class='highlight'>bleeding</span>: blood in urine or stool, black stool, vomiting blood, unusual bruising, or prolonged nosebleeds.",
             "Always tell your doctor or dentist that you take a blood thinner before procedures.",
-            "Do <span class='highlight'>not</span> stop treatment without medical advice, as this can increase the risk of blood clots."
+            "Do <span class='highlight'>not</span> stop treatment without medical advice, as this can increase the risk of blood clots.",
+            "Do not take Xarelto if you are pregnant or breastfeeding. If you become pregnant during treatment, call your doctor straight away. Do not stop on your own."
           ],
           "sec5Title": "Side effects",
           "sec5": [
@@ -10006,7 +10017,8 @@ export const siteMedicines = [
           "sec4": [
             "اطلب مساعدة طبية فورا عند ظهور علامات <span class='highlight'>النزف</span>: دم في البول أو البراز، براز أسود، قيء دموي، كدمات غير معتادة، أو نزيف أنفي طويل.",
             "أخبر دائما الطبيب أو طبيب الأسنان أنك تتناول دواء يمنع تجلط الدم قبل أي إجراء.",
-            "لا <span class='highlight'>توقف</span> العلاج دون استشارة، لأن ذلك قد يزيد خطر الجلطة."
+            "لا <span class='highlight'>توقف</span> العلاج دون استشارة، لأن ذلك قد يزيد خطر الجلطة.",
+            "لا تتناولي زاريلتو إذا كنتِ حاملًا أو مرضعًا. وإذا حدث حمل أثناء العلاج، فاتصلي بطبيبك فورًا. لا توقفي الدواء من تلقاء نفسك."
           ],
           "sec5Title": "الآثار الجانبية",
           "sec5": [
@@ -10175,7 +10187,8 @@ export const siteMedicines = [
             "Waxay keeni kartaa hurdo, dawakh ama feejignaan yaraata maalinta xigta.",
             "Khatarta la qabsashada iyo ku tiirsanaanta daawadu way kordhi kartaa haddii muddo dheer la isticmaalo.",
             "12-ka saacadood ee ugu horreeya marka aad kiniinka qaadato ka dib, ha wadin gaari hana isticmaalin mashiin halis ah, xitaa haddii aad fiican tahay. Maalinta xigtana taxaddar.",
-            "Ha joojin si kedis ah haddii aad si joogto ah u qaadanaysay muddo dheer adigoon la tashan dhakhtar."
+            "Ha joojin si kedis ah haddii aad si joogto ah u qaadanaysay muddo dheer adigoon la tashan dhakhtar.",
+            "Ha qaadan zopiclon haddii neeftu si daran kaaga istaagto hurdada (søvnapnø), haddii neefsashadaadu aad u liidato, haddii aad qabto cudurka murqaha ee myasthenia gravis, ama haddii aad hore hurdo ugu socotay ama wax kale ugu samaysay hurdo daawada hurdada awgeed. Haddii ay taasi dhacdo, jooji oo wac dhakhtarkaaga."
           ],
           "ramadanTitle": "Ramadaan iyo soonka",
           "ramadanList": [
@@ -10211,7 +10224,7 @@ export const siteMedicines = [
               "href": "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/sjaelland/almen-praksis/patientbehandling/laegemidler/basislisten-sjaelland/basislisten-efter-o-z/soevnloeshed/"
             }
           ],
-          "footerNote": "Qoraalkan waxaa diyaariyay farmashiiste: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
+          "footerNote": "Qoraalkan waxaa diyaariyay farmakonom: Ibraahim Dahir Xanaf. Qoraalka waa mid waxbarasho ah, mana beddelayo talada dhakhtarkaaga ama farmashiyaha."
         },
         "da": {
           "pageTitle": "Zopiclon: søvnløshed",
@@ -10255,7 +10268,8 @@ export const siteMedicines = [
             "Det kan give døsighed, svimmelhed eller nedsat opmærksomhed dagen efter.",
             "Risikoen for tilvænning og afhængighed øges ved længere tids brug.",
             "Kør ikke bil, og brug ikke farlige maskiner de første 12 timer efter tabletten, heller ikke selv om du føler dig frisk. Vær også forsigtig dagen efter.",
-            "Stop ikke pludseligt efter længere tids fast brug uden lægens vurdering."
+            "Stop ikke pludseligt efter længere tids fast brug uden lægens vurdering.",
+            "Tag ikke zopiclon, hvis du har svær søvnapnø, meget dårlig vejrtrækning eller muskelsygdommen myasthenia gravis, eller hvis du før har gået i søvne eller gjort andre ting i søvne af sovemedicin. Sker det, så stop, og ring til lægen."
           ],
           "ramadanTitle": "Ramadan og faste",
           "ramadanList": [
@@ -10335,7 +10349,8 @@ export const siteMedicines = [
             "It may cause drowsiness, dizziness, or reduced alertness the next day.",
             "The risk of dependence and habit formation increases with longer use.",
             "Do not drive or use dangerous machinery for the first 12 hours after taking the tablet, even if you feel fine. Be careful the next day too.",
-            "Do not stop suddenly after longer regular use without medical advice."
+            "Do not stop suddenly after longer regular use without medical advice.",
+            "Do not take zopiclone if you have severe sleep apnoea, very poor breathing or the muscle disease myasthenia gravis, or if you have ever sleepwalked or done other things in your sleep after taking sleeping pills. If this happens, stop and call your doctor."
           ],
           "ramadanTitle": "Ramadan and fasting",
           "ramadanList": [
@@ -10415,7 +10430,8 @@ export const siteMedicines = [
             "قد يسبب النعاس أو الدوخة أو قلة الانتباه في اليوم التالي.",
             "يزداد خطر التعود على الدواء والاعتماد عليه مع الاستعمال الطويل.",
             "لا تقد السيارة ولا تستخدم الآلات الخطرة خلال أول 12 ساعة بعد تناول القرص، حتى لو شعرت بأنك بخير. وكن حذرًا في اليوم التالي أيضًا.",
-            "لا توقفه فجأة بعد الاستعمال المنتظم لفترة طويلة دون استشارة طبية."
+            "لا توقفه فجأة بعد الاستعمال المنتظم لفترة طويلة دون استشارة طبية.",
+            "لا تتناول زوبيكلون إذا كنت تعاني من انقطاع شديد في التنفس أثناء النوم، أو ضعف شديد في التنفس، أو مرض العضلات المسمى الوهن العضلي الوبيل (myasthenia gravis)، أو إذا سبق أن مشيت أو قمت بأشياء أخرى وأنت نائم بسبب أدوية النوم. إذا حدث ذلك، فتوقف عن الدواء واتصل بطبيبك."
           ],
           "ramadanTitle": "رمضان والصيام",
           "ramadanList": [

@@ -24,7 +24,7 @@ const CONTENT = {
     sections: [
       { title: "Dataansvarlig", body: <>Ibrahim Dahir Hanaf er dataansvarlig for behandlingen af persondata på somalimed.dk. Kontakt: {MAIL}.</> },
       { title: "Hvilke data behandler jeg, og hvorfor?", table: true },
-      { title: "Retsgrundlag", body: "Kontaktformularen behandles på baggrund af dit samtykke, ved at du selv vælger at sende den. Statistik (GA4) og chat (Crisp) behandles på baggrund af legitim interesse i at drive og forbedre siden. Begge kan du fravælge via cookiebanneret." },
+      { title: "Retsgrundlag", body: "Kontaktformularen behandles på baggrund af dit samtykke, ved at du selv vælger at sende den. Statistik (GA4) og chat (Crisp) bruges kun, hvis du siger ja i cookiebanneret. Du kan altid trække dit ja tilbage med cookieknappen nederst på siden." },
       { title: "Deles dine data med andre?", body: "Kontaktformularen sendes udelukkende til Ibrahim Dahir Hanaf. Google og Crisp behandler data som beskrevet i min Cookiepolitik. Dine data sælges aldrig til tredjeparter." },
       { title: "Dine rettigheder", body: <>Du har ret til at få indsigt i, rettet eller slettet de data, jeg har om dig, samt ret til at gøre indsigelse mod behandlingen. Kontakt {MAIL} for at gøre brug af dine rettigheder. Du kan også klage til Datatilsynet på {DT_DA}.</> },
       { title: "Kontakt", body: <>Har du spørgsmål til min behandling af persondata, er du velkommen til at kontakte mig via chat-funktionen på siden eller på {MAIL}.</> },
@@ -40,7 +40,7 @@ const CONTENT = {
     sections: [
       { title: "Data controller", body: <>Ibrahim Dahir Hanaf is the data controller for personal data processed on somalimed.dk. Contact: {MAIL}.</> },
       { title: "What data do I process, and why?", table: true },
-      { title: "Legal basis", body: "The contact form is processed based on your consent, given by choosing to send it. Statistics (GA4) and chat (Crisp) are processed based on legitimate interest in running and improving the site. Both can be opted out of via the cookie banner." },
+      { title: "Legal basis", body: "The contact form is processed based on your consent, given by choosing to send it. Statistics (GA4) and chat (Crisp) are only used if you say yes in the cookie banner. You can withdraw your consent at any time with the cookie button at the bottom of the page." },
       { title: "Is your data shared with others?", body: "The contact form is sent only to Ibrahim Dahir Hanaf. Google and Crisp process data as described in my Cookie Policy. Your data is never sold to third parties." },
       { title: "Your rights", body: <>You have the right to access, correct or delete the data I hold about you, and the right to object to the processing. Contact {MAIL} to exercise your rights. You can also file a complaint with the Danish Data Protection Agency at {DT_DA}.</> },
       { title: "Contact", body: <>If you have questions about my processing of personal data, you&apos;re welcome to contact me via the chat function on the site or at {MAIL}.</> },
@@ -56,7 +56,7 @@ const CONTENT = {
     sections: [
       { title: "Mas'uulka xogta shakhsiga", body: <>Ibraahim Dahir Xanaf ayaa mas&apos;uul ka ah xogta shakhsiga ee lagu ururiyo laguna habeeyo somalimed.dk. La xiriir: {MAIL}</> },
       { title: "Xogtee ayaan ururiyaa, maxaase loo ururiyaa?", table: true },
-      { title: "Aasaaska sharciyeed", body: "Foomka xiriirka waxaa lagu habeeyaa oggolaanshahaaga, maadaama aad adigu dooranayso inaad ii soo dirto. Tirakoobka (GA4) iyo Crisp Chat waxaa lagu habeeyaa dano sharci ah oo la xiriira maamulka iyo horumarinta bogga. Waxaad ka diidi kartaa labadaba adiga oo adeegsanaya ogeysiiska cookies-ka." },
+      { title: "Aasaaska sharciyeed", body: "Foomka xiriirka waxaa lagu habeeyaa oggolaanshahaaga, maadaama aad adigu dooranayso inaad ii soo dirto. Tirakoobka (GA4) iyo Crisp Chat waxaa la isticmaalaa oo keliya haddii aad haa ku tiraahdo ogeysiiska cookies-ka. Mar kasta waad ka noqon kartaa oggolaanshahaaga adiga oo adeegsanaya batoonka cookies-ka ee bogga hoose." },
       { title: "Xogtaada ma lala wadaagaa cid kale?", body: "Foomka xiriirka waxaa loo diraa oo keliya Ibraahim Dahir Xanaf. Google iyo Crisp waxay xogta u habeeyaan sida lagu sharaxay Siyaasadda Cookies-ka. Wax xog ah lagama iibiyo cid saddexaad." },
       { title: "Xuquuqdaada", body: <>Waxaad xaq u leedahay inaad codsato inaad aragto, saxdo ama tirtirto xogta aan kaa hayo. Waxa kale oo aad xaq u leedahay inaad ka soo horjeedsato habaynta xogtaada. Si aad u isticmaasho xuquuqdaada, kala xiriir {MAIL}.<br /><br />Waxaad sidoo kale cabasho u gudbin kartaa Datatilsynet adiga oo booqanaya {DT_DA}.</> },
       { title: "Xiriir", body: <>Haddii aad qabto wax su&apos;aalo ah oo ku saabsan habaynta xogtaada shakhsiga, waxaad ila soo xiriiri kartaa adeegga wada sheekaysiga (chat-ka) ee bogga ama email-ka: {MAIL}.</> },
@@ -72,7 +72,7 @@ const CONTENT = {
     sections: [
       { title: "المسؤول عن البيانات", body: <>إبراهيم ظاهر حنف هو المسؤول عن معالجة البيانات الشخصية على somalimed.dk. للتواصل: {MAIL}.</> },
       { title: "ما هي البيانات التي أعالجها، ولماذا؟", table: true },
-      { title: "الأساس القانوني", body: "تتم معالجة نموذج التواصل بناءً على موافقتك، من خلال اختيارك إرساله. تتم معالجة الإحصائيات (GA4) والدردشة (Crisp) بناءً على المصلحة المشروعة في تشغيل الموقع وتحسينه. يمكن إلغاء الاشتراك في كليهما عبر شعار ملفات تعريف الارتباط." },
+      { title: "الأساس القانوني", body: "تتم معالجة نموذج التواصل بناءً على موافقتك، من خلال اختيارك إرساله. لا تُستخدم الإحصائيات (GA4) والدردشة (Crisp) إلا إذا وافقت في شعار ملفات تعريف الارتباط. ويمكنك سحب موافقتك في أي وقت عبر زر ملفات تعريف الارتباط أسفل الصفحة." },
       { title: "هل تتم مشاركة بياناتك مع آخرين؟", body: "يُرسل نموذج التواصل فقط إلى إبراهيم ظاهر حنف. تعالج Google وCrisp البيانات كما هو موضح في سياسة ملفات تعريف الارتباط. لا تُباع بياناتك أبدًا لأطراف ثالثة." },
       { title: "حقوقك", body: <>يحق لك الاطلاع على البيانات التي أحتفظ بها عنك أو تصحيحها أو حذفها، ولك الحق في الاعتراض على المعالجة. تواصل عبر {MAIL} لممارسة حقوقك. يمكنك أيضًا تقديم شكوى إلى الهيئة الدنماركية لحماية البيانات عبر {DT_DA}.</> },
       { title: "التواصل", body: <>إذا كانت لديك أسئلة حول معالجتي للبيانات الشخصية، فمرحبًا بتواصلك عبر خاصية الدردشة على الموقع أو عبر {MAIL}.</> },

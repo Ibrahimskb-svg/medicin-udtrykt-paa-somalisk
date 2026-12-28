@@ -243,7 +243,7 @@ const ABOUT_ME_BULLETS = {
     { icon:"pills",     text:"I am particularly interested in making professional knowledge more understandable and useful. To me, good communication is about making complex information simple and giving people the information they actually need." },
   ],
   so: [
-    { icon:"education", text:"Waxaan ahay farmashiiste tababaran, haddana waxaan ahay arday dhigta Cilmiga Xogta. Waxaan aqoon fiican u leeyahay xisaabta, fiisigiska, kimistariga iyo bayoolajiga, waxaana si fudud oo la fahmi karo u sharxi karaa maaddooyinkan." },
+    { icon:"education", text:"Waxaan ahay farmakonom tababaran, haddana waxaan ahay arday dhigta Cilmiga Xogta. Waxaan aqoon fiican u leeyahay xisaabta, fiisigiska, kimistariga iyo bayoolajiga, waxaana si fudud oo la fahmi karo u sharxi karaa maaddooyinkan." },
     { icon:"work",      text:"Waxaan marba ka shaqeeyaa farmashiye caadi ah, marna farmashiye heegan oo furan saacado dheeraad ah. Shaqadayda waxaan si dhow ugu arkaa baahida ay dadku u qabaan macluumaad ku saabsan dawooyinka oo cad, kooban oo si fudud loo fahmi karo." },
     { icon:"school",    text:"Waxaan khibrad u leeyahay waxbaridda ardayda dugsiga hoose, dugsiga sare iyo jaamacadda, gaar ahaan maaddooyinka adag. Waxaan si fudud oo deggan ugu sharxaa si ay ardaydu si wanaagsan u fahmaan." },
     { icon:"pills",     text:"Waxaan si gaar ah u xiiseeyaa inaan aqoonta xirfadeed ka dhigo mid macno leh, la fahmi karo oo si fudud loo adeegsan karo. Waxaan jeclahay inaan isku xiro aqoonta iyo baahida dadka, si macluumaadku u noqdo mid waxtar leh oo nolosha dhabta ah lagu isticmaali karo." },
@@ -892,7 +892,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
     const handler=(e)=>setModalTab(e.detail);
     window.addEventListener("somalimed-tab",handler);
     const key=window.location.hash.slice(4);
-    if(window.location.hash.startsWith("#sm-") && ["mylist","site","me","faq","contact","findPharmacy"].includes(key)){
+    if(window.location.hash.startsWith("#sm-") && ["mylist","site","me","faq","contact","findPharmacy","counterCards"].includes(key)){
       setModalTab(key);
       window.history.replaceState(window.history.state,"",location.pathname+location.search);
     }

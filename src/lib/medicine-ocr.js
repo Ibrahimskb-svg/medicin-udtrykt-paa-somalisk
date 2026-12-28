@@ -93,10 +93,9 @@ export async function recognizeMedicineFromFile(file) {
 // i det samme live-panel på dashboardet, uanset om det kom fra enkelt- eller
 // serie-scan.
 export function reportNoMatch(ocrText) {
-  const term = (ocrText || "").trim().slice(0, 60).toLowerCase();
-  console.info("[medicine-photo] Intet match. OCR læste:", JSON.stringify(ocrText));
-  if (!term) return;
+  // Teksten sendes aldrig videre: en apoteksetiket kan have patientens navn.
+  if (!(ocrText || "").trim()) return;
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", "search_no_results", { search_term: `📷 ${term}` });
+    window.gtag("event", "search_no_results", { result_count: 0 });
   }
 }

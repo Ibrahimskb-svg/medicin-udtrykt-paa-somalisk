@@ -43,7 +43,7 @@ const HOYGA_AFKA_TEXT = {
   so: {
     eyebrow: "Isla qofkii ayaa ka dambeeya",
     heading: "Ma rabtaa inaad barato Af-Soomaaliga ama aad sii horumariso?",
-    body: "SomaliMed waxaa ka dambeeya farmashiiste reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan, laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
+    body: "SomaliMed waxaa ka dambeeya farmakonom reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan, laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
     follow: "La soco",
     scan: "Koodhka iskaan samee",
     readMore: "Sii akhri",
@@ -127,10 +127,10 @@ function footerCategories(language){
  return out;
 }
 const labels={
- da:["Livsfare","Kun i Region Hovedstaden","Ved mistanke om forgiftning","Til toppen","Sprog"],
- en:["Life-threatening emergency","Capital Region only","Suspected poisoning","Back to top","Language"],
- so:["Haddii naftu khatar ku jirto","Kaliya Region Hovedstaden","Haddii aad ka shakisan tahay sumow","Ku noqo korka bogga","Luqadda"],
- ar:["عند وجود خطر على الحياة","فقط في منطقة العاصمة","عند الاشتباه بالتسمم","أعلى الصفحة","اللغة"]
+ da:["Livsfare","Hovedstadsområdet og Bornholm","Ved mistanke om forgiftning","Til toppen","Sprog"],
+ en:["Life-threatening emergency","Copenhagen area and Bornholm","Suspected poisoning","Back to top","Language"],
+ so:["Haddii naftu khatar ku jirto","Copenhagen, agagaarkeeda iyo Bornholm","Haddii aad ka shakisan tahay sumow","Ku noqo korka bogga","Luqadda"],
+ ar:["عند وجود خطر على الحياة","كوبنهاغن وما حولها وبورنهولم","عند الاشتباه بالتسمم","أعلى الصفحة","اللغة"]
 };
 export function SiteFooter(){
  const path=usePathname();

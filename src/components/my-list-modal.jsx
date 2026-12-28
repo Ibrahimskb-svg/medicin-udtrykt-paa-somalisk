@@ -590,14 +590,6 @@ export function MyListModal({ language, onClose }) {
         </ul>
       )}
 
-      {selectedItems.length >= 1 && (
-        <DoseSchedulePanel
-          language={language}
-          isRtl={isRtl}
-          items={selectedItems.map((item) => ({ slug: item.slug, name: getDisplayName(item.slug, language, item.name) }))}
-        />
-      )}
-
       {selectedItems.length >= 2 && (
         <div style={{ marginBottom: "22px" }}>
           {pairChecks.length > 0 && (
@@ -736,6 +728,14 @@ export function MyListModal({ language, onClose }) {
             })}
           </div>
         </div>
+      )}
+
+      {selectedItems.length >= 1 && (
+        <DoseSchedulePanel
+          language={language}
+          isRtl={isRtl}
+          items={selectedItems.map((item) => ({ slug: item.slug, name: getDisplayName(item.slug, language, item.name) }))}
+        />
       )}
 
       {selectedItems.length >= 1 && (

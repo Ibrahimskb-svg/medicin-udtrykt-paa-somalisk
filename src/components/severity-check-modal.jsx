@@ -6,6 +6,19 @@ import { getDisplayName } from "../lib/site";
 import { ModalShell, LANG_THEME } from "./modal-shell";
 import { LEVEL_COLORS } from "./level-badge";
 import { URGENT_LINES } from "../data/urgent-lines";
+import { normalizeSearch } from "../lib/medicine-search";
+
+// Ord for livsfarlige symptomer. Rammes ét af dem, vises 112 øverst.
+const EMERGENCY_TERMS = [
+  "ondt i brystet", "brystsmerte", "smerter i brystet", "tryk i brystet", "tryk for brystet", "trykken for brystet",
+  "åndenød", "få vejret", "trække vejret", "vejrtrækning", "bevidstløs", "besvim", "kramper", "kraftig blødning", "bløder kraftigt",
+  "hævet ansigt", "hævet tunge", "hævet hals", "hævede læber", "hævelse i ansigt", "hævelse i halsen",
+  "chest pain", "pain in my chest", "pain in the chest", "chest pressure", "breathe", "breathing", "shortness of breath",
+  "unconscious", "faint", "passed out", "seizure", "heavy bleeding", "swollen face", "swollen tongue", "swollen throat", "swollen lips",
+  "laab xanuun", "laabta xanuun", "xabad xanuun", "xabadka", "neefta", "neefsa", "neef qabatin", "neef yari", "miyir", "suux", "dhiig bax badan",
+  "wejiga barar", "carrabka barar", "wejigu barar", "dhuunta barar",
+  "الم في الصدر", "الم الصدر", "ضيق تنفس", "ضيق في التنفس", "ضيق التنفس", "صعوبة في التنفس", "فقدان الوعي", "اغماء", "تشنج", "نزيف شديد", "تورم الوجه", "تورم اللسان",
+].map(normalizeSearch);
 
 const indexData = getIndexData();
 
@@ -27,7 +40,7 @@ const TEXTS = {
     ],
     redLabel: "Kan være alvorligt. Ring til lægen eller lægevagten med det samme. Ring 112, hvis det er livsfarligt.",
     call112: "Ring 112",
-    call1813: "Ring 1813 (Region Hovedstaden)",
+    call1813: "Ring 1813 (Hovedstadsområdet og Bornholm)",
     otherRegions: "Bor du et andet sted i landet, så ring til lægevagten i din region.",
     sideLabel: "Kendt bivirkning. Spørg lægen eller apoteket, hvis den generer dig.",
     warnLabel: "Advarsel: kontakt læge/apotek",
@@ -50,7 +63,7 @@ const TEXTS = {
     ],
     redLabel: "This can be serious. Call your doctor or the out-of-hours doctor right away. Call 112 if it is life-threatening.",
     call112: "Call 112",
-    call1813: "Call 1813 (Capital Region)",
+    call1813: "Call 1813 (Copenhagen area and Bornholm)",
     otherRegions: "If you live elsewhere in Denmark, call the out-of-hours doctor in your region.",
     sideLabel: "Known side effect. Ask your doctor or pharmacist if it bothers you.",
     warnLabel: "Warning: contact doctor/pharmacy",
@@ -73,7 +86,7 @@ const TEXTS = {
     ],
     redLabel: "Tani halis bay noqon kartaa. Isla markiiba wac dhakhtarkaaga ama dhakhtarka heeganka ah (lægevagten). Wac 112 haddii naftu khatar ku jirto.",
     call112: "Wac 112",
-    call1813: "Wac 1813 (Region Hovedstaden)",
+    call1813: "Wac 1813 (Copenhagen iyo agagaarkeeda, iyo Bornholm)",
     otherRegions: "Haddii aad degan tahay meel kale oo Danmark ah, wac lægevagten-ka gobolkaaga.",
     sideLabel: "Waxyeello la yaqaan. Weydii dhakhtarka ama farmashiyaha haddii ay ku dhibayso.",
     warnLabel: "Digniin: la xiriir dhakhtar/farmashiye",
@@ -96,7 +109,7 @@ const TEXTS = {
     ],
     redLabel: "قد يكون هذا خطيرًا. اتصل فورًا بطبيبك أو بالطبيب المناوب (lægevagten). اتصل بالرقم 112 إذا كانت الحياة في خطر.",
     call112: "اتصل بالرقم 112",
-    call1813: "اتصل بالرقم 1813 (منطقة العاصمة)",
+    call1813: "اتصل بالرقم 1813 (كوبنهاغن وما حولها وبورنهولم)",
     otherRegions: "إذا كنت تسكن في منطقة أخرى من الدنمارك، فاتصل بالطبيب المناوب في منطقتك.",
     sideLabel: "أثر جانبي معروف. اسأل الطبيب أو الصيدلي إذا كان يزعجك.",
     warnLabel: "تحذير: تواصل مع الطبيب/الصيدلية",
@@ -211,11 +224,11 @@ export function SeverityCheckModal({ language, onClose, scopeSlug, scopeName }) 
   }, [language, scopeSlug]);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query);
     if (!q) return null;
     return severityIndex
       .map(({ slug, name, side, warn }) => {
-        const hits = (list) => list.filter((b) => b.text.toLowerCase().includes(q));
+        const hits = (list) => list.filter((b) => normalizeSearch(b.text).includes(q));
         const all = [...hits(warn), ...hits(side)];
         return {
           slug,
@@ -228,6 +241,11 @@ export function SeverityCheckModal({ language, onClose, scopeSlug, scopeName }) 
       .filter((r) => r.redHits.length + r.warnHits.length + r.sideHits.length > 0)
       .sort((a, b) => (b.redHits.length > 0) - (a.redHits.length > 0));
   }, [query, severityIndex]);
+
+  const isEmergency = useMemo(() => {
+    const q = normalizeSearch(query);
+    return q.length > 2 && EMERGENCY_TERMS.some((term) => q.includes(term));
+  }, [query]);
 
   const iconEl = <LevelBadge level="red" size={26} />;
 
@@ -277,7 +295,13 @@ export function SeverityCheckModal({ language, onClose, scopeSlug, scopeName }) 
 
       {results !== null && (
         <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "8px" }}>
-          {results.length === 0 ? (
+          {isEmergency && (
+            <div role="alert" style={{ borderRadius: "14px", background: LEVEL_COLORS.red.bg, border: `2px solid ${LEVEL_COLORS.red.ring}`, padding: "14px" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.5, fontWeight: 800, color: LEVEL_COLORS.red.text, margin: "0 0 10px" }}>{t.emergencyTitle} {query.trim()}</p>
+              <EmergencyLinks t={t} />
+            </div>
+          )}
+          {isEmergency && results.length === 0 ? null : results.length === 0 ? (
             <p style={{ fontSize: "13.5px", color: "#64748b", fontWeight: 600, margin: 0, textAlign: isRtl ? "right" : "left" }}>{t.noMatch}</p>
           ) : (
             results.map(({ slug, name, redHits, warnHits, sideHits }) => (

@@ -180,7 +180,7 @@ export function PrayerReminderModal({ language, isRtl, onClose, onConfirm }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ background: "#f8fafc", borderRadius: "28px 28px 0 0", width: "100%", maxWidth: "440px", maxHeight: "92dvh", overflowY: "auto", direction: isRtl ? "rtl" : "ltr" }}
+        style={{ background: "#f8fafc", borderRadius: "28px 28px 0 0", width: "100%", maxWidth: "440px", maxHeight: "92%", overflowY: "auto", direction: isRtl ? "rtl" : "ltr" }}
         className="sm:rounded-[28px] shadow-2xl"
       >
         <div style={{ background: "linear-gradient(135deg,#166534,#16a34a)", padding: "20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>

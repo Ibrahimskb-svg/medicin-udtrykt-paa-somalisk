@@ -209,6 +209,11 @@ export function AppNavbar() {
   ];
 
   const handleTabClick = (key) => {
+    // Kun forsiden og medicinsiderne lytter efter fanerne. Andre sider sender videre til forsiden.
+    if (/^\/(ordliste|persondatapolitik|cookiepolitik)\b/.test(pathname || "")) {
+      window.location.assign(`/?lang=${language}#sm-${key}`);
+      return;
+    }
     const newTab = activeTab === key ? null : key;
     setActiveTab(newTab);
     setContactMenuOpen(false);
@@ -244,7 +249,7 @@ export function AppNavbar() {
           style={{ background: "var(--heroBg, linear-gradient(135deg, #0A7A73 0%, #0D9488 50%, #0E7FC0 100%))" }}
         >
           <div className="flex items-center gap-4 px-3 py-2.5 xl:gap-8 xl:px-4">
-            <Link className="hover-lift flex shrink-0 items-center gap-2.5" href={{ pathname: "/", query: { lang: "so" } }}>
+            <Link className="hover-lift flex shrink-0 items-center gap-2.5" href={{ pathname: "/", query: { lang: language } }}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15">
                 <Image src="/somalimed-icon.svg" alt="" width={22} height={22} className="rounded-md" priority />
               </span>
@@ -382,7 +387,7 @@ export function AppNavbar() {
       {/* Mobile Top Bar */}
       <header className="sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-teal-500/10">
         <div className="flex items-center justify-between px-4 h-14" dir={isRtl ? "rtl" : "ltr"}>
-          <Link className="flex items-center gap-2" href={{ pathname: "/", query: { lang: "so" } }}>
+          <Link className="flex items-center gap-2" href={{ pathname: "/", query: { lang: language } }}>
             <Image src="/somalimed-icon.svg" alt="Somalimed logo" width={30} height={30} className="rounded-xl" priority />
             <span className="text-[19px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-700 to-blue-600">
               {text.navbarTitle}

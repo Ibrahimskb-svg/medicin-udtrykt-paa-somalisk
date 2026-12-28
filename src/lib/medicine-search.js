@@ -139,6 +139,11 @@ export function searchMedicines(text) {
   const byUse = SEARCH_INDEX.filter((m) => m.uses.some((u) => startsAtWord(u, query)));
   if (byUse.length) return { slugs: byUse.map((m) => m.slug), approximate: false };
 
+  // Ondt i maven: foreslå ikke smertestillende (NSAID og morfin kan gøre det værre).
+  if (/(mave|calool|stomach|belly|tummy|بطن|معده)/.test(query) && /(ondt|pine|smerte|xanuun|pain|ache|الم|وجع)/.test(query)) {
+    return { slugs: [], approximate: false };
+  }
+
   // "panodil 500 mg", "jeg har hovedpine": prøv ordene hver for sig.
   const words = query.split(" ").filter((w) => w.length >= 4 && !UNITS.has(w));
   if (query.includes(" ")) {

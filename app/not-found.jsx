@@ -45,7 +45,7 @@ export default function NotFoundPage() {
       <h1 style={{ fontSize: "22px", fontWeight: 800, color: "#0f172a", margin: 0 }}>{t.title}</h1>
       <p style={{ fontSize: "15px", color: "#475569", maxWidth: 420, margin: 0, lineHeight: 1.6 }}>{t.body}</p>
       <Link
-        href="/"
+        href={`/?lang=${lang}`}
         style={{ marginTop: "8px", padding: "12px 22px", borderRadius: "999px", background: "#0D9488", color: "#fff", border: "none", fontWeight: 700, fontSize: "14px", textDecoration: "none", display: "inline-flex", alignItems: "center" }}
       >
         {t.link}

@@ -22,5 +22,5 @@ export const URGENT_LINES = {
   sertralin: ["Kontakt straks læge ved selvmordstanker", "Får du feber, rysten", "Søg lægehjælp ved alvorlige"],
   ventoline: ["Hvis Ventoline ikke hjælper"],
   metformin: ["Kontakt læge ved dehydrering"],
-  insulin: ["Den vigtigste bivirkning er lavt blodsukker", "Tegn på lavt blodsukker"],
+  insulin: ["Den vigtigste bivirkning er lavt blodsukker", "Tegn på lavt blodsukker", "Er personen forvirret", "Kaster du op"],
 };

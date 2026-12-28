@@ -125,6 +125,19 @@ export function ConsentManager() {
 
   function reject() {
     try { localStorage.setItem("cookieConsent", "rejected"); } catch (e) {}
+    // Trækker man et tidligere ja tilbage: stop måling, slet cookies og genindlæs uden scripts.
+    if (consent === "accepted") {
+      window["ga-disable-G-D69NS55FP0"] = true;
+      const parent = location.hostname.replace(/^www\./, "");
+      for (const name of document.cookie.split(";").map((c) => c.split("=")[0].trim())) {
+        if (!/^(_ga|_gid|_gat|crisp-client)/.test(name)) continue;
+        for (const domain of ["", `;domain=${location.hostname}`, `;domain=.${parent}`]) {
+          document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domain}`;
+        }
+      }
+      location.reload();
+      return;
+    }
     setConsent("rejected");
     setReopened(false);
   }

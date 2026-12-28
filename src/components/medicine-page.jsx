@@ -719,7 +719,7 @@ export function MedicinePage({ medicine, initialLang }) {
           direction: isRtl ? "rtl" : "ltr",
         }}>
           <a
-            href={"https://wa.me/?text=" + encodeURIComponent((data.drugName || medicine.slug) + " | Somalimed\nhttps://www.somalimed.dk/" + medicine.slug)}
+            href={"https://wa.me/?text=" + encodeURIComponent((data.drugName || medicine.slug) + " | Somalimed\nhttps://www.somalimed.dk/" + medicine.slug + "?lang=" + language)}
             target="_blank"
             rel="noopener noreferrer"
             className="hover-lift"
