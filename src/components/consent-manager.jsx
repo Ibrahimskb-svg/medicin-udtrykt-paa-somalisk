@@ -2,9 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { Cookie } from "lucide-react";
 import { LANG_THEME } from "./modal-shell";
-import { collidesWithProtectedElement, debounce } from "../lib/floating-ui-avoid";
 
 const BANNER_LANG_KEY = "cookieBannerLang";
 const LANG_NAMES = { da: "Dansk", so: "Soomaali", en: "English", ar: "العربية" };
@@ -17,7 +15,6 @@ const TEXTS = {
     accept: "Accepter alle",
     reject: "Kun nødvendige",
     policy: "Cookiepolitik",
-    settings: "Cookie- og sprogindstillinger",
   },
   en: {
     title: "I use cookies",
@@ -25,7 +22,6 @@ const TEXTS = {
     accept: "Accept all",
     reject: "Essential only",
     policy: "Cookie policy",
-    settings: "Cookie and language settings",
   },
   so: {
     title: "Waxaan isticmaalaa cookies",
@@ -33,7 +29,6 @@ const TEXTS = {
     accept: "Aqbal oo dhan",
     reject: "Kuwa lagama maarmaanka ah oo keliya",
     policy: "Siyaasadda cookies",
-    settings: "Dejinta cookies iyo luuqadda",
   },
   ar: {
     title: "أستخدم ملفات تعريف الارتباط",
@@ -41,7 +36,6 @@ const TEXTS = {
     accept: "قبول الكل",
     reject: "الضرورية فقط",
     policy: "سياسة الكوكيز",
-    settings: "إعدادات الكوكيز واللغة",
   },
 };
 
@@ -52,8 +46,7 @@ export function ConsentManager() {
   const [lang, setLang] = useState("da");
   const [reopened, setReopened] = useState(false);
   const [isAutomatedTraffic, setIsAutomatedTraffic] = useState(false);
-  const [avoidingCollision, setAvoidingCollision] = useState(false);
-  const reopenBtnRef = useRef(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     // Udelukker automatiserede test-browsere (bruges til at verificere ændringer
@@ -71,7 +64,7 @@ export function ConsentManager() {
     // gøre hele siden hvid for den besøgende.
     try {
       const stored = localStorage.getItem("cookieConsent");
-      if (stored) setConsent(stored);
+      if (stored === "accepted" || stored === "rejected") setConsent(stored);
       // Banneret vælger bevidst sit eget sprog (default dansk) i stedet for
       // sitets indholdssprog ("selectedLanguage") — besøgende der ikke forstår
       // somalisk skal ikke mødes af et somalisk cookie-banner.
@@ -81,36 +74,14 @@ export function ConsentManager() {
     setChecked(true);
   }, []);
 
-  // Genåbn-knappen (🍪) er fast placeret i nederste venstre hjørne og kan
-  // derfor havne oven på den udvidede lydafspiller (<audio>) eller et banner
-  // markeret med data-sm-bubble-avoid — i modsætning til chatboblen er dette
-  // en permanent nytteknap, så den skal tjekke løbende og dukke op igen, så
-  // snart den ikke længere er i vejen, i stedet for at forblive skjult.
-  const showReopenBtn = checked && consent !== null && !reopened;
   useEffect(() => {
-    if (!showReopenBtn) return undefined;
-    const check = () => {
-      setAvoidingCollision(collidesWithProtectedElement(reopenBtnRef.current));
+    const reopen = () => {
+      setReopened(true);
+      requestAnimationFrame(() => dialogRef.current?.focus({preventScroll:true}));
     };
-    // Samme debounce som chatboblen — det tunge tjek må ikke køre midt i
-    // selve scroll-bevægelsen, det gav mærkbart lag på mobil.
-    const debouncedCheck = debounce(check, 150);
-    check();
-    // showReopenBtn er sandt for stort set hele besøget for enhver
-    // tilbagevendende besøgende (ikke bare et par sekunder som chatboblen),
-    // så dette interval kører kontinuerligt på hver eneste side — 700ms gav
-    // et tungt DOM-gennemsyn ~1,4 gange i sekundet, hele tiden. 2500ms er
-    // stadig hurtigt nok til at opdage en kollision (fx lydafspilleren der
-    // udvides uden scroll/resize), men skærer den løbende belastning ned.
-    const interval = window.setInterval(check, 2500);
-    window.addEventListener("scroll", debouncedCheck, { passive: true });
-    window.addEventListener("resize", debouncedCheck);
-    return () => {
-      window.clearInterval(interval);
-      window.removeEventListener("scroll", debouncedCheck);
-      window.removeEventListener("resize", debouncedCheck);
-    };
-  }, [showReopenBtn]);
+    window.addEventListener("sm-cookie-settings", reopen);
+    return () => window.removeEventListener("sm-cookie-settings", reopen);
+  }, []);
 
   function changeLang(l) {
     setLang(l);
@@ -175,37 +146,18 @@ export function ConsentManager() {
         </>
       )}
 
-      {showReopenBtn && (
-        <button
-          ref={reopenBtnRef}
-          onClick={() => setReopened(true)}
-          aria-label={t.settings}
-          title={t.settings}
-          className="hover-lift"
-          style={{
-            position: "fixed", bottom: "calc(var(--sm-bottom-nav-h, 68px) + 12px)", left: 16, zIndex: 500,
-            opacity: avoidingCollision ? 0 : 1, pointerEvents: avoidingCollision ? "none" : "auto",
-            transition: "opacity 0.15s ease",
-            width: 40, height: 40, borderRadius: "50%",
-            background: "#ffffff", border: "1.5px solid #e2e8f0",
-            boxShadow: "0 2px 10px rgba(0,0,0,0.14)",
-            fontSize: "18px", lineHeight: 1, cursor: "pointer",
-            display: "flex", alignItems: "center", justifyContent: "center",
-          }}
-        >
-          <Cookie size={19} color="#475569" aria-hidden="true" />
-        </button>
-      )}
-
       {checked && (consent === null || reopened) && (
         <div
           role="dialog"
+          ref={dialogRef}
+          tabIndex={-1}
+          id="sm-consent"
           aria-label={t.title}
           style={{
             position: "fixed",
             bottom: "calc(var(--sm-bottom-nav-h, 0px) + 16px + env(safe-area-inset-bottom, 0px))",
             left: "16px", right: "16px", zIndex: 99999,
-            maxWidth: "920px", margin: "0 auto",
+            maxWidth: "920px", maxHeight:"calc(100dvh - var(--sm-bottom-nav-h, 0px) - 36px)", overflowY:"auto", margin: "0 auto",
             background: "#ffffff", border: `2px solid ${theme.primary}`,
             borderRadius: "20px",
             padding: "18px 22px",
@@ -215,7 +167,7 @@ export function ConsentManager() {
             direction: isRtl ? "rtl" : "ltr",
           }}
         >
-          <div style={{ flex: 1, minWidth: "260px", maxWidth: "680px" }}>
+          <div style={{ flex: 1, minWidth: "min(260px,100%)", maxWidth: "680px" }}>
             <p style={{ fontWeight: 700, margin: "0 0 4px 0", color: theme.primary, fontSize: "14px" }}>
               {t.title}
             </p>
@@ -248,7 +200,7 @@ export function ConsentManager() {
               })}
             </div>
           </div>
-          <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
+          <div style={{ display: "flex", gap: "8px", flexWrap:"wrap", maxWidth:"100%" }}>
             <button
               onClick={reject}
               className="hover-lift"

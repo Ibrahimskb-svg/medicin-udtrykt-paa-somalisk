@@ -426,6 +426,10 @@ export function SiteFooter(){
             <span>© {new Date().getFullYear()} SomaliMed{text.footer2 ? ". "+text.footer2 : ""}</span>
             <a href={"/persondatapolitik?lang="+language}>{LEGAL_LABELS[language].privacy}</a>
             <a href={"/cookiepolitik?lang="+language}>{LEGAL_LABELS[language].cookie}</a>
+            <button type="button" aria-haspopup="dialog" className="smf-settings"
+              onClick={()=>window.dispatchEvent(new Event("sm-cookie-settings"))}>
+              {{da:"Cookieindstillinger",en:"Cookie settings",so:"Dejinta cookies-ka",ar:"إعدادات ملفات تعريف الارتباط"}[language]}
+            </button>
           </div>
         </div>
         <style>{`
@@ -466,7 +470,7 @@ export function SiteFooter(){
 .smf-idh-links b{font-size:14px}.smf-idh-links small{font-size:12px;color:#455260;overflow-wrap:anywhere;max-width:100%}.smf-idh-links a:hover{border-color:#906826}.smf-idh-links img{image-rendering:pixelated;width:74px;height:74px}
 .smf-idh-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px}
 @media(max-width:760px){.smf details section.smf-idh{padding:22px 18px}}
-.smf-legal a{display:inline-flex;align-items:center;min-height:44px}
+.smf-settings{color:white;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}.smf-legal a{display:inline-flex;align-items:center;min-height:44px}
 .smf-logo img{margin-right:10px;border-radius:11px}
 .smf-legal{align-items:center;display:flex;flex-wrap:wrap;gap:16px;color:#c0d8dd;font-size:14px;padding-top:22px}
 .smf-legal span{margin-inline-end:auto}
