@@ -96,10 +96,10 @@ const GLOSSARY_LINK_TEXT = {
 // Samme titler som Min medicinliste-modalen selv bruger (my-list-modal.jsx),
 // genbrugt her til hero-forhåndsvisningen i stedet for at opfinde ny tekst.
 const FRONT_TEXT = {
-  so: { h1:"Wax ka weydii daawadaada. Hel jawaab aad", em:"fahmi karto", lead:"Af-Soomaali, Af-Deenish, Af-Ingiriis iyo Af-Carabi.", severity:"Qor waxa aad dareemayso, oo ogow goorta la waco 112.", ramadan:"Hel xasuusin ku habboon Suxuurta iyo Afurka.", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo.", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom" },
-  da: { h1:"Spørg om din medicin. Få svar, du", em:"forstår", lead:"På somalisk, dansk, engelsk og arabisk.", severity:"Skriv, hvad du mærker, og se, hvornår du skal ringe 112.", ramadan:"Få en påmindelse, der passer til suhoor og iftar.", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen.", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom" },
-  en: { h1:"Ask about your medicine. Get answers you", em:"understand", lead:"In Somali, Danish, English and Arabic.", severity:"Type what you feel and see when to call 112.", ramadan:"Get a reminder that fits Suhoor and Iftar.", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together.", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist" },
-  ar: { h1:"اسأل عن دوائك، واحصل على جواب", em:"تفهمه", lead:"بالصومالية والدنماركية والإنجليزية والعربية.", severity:"اكتب ما تشعر به، واعرف متى تتصل بالرقم 112.", ramadan:"احصل على تذكير يناسب السحور والإفطار.", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا.", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي" },
+  so: { h1:"Wax ka weydii daawadaada. Hel jawaab aad", em:"fahmi karto", lead:"Af-Soomaali, Af-Deenish, Af-Ingiriis iyo Af-Carabi.", severity:"Qor waxa aad dareemayso, oo ogow goorta la waco 112.", ramadan:"Hel xasuusin ku habboon Suxuurta iyo Afurka.", placeholder:"Qor magaca daawada", find:"Raadi", about:"Wax badan ka ogow", list:"Daawooyinka", showAll:(n)=>`Tus dhammaan ${n}-ka`, tools:"Waxa aad halkan ka heli karto", mylist:"Ku kaydi daawooyinkaaga, oo hubi haddii la isla qaadan karo.", pharmacy:"Hel farmashiye shaqaaluhu ku hadlaan afkaaga.", faq:"Su'aalaha inta badan la i weydiiyo", allFaq:"Dhammaan su'aalaha", name:"Ibraahim Dahir Xanaf", role:"Farmakonom · Aasaasaha SomaliMed" },
+  da: { h1:"Spørg om din medicin. Få svar, du", em:"forstår", lead:"På somalisk, dansk, engelsk og arabisk.", severity:"Skriv, hvad du mærker, og se, hvornår du skal ringe 112.", ramadan:"Få en påmindelse, der passer til suhoor og iftar.", placeholder:"Skriv navnet på din medicin", find:"Søg", about:"Læs mere om mig", list:"Find din medicin", showAll:(n)=>`Vis alle ${n}`, tools:"Det kan du bruge siden til", mylist:"Gem din medicin, og tjek, om den passer sammen.", pharmacy:"Find et apotek, hvor personalet taler dit sprog.", faq:"Det spørger folk mig tit om", allFaq:"Alle spørgsmål", name:"Ibrahim Dahir Hanaf", role:"Farmakonom · Stifter af SomaliMed" },
+  en: { h1:"Ask about your medicine. Get answers you", em:"understand", lead:"In Somali, Danish, English and Arabic.", severity:"Type what you feel and see when to call 112.", ramadan:"Get a reminder that fits Suhoor and Iftar.", placeholder:"Type the name of your medicine", find:"Search", about:"More about me", list:"Find your medicine", showAll:(n)=>`Show all ${n}`, tools:"What you can use the site for", mylist:"Save your medicines and check if they go together.", pharmacy:"Find a pharmacy where staff speak your language.", faq:"What people often ask me", allFaq:"All questions", name:"Ibrahim Dahir Hanaf", role:"Pharmaconomist · Founder of SomaliMed" },
+  ar: { h1:"اسأل عن دوائك، واحصل على جواب", em:"تفهمه", lead:"بالصومالية والدنماركية والإنجليزية والعربية.", severity:"اكتب ما تشعر به، واعرف متى تتصل بالرقم 112.", ramadan:"احصل على تذكير يناسب السحور والإفطار.", placeholder:"اكتب اسم دوائك", find:"بحث", about:"اعرف المزيد عني", list:"ابحث عن دوائك", showAll:(n)=>`عرض جميع الأدوية (${n})`, tools:"ما الذي يمكنك فعله هنا", mylist:"احفظ أدويتك وتحقق من إمكانية تناولها معًا.", pharmacy:"ابحث عن صيدلية يتحدث موظفوها لغتك.", faq:"أسئلة يطرحها الناس عليّ كثيرًا", allFaq:"جميع الأسئلة", name:"إبراهيم ظاهر حنف", role:"فني صيدلي · مؤسس SomaliMed" },
 };
 const MYLIST_CARD_TEXT = {
   da: "Min medicinliste",
@@ -923,8 +923,13 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
       const label=indexData.subtitles[slug]?.[language]||indexData.subtitles[slug]?.so;
       if(!label)return;
       setSearchTerm("");
+      setSearchDebounced("");
       setActiveCategory(label);
-      setTimeout(()=>document.getElementById("medCategories")?.scrollIntoView({block:"start"}),80);
+      requestAnimationFrame(()=>{
+        const target=document.getElementById("medCategories");
+        target?.focus({preventScroll:true});
+        target?.scrollIntoView({block:"start",behavior:"instant"});
+      });
     };
     const onCategory=(e)=>open(e.detail);
     window.addEventListener("somalimed-category",onCategory);
@@ -1003,11 +1008,16 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
           <div className="fp-ask">
             <h1>{front.h1} <em>{front.em}</em></h1>
             <p className="fp-lead">{front.lead}</p>
-            <form className="fp-search sm-search" role="search" onSubmit={(e)=>{e.preventDefault();document.activeElement?.blur?.();document.getElementById("medResults")?.scrollIntoView({block:"start"});}}>
+            <form className="fp-search sm-search" role="search" onSubmit={(e)=>{e.preventDefault();setSearchDebounced(searchTerm);
+              requestAnimationFrame(()=>{
+                const target=document.getElementById("medResults");
+                target?.focus({preventScroll:true});
+                target?.scrollIntoView({block:"start",behavior:"instant"});
+              });}}>
               <label htmlFor="medSearch" className="sr-only">{chromeText.searchLabel}</label>
               <div>
                 <input id="medSearch" type="text" enterKeyHint="search" autoComplete="off" onChange={(e)=>updateSearch(e.target.value)} placeholder={front.placeholder} value={searchTerm}/>
-                {searchTerm?<button type="button" className="fp-clear" onClick={()=>setSearchTerm("")}>{chromeText.clearFilters}</button>:null}
+                {searchTerm?<button type="button" className="fp-clear" aria-label={chromeText.clearFilters} onClick={()=>{setSearchTerm("");setSearchDebounced("");document.getElementById("medSearch")?.focus();}}>×</button>:null}
                 <VoiceSearchButton language={language} onResult={updateSearch} text={chromeText} />
                 <MedicinePhotoButton language={language} text={chromeText} />
                 <button type="submit" className="fp-go" aria-label={front.find}><SearchIcon/><span>{front.find}</span></button>
@@ -1015,7 +1025,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
             </form>
           </div>
           <figure className={searching?"fp-hide-mobile":undefined}>
-            <Image src="/Ibrahim-avatar-large.jpg" alt={front.name} width={640} height={640} sizes="(max-width:760px) 96vw, 590px" priority />
+            <Image src="/ibrahim-somalimed.webp" alt={front.name} width={1086} height={1448} sizes="(max-width:760px) 96vw, 590px" priority />
             <figcaption><span><b>{front.name}</b>{front.role}</span><button type="button" onClick={()=>changeModalTab("me")}>{front.about}</button></figcaption>
           </figure>
         </div>
@@ -1083,7 +1093,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
 
       {/* ── Main ─────────────────────────────────────────────────────────── */}
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:pt-8">
-        <div id="medResults" className="reveal-on-scroll mb-4 sm:mb-5 flex scroll-mt-28 items-end justify-between gap-4">
+        <div id="medResults" tabIndex={-1} className="reveal-on-scroll mb-4 sm:mb-5 flex scroll-mt-28 items-end justify-between gap-4">
           <div>
                         <h2 className="fp-h2">{searching?chromeText.libraryEyebrow:front.list}</h2>
           </div>
@@ -1092,7 +1102,14 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
 
         {/* Skjules under søgning, så resultatet kan ses over tastaturet på mobil. */}
         <div id="medCategories" tabIndex={-1} hidden={Boolean(search.slugs)} className="reveal-on-scroll mb-6 sm:mb-7">
-                    <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0" style={{scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
+          <div className="sm-choose">
+            <div>
+              <h3 id="sm-choice">{{da:"Hvad tager du medicin for?",so:"Maxaad daawada u qaadataa?",en:"What do you take medicine for?",ar:"لماذا تتناول الدواء؟"}[language]}</h3>
+              <select aria-labelledby="sm-choice" value={activeCategory} onChange={e=>setActiveCategory(e.target.value)}>
+                <option value="all">{capitalize(chromeText.allCategories)}</option>
+                {categoryPills.map(({label})=><option key={label} value={label}>{capitalize(label)}</option>)}
+              </select>
+              <div className="sm-options">
             <button type="button" className="fp-chip" onClick={()=>setActiveCategory("all")} aria-pressed={activeCategory==="all"}>
               {capitalize(chromeText.allCategories)}
             </button>
@@ -1104,6 +1121,12 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                 </button>
               );
             })}
+              </div>
+            </div>
+            {visibleItems.length>0&&<div className="sm-stack" aria-hidden="true">
+              <div><img src={ICON_BASE+(SLUG_ICON[visibleItems[0].slug]||"download.png")} width="72" height="72" alt=""/>
+              <b>{getDisplayName(visibleItems[0].slug,language,visibleItems[0].name)}</b></div>
+            </div>}
           </div>
         </div>
 
