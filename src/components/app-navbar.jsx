@@ -1,5 +1,6 @@
 "use client";
 import { collidesWithProtectedElement } from "../lib/floating-ui-avoid";
+import TextZoomControl, { usePageZoom } from "./text-zoom-control";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -117,6 +118,7 @@ function CookieSettings({language}) {
 }
 
 export function AppNavbar() {
+  const zoom = usePageZoom();
   const router = useRouter();
   const pathname = usePathname();
   const [language, setLanguage] = useState("so");
@@ -310,6 +312,7 @@ export function AppNavbar() {
               ))}
 
               {/* Sprognavne vises på deres eget sprog. */}
+              <TextZoomControl language={language} {...zoom}/>
               <div className="relative" ref={languageMenuRef}>
                 <button
                   type="button"
@@ -414,7 +417,7 @@ export function AppNavbar() {
       </header>
 
       {/* Mobile Top Bar */}
-      <header className="sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <header className="sm-mobile-top sticky top-0 z-[110] block lg:hidden bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div className="flex items-center justify-between px-4 h-14" dir={isRtl ? "rtl" : "ltr"}>
           <Link className="flex items-center gap-2" href={{ pathname: "/", query: { lang: language } }}>
             <Image src="/somalimed-icon.svg" alt="" width={36} height={36} className="rounded-xl" priority />
@@ -422,6 +425,7 @@ export function AppNavbar() {
           </Link>
 
           {/* Sprognavne vises på deres eget sprog. */}
+          <TextZoomControl language={language} {...zoom}/>
           <div className="relative" ref={mobileLanguageMenuRef}>
             <button
               type="button"
