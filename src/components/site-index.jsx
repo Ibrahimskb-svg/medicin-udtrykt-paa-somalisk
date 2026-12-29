@@ -589,6 +589,12 @@ export function ContactModal({language,onClose}){
           <fieldset disabled={delivery==="sending"} style={{display:"flex",flexDirection:"column",gap:"12px",minWidth:0,border:0,padding:0}}>
             <p style={{fontWeight:700,fontSize:"14px",color:"#0f172a",margin:0,textAlign:isRtl?"right":"left"}}>{fb.formTitle}</p>
             <p style={{fontSize:"13px",color:"#64748b",margin:0,textAlign:isRtl?"right":"left"}}>{fb.subtitle}</p>
+            {delivery==="ready" && <p style={{fontSize:"14px",margin:0,color:"#345a50"}}>{({
+              da:"Din besked sendes via min mailtjeneste på Ibrahimdh.dk. Undlad CPR-nummer og private helbredsoplysninger.",
+              en:"Your message goes through my email service at Ibrahimdh.dk. Leave out your CPR number and personal health details.",
+              so:"Farriintaada waxaa la mariyaa adeegga iimaylkayga ee Ibrahimdh.dk. Ha soo dirin lambarka CPR ama xogtaada caafimaad ee gaarka ah.",
+              ar:"تُرسل رسالتك عبر خدمة البريد الإلكتروني الخاصة بي على Ibrahimdh.dk. يرجى عدم ذكر رقم CPR أو معلومات صحية خاصة."
+            })[language]}</p>}
             <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
               {[["praise",fb.praise],["criticism",fb.criticism],["suggestion",fb.suggestion]].map(([key,label])=>(
                 <button key={key} type="button" className="hover-lift" onClick={()=>setType(key)} aria-pressed={type===key} style={{padding:"10px 18px",borderRadius:"999px",border:"1.5px solid",fontWeight:600,fontSize:"14px",cursor:"pointer",transition:"all 0.2s",borderColor:type===key?theme.primary:"#e2e8f0",background:type===key?theme.primary:"#fff",color:type===key?"#fff":"#334155",minHeight:"44px"}}>{label}</button>
