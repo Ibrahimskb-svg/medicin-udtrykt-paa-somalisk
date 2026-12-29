@@ -1037,9 +1037,22 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                 }}>{capitalize(label)}</button>)}
             </div>
           </div>
-          <figure className={searching?"fp-hide-mobile":undefined}>
-            <Image src="/ibrahim-somalimed.webp" alt={front.name} width={1086} height={1448} sizes="(max-width:760px) 96vw, 590px" priority />
-            <figcaption><span><b>{front.name}</b>{front.role}</span><button type="button" onClick={()=>changeModalTab("me")}>{front.about}</button></figcaption>
+          <figure className={searching ? "sm-founder fp-hide-mobile" : "sm-founder"}>
+            <div className="sm-portrait">
+              <Image src="/ibrahim-somalimed.webp" alt={front.name} fill sizes="(max-width:760px) 96vw, (max-width:1440px) 39vw, 550px" priority />
+            </div>
+            <figcaption>
+              <b>{front.name}</b>
+              <span>{front.role}</span>
+              <button type="button" aria-haspopup="dialog" onClick={()=>changeModalTab("me")}>
+                {front.about}
+                <span aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h16m-7-7 7 7-7 7"/>
+                  </svg>
+                </span>
+              </button>
+            </figcaption>
           </figure>
         </div>
       </section>
