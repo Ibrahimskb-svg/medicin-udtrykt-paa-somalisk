@@ -3,39 +3,39 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { LANG_THEME } from "./modal-shell";
+import { nativeNames as LANG_NAMES } from "../lib/site";
 
 function pageLanguage() {
   const language = document.documentElement.lang;
   return LANG_ORDER.includes(language) ? language : "da";
 }
-const LANG_NAMES = { da: "Dansk", so: "Soomaali", en: "English", ar: "العربية" };
 const LANG_ORDER = ["da", "so", "en", "ar"];
 
 const TEXTS = {
   da: {
-    title: "Jeg bruger cookies",
-    body: "Jeg bruger Google Analytics til at forstå, hvordan siden bruges, og Crisp Chat til at besvare dine spørgsmål. Dine data deles ikke med tredjeparter til kommercielle formål.",
+    title: "Vi bruger cookies",
+    body: "Vi bruger Google Analytics til at forstå, hvordan siden bruges, og Crisp Chat til at besvare dine spørgsmål. Dine data deles ikke med tredjeparter til kommercielle formål.",
     accept: "Accepter alle",
     reject: "Kun nødvendige",
     policy: "Cookiepolitik",
   },
   en: {
-    title: "I use cookies",
-    body: "I use Google Analytics to understand how the site is used, and Crisp Chat to answer your questions. Your data is not shared with third parties for commercial purposes.",
+    title: "We use cookies",
+    body: "We use Google Analytics to understand how the site is used, and Crisp Chat to answer your questions. Your data is not shared with third parties for commercial purposes.",
     accept: "Accept all",
     reject: "Essential only",
     policy: "Cookie policy",
   },
   so: {
-    title: "Waxaan isticmaalaa cookies",
-    body: "Waxaan isticmaalaa Google Analytics si aan u fahmo sida bogga loo adeegsado, iyo Crisp Chat si aan su'aalahaaga uga jawaabo. Xogta kuma wadaago cid saddexaad ujeedooyin ganacsiga ah.",
+    title: "Waxaan isticmaalnaa cookies",
+    body: "Waxaan isticmaalnaa Google Analytics si aan u fahamno sida bogga loo adeegsado, iyo Crisp Chat si aan su'aalahaaga uga jawaabno. Xogtaada cid kale ulama wadaagno arrimo ganacsi awgood.",
     accept: "Aqbal oo dhan",
     reject: "Kuwa lagama maarmaanka ah oo keliya",
     policy: "Siyaasadda cookies",
   },
   ar: {
-    title: "أستخدم ملفات تعريف الارتباط",
-    body: "أستخدم Google Analytics لفهم كيفية استخدام الموقع، وCrisp Chat للرد على أسئلتك. لا تُشارك بياناتك مع أطراف ثالثة لأغراض تجارية.",
+    title: "نستخدم ملفات تعريف الارتباط",
+    body: "نستخدم Google Analytics لفهم كيفية استخدام الموقع، وCrisp Chat للرد على أسئلتك. لا تُشارك بياناتك مع أطراف ثالثة لأغراض تجارية.",
     accept: "قبول الكل",
     reject: "الضرورية فقط",
     policy: "سياسة الكوكيز",
