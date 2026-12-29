@@ -13,7 +13,7 @@ import { getDisplayName, uiText, languages, nativeNames } from "../lib/site";
 import { getIndexData } from "../lib/site-data-access";
 import { mergeIntoMyList } from "../lib/my-list";
 import { ModalShell, LANG_THEME } from "./modal-shell";
-import { BadgeCheck, BookOpen, CircleCheck, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
+import { BadgeCheck, BookOpen, GraduationCap, HeartPulse, Languages, Pill, RefreshCw, Stethoscope, UserRound, HeartHandshake } from "lucide-react";
 import { PharmacyFinderModal } from "./pharmacy-finder-modal";
 import { PrayerReminderModal } from "./prayer-reminder-modal";
 import { LevelBadge } from "./level-badge";
@@ -301,10 +301,10 @@ const ABOUT_SITE_BULLETS = {
 
 // ── Feedback data ──────────────────────────────────────────────────────────
 const FEEDBACK_DATA = {
-  da: { formTitle:"Send mig ris, ros eller forslag", subtitle:"Din mening betyder noget. Del gerne din oplevelse med Somalimed.", praise:"Ros", criticism:"Ris", suggestion:"Forslag", placeholder:"Skriv din besked her", send:"Send besked", sent:"Tak for din besked", nameLabel:"Dit navn", cityLabel:"Din by", emailLabel:"Din e-mail (valgfri)", phoneLabel:"Telefonnummer (valgfri)", requiredHint:"* skal udfyldes" },
-  en: { formTitle:"Send me praise, criticism or suggestions", subtitle:"Your opinion matters. Feel free to share your experience with Somalimed.", praise:"Praise", criticism:"Criticism", suggestion:"Suggestion", placeholder:"Write your message here", send:"Send message", sent:"Thank you for your message", nameLabel:"Your name", cityLabel:"Your city", emailLabel:"Your email (optional)", phoneLabel:"Phone number (optional)", requiredHint:"* required" },
-  so: { formTitle:"Ii dir amaano, dhaleeceyn ama talo", subtitle:"Ra'yaagaagu waa muhiim. Ila wadaag khibradaada Somalimed.", praise:"Amaano", criticism:"Dhaleeceyn", suggestion:"Talooyin", placeholder:"Halkan ku qor fariintaada", send:"Dir fariinta", sent:"Mahadsanid fariintaada", nameLabel:"Magacaaga", cityLabel:"Magaalada aad ku nooshahay", emailLabel:"Emailkaaga (ikhtiyaari)", phoneLabel:"Lambarka taleefanka (ikhtiyaari)", requiredHint:"* waa lagama maarmaan" },
-  ar: { formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء", criticism:"نقد", suggestion:"اقتراح", placeholder:"اكتب رسالتك هنا", send:"إرسال الرسالة", sent:"شكرا على رسالتك", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
+  da: { formTitle:"Send mig ris, ros eller forslag", subtitle:"Din mening betyder noget. Del gerne din oplevelse med Somalimed.", praise:"Ros", criticism:"Ris", suggestion:"Forslag", placeholder:"Skriv din besked her", send:"Åbn i mailprogram", hint:"Tryk på Send i dit mailprogram. Hvis det ikke åbner, kan du kopiere din besked og sende den til", nameLabel:"Dit navn", cityLabel:"Din by", emailLabel:"Din e-mail (valgfri)", phoneLabel:"Telefonnummer (valgfri)", requiredHint:"* skal udfyldes" },
+  en: { formTitle:"Send me praise, criticism or suggestions", subtitle:"Your opinion matters. Feel free to share your experience with Somalimed.", praise:"Praise", criticism:"Criticism", suggestion:"Suggestion", placeholder:"Write your message here", send:"Open email app", hint:"Press Send in your email app. If it does not open, copy your message and email it to", nameLabel:"Your name", cityLabel:"Your city", emailLabel:"Your email (optional)", phoneLabel:"Phone number (optional)", requiredHint:"* required" },
+  so: { formTitle:"Ii dir amaano, dhaleeceyn ama talo", subtitle:"Ra'yaagaagu waa muhiim. Ila wadaag khibradaada Somalimed.", praise:"Amaano", criticism:"Dhaleeceyn", suggestion:"Talooyin", placeholder:"Halkan ku qor fariintaada", send:"Fur barnaamijka iimaylka", hint:"Riix Dir marka uu furmo barnaamijka iimaylku. Haddii uusan furmin, nuqul ka samee farriintaada oo u dir", nameLabel:"Magacaaga", cityLabel:"Magaalada aad ku nooshahay", emailLabel:"Emailkaaga (ikhtiyaari)", phoneLabel:"Lambarka taleefanka (ikhtiyaari)", requiredHint:"* waa lagama maarmaan" },
+  ar: { formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء", criticism:"نقد", suggestion:"اقتراح", placeholder:"اكتب رسالتك هنا", send:"فتح تطبيق البريد الإلكتروني", hint:"اضغط على إرسال في تطبيق البريد الإلكتروني. إذا لم يفتح، انسخ رسالتك وأرسلها إلى", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
 };
 
 
@@ -506,7 +506,6 @@ export function ContactModal({language,onClose}){
   const[email,setEmail]=useState("");
   const[phone,setPhone]=useState("");
   const[msg,setMsg]=useState("");
-  const[sent,setSent]=useState(false);
   const[showErrors,setShowErrors]=useState(false);
 
   const nameMissing=!name.trim();
@@ -524,8 +523,7 @@ export function ContactModal({language,onClose}){
       msg,
     ].filter(Boolean);
     const body=encodeURIComponent(lines.join("\n"));
-    window.open(`mailto:Ibrahim_skb@live.dk?subject=${subject}&body=${body}`);
-    setSent(true);
+    window.location.href = `mailto:Ibrahim_skb@live.dk?subject=${subject}&body=${body}`;
   };
 
   const inputStyle=(missing)=>({
@@ -568,12 +566,6 @@ export function ContactModal({language,onClose}){
 
       {/* Feedback form (Ris/Ros/Forslag) */}
       <div style={{borderTop:"1.5px solid #e5e7eb",paddingTop:"20px"}}>
-        {sent?(
-          <div style={{textAlign:"center",padding:"24px 0"}}>
-            <CircleCheck size={40} color={theme.primary} aria-hidden="true" style={{margin:"0 auto 12px"}}/>
-            <p style={{fontWeight:700,fontSize:"16px",color:"#0f172a"}}>{fb.sent}</p>
-          </div>
-        ):(
           <div style={{display:"flex",flexDirection:"column",gap:"12px"}}>
             <p style={{fontWeight:700,fontSize:"14px",color:"#0f172a",margin:0,textAlign:isRtl?"right":"left"}}>{fb.formTitle}</p>
             <p style={{fontSize:"13px",color:"#64748b",margin:0,textAlign:isRtl?"right":"left"}}>{fb.subtitle}</p>
@@ -602,9 +594,9 @@ export function ContactModal({language,onClose}){
             {showErrors&&(nameMissing||cityMissing||!msg.trim())&&(
               <p style={{fontSize:"12.5px",color:"#cb3a3a",margin:0,textAlign:isRtl?"right":"left"}}>{fb.requiredHint}</p>
             )}
+            <p style={{fontSize:"14px",lineHeight:1.55,color:"#345a50"}}>{fb.hint} <bdi>Ibrahim_skb@live.dk</bdi></p>
             <button type="button" className="hover-lift" onClick={handleSend} style={{padding:"15px",borderRadius:"14px",background:theme.primary,color:"#fff",fontWeight:700,fontSize:"16px",border:"none",cursor:"pointer",boxShadow:`0 4px 14px ${theme.primary}40`,minHeight:"52px"}}>{fb.send}</button>
           </div>
-        )}
       </div>
     </ModalShell>
   );
