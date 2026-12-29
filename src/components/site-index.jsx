@@ -526,7 +526,7 @@ export function ContactModal({language,onClose}){
       setDelivery("sending")
       try{
         const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({name,city,email:email.trim(),phone,msg,type})})
+          body:JSON.stringify({name,city,email:email.trim(),phone,msg,type,language})})
         if(r.ok && (await r.json()).ok){setDelivery("accepted");return}
       }catch{}
       setDelivery("failed")

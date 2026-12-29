@@ -30,7 +30,40 @@ export async function POST(req) {
         subject:'[SomaliMed] '+categories[type],reply_to:email || undefined,
         text:['Navn: '+name,'By: '+city,'Mail: '+email,'Telefon: '+phone,'',msg].join('\n')})
     })
-    if(response.ok && (await response.json()).id) return Response.json({ok:true})
+    if(response.ok && (await response.json()).id) {
+      if(email && email.toLowerCase()!=='ibrahim_skb@live.dk'){
+        try {
+          const ack=await fetch('https://api.resend.com/emails',{
+            method:'POST',signal:AbortSignal.timeout(6000),
+            headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},
+            body:JSON.stringify(receipt({...data,email}))
+          })
+          if(!ack.ok) console.warn('Contact receipt rejected',ack.status)
+        } catch { console.warn('Contact receipt unavailable') }
+      }
+      return Response.json({ok:true})
+    }
   } catch {}
   return fail(502)
+}
+
+const replies = {
+ da:['Tak for din besked til SomaliMed','Kære','Tak, fordi du tog dig tid til at skrive til mig.','Jeg læser selv alle henvendelser og vender normalt tilbage inden for 1–2 hverdage.','Er der noget på siden, du savner eller synes, jeg kan forklare bedre? Du er velkommen til at svare direkte på denne mail. Undlad at sende CPR-nummer eller private helbredsoplysninger.','Med venlig hilsen','Farmakonom og stifter af SomaliMed'],
+ en:['Thank you for contacting SomaliMed','Dear','Thank you for taking the time to write to me.','I read every message personally and usually reply within 1–2 working days.','Is anything missing or unclear on the site? You can reply directly to this email. Please leave out your CPR number and personal health details.','Kind regards','Pharmacy technician and founder of SomaliMed'],
+ so:['Waad ku mahadsan tahay farriinta aad u dirtay SomaliMed','Salaan','Waad ku mahadsan tahay waqtiga aad u hurtay inaad ii soo qorto.','Aniga ayaa akhriya farriin kasta. Caadi ahaan waxaan kuugu soo jawaabaa hal ama laba maalmood oo shaqo gudahood.','Ma jiraan wax aad ka weyday bogga ama aad jeclaan lahayd inaan si fiican u sharaxo? Waxaad si toos ah uga jawaabi kartaa iimaylkan. Fadlan ha soo dirin lambarkaaga CPR ama xogtaada caafimaad ee gaarka ah.','Mahadsanid','Farsamayaqaan farmashiye ah iyo aasaasaha SomaliMed'],
+ ar:['شكرًا لتواصلك مع SomaliMed','مرحبًا','شكرًا لك على تخصيص وقت للكتابة إليّ.','أقرأ كل رسالة بنفسي، وأردّ عادةً خلال يوم أو يومين من أيام العمل.','هل هناك ما ينقص الموقع أو ما تودّ أن أشرحه بشكل أوضح؟ يمكنك الرد مباشرةً على هذا البريد. يُرجى عدم إرسال رقمك الشخصي CPR أو معلوماتك الصحية الخاصة.','مع أطيب التحيات','فني صيدلة ومؤسس SomaliMed']
+}
+function receipt({language,name,email}) {
+  const lang=Object.hasOwn(replies,language)?language:'da'
+  const [subject,hello,thanks,timing,more,bye,role]=replies[lang]
+  const first=name.trim().split(/\s+/)[0]
+  const greeting=/^[\p{L}\p{M}’'-]{1,35}$/u.test(first)?hello+' '+first:null
+  const lines=[greeting,thanks,timing,more,bye].filter(Boolean)
+  const url='https://www.somalimed.dk'
+  return {from:process.env.SOMALIMED_FROM,to:[email],reply_to:'Ibrahim_skb@live.dk',subject,
+    text:lines.join('\n\n')+'\nIbrahim Dahir Hanaf\n'+role+'\n'+url,
+    html:`<div lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}" style="max-width:590px;margin:auto;padding:22px;font:16px/1.6 Arial,sans-serif;color:#253f39">
+    ${lines.map(line=>'<p>'+line+'</p>').join('')}
+    <table role="presentation"><tr><td style="padding:0 14px 0 0"><img width="58" height="58" src="${url}/icon-192.png" alt="SomaliMed"></td>
+    <td style="border-left:3px solid #78bcaa;padding:0 14px;font:15px/1.5 Arial,sans-serif"><strong>Ibrahim Dahir Hanaf</strong><br>${role}<br><a style="color:#075b48" href="${url}">www.somalimed.dk</a></td></tr></table></div>`}
 }
