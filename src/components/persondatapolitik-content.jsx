@@ -17,7 +17,7 @@ const CONTENT = {
   da: {
     tableHeaders: ["Kilde", "Data", "Formål", "Opbevaring"],
     rows: [
-      ["Kontaktformular", "Navn, by, evt. e-mail og telefon", "For at kunne besvare din henvendelse, ros, ris eller forslag.", "Sendes direkte fra din egen e-mail-app til Ibrahim_skb@live.dk. Gemmes ikke i en database på siden."],
+      ["Kontaktformular", "Navn, by, evt. e-mail og telefon", "For at kunne besvare din henvendelse, ros, ris eller forslag.", "Sendes gennem min mailtjeneste på Ibrahimdh.dk eller fra din egen e-mail-app til Ibrahim_skb@live.dk. Skriver du din e-mail, får du en kvittering. Beskeden gemmes ikke i en database på siden."],
       ["Google Analytics (GA4)", "Anonymiseret besøgsstatistik (IP anonymiseres)", "Forstå hvordan siden bruges, så den kan forbedres.", "Op til 2 år. Se detaljer i min Cookiepolitik."],
       ["Crisp Chat", "Chatbeskeder, hvis du skriver til mig", "Besvare spørgsmål via live chat.", "Op til 1 år. Se detaljer i min Cookiepolitik."],
     ],
@@ -33,7 +33,7 @@ const CONTENT = {
   en: {
     tableHeaders: ["Source", "Data", "Purpose", "Storage"],
     rows: [
-      ["Contact form", "Name, city, optional email and phone", "So I can respond to your message, praise, criticism or suggestion.", "Sent directly from your own email app to Ibrahim_skb@live.dk. Not stored in a database on the site."],
+      ["Contact form", "Name, city, optional email and phone", "So I can respond to your message, praise, criticism or suggestion.", "Sent through my email service at Ibrahimdh.dk or from your own email app to Ibrahim_skb@live.dk. If you enter your email, you get a confirmation. The message is not stored in a database on the site."],
       ["Google Analytics (GA4)", "Anonymised visit statistics (IP anonymised)", "Understand how the site is used, so it can be improved.", "Up to 2 years. See details in my Cookie Policy."],
       ["Crisp Chat", "Chat messages, if you write to me", "Answering questions via live chat.", "Up to 1 year. See details in my Cookie Policy."],
     ],
@@ -49,7 +49,7 @@ const CONTENT = {
   so: {
     tableHeaders: ["Isha", "Xogta", "Ujeeddada", "Kaydinta"],
     rows: [
-      ["Foomka xiriirka", "Magaca, magaalada, email-ka iyo lambarka telefoonka (haddii aad bixiso)", "Si aan uga jawaabo fariintaada, ammaanta, dhaleeceynta ama soo jeedintaada.", "Fariinta waxaa si toos ah looga diraa email-kaaga kuna socotaa Ibrahim_skb@live.dk. Laguma kaydiyo keydka xogta (database-ka) ee bogga."],
+      ["Foomka xiriirka", "Magaca, magaalada, email-ka iyo lambarka telefoonka (haddii aad bixiso)", "Si aan uga jawaabo fariintaada, ammaanta, dhaleeceynta ama soo jeedintaada.", "Fariinta waxaa loo diraa Ibrahim_skb@live.dk iyada oo la mariyo adeegga iimaylkayga ee Ibrahimdh.dk ama barnaamijkaaga iimaylka. Haddii aad qorto iimaylkaaga, waxaad helaysaa xaqiijin. Fariinta laguma kaydiyo keydka xogta (database-ka) ee bogga."],
       ["Google Analytics (GA4)", "Tirakoobka booqashooyinka oo aan lagu aqoonsan karin qofka (IP-ga waa la qariyaa)", "Si aan u fahmo sida bogga loo isticmaalo loona sii horumariyo.", "Ilaa 2 sano. Faahfaahinta ka eeg Siyaasadda Cookies-ka."],
       ["Crisp Chat", "Fariimaha chat-ka (haddii aad ila soo xiriirto)", "Si aan uga jawaabo su'aalahaaga iyada oo loo marayo chat-ka tooska ah.", "Ilaa 1 sano. Faahfaahinta ka eeg Siyaasadda Cookies-ka."],
     ],
@@ -65,7 +65,7 @@ const CONTENT = {
   ar: {
     tableHeaders: ["المصدر", "البيانات", "الغرض", "التخزين"],
     rows: [
-      ["نموذج التواصل", "الاسم، المدينة، البريد الإلكتروني والهاتف (اختياري)", "للرد على رسالتك أو مدحك أو انتقادك أو اقتراحك.", "يُرسل مباشرة من تطبيق بريدك الإلكتروني إلى Ibrahim_skb@live.dk. لا يُخزَّن في قاعدة بيانات على الموقع."],
+      ["نموذج التواصل", "الاسم، المدينة، البريد الإلكتروني والهاتف (اختياري)", "للرد على رسالتك أو مدحك أو انتقادك أو اقتراحك.", "يُرسل عبر خدمة البريد الإلكتروني الخاصة بي على Ibrahimdh.dk أو من تطبيق بريدك الإلكتروني إلى Ibrahim_skb@live.dk. وإذا كتبت بريدك الإلكتروني، فستصلك رسالة تأكيد. لا تُخزَّن الرسالة في قاعدة بيانات على الموقع."],
       ["Google Analytics (GA4)", "إحصائيات زيارات مجهولة الهوية (يتم إخفاء IP)", "فهم كيفية استخدام الموقع لتحسينه.", "حتى سنتين. راجع التفاصيل في سياسة ملفات تعريف الارتباط."],
       ["Crisp Chat", "رسائل الدردشة، إذا راسلتني", "الرد على الأسئلة عبر الدردشة المباشرة.", "حتى سنة واحدة. راجع التفاصيل في سياسة ملفات تعريف الارتباط."],
     ],

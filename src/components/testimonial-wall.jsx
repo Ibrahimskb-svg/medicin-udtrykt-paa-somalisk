@@ -8,6 +8,9 @@ import { TESTIMONIALS } from "../data/testimonials";
 // engelsk er den endelige tekst.
 const TEXT = {
   da: {
+    failed: "Beskeden blev ikke sendt. Din tekst står her stadig. Prøv igen, eller send den fra din egen mail.",
+    mailApp: "Åbn i mailprogram",
+    sending: "Sender",
     eyebrow: "Rigtige oplevelser",
     title: "Hvad synes folk om Somalimed?",
     subtitle: "Korte beskeder fra personer, der har delt deres synspunkter og erfaringer med Somalimed.",
@@ -32,6 +35,9 @@ const TEXT = {
     close: "Luk",
   },
   en: {
+    failed: "Your message was not sent. Your text is still here. Try again, or send it from your own email.",
+    mailApp: "Open email app",
+    sending: "Sending",
     eyebrow: "Real experiences",
     title: "What people think of Somalimed",
     subtitle: "Short messages from people who have shared their views and experiences with Somalimed.",
@@ -56,6 +62,9 @@ const TEXT = {
     close: "Close",
   },
   so: {
+    failed: "Farriinta lama dirin. Qoraalkaagu weli waa halkan. Mar kale isku day, ama ka dir iimaylkaaga.",
+    mailApp: "Fur barnaamijka iimaylka",
+    sending: "Waa la dirayaa",
     eyebrow: "Khibradaha dhabta ah",
     title: "Maxay dadku ka qabaan Somalimed?",
     subtitle: "Fariimo gaagaaban oo ka yimid dad aragtidooda iyo waayo-aragnimadooda la wadaagay Somalimed.",
@@ -80,6 +89,9 @@ const TEXT = {
     close: "Xir",
   },
   ar: {
+    failed: "لم تُرسل رسالتك. لا يزال نصك هنا. حاول مرة أخرى، أو أرسلها من بريدك الإلكتروني.",
+    mailApp: "فتح تطبيق البريد الإلكتروني",
+    sending: "جارٍ الإرسال",
     eyebrow: "تجارب حقيقية",
     title: "ماذا يعتقد الناس عن Somalimed؟",
     subtitle: "رسائل قصيرة من أشخاص شاركوا آراءهم وتجاربهم مع Somalimed.",
@@ -193,20 +205,35 @@ function TestimonialFormModal({ language, isRtl, onClose }) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
   const emailLooksValid = /\S+@\S+\.\S+/.test(email);
   const unlocked = name.trim() && city.trim() && emailLooksValid;
 
-  function handleSend() {
+  async function handleSend() {
+    if (sending) return;
     if (!unlocked || !message.trim()) { setShowErrors(true); return; }
-    const subject = encodeURIComponent(`[Somalimed Tak-væg] ${name}`);
-    const body = encodeURIComponent(
-      [`${t.nameLabel}: ${name}`, `${t.cityLabel}: ${city}`, `${t.emailLabel}: ${email}`, "", message].join("\n")
-    );
-    window.open(`mailto:Ibrahim_skb@live.dk?subject=${subject}&body=${body}`);
-    setSent(true);
+    setSending(true);
+    setFailed(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, city, email: email.trim(), phone: "", msg: message, type: "testimonial", language }),
+      });
+      // Vis kun "Tak", når mailtjenesten har bekræftet, at den har taget imod beskeden.
+      if (res.ok && (await res.json()).ok) setSent(true);
+      else setFailed(true);
+    } catch {
+      setFailed(true);
+    }
+    setSending(false);
   }
+  const mailHref = `mailto:Ibrahim_skb@live.dk?subject=${encodeURIComponent(`[SomaliMed] ${name}`)}&body=${encodeURIComponent(
+    [`${t.nameLabel}: ${name}`, `${t.cityLabel}: ${city}`, `${t.emailLabel}: ${email}`, "", message].join("\n")
+  )}`;
 
   const inputStyle = (missing) => ({
     padding: "12px 14px", borderRadius: "14px", fontSize: "16px", outline: "none", fontFamily: "inherit",
@@ -266,8 +293,13 @@ function TestimonialFormModal({ language, isRtl, onClose }) {
             onClick={handleSend}
             style={{ padding: "15px", borderRadius: "14px", background: "#0b3b33", color: "#fff", fontWeight: 700, fontSize: "16px", border: "none", cursor: "pointer", minHeight: "52px" }}
           >
-            {t.sendBtn}
+            {sending ? t.sending : t.sendBtn}
           </button>
+          {failed && (
+            <p role="alert" style={{ fontSize: "15px", lineHeight: 1.55, color: "#b3261e", margin: 0, textAlign: isRtl ? "right" : "left" }}>
+              {t.failed} <a href={mailHref} style={{ fontWeight: 700, textDecoration: "underline" }}>{t.mailApp}</a>
+            </p>
+          )}
         </div>
       )}
     </ModalShell>

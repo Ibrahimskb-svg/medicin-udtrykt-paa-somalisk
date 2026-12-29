@@ -2,7 +2,7 @@ import {createHash,randomUUID} from 'node:crypto'
 import {sign} from './proof'
 const endpoint='https://ibrahimdh.dk/wp-json/somalimed/v1/contact'
 const attempts = new Map()
-const categories = { praise: 'Ros', criticism: 'Ris', suggestion: 'Forslag' }
+const categories = { praise: 'Ros', criticism: 'Ris', suggestion: 'Forslag', testimonial: 'Oplevelse til godkendelse' }
 async function ready() {
   if(!sign('check'))return false
   try {
