@@ -107,22 +107,11 @@ function CookieSettings({language}) {
   },[]);
   const title = {da:"Cookieindstillinger",en:"Cookie settings",so:"Dejinta cookies-ka",ar:"إعدادات ملفات تعريف الارتباط"}[language];
   return (
-    <button ref={ref} type="button" className="sm-cookie-control" aria-label={title} title={title}
+    <button ref={ref} type="button" className="sm-cookie-control" aria-label={title}
       aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event("sm-cookie-settings"))}>
-      <svg width="46" height="46" viewBox="0 0 52 52" fill="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="sm-biscuit" cx=".35" cy=".28" r=".75">
-            <stop stopColor="#ffe1a3"/><stop offset=".76" stopColor="#f3b568"/><stop offset="1" stopColor="#d7833b"/>
-          </radialGradient>
-        </defs>
-        <path d="M27 5C16 3 5 12 4 24S12 47 25 48C38 49 48 38 47 25Q39 27 37 19Q29 19 30 12Q26 10 27 5Z" fill="url(#sm-biscuit)" stroke="#623a23" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M8 24Q10 11 23 9" stroke="#fff0c2" strokeWidth="2.4" strokeLinecap="round"/>
-        <g fill="#603721">
-          <path d="M15 17l4-2 3 4-2 4-5-1Z M27 26l4-3 4 4-2 4-5-1Z M15 33l4-3 3 3-1 4-5 1Z M31 37l4-2 2 3-3 3-3-1Z"/>
-          <circle cx="11" cy="27" r="1.6"/><circle cx="25" cy="40" r="1.5"/><circle cx="40" cy="30" r="1.5"/>
-        </g>
-        <g fill="#e69a4c" stroke="#643a22" strokeWidth="1.5"><path d="M34 5l4-2 2 4-3 3-4-1Z"/><circle cx="44" cy="16" r="2.4"/></g>
-      </svg>
+      <Image className="sm-biscuit" src="/somalimed-cookie.webp" alt="" width={44} height={44} unoptimized />
+      <Image className="sm-cookie-badge" src="/somalimed-icon.svg" alt="" width={20} height={20} unoptimized />
+      <span className="sm-cookie-tip" aria-hidden="true" dir="auto">{title}</span>
     </button>
   );
 }
@@ -278,11 +267,23 @@ export function AppNavbar() {
     <>
       <CookieSettings language={language}/>
       <style>{`
-        .sm-cookie-control{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + max(var(--sm-bottom-nav-h,0px),env(safe-area-inset-bottom,0px)));z-index:490;display:grid;place-items:center;width:48px;height:48px;padding:0;background:transparent;border:0;border-radius:50%;cursor:pointer;filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 3px 4px #30201038)}
+        .sm-cookie-control{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + max(var(--sm-bottom-nav-h,0px),env(safe-area-inset-bottom,0px)));z-index:490;display:grid;place-items:center;width:52px;height:52px;padding:0;cursor:pointer;border-radius:50%;border:1px solid #ffffffeb;background:linear-gradient(145deg,#ffffffb8,#fff9e54d);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 3px 10px #38281924,inset 0 1px 3px #fff9}
+        .sm-biscuit{width:44px;filter:drop-shadow(0 1.5px 1.2px #4e250644)}
+        .sm-cookie-badge{position:absolute;width:20px;right:-2px;bottom:-1px;border-radius:7px;box-shadow:0 1px 3px #15372833;background:white;padding:1.5px}
+        .sm-cookie-tip{position:absolute;left:calc(100% + 13px);padding:9px 14px;border-radius:12px;background:white;color:#103c33;font-size:14px;font-weight:700;box-shadow:0 3px 12px #163c3620;opacity:0;pointer-events:none;width:max-content;max-width:calc(100vw - 100px)}
         .sm-cookie-control[data-covered=true],body:has([role=dialog]) .sm-cookie-control{visibility:hidden}
-        .sm-cookie-control:focus-visible{outline:3px solid #086854;outline-offset:2px;box-shadow:0 0 0 6px white}
-        @media(max-width:600px){.sm-cookie-control{left:calc(6px + env(safe-area-inset-left,0px));width:44px;height:44px}.sm-cookie-control svg{width:37px;height:37px}}
-        @media(prefers-reduced-motion:no-preference){.sm-cookie-control svg{transition:transform .2s}.sm-cookie-control:hover svg{transform:rotate(-12deg) scale(1.06)}.sm-cookie-control:active svg{transform:scale(.94)}}
+        .sm-cookie-control:focus-visible{outline:3px solid #086854;outline-offset:3px}
+        .sm-cookie-control:focus-visible .sm-cookie-tip{opacity:1}
+        @media(hover:hover){.sm-cookie-control:hover .sm-cookie-tip{opacity:1}}
+        @media(max-width:600px){.sm-cookie-control{left:calc(8px + env(safe-area-inset-left,0px));width:46px;height:46px}.sm-biscuit{width:39px}.sm-cookie-badge{width:18px}}
+        @media(prefers-reduced-motion:no-preference){
+          .sm-cookie-control:not([data-covered=true]){animation:sm-cookie-in .38s ease-out}
+          body:has([role=dialog]) .sm-cookie-control{animation:none}
+          .sm-biscuit,.sm-cookie-tip{transition:.22s}
+          .sm-cookie-control:hover .sm-biscuit{transform:rotate(-10deg) scale(1.05)}
+          .sm-cookie-control:active .sm-biscuit{transform:scale(.94)}
+          @keyframes sm-cookie-in{from{opacity:0;transform:translateY(5px)}}
+        }
       `}</style>
       <header className="fp-top sticky top-0 z-[110] hidden lg:block">
         <nav
