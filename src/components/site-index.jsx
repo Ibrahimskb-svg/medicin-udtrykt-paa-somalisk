@@ -301,10 +301,10 @@ const ABOUT_SITE_BULLETS = {
 
 // ── Feedback data ──────────────────────────────────────────────────────────
 const FEEDBACK_DATA = {
-  da: { formTitle:"Send mig ris, ros eller forslag", subtitle:"Din mening betyder noget. Del gerne din oplevelse med Somalimed.", praise:"Ros", criticism:"Ris", suggestion:"Forslag", placeholder:"Skriv din besked her", send:"Åbn i mailprogram", hint:"Tryk på Send i dit mailprogram. Hvis det ikke åbner, kan du kopiere din besked og sende den til", nameLabel:"Dit navn", cityLabel:"Din by", emailLabel:"Din e-mail (valgfri)", phoneLabel:"Telefonnummer (valgfri)", requiredHint:"* skal udfyldes" },
-  en: { formTitle:"Send me praise, criticism or suggestions", subtitle:"Your opinion matters. Feel free to share your experience with Somalimed.", praise:"Praise", criticism:"Criticism", suggestion:"Suggestion", placeholder:"Write your message here", send:"Open email app", hint:"Press Send in your email app. If it does not open, copy your message and email it to", nameLabel:"Your name", cityLabel:"Your city", emailLabel:"Your email (optional)", phoneLabel:"Phone number (optional)", requiredHint:"* required" },
-  so: { formTitle:"Ii dir amaano, dhaleeceyn ama talo", subtitle:"Ra'yaagaagu waa muhiim. Ila wadaag khibradaada Somalimed.", praise:"Amaano", criticism:"Dhaleeceyn", suggestion:"Talooyin", placeholder:"Halkan ku qor fariintaada", send:"Fur barnaamijka iimaylka", hint:"Riix Dir marka uu furmo barnaamijka iimaylku. Haddii uusan furmin, nuqul ka samee farriintaada oo u dir", nameLabel:"Magacaaga", cityLabel:"Magaalada aad ku nooshahay", emailLabel:"Emailkaaga (ikhtiyaari)", phoneLabel:"Lambarka taleefanka (ikhtiyaari)", requiredHint:"* waa lagama maarmaan" },
-  ar: { formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء", criticism:"نقد", suggestion:"اقتراح", placeholder:"اكتب رسالتك هنا", send:"فتح تطبيق البريد الإلكتروني", hint:"اضغط على إرسال في تطبيق البريد الإلكتروني. إذا لم يفتح، انسخ رسالتك وأرسلها إلى", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
+  da: { direct:"Send besked", accepted:"Tak, mailtjenesten har modtaget din besked til Ibrahim", failed:"Vi kunne ikke bekræfte afsendelsen. Din tekst står her stadig.", formTitle:"Send mig ris, ros eller forslag", subtitle:"Din mening betyder noget. Del gerne din oplevelse med Somalimed.", praise:"Ros", criticism:"Ris", suggestion:"Forslag", placeholder:"Skriv din besked her", send:"Åbn i mailprogram", hint:"Tryk på Send i dit mailprogram. Hvis det ikke åbner, kan du kopiere din besked og sende den til", nameLabel:"Dit navn", cityLabel:"Din by", emailLabel:"Din e-mail (valgfri)", phoneLabel:"Telefonnummer (valgfri)", requiredHint:"* skal udfyldes" },
+  en: { direct:"Send message", accepted:"Thank you, the email service accepted your message for Ibrahim", failed:"We could not confirm sending. Your text is still here.", formTitle:"Send me praise, criticism or suggestions", subtitle:"Your opinion matters. Feel free to share your experience with Somalimed.", praise:"Praise", criticism:"Criticism", suggestion:"Suggestion", placeholder:"Write your message here", send:"Open email app", hint:"Press Send in your email app. If it does not open, copy your message and email it to", nameLabel:"Your name", cityLabel:"Your city", emailLabel:"Your email (optional)", phoneLabel:"Phone number (optional)", requiredHint:"* required" },
+  so: { direct:"Dir farriinta", accepted:"Mahadsanid, adeegga iimaylka ayaa qabtay farriintaada loogu talagalay Ibraahim", failed:"Dirista lama xaqiijin. Qoraalkaagu weli waa halkan.", formTitle:"Ii dir amaano, dhaleeceyn ama talo", subtitle:"Ra'yaagaagu waa muhiim. Ila wadaag khibradaada Somalimed.", praise:"Amaano", criticism:"Dhaleeceyn", suggestion:"Talooyin", placeholder:"Halkan ku qor fariintaada", send:"Fur barnaamijka iimaylka", hint:"Riix Dir marka uu furmo barnaamijka iimaylku. Haddii uusan furmin, nuqul ka samee farriintaada oo u dir", nameLabel:"Magacaaga", cityLabel:"Magaalada aad ku nooshahay", emailLabel:"Emailkaaga (ikhtiyaari)", phoneLabel:"Lambarka taleefanka (ikhtiyaari)", requiredHint:"* waa lagama maarmaan" },
+  ar: { direct:"إرسال الرسالة", accepted:"شكرًا، استلمت خدمة البريد الإلكتروني رسالتك الموجهة إلى إبراهيم", failed:"تعذر تأكيد الإرسال. لا يزال نصك هنا.", formTitle:"أرسل لي إطراءً أو نقدًا أو اقتراحًا", subtitle:"رأيك يهمني. شاركني تجربتك مع Somalimed.", praise:"إطراء", criticism:"نقد", suggestion:"اقتراح", placeholder:"اكتب رسالتك هنا", send:"فتح تطبيق البريد الإلكتروني", hint:"اضغط على إرسال في تطبيق البريد الإلكتروني. إذا لم يفتح، انسخ رسالتك وأرسلها إلى", nameLabel:"اسمك", cityLabel:"مدينتك", emailLabel:"بريدك الإلكتروني (اختياري)", phoneLabel:"رقم الهاتف (اختياري)", requiredHint:"* مطلوب" },
 };
 
 
@@ -511,8 +511,27 @@ export function ContactModal({language,onClose}){
   const nameMissing=!name.trim();
   const cityMissing=!city.trim();
 
-  const handleSend=()=>{
+  const [delivery,setDelivery]=useState("manual");
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch("/api/contact",{signal:controller.signal,cache:"no-store"}).then(r=>r.json()).then(d=>{
+      if(d.ready)setDelivery("ready")
+    }).catch(()=>{});
+    return ()=>controller.abort()
+  },[])
+  const handleSend=async()=>{
     if(nameMissing||cityMissing||!msg.trim()){setShowErrors(true);return;}
+    if(delivery==="sending")return;
+    if(delivery==="ready"){
+      setDelivery("sending")
+      try{
+        const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({name,city,email:email.trim(),phone,msg,type})})
+        if(r.ok && (await r.json()).ok){setDelivery("accepted");return}
+      }catch{}
+      setDelivery("failed")
+      return
+    }
     const subject=encodeURIComponent(`[Somalimed ${fb[type]||type}]`);
     const lines=[
       `${fb.nameLabel}: ${name}`,
@@ -566,7 +585,8 @@ export function ContactModal({language,onClose}){
 
       {/* Feedback form (Ris/Ros/Forslag) */}
       <div style={{borderTop:"1.5px solid #e5e7eb",paddingTop:"20px"}}>
-          <div style={{display:"flex",flexDirection:"column",gap:"12px"}}>
+          {delivery==="accepted"?<p role="status">{fb.accepted}</p>:
+          <fieldset disabled={delivery==="sending"} style={{display:"flex",flexDirection:"column",gap:"12px",minWidth:0,border:0,padding:0}}>
             <p style={{fontWeight:700,fontSize:"14px",color:"#0f172a",margin:0,textAlign:isRtl?"right":"left"}}>{fb.formTitle}</p>
             <p style={{fontSize:"13px",color:"#64748b",margin:0,textAlign:isRtl?"right":"left"}}>{fb.subtitle}</p>
             <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
@@ -594,9 +614,10 @@ export function ContactModal({language,onClose}){
             {showErrors&&(nameMissing||cityMissing||!msg.trim())&&(
               <p style={{fontSize:"12.5px",color:"#cb3a3a",margin:0,textAlign:isRtl?"right":"left"}}>{fb.requiredHint}</p>
             )}
-            <p style={{fontSize:"14px",lineHeight:1.55,color:"#345a50"}}>{fb.hint} <bdi>Ibrahim_skb@live.dk</bdi></p>
-            <button type="button" className="hover-lift" onClick={handleSend} style={{padding:"15px",borderRadius:"14px",background:theme.primary,color:"#fff",fontWeight:700,fontSize:"16px",border:"none",cursor:"pointer",boxShadow:`0 4px 14px ${theme.primary}40`,minHeight:"52px"}}>{fb.send}</button>
-          </div>
+            {delivery==="failed" && <p role="alert">{fb.failed}</p>}
+            {["manual","failed"].includes(delivery) && <p style={{fontSize:"14px",lineHeight:1.55,color:"#345a50"}}>{fb.hint} <bdi>Ibrahim_skb@live.dk</bdi></p>}
+            <button type="button" className="hover-lift" onClick={handleSend} style={{padding:"15px",borderRadius:"14px",background:theme.primary,color:"#fff",fontWeight:700,fontSize:"16px",border:"none",cursor:"pointer",boxShadow:`0 4px 14px ${theme.primary}40`,minHeight:"52px"}}>{delivery==="sending"?"…":delivery==="ready"?fb.direct:fb.send}</button>
+          </fieldset>}
       </div>
     </ModalShell>
   );
