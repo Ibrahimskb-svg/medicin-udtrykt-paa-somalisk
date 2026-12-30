@@ -46,7 +46,7 @@ const HOYGA_AFKA_TEXT = {
   so: {
     eyebrow: "Isla qofkii ayaa ka dambeeya",
     heading: "Ma rabtaa inaad barato Af-Soomaaliga ama aad sii horumariso?",
-    body: "SomaliMed waxaa ka dambeeya farmakonom reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan, laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
+    body: "SomaliMed waxaa ka dambeeya farmashiiste reer Danmark ah, kaas oo sidoo kale wax ku bara Af-Soomaaliga isagoo la kaashanaya kooxdiisa, Hoyga Afka. Waa mashruuc kale oo gebi ahaanba ka duwan, laakiin haddii aad la socoto, waxaad ku tababban kartaa Af-Soomaaligaaga, adigoo isla markaana isticmaalaya SomaliMed si aad caafimaadkaaga u fahanto.",
     follow: "La soco",
     scan: "Koodhka iskaan samee",
     readMore: "Sii akhri",
