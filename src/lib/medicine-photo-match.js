@@ -66,7 +66,14 @@ function containsWholeWord(haystack, needle) {
 // blot "morfin" antages at være tabletformen, da det er langt den almindeligste
 // form en patient selv håndterer derhjemme (injektion gives typisk klinisk).
 export function matchMedicineFromText(ocrText) {
-  const normalized = normalize(ocrText);
+  const text = ocrText || "";
+  // Stort I og lille l ser ens ud i mange skrifttyper, så "Ipren" kan blive læst
+  // som "lpren". Findes intet i teksten, som den står, prøves ordene med I forrest.
+  return matchText(text) || matchText(text.replace(/(^|[^\p{L}])[l1|](?=\p{L})/gu, "$1I"));
+}
+
+function matchText(text) {
+  const normalized = normalize(text);
   if (!normalized) return null;
 
   for (const [slug, aliases] of Object.entries(MEDICINE_ALIASES)) {
