@@ -95,6 +95,7 @@ const IDH_TEXT = {
   },
 };
 const IDH_LINKS = [
+  { key: "web", url: IBRAHIMDH_URL, handle: "Ibrahimdh.dk", bg: "#0a2236" },
   { key: "facebook", name: "Facebook", url: "https://www.facebook.com/IDH.side", handle: "IDH.side", bg: "#0866ff" },
   { key: "youtube", name: "YouTube", url: "https://www.youtube.com/@LaerMedIbrahim", handle: "@LaerMedIbrahim", bg: "#ff0033" },
   { key: "instagram", name: "Instagram", url: "https://www.instagram.com/laermedibrahim/", handle: "@laermedibrahim", bg: "linear-gradient(135deg,#F58529,#DD2A7B 45%,#8134AF)" },
@@ -112,17 +113,14 @@ function IdhPanel({ language, isRtl }) {
         </div>
         <h2>{t.heading}</h2>
         <p>{t.body}</p>
-        <div className="smf-visit"><img src="/images/idh/qr-web.png" width={68} height={68} alt="" loading="lazy"/>
-        <a className="smf-idh-cta" href={IBRAHIMDH_URL} target="_blank" rel="noopener noreferrer">
-          {t.visit} <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
-        </a></div>
+
       </div>
       <div className="smf-idh-links">
         {IDH_LINKS.map(({ key, name, url, handle, bg }) => {
           const Icon = icons[key];
           return (
             <a key={key} href={url} target="_blank" rel="noopener noreferrer" data-sm-bubble-avoid="true">
-              <span className="smf-idh-icon" style={{ background: bg }}><Icon size={22} color="#fff" /></span>
+              <span className="smf-idh-icon" style={{ background: bg }}>{key === "web" ? <img src="/images/idh/logo.png" width={38} height={38} alt="" /> : <Icon size={22} color="#fff" />}</span>
               <img src={`/images/idh/qr-${key}.png`} alt="" width={64} height={64} loading="lazy" />
               <b>{name ?? t.website}</b>
               <small dir="ltr">{handle}</small>
@@ -458,16 +456,18 @@ export function SiteFooter(){
 .smf-projects>p a,.smf-legal a{text-decoration:underline;text-underline-offset:3px;color:white}
 .smf summary{cursor:pointer;color:var(--smf-b);padding:12px 0}
 .smf details section{margin-top:16px;color:#183346}
-.smf details section.smf-idh{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center;margin-top:8px;margin-bottom:12px;padding:32px;border-radius:28px;border:1.5px solid #e3cfa4;background:#fbf7ee;color:#0a2236}
-.smf-idh-text{flex:1 1 320px}
+.smf details section.smf-idh{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;margin-top:8px;margin-bottom:12px;padding:32px;border-radius:28px;border:1.5px solid #e3cfa4;background:#fbf7ee;color:#0a2236}
+.smf-idh-text{flex:1 1 100%;min-width:0}
 .smf-idh-top{display:flex;align-items:center;gap:12px}
 .smf-idh-top span{padding:5px 12px;border-radius:999px;background:#f1e4c8;color:#5f4510;font-size:13px;font-weight:700}
 .smf-idh h2{margin:16px 0 0;font-size:23px;line-height:1.3;font-weight:800;color:#0a2236}
-.smf-idh p{margin:10px 0 18px;font-size:15px;line-height:1.7;color:#33475a}
-.smf-visit{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.smf-idh-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;background:#caa45d;color:#0a2236;font-weight:800;font-size:15px}
-.smf-idh-links{flex:1 1 300px;max-width:440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.smf-idh p{margin:10px 0 0;font-size:15px;line-height:1.7;color:#33475a}
+.smf-idh-links{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.smf-idh-icon img{width:100%;height:100%;border-radius:50%;object-fit:contain}
+.smf-idh-links a:focus-visible{outline:3px solid #906826;outline-offset:2px}
+@media(max-width:920px){.smf-idh-links{grid-template-columns:repeat(2,minmax(0,1fr))}.smf-idh-links a:first-child{grid-column:1/-1}}
 .smf-idh-links a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1.5px solid #e3cfa4;background:#fff;color:#0a2236;text-align:center}
-.smf-idh-links b{font-size:14px}.smf-idh-links small{font-size:12px;color:#455260;overflow-wrap:anywhere;max-width:100%}.smf-idh-links a:hover{border-color:#906826}.smf-idh-links img{image-rendering:pixelated;width:74px;height:74px}
+.smf-idh-links b{font-size:14px;max-width:100%;overflow-wrap:anywhere}.smf-idh-links small{font-size:12px;color:#455260;overflow-wrap:anywhere;max-width:100%}.smf-idh-links a:hover{border-color:#906826}.smf-idh-links a>img{image-rendering:pixelated;width:min(92px,100%);height:auto;aspect-ratio:1}
 .smf-idh-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px}
 @media(max-width:760px){.smf details section.smf-idh{padding:22px 18px}}
 .smf-settings{color:white;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}.smf-legal a{display:inline-flex;align-items:center;min-height:44px}
