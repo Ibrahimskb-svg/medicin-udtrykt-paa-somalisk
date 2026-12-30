@@ -1,4 +1,6 @@
-# SomaliMed • testversion 0.1
+# SomaliMed 1.0
+Tekster og data hentes fra hjemmesidens kode med `node build-content.cjs` (skriver site.json). Kør den igen, når hjemmesiden er rettet.
+
 Fra mappen med package.json køres med Node 24 og npm:
 ```
 npm ci

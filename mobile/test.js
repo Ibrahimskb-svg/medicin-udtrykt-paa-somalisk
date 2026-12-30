@@ -9,3 +9,8 @@ for(const m of db){
 for(const [q,slug] of [['Panodil 500 mg','paracetamol'],['Ipren','ibuprofen'],['باراسيتامول','paracetamol'],['Imozop','zopiclon']])assert.deepEqual(find(db,q).map(m=>m.slug),[slug]);
 assert.equal(find(db,'Ozempic').length,0);
 console.log('PASS 25 x 4, 50 audio paths, 5 search cases');
+const site=require('./site.json'),fs=require('fs');
+for(const l of ['so','da','en','ar']){for(const k of ['front','nav','navShort','contact','feedback','severity','list','pharmacyText','faq','meBullets','siteBullets'])assert(site[k][l],k+' '+l);for(const v of Object.values(site.pairs))assert(site.pairText[v.text][l].action)}
+for(const m of db)for(const k of ['side','warn'])for(const [key,i] of site.lines[m.slug][k])for(const l of ['so','da','en','ar'])assert(m.translations[l][key][i],m.slug+key+i+l);
+for(const f of ['App.js','parts.js'])assert(!/Kun til test|Test only|Afventer faglig/.test(fs.readFileSync(__dirname+'/'+f,'utf8')));
+console.log('PASS site.json, 4 sprog, ingen interne testbeskeder');

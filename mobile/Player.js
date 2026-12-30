@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {View,Text,Pressable,Alert} from 'react-native';
+import {View,Pressable,Alert} from "react-native";
+import {Text} from "./ui";
 import {useAudioPlayer,useAudioPlayerStatus,setAudioModeAsync} from 'expo-audio';
 const labels={
  so:['Dhageyso','Hakad geli','Sug…','Codka lama heli karo','Mar kale isku day','Ka fur biraawsarka','Dib u celi 10 ilbiriqsi','Xawaaraha'],
