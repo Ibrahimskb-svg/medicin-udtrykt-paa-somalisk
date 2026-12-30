@@ -1,1 +1,10 @@
-node_modules/\n.expo/\ndist/\n.env*\n.DS_Store\n*.pem\n*.p8\n*.p12\n
+node_modules/
+.expo/
+dist/
+.env*
+.DS_Store
+*.pem
+*.p8
+*.p12
+.sync.json
+.installed

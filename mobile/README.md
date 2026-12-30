@@ -6,4 +6,6 @@ node test.js
 npx expo start
 ```
 Brug en Expo Go-version, der understøtter SDK 58, eller en kompatibel udviklingsbuild. Telefon og computer skal være på samme netværk. På iPhone scannes QR-koden med Kamera. På Android bruges Expo Go.
-Indholdet er en lokal kopi fra SomaliMeds GitHub. Opdateringer synkroniseres ikke automatisk. Søgning på navne, udvalgte handelsnavne og emner. Lydlinks til somalisk og arabisk samt kilder kræver internet og åbner eksternt. Test uden patientdata. Afventer klinisk gennemgang. Ingen receptintegration eller individuelle anbefalinger.
+Indholdet er en lokal kopi fra SomaliMeds GitHub. Opdateringer synkroniseres ikke automatisk. Søgning på navne, udvalgte handelsnavne og emner. Somalisk og arabisk lyd streames i appen. Kilder åbner eksternt. Test uden patientdata. Afventer klinisk gennemgang. Ingen receptintegration eller individuelle anbefalinger.
+
+Valgfri Mac-startfil køres med node SomaliMed-start.cjs og henter en separat kopi i ~/SomaliMed-Expo-GitHub. Den følger app/somalimed-expo i mobile/ hvert 90. sekund mens Expo kører. Kun til brug med betroede bidragydere. Stop med Ctrl+C. Kør igen ved nye afhængigheder. Lokale ændringer skal håndteres manuelt.

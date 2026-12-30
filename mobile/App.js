@@ -1,3 +1,4 @@
+import Player from './Player';
 import React,{useState} from 'react';
 import {View,Text,TextInput,ScrollView,Pressable,Image,Linking,Alert,Platform,StatusBar} from 'react-native';
 import data from './med.json';
@@ -66,7 +67,7 @@ export default function App(){
  {list.map(m=><Pressable key={m.slug} accessibilityRole="button" onPress={()=>pick(m.slug)} style={press}><View style={row}>
  <View style={{width:5,height:42,borderRadius:5,backgroundColor:'#88cab3'}}/>
  <View style={{flex:1}}><Text style={{color:muted,...align}}>{m.sub[lang]}</Text><Text style={{...bold,...align,marginTop:4}}>{m.names[lang]}</Text></View><Text style={bold}>{rtl?'‹':'›'}</Text></View></Pressable>)}</>:<>
- {!!med.audio[lang]&&<Pressable style={button} onPress={()=>open('https://www.somalimed.dk/'+encodeURI(med.audio[lang]))}><Text style={{...bold,color:'white',textAlign:'center'}}>▶ {c[5]}</Text></Pressable>}
+ {!!med.audio[lang]&&<Player key={med.slug+lang} lang={lang} open={open} url={"https://www.somalimed.dk/"+encodeURI(med.audio[lang])}/>}
  <Text style={{...align,fontSize:17,lineHeight:26,color:ink,marginVertical:15}}>{t.introBox}</Text>
  {['ibrahim','use','dose','warn','side','interact','ramadan','food','store','sources'].map(k=><View key={k} style={box}><Text style={[bold,align]}>{t[k+'Title']}</Text>
  {!!t[k+'Text']&&<Text style={{...align,color:ink,lineHeight:24,fontSize:16,marginTop:8}}>{t[k+'Text']}</Text>}
