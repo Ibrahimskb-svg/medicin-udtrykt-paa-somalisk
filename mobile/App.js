@@ -51,19 +51,30 @@ function Button({style,children,...rest}){
 function Icon({slug,size}){
  return <Image accessible={false} resizeMode="contain" source={{uri:images[iconMap[slug]]}} style={{width:size,height:size}}/>
 }
+const toolsCopy={
+ da:['Akut hjælp','Min medicinliste','Ramadan og faste','Ved akut fare for liv i Danmark skal du ringe 112','Læs om 112','Listen gælder kun, mens appen er åben. Åbn et lægemiddel for at tilføje det','Tilføj til min liste','Fjern fra min liste','Vælg medicin for at læse afsnittet om faste','Mere på SomaliMed.dk','Find apotek','Ordliste','Skrankekort','Spørgsmål og svar','Om mig','Om SomaliMed','Kontakt og feedback','Tal med lægen, før du træffer beslutninger om din behandling'],
+ so:['Gargaar degdeg ah','Liiska daawooyinkayga','Ramadaanka iyo soonka','Haddii naftu khatar degdeg ah ku jirto gudaha Danmark, wac 112','Akhri wax ku saabsan 112','Liisku wuu kuu muuqdaa inta abku furan yahay. Fur daawo si aad ugu darto','Ku dar liiskayga','Ka saar liiskayga','Dooro daawo si aad u akhrido qaybta soonka','Wax badan ka akhri SomaliMed.dk','Raadi farmashiye','Qaamuus','Kaararka farmashiyaha','Su’aalo iyo jawaabo','Ku saabsan aniga','Ku saabsan SomaliMed','Xiriir iyo talooyin','La tasho dhakhtarka ka hor intaadan go’aan ka gaarin daaweyntaada'],
+ en:['Urgent help','My medicine list','Ramadan and fasting','In a life-threatening emergency in Denmark, call 112','About 112','This list lasts for this session only. Open a medicine to add it','Add to my list','Remove from my list','Choose a medicine to read its fasting guidance','More on SomaliMed.dk','Find a pharmacy','Glossary','Pharmacy cards','Questions and answers','About me','About SomaliMed','Contact and feedback','Consult your doctor before making treatment decisions'],
+ ar:['مساعدة عاجلة','قائمة أدويتي','رمضان والصيام','عند وجود خطر فوري على الحياة في الدنمارك، اتصل بالرقم 112','معلومات عن 112','القائمة مؤقتة لهذه الجلسة فقط. افتح الدواء لإضافته','أضف إلى قائمتي','احذف من قائمتي','اختر الدواء لقراءة قسم الصيام','المزيد على SomaliMed.dk','البحث عن صيدلية','قاموس المصطلحات','بطاقات الصيدلية','أسئلة وأجوبة','من أنا','عن SomaliMed','التواصل والملاحظات','استشر طبيبك قبل اتخاذ أي قرار بشأن علاجك']
+};
+const destinations=['findPharmacy','ordliste','counterCards','faq','me','site','contact'];
+function sections(t){
+ return t.sec0?['ibrahim',...Array.from({length:9},(_,i)=>'sec'+i),'sources']:['ibrahim','use','dose','warn','side','interact','ramadan','food','store','sources'];
+}
 export default function App(){
+ const [panel,setPanel]=useState(null),[saved,setSaved]=useState([]);
  const [lang,setLang]=useState('so'),[q,setQ]=useState(''),[id,pick]=useState(null);
  const input=React.useRef(null),[voice,showVoice]=useState(false);
  const [topic,setTopic]=useState('');
  const {width,fontScale,height}=useWindowDimensions(),wide=width>=740&&fontScale<1.4;
  const cols=fontScale>1.3||width<350?1:wide?4:width>=560?3:2;
- const rtl=lang==='ar',align={textAlign:rtl?'right':'left',writingDirection:rtl?'rtl':'ltr'},c=copy[lang],h=title[lang];
+ const u=toolsCopy[lang],rtl=lang==='ar',align={textAlign:rtl?'right':'left',writingDirection:rtl?'rtl':'ltr'},c=copy[lang],h=title[lang];
  const list=search(data,q).filter(m=>m.sub.da.includes(topic));
  const med=data.find(d=>d.slug===id),t=med?.translations[lang],home=!voice&&!med&&!q.trim()&&!topic;
  const open=url=>Linking.openURL(url).catch(()=>Alert.alert(c[7]));
  const scroll=React.useRef(null),resultsY=React.useRef(0);
  const submit=()=>{Keyboard.dismiss();if(list.length===1)(showVoice(false),pick(list[0].slug));else scroll.current?.scrollTo({y:resultsY.current,animated:true})};
- const reset=()=>{showVoice(false);scroll.current?.scrollTo({y:0});setQ('');setTopic('');pick(null);Keyboard.dismiss()};
+ const reset=()=>{setPanel(null);showVoice(false);scroll.current?.scrollTo({y:0});setQ('');setTopic('');pick(null);Keyboard.dismiss()};
  const notice=<Text style={{...align,color:'#654435',fontSize:12,lineHeight:17,marginTop:10}}>{c[6]}</Text>;
  return <View style={{flex:1,backgroundColor:'#fff',paddingTop:Platform.OS==='ios'?(height<500?10:58):(StatusBar.currentHeight||24)+8}}>
  <StatusBar barStyle="dark-content"/>
@@ -73,8 +84,17 @@ export default function App(){
  <Image source={require('./assets/icon.png')} style={{width:34,height:34,borderRadius:10}}/><Text style={{...bold,fontSize:24,letterSpacing:-.8}}>Somali<Text style={{color:'#117861'}}>Med</Text></Text></Button>
  <View style={{...row,gap:2,flexWrap:'wrap',backgroundColor:'#f0f5f3',padding:3,borderRadius:16}}>{Object.entries(langs).map(([k,v])=><Button accessibilityState={{selected:k===lang}} key={k} onPress={()=>setLang(k)} style={{paddingHorizontal:wide?16:6,minHeight:44,justifyContent:'center',alignItems:'center',flexGrow:1,backgroundColor:k===lang?ink:'transparent',borderRadius:13}}><Text style={{fontWeight:'600',color:k===lang?'white':ink,fontSize:14}}>{v}</Text></Button>)}</View>
  </View>
- <ScrollView ref={scroll} key={id||'home'} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{direction:rtl?'rtl':'ltr',paddingBottom:60}}>
- {!med?<><View style={{flexDirection:wide?'row':'column',gap:10}}>
+ <ScrollView ref={scroll} key={id||('home'+panel)} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{direction:rtl?'rtl':'ltr',paddingBottom:60}}>
+ {!med&&panel!==null?<View>
+ <Button onPress={()=>setPanel(null)} style={{minHeight:46,justifyContent:'center'}}><Text style={[bold,align]}>{rtl?'→ ':'← '}{c[4]}</Text></Button>
+ <View style={{...box,backgroundColor:[ink,mint,blue][panel]}}>
+ <Text style={{...bold,...align,fontSize:23,color:panel===1?ink:'white'}}>{u[panel]}</Text>
+ <Text style={{...align,fontSize:16,lineHeight:24,marginTop:10,color:panel===1?ink:'white'}}>{u[[3,5,8][panel]]}</Text></View>
+ {panel===0?<Button style={{...box,backgroundColor:mint}} onPress={()=>open('https://politi.dk/112')}><Text style={[bold,align]}>{u[4]} ↗</Text></Button>:<>
+ {panel===2&&notice}
+ {data.filter(m=>panel===2||saved.includes(m.slug)).map(m=><Button key={m.slug} style={{...row,paddingVertical:14,borderBottomWidth:1,borderColor:'#dceae6'}} onPress={()=>pick(m.slug)}><Icon slug={m.slug} size={36}/><Text style={{...bold,...align,flex:1}}>{m.names[lang]}</Text><Text style={bold}>{rtl?'‹':'›'}</Text></Button>)}
+ </>}</View>:!med?<><View style={{flexDirection:wide?'row':'column',gap:10}}>
+
  <View style={{backgroundColor:'#ffcfb9',padding:wide?28:16,borderRadius:22,justifyContent:'center',...(wide?{flex:1.55}:{})}}>
  <Text accessibilityRole="header" style={{...bold,...align,fontSize:wide?34:24,letterSpacing:rtl?0:-.7}}>{home?<>{h[0]} <Text style={{color:'#923f29'}}>{h[1]}</Text></>:c[0]}</Text>
  <View style={{...row,gap:4,backgroundColor:'white',borderRadius:15,padding:5,paddingStart:13,marginTop:14}}>
@@ -90,6 +110,11 @@ export default function App(){
  <Text style={{...bold,...align,fontSize:17}}>{lang==='so'?'Ibraahim Dahir Xanaf':'Ibrahim Dahir Hanaf'}</Text>
  <Text style={{...align,color:ink,marginTop:4,fontSize:13,lineHeight:18}}>{founder[lang]}</Text>
  </View></View>}</View>
+ {home&&<View style={{flexDirection:width<360||fontScale>1.2?'column':'row',gap:7,marginTop:10}}>
+ {[0,1,2].map(n=><Button key={n} onPress={()=>{Keyboard.dismiss();setPanel(n)}} style={{...(width>=360&&fontScale<=1.2?{flex:1}:row),padding:12,borderRadius:17,backgroundColor:[ink,mint,blue][n],gap:8}}>
+ {n===0?<View style={{width:30,height:30,borderRadius:15,backgroundColor:'#ba2c31',borderColor:'white',borderWidth:2,alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontSize:18,fontWeight:'800'}}>!</Text></View>:<Icon size={30} slug={n===1?'ibuprofen':'melatonin'}/>}
+ <Text style={{...align,fontWeight:'700',fontSize:14,flexShrink:1,color:n===1?ink:'white'}}>{u[n]}{n===1&&saved.length?' ('+saved.length+')':''}</Text></Button>)}
+ </View>}
  <View onLayout={e=>{resultsY.current=e.nativeEvent.layout.y}} style={{...row,marginTop:20,marginBottom:12}}>
  <Text accessibilityRole="header" style={{...bold,...align,flex:1,fontSize:22}}>{c[2]}</Text>
  <Text accessibilityLiveRegion="polite" style={{...bold,backgroundColor:'#eff6f3',paddingHorizontal:12,paddingVertical:5,fontSize:15,borderRadius:12}}>{list.length}</Text></View>
@@ -106,14 +131,22 @@ export default function App(){
  {list.map(m=><Button key={m.slug} style={{width:cols===4?'23.8%':cols===3?'32%':cols===2?'48.3%':'100%'}} onPress={()=>{Keyboard.dismiss();showVoice(false);pick(m.slug)}}>
  <View style={{backgroundColor:'#ffe9df',borderRadius:18,height:wide?138:92,alignItems:'center',justifyContent:'center'}}><Icon slug={m.slug} size={wide?70:52}/></View>
  <Text style={{color:muted,...align,marginTop:9,fontSize:13}}>{m.sub[lang]}</Text>
- <Text style={{...bold,...align,fontSize:17,marginTop:3}}>{m.names[lang]}</Text></Button>)}</View></>:<>
+ <Text style={{...bold,...align,fontSize:17,marginTop:3}}>{m.names[lang]}</Text></Button>)}</View>
+ {home&&<View style={{...box,backgroundColor:ink,marginTop:24}}>
+ <Text style={{...bold,...align,color:'white',marginBottom:10}}>{u[9]}</Text>
+ {destinations.map((dest,i)=><Button key={dest} onPress={()=>open('https://www.somalimed.dk/'+(dest==='ordliste'?'ordliste?lang='+lang:'?lang='+lang+'#sm-'+dest))} style={{...row,minHeight:50,borderTopWidth:1,borderColor:'#386459'}}>
+ <Text style={{...align,color:'white',flex:1,fontSize:16}}>{u[10+i]}</Text><Text style={{fontSize:18,color:mint}}>↗</Text></Button>)}</View>}
+ </>:<>
+
  <Button onPress={()=>pick(null)} style={{minHeight:44,justifyContent:'center'}}><Text style={[bold,align]}>{rtl?'→ ':'← '}{c[4]}</Text></Button>
  <View style={{...box,backgroundColor:tones[id]}}><View style={row}><Icon slug={id} size={52}/><View style={{flex:1}}><Text accessibilityRole="header" style={{...bold,...align,fontSize:23}}>{med.names[lang]}</Text><Text style={{...align,color:ink,marginTop:4}}>{t.drugForm}</Text></View></View>{notice}</View>
+ <Button onPress={()=>setSaved(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id])} style={{...box,backgroundColor:mint}}><Text style={{...align,color:ink,fontWeight:'700'}}>{saved.includes(id)?u[7]:u[6]}</Text></Button>
  {!!med.audio[lang]&&<Player key={med.slug+lang} lang={lang} open={open} url={"https://www.somalimed.dk/"+encodeURI(med.audio[lang])}/>}
  <Text style={{...align,fontSize:17,lineHeight:26,color:ink,marginVertical:15}}>{t.introBox}</Text>
- {['ibrahim','use','dose','warn','side','interact','ramadan','food','store','sources'].map(k=><View key={k} style={{...box,backgroundColor:k==='warn'?'#ffede3':k==='ibrahim'?mint:'#f4f7f6'}}><Text style={[bold,align]}>{t[k+'Title']}</Text>
+ <Text style={{...align,color:muted,marginBottom:12}}>{u[17]}</Text>
+ {sections(t).sort((a,b)=>panel!==2?0:Number(['ramadan','sec7'].includes(b))-Number(['ramadan','sec7'].includes(a))).map(k=><View key={k} style={{...box,backgroundColor:(k==='warn'||k==='sec4')?'#ffede3':k==='ibrahim'?mint:'#f4f7f6'}}><Text style={[bold,align]}>{t[k+'Title']}</Text>
  {!!t[k+'Text']&&<Text style={{...align,color:ink,lineHeight:24,fontSize:16,marginTop:8}}>{t[k+'Text']}</Text>}
- {t[k+'List']?.map((v,i)=>typeof v==='string'?<Text key={i} style={{...align,color:ink,fontSize:16,lineHeight:24,marginTop:10}}>{v}</Text>:<Text key={i} accessibilityRole="link" onPress={()=>open(v.href)} style={{...align,color:green,textDecorationLine:'underline',paddingVertical:12}}>{v.text}</Text>)}</View>)}
+ {(t[k+'List']||t[k])?.map((v,i)=>typeof v==='string'?<Text key={i} style={{...align,color:ink,fontSize:16,lineHeight:24,marginTop:10}}>{v}</Text>:<Text key={i} accessibilityRole="link" onPress={()=>open(v.href)} style={{...align,color:green,textDecorationLine:'underline',paddingVertical:12}}>{v.text}</Text>)}</View>)}
  <Text style={{...align,color:muted}}>{t.footerNote}</Text></>}
  </ScrollView></View></View>
 }
