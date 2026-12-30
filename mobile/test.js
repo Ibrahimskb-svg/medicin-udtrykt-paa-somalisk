@@ -1,4 +1,7 @@
-const assert=require('node:assert/strict'),db=require('./med.json'),find=require('./search');
+const assert=require('node:assert/strict'),db=require('./med.json');
+const site=require('./site.json'),fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8').replace(/^import .*$/gm,'').replace(/^export (default )?/gm,'');
+const lookup=new Function('source',read('medicine-photo-match.js')+';'+read('site-search.js')+';return searchMedicines')(require('./site-index.json'));
+const find=(items,q)=>{const {slugs}=lookup(q);return slugs?slugs.map(s=>items.find(m=>m.slug===s)):items};
 assert.equal(db.length,25);
 for(const m of db){
  for(const l of ['so','da','en','ar']){
@@ -9,7 +12,7 @@ for(const m of db){
 for(const [q,slug] of [['Panodil 500 mg','paracetamol'],['Ipren','ibuprofen'],['باراسيتامول','paracetamol'],['Imozop','zopiclon']])assert.deepEqual(find(db,q).map(m=>m.slug),[slug]);
 assert.equal(find(db,'Ozempic').length,0);
 console.log('PASS 25 x 4, 50 audio paths, 5 search cases');
-const site=require('./site.json'),fs=require('fs');
+
 for(const l of ['so','da','en','ar']){for(const k of ['front','nav','navShort','contact','feedback','severity','list','pharmacyText','faq','meBullets','siteBullets'])assert(site[k][l],k+' '+l);for(const v of Object.values(site.pairs))assert(site.pairText[v.text][l].action)}
 for(const m of db)for(const k of ['side','warn'])for(const [key,i] of site.lines[m.slug][k])for(const l of ['so','da','en','ar'])assert(m.translations[l][key][i],m.slug+key+i+l);
 for(const f of ['App.js','parts.js'])assert(!/Kun til test|Test only|Afventer faglig/.test(fs.readFileSync(__dirname+'/'+f,'utf8')));
@@ -17,6 +20,9 @@ console.log('PASS site.json, 4 sprog, ingen interne testbeskeder');
 for(const m of db)for(const [kind,k,title] of site.sections[m.slug])for(const l of ['so','da','en','ar'])assert(m.translations[l][title]&&m.translations[l][k].length,m.slug+' '+k+' '+l);
 assert(site.ramadan.length>=5);console.log('PASS alle afsnit på 25 medicinsider');
 const match=new Function(fs.readFileSync(__dirname+'/medicine-photo-match.js','utf8').replace(/^export /gm,'')+';return matchMedicineFromText')();
-const line=/export const find=(.*);/.exec(fs.readFileSync(__dirname+'/Camera.js','utf8'))[1],seen=new Function('matchMedicineFromText','return '+line)(match);
+const seen=match;
 for(const [text,slug] of [['Panodil\n500 mg','paracetamol'],['lpren 200 mg','ibuprofen'],['lbuprofen','ibuprofen'],['Marevan','marevan'],['Losartan Krka','losartan'],['lnsulatard','insulin'],['Toothpaste',null],['',null]])assert.equal(seen(text)?.slug??null,slug,text);
 console.log('PASS kamera finder rigtig medicin');
+for(const [q,slug] of [['Voltaren','diclofenac'],['hovedpine','paracetamol'],['madax xanuun','paracetamol'],['فولتارين','diclofenac'],['barasetamol','paracetamol']])assert(find(db,q).some(m=>m.slug===slug),q);
+for(const s of ['ventoline','symbicort'])for(const l of ['so','da','en','ar'])assert(site.inhaler.steps[s][l].length===site.inhaler.steps[s].da.length&&site.inhaler.warning[s][l]);
+console.log('PASS søgning og inhalator');

@@ -5,6 +5,9 @@ import * as Store from 'expo-secure-store';
 import data from './med.json';
 import site from './site.json';
 import search from './search';
+import {normalizeSearch} from './site-search';
+import Camera from './Camera';
+import {print,h,ul} from './Print';
 import {DANISH_CITIES,RAMADAN_DAYS,addDays,danishToday,getFastingDays} from './prayer-times';
 import {Text,Button,Glyph,Picker,green,ink,muted,row,box,bold} from './ui';
 import {local,Emergency,Reminders,Icon,fastingPlan,clearFasting,setFasting} from './parts';
@@ -19,7 +22,7 @@ const misc={
  ar:{back:'رجوع',none:'لا توجد نتائج. تحقق من الاسم على العبوة.',clear:'مسح البحث',link:'تعذر فتح الرابط',privacy:'سياسة الخصوصية',language:'اختر اللغة',zoom:'حجم النص',more:'المزيد',what:'لماذا تتناول الدواء؟',add:'أضف دواء'}
 };
 const cap=v=>v.charAt(0).toUpperCase()+v.slice(1),plain=v=>String(v).replace(/<[^>]+>/g,'');
-const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'').replace(/[أإآ]/g,'ا').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/[’']/g,'').replace(/\s+/g,' ').trim();
+const norm=normalizeSearch;
 const emergency=site.emergencyTerms.map(norm);
 const level={red:{bg:'#fef2f2',line:'#fecaca',text:'#991b1b',ring:'#dc2626'},orange:{bg:'#fff7ed',line:'#fed7aa',text:'#9a3412',ring:'#ea580c'},green:{bg:'#f0fdf4',line:'#bbf7d0',text:'#166534',ring:'#16a34a'}};
 const Badge=({n='red',size=34})=><View style={{width:size,height:size,borderRadius:size/2,backgroundColor:level[n].ring,alignItems:'center',justifyContent:'center'}}><Glyph name={n==='green'?'check':'warn'} size={size*.56} color="white"/></View>;
@@ -55,7 +58,7 @@ function Severity({lang,align,only,open}){
   {call(t.call112,'112',true)}{call(t.call1813,'1813')}<Text style={{...align,fontSize:13,lineHeight:19,color:'#7f1d1d'}}>{t.otherRegions}</Text></View>;
  const group=(list,n,label)=>!!list.length&&<View style={{...row,alignItems:'flex-start',backgroundColor:level[n].bg,borderRadius:14,padding:12,marginTop:10}}><Badge n={n} size={28}/><View style={{flex:1,gap:6}}><Text style={{...align,fontWeight:'700',fontSize:14,lineHeight:20,color:level[n].text}}>{label}</Text>{list.map(v=><Text key={v.text} style={{...align,color:ink,lineHeight:22}}>{v.text}</Text>)}</View></View>;
  return <View>
-  <Text style={{...align,color:slate,lineHeight:23,marginBottom:12}}>{t.intro}</Text>
+  <Text style={{...align,color:slate,lineHeight:23,marginBottom:12}}>{only?t.introScoped.replace('{n}',data.find(m=>m.slug===only).names[lang]):t.intro}</Text>
   {(danger||!key)&&alarm}
   <SearchField value={q} onChangeText={set} placeholder={t.placeholder} accessibilityLabel={t.placeholder} align={align}/>
   {hits.map(({m,red,warn,side})=><View key={m.slug} style={card}><View style={row}><Icon slug={m.slug} size={34}/><Text style={{...bold,...align,flex:1}}>{m.names[lang]}</Text></View>{group(red,'red',t.redLabel)}{group(warn,'orange',t.warnLabel)}{group(side,'green',t.sideLabel)}</View>)}
@@ -66,13 +69,23 @@ function Severity({lang,align,only,open}){
 }
 
 
+const doseKey='somalimed.dose.v1',slots=[['morning','sunrise','#B45309','#FEF3C7'],['noon','sun','#C2410C','#FFEDD5'],['evening','sunset','#BE185D','#FCE7F3'],['night','moon','#4338CA','#E0E7FF']];
+const Outline=({icon,children,onPress})=><Button onPress={onPress} style={{...row,justifyContent:'center',borderWidth:1.5,borderColor:accent,backgroundColor:'white',borderRadius:14,minHeight:50,marginBottom:14}}><Glyph name={icon} size={18} color={accent}/><Text style={{color:accent,fontWeight:'700',fontSize:16}}>{children}</Text></Button>;
 function MyList({lang,align,list,pick,open}){
  const t=site.list[lang],c=local[lang],[saved,write,status]=list,[q,set]=useState('');
  const found=q.trim()?search(data,q):data,[all,more]=useState(false),shown=q.trim()||all?found:found.slice(0,5);
  const pairs=saved.flatMap((a,i)=>saved.slice(i+1).map(b=>{const p=site.pairs[[a,b].sort().join('|')];return p&&{...p,a,b}})).filter(Boolean).sort((a,b)=>['red','orange','green'].indexOf(a.level)-['red','orange','green'].indexOf(b.level));
  const name=s=>data.find(m=>m.slug===s).names[lang],labels={red:t.levelRed,orange:t.levelOrange,green:t.levelGreen};
  const toggle=s=>write(saved.includes(s)?saved.filter(x=>x!==s):[...saved,s]);
+ const [schedule,setSchedule]=useState({}),d=site.dose[lang],time=site.times[lang];
+ React.useEffect(()=>{Store.getItemAsync(doseKey).then(v=>{const o=JSON.parse(v||'{}');if(o&&typeof o==='object')setSchedule(o)}).catch(()=>{})},[]);
+ const slot=(m,k)=>{const cur=schedule[m]||[],next={...schedule,[m]:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]};for(const key of Object.keys(next))if(!saved.includes(key)||!next[key].length)delete next[key];setSchedule(next);Store.setItemAsync(doseKey,JSON.stringify(next)).catch(()=>Alert.alert(c[1]))};
+ const timed=saved.filter(m=>schedule[m]?.length);
+ const printList=()=>print(lang,t.title,ul(saved.map(name))+(pairs.length?h('h2',t.pairCheckTitle)+pairs.map(p=>{const x=site.pairText[p.text][lang];return '<div class="box">'+h('b',name(p.a)+' + '+name(p.b)+': '+labels[p.level])+h('p',x.what)+h('p',t.whatToDo+': '+x.action)+'</div>'}).join(''):''),t.disclaimer);
+ const printPlan=()=>print(lang,d.title,'<table><tr>'+h('th',t.title)+slots.map(([k])=>h('th',time[k])).join('')+'</tr>'+timed.map(m=>'<tr>'+h('td',name(m))+slots.map(([k])=>h('td',schedule[m].includes(k)?'✓':'')).join('')+'</tr>').join('')+'</table>',d.disclaimer);
+ const found1=s=>{if(!saved.includes(s))write([...saved,s]);Alert.alert(name(s)+' '+site.batch[lang].foundSuffix)};
  return <View><Intro align={align}>{t.intro}</Intro>
+  {status==='ready'&&<Camera lang={lang} ui={site.ui[lang]} align={align} title={site.batch[lang].startTitle} intro={site.batch[lang].startIntro} onFound={found1}/>}
   {status==='error'&&<Text style={{...align,color:'#a42330',marginBottom:12}}>{c[1]}</Text>}
   <SearchField align={align} value={q} onChangeText={set} placeholder={t.searchPlaceholder} accessibilityLabel={t.searchPlaceholder}/>
   {!found.length&&<Text style={{...align,color:slate,marginBottom:12}}>{misc[lang].none}</Text>}
@@ -89,6 +102,10 @@ function MyList({lang,align,list,pick,open}){
    <Text style={{...align,fontSize:13,color:slate}}>{t.pairSourceLabel}: {p.sourceName}</Text><Text accessibilityRole="link" onPress={()=>open(p.sourceUrl)} style={{...align,fontWeight:'600',color:accent,textDecorationLine:'underline',paddingVertical:6}}>{t.pairViewSource}</Text></View>})}
   {!!saved.length&&<View style={{...card,backgroundColor:soft,borderColor:softLine}}><Text style={{...align,fontWeight:'700',fontSize:16,color:dark}}>{t.adviceTitle}</Text><Text style={{...align,color:'#475569',lineHeight:23,marginTop:6}}>{t.adviceText}</Text></View>}
   {!!saved.length&&<Button onPress={()=>Share.share({message:t.title+'\n\n'+saved.map(name).join('\n')+'\n\n'+t.disclaimer}).catch(()=>{})} style={{...row,justifyContent:'center',backgroundColor:accent,borderRadius:14,minHeight:52,marginBottom:14}}><Glyph name="share" size={18} color="white"/><Text style={{color:'white',fontWeight:'700',fontSize:16}}>{t.shareBtn}</Text></Button>}
+  {!!saved.length&&<Outline icon="print" onPress={printList}>{t.printBtn}</Outline>}
+  {!!saved.length&&<View style={{...card,gap:12}}><Text accessibilityRole="header" style={{...bold,...align,color:dark}}>{d.title}</Text><Text style={{...align,color:slate,lineHeight:22}}>{d.intro}</Text>
+   {saved.map(m=><View key={m} style={{borderTopWidth:1,borderColor:'#e2e8f0',paddingTop:12,gap:10}}><Text style={{...align,fontWeight:'700',fontSize:16,color:dark}}>{name(m)}</Text><View style={{flexDirection:'row',gap:7}}>{slots.map(([k,icon,color,bg])=>{const on=!!schedule[m]?.includes(k);return <Button key={k} accessibilityRole="checkbox" accessibilityLabel={name(m)+', '+time[k]} accessibilityState={{checked:on}} onPress={()=>slot(m,k)} style={{flex:1,alignItems:'center',justifyContent:'center',gap:4,minHeight:62,borderRadius:13,borderWidth:1.5,borderColor:color,backgroundColor:on?color:bg}}><Glyph name={icon} size={19} color={on?'white':color}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontWeight:'700',fontSize:12,color:on?'white':color}}>{time[k]}</Text></Button>})}</View></View>)}
+   {timed.length?<Outline icon="print" onPress={printPlan}>{d.printBtn}</Outline>:<Text style={{...align,color:slate,lineHeight:22}}>{d.empty}</Text>}<Text style={{...align,fontSize:13,lineHeight:20,color:slate}}>{d.disclaimer}</Text></View>}
   <Text style={{...align,fontSize:13,lineHeight:20,color:slate,marginBottom:18}}>{t.disclaimer}</Text>
   <Reminders c={c} align={align}/>
  </View>
@@ -161,12 +178,13 @@ function Question({n,v,align}){
 const Faq=({lang,align})=>site.faq[lang].items.map((v,i)=><Question key={lang+i} n={i+1} v={v} align={align}/>);
 
 const cardTone={rose:['#FFF1F2','#BE123C','#FECDD3','shield'],sky:['#F0F9FF','#0369A1','#BAE6FD','clock'],amber:['#FFFBEB','#B45309','#FDE68A','warn']};
-function Cards({lang,align,rtl}){
- const t=site.cardsText[lang],[cat,choose]=useState(null),[to,show]=useState(lang==='so'?'da':'so'),[on,flip]=useState(null);
+function Cards({lang,align,rtl,only}){
+ const t=site.cardsText[lang],[cat,choose]=useState(()=>only?site.cards.findIndex(c=>c.id==='dosering'):null),[to,show]=useState(lang==='so'?'da':'so'),[on,flip]=useState(null);
  if(cat===null)return <View><Intro align={align}>{t.intro}</Intro>{site.cards.map((c,i)=>{const [bg,color,line,icon]=cardTone[c.color];return <Button key={c.id} onPress={()=>choose(i)} style={{...card,...row,gap:14,backgroundColor:bg,borderColor:line}}><View style={{width:50,height:50,borderRadius:25,backgroundColor:color,alignItems:'center',justifyContent:'center'}}><Glyph name={icon} size={24} color="white"/></View><View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:18,color}}>{c.label[lang]}</Text><Text style={{...align,color:slate,marginTop:2}}>{c.phrases.length}</Text></View><Glyph name="next" color={color} flip={rtl}/></Button>})}</View>;
  const c=site.cards[cat],[bg,color,line,icon]=cardTone[c.color];
  return <View><Button onPress={()=>{choose(null);flip(null)}} style={{...row,gap:6,alignSelf:'flex-start',minHeight:46}}><Glyph name="back" color={color} flip={rtl}/><Text style={{fontWeight:'700',color}}>{t.back}</Text></Button>
   <View style={{...row,gap:12,marginBottom:14}}><View style={{width:42,height:42,borderRadius:21,backgroundColor:color,alignItems:'center',justifyContent:'center'}}><Glyph name={icon} color="white"/></View><Text style={{...align,flex:1,fontWeight:'700',fontSize:20,color}}>{c.label[lang]}</Text></View>
+  {!!only&&<View style={{...card,backgroundColor:soft,borderColor:softLine}}><Text style={{...align,fontWeight:'700',fontSize:16,color:accent}}>{t.forMedicine} {data.find(m=>m.slug===only).names[lang]}</Text>{!!site.chips[only]?.[lang]&&<Text style={{...align,color:'#475569',lineHeight:22,marginTop:5}}>{t.usualDosing}: {site.chips[only][lang].map(v=>v.text).join(', ')}</Text>}</View>}
   <Label align={align}>{t.showLanguage}</Label><View style={{...row,flexWrap:'wrap',marginBottom:14}}>{langs.filter(([k])=>k!==lang).map(([k,v])=><Pill key={k} on={to===k} onPress={()=>show(k)}>{v}</Pill>)}</View>
   {c.phrases.map((p,i)=>{const flipped=on===i;return <Button key={i} onPress={()=>flip(flipped?null:i)} style={{...card,backgroundColor:flipped?color:bg,borderColor:flipped?color:line,minHeight:flipped?160:76,justifyContent:'center',gap:8}}><Text style={{...(flipped?{textAlign:'center',writingDirection:to==='ar'?'rtl':'ltr'}:align),fontWeight:'700',fontSize:flipped?27:18,lineHeight:flipped?37:25,color:flipped?'white':dark}}>{flipped?p[to]:p[lang]}</Text><Text style={{...(flipped?{textAlign:'center'}:align),fontSize:14,color:flipped?'#ffffffdd':color}}>{flipped?p[lang]:t.tapToReveal}</Text></Button>})}
  </View>

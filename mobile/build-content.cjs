@@ -34,6 +34,15 @@ const word=/const SEARCH_PLACEHOLDER = (\{.*?\});/.exec(read(C+'pharmacy-glossar
 const prayer=read('src/lib/prayer-times.js');
 fs.writeFileSync(path.join(__dirname,'prayer-times.js'),'// Kopieret af build-content.cjs fra src/lib/prayer-times.js. Ret den dér.\n'+prayer);
 fs.writeFileSync(path.join(__dirname,'medicine-photo-match.js'),'// Kopieret af build-content.cjs fra src/lib/medicine-photo-match.js. Ret den dér.\n'+read('src/lib/medicine-photo-match.js'));
+// Søgningen er også hjemmesidens egen.
+const IG=C+'inhaler-guide.jsx',DS=C+'dose-schedule-panel.jsx',one=(file,name)=>new Function('return '+new RegExp('const '+name+' *= (\\{[^\\n]*\\});').exec(read(file))[1])();
+out.inhaler={title:grab(IG,'TITLE'),sub:grab(IG,'SUBTITLE'),warning:grab(IG,'WARNING'),steps:grab(IG,'STEPS'),prev:one(IG,'NAV_PREV'),next:one(IG,'NAV_NEXT'),step:one(IG,'STEP_LBL'),of:one(IG,'STEP_OF')};
+out.dose=grab(DS,'TEXTS');out.times=grab(DS,'TIME_LABELS');out.batch=clean(grab(C+'batch-scan-panel.jsx','TEXTS'));
+const sidx=new Function(read('src/data/site-data.js').replace(/^export /gm,'')+';return siteIndex')();
+fs.writeFileSync(path.join(__dirname,'site-index.json'),JSON.stringify({index:{items:sidx.items.map(({slug,name})=>({slug,name})),subtitles:sidx.subtitles},names:grab('src/lib/site.js','SLUG_DISPLAY_NAMES')}));
+let ss=read('src/lib/medicine-search.js').replace(/^import .*\n/gm,'').replace('const indexData = getIndexData();','const indexData = source.index, SLUG_DISPLAY_NAMES = source.names;');
+if(/getIndexData/.test(ss.replace(/\/\/.*/g,'')))throw Error('Søgningen kunne ikke kopieres');
+fs.writeFileSync(path.join(__dirname,'site-search.js'),'// Kopieret af build-content.cjs fra src/lib/medicine-search.js. Ret den dér.\nimport source from "./site-index.json";\nimport { MEDICINE_ALIASES } from "./medicine-photo-match";\n'+ss);
 const P=new Function(prayer.replace(/^export /gm,'')+';return {ramadanStart,addDays}')();
 out.ramadan=[];for(let d='2026-12-31',i=0;i<8;i++){const s=P.ramadanStart(d);if(!s)throw Error('Ramadan kunne ikke beregnes');out.ramadan.push(s);d=P.addDays(s,40)}
 

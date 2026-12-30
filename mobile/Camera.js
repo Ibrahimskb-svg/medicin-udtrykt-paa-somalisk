@@ -5,16 +5,14 @@ import * as ImagePicker from 'expo-image-picker';
 import {WebView} from 'react-native-webview';
 import {matchMedicineFromText} from './medicine-photo-match';
 import {base,html} from './ocr-page';
-import {Button,Glyph,green} from './ui';
+import {Text,Button,Glyph,green} from './ui';
 const words={
  da:['Giv SomaliMed adgang til kameraet i Indstillinger','Åbn Indstillinger','Annuller'],
  en:['Allow SomaliMed to use the camera in Settings','Open Settings','Cancel'],
  so:['Dejimaha ka oggolow SomaliMed inay isticmaasho kamaradda','Fur dejimaha','Ka noqo'],
  ar:['اسمح لتطبيق SomaliMed باستخدام الكاميرا من الإعدادات','فتح الإعدادات','إلغاء']
 };
-// Stort I og lille l ligner hinanden på æsker, så "lpren" prøves også som "Ipren".
-export const find=text=>matchMedicineFromText(text)||matchMedicineFromText(text.replace(/(^|[^\p{L}])[l1|](?=\p{L})/gu,'$1I'));
-export default function Camera({lang,ui,onFound}){
+export default function Camera({lang,ui,onFound,title,intro,align}){
  const [photo,setPhoto]=useState(null),busy=!!photo,view=useRef(null),sent=useRef(false),lock=useRef(false);
  const fail=()=>{setPhoto(null);Alert.alert(ui.photoErrorGeneric)};
  useEffect(()=>{if(!photo)return;const id=setTimeout(fail,60000);return ()=>clearTimeout(id)},[photo]);
@@ -35,9 +33,10 @@ export default function Camera({lang,ui,onFound}){
   if(m.ready){if(sent.current)return;sent.current=true;view.current?.injectJavaScript('readBox('+JSON.stringify('data:image/jpeg;base64,'+photo)+');true;');return}
   if(typeof m.text!=='string')return;
   setPhoto(null);
-  const hit=find(m.text);
+  const hit=matchMedicineFromText(m.text);
   if(hit)onFound(hit.slug);else Alert.alert(ui.photoNotFoundTitle,ui.photoNotFoundBody)
  }
- return <><Button accessibilityLabel={busy?ui.photoProcessing:ui.photoLabel} accessibilityState={{busy}} disabled={busy} onPress={shoot} style={{width:48,height:48,borderRadius:14,backgroundColor:busy?green:'#f1f7f4',alignItems:'center',justifyContent:'center'}}>{busy?<ActivityIndicator color="white"/>:<Glyph name="camera" color={green}/>}</Button>
+ const spin=<ActivityIndicator color={title?green:'white'}/>;
+ return <>{title?<Button disabled={busy} accessibilityState={{busy}} onPress={shoot} style={{flexDirection:'row',alignItems:'center',gap:14,borderWidth:1.5,borderStyle:'dashed',borderColor:'#8fb3a8',borderRadius:18,backgroundColor:'white',padding:16,marginBottom:12}}>{busy?spin:<Glyph name="camera" size={26} color={green}/>}<View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:16,color:'#0f172a'}}>{busy?ui.photoProcessing:title}</Text><Text style={{...align,fontSize:14,lineHeight:20,color:'#56657a',marginTop:3}}>{intro}</Text></View></Button>:<Button accessibilityLabel={busy?ui.photoProcessing:ui.photoLabel} accessibilityState={{busy}} disabled={busy} onPress={shoot} style={{width:48,height:48,borderRadius:14,backgroundColor:busy?green:'#f1f7f4',alignItems:'center',justifyContent:'center'}}>{busy?spin:<Glyph name="camera" color={green}/>}</Button>}
   {busy&&<View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{position:'absolute',width:1,height:1,opacity:.01,overflow:'hidden'}}><WebView ref={view} source={{html,baseUrl:base}} onMessage={message} onError={fail}/></View>}</>
 }
