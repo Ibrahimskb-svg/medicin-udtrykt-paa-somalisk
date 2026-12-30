@@ -208,24 +208,24 @@ const LINKEDIN_TEXT = {
 const IBRAHIMDH_URL = "https://ibrahimdh.dk/";
 const IBRAHIMDH_SECTION = {
   da: {
-    heading: "Også stifter af Ibrahimdh.dk",
-    text: "Ved siden af mit arbejde med sundhedsformidling står jeg bag Ibrahimdh.dk, en selvstændig undervisningsplatform med fokus på matematik og naturvidenskabelige fag for folkeskoleelever og gymnasieelever.",
-    button: "Besøg Ibrahimdh.dk",
+    heading: "Stifter af IDH Academy",
+    text: "Ved siden af mit arbejde som farmakonom står jeg bag IDH Academy. Her hjælper mit team og jeg elever i grundskolen og gymnasiet med at forstå fagene og få mere tro på egne evner.",
+    button: "Besøg IDH Academy",
   },
   en: {
-    heading: "Also founder of Ibrahimdh.dk",
-    text: "Alongside my work in health communication, I founded Ibrahimdh.dk, an independent tutoring platform focused on mathematics and natural sciences for primary and lower-secondary school students, as well as upper-secondary school students.",
-    button: "Visit Ibrahimdh.dk",
+    heading: "Founder of IDH Academy",
+    text: "Alongside my work as a pharmacy technician, I run IDH Academy. My team and I help primary and secondary school students understand their subjects and build confidence.",
+    button: "Visit IDH Academy",
   },
   so: {
-    heading: "Sidoo kale waxaan aasaasay Ibrahimdh.dk",
-    text: "Marka laga soo tago shaqadayda la xiriirta wacyigelinta caafimaadka, waxaan aasaasay Ibrahimdh.dk, oo ah madal waxbarasho oo madax-bannaan oo bixisa casharro gaar ah oo ku saabsan xisaabta iyo culuumta dabiiciga ah, looguna talagalay ardayda dugsiyada hoose iyo dhexe, iyo sidoo kale ardayda dugsiyada sare.",
-    button: "Booqo Ibrahimdh.dk",
+    heading: "Aasaasaha IDH Academy",
+    text: "Shaqada aan ka hayo farmashiyaha ka sokow, waxaan aasaasay IDH Academy. Aniga iyo kooxdaydu waxaan ardayda dugsiyada hoose, dhexe iyo sare ka caawinnaa inay fahmaan casharrada oo ay ku kalsoonaadaan awooddooda.",
+    button: "Booqo IDH Academy",
   },
   ar: {
-    heading: "أيضًا مؤسس موقع Ibrahimdh.dk",
-    text: "إلى جانب عملي في التوعية الصحية، أسستُ موقع Ibrahimdh.dk، وهو منصة تعليمية مستقلة تقدم دروسًا خصوصية في الرياضيات والعلوم الطبيعية لطلاب المرحلتين الابتدائية والثانوية بمستوياتهما المختلفة.",
-    button: "زيارة Ibrahimdh.dk",
+    heading: "مؤسس IDH Academy",
+    text: "إلى جانب عملي فنيّ صيدلة، أسستُ أكاديمية IDH Academy. أساعد أنا وفريقي طلاب المدارس في المراحل الابتدائية والإعدادية والثانوية على فهم المواد الدراسية وتعزيز ثقتهم بقدراتهم.",
+    button: "زيارة IDH Academy",
   },
 };
 
@@ -430,9 +430,7 @@ export function AboutModal({tab,language,onClose}){
       {tab==="me"&&(
         <div style={{marginBottom:"18px",background:"#fff",borderRadius:"20px",border:"1.5px solid #e2e8f0",boxShadow:"0 2px 8px rgba(15,23,42,0.05)",padding:"16px"}}>
           <div style={{display:"flex",alignItems:"flex-start",gap:"12px",flexDirection:isRtl?"row-reverse":"row"}}>
-            <span style={{display:"flex",alignItems:"center",justifyContent:"center",width:44,height:44,borderRadius:"13px",flexShrink:0,background:"#1E304614",color:"#1E3046"}}>
-              <BookOpen size={22} strokeWidth={1.9} aria-hidden="true"/>
-            </span>
+            <img src="/images/idh/logo.png" width={48} height={48} alt="" style={{flexShrink:0,borderRadius:"50%",objectFit:"contain"}} />
             <div style={{flex:1,minWidth:0}}>
               <p style={{fontWeight:800,fontSize:"15px",color:"#0f172a",margin:0,textAlign:isRtl?"right":"left"}}>{ibrahimdh.heading}</p>
               <p style={{fontSize:"13px",color:"#64748b",margin:"8px 0 0",lineHeight:1.6,textAlign:isRtl?"right":"left"}}>{ibrahimdh.text}</p>
