@@ -76,10 +76,12 @@ function MyList({lang,align,list,pick,open}){
  const found=q.trim()?search(data,q):data,[all,more]=useState(false),shown=q.trim()||all?found:found.slice(0,5);
  const pairs=saved.flatMap((a,i)=>saved.slice(i+1).map(b=>{const p=site.pairs[[a,b].sort().join('|')];return p&&{...p,a,b}})).filter(Boolean).sort((a,b)=>['red','orange','green'].indexOf(a.level)-['red','orange','green'].indexOf(b.level));
  const name=s=>data.find(m=>m.slug===s).names[lang],labels={red:t.levelRed,orange:t.levelOrange,green:t.levelGreen};
- const toggle=s=>write(saved.includes(s)?saved.filter(x=>x!==s):[...saved,s]);
+ const toggle=s=>{const off=saved.includes(s);write(off?saved.filter(x=>x!==s):[...saved,s]);if(off&&schedule[s]){const {[s]:_,...rest}=schedule;keep(rest)}};
+ const clear=()=>Alert.alert(c[14]+'?',undefined,[{text:c[3],style:'cancel'},{text:c[14],style:'destructive',onPress:()=>{write([]);keep({})}}]);
  const [schedule,setSchedule]=useState({}),d=site.dose[lang],time=site.times[lang];
  React.useEffect(()=>{Store.getItemAsync(doseKey).then(v=>{const o=JSON.parse(v||'{}');if(o&&typeof o==='object')setSchedule(o)}).catch(()=>{})},[]);
- const slot=(m,k)=>{const cur=schedule[m]||[],next={...schedule,[m]:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]};for(const key of Object.keys(next))if(!saved.includes(key)||!next[key].length)delete next[key];setSchedule(next);Store.setItemAsync(doseKey,JSON.stringify(next)).catch(()=>Alert.alert(c[1]))};
+ const keep=next=>{setSchedule(next);(Object.keys(next).length?Store.setItemAsync(doseKey,JSON.stringify(next),{keychainAccessible:Store.WHEN_UNLOCKED_THIS_DEVICE_ONLY}):Store.deleteItemAsync(doseKey)).catch(()=>Alert.alert(c[1]))};
+ const slot=(m,k)=>{const cur=schedule[m]||[],next={...schedule,[m]:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]};for(const key of Object.keys(next))if(!saved.includes(key)||!next[key].length)delete next[key];keep(next)};
  const timed=saved.filter(m=>schedule[m]?.length);
  const printList=()=>print(lang,t.title,ul(saved.map(name))+(pairs.length?h('h2',t.pairCheckTitle)+pairs.map(p=>{const x=site.pairText[p.text][lang];return '<div class="box">'+h('b',name(p.a)+' + '+name(p.b)+': '+labels[p.level])+h('p',x.what)+h('p',t.whatToDo+': '+x.action)+'</div>'}).join(''):''),t.disclaimer);
  const printPlan=()=>print(lang,d.title,'<table><tr>'+h('th',t.title)+slots.map(([k])=>h('th',time[k])).join('')+'</tr>'+timed.map(m=>'<tr>'+h('td',name(m))+slots.map(([k])=>h('td',schedule[m].includes(k)?'✓':'')).join('')+'</tr>').join('')+'</table>',d.disclaimer);
@@ -108,6 +110,7 @@ function MyList({lang,align,list,pick,open}){
    {timed.length?<Outline icon="print" onPress={printPlan}>{d.printBtn}</Outline>:<Text style={{...align,color:slate,lineHeight:22}}>{d.empty}</Text>}<Text style={{...align,fontSize:13,lineHeight:20,color:slate}}>{d.disclaimer}</Text></View>}
   <Text style={{...align,fontSize:13,lineHeight:20,color:slate,marginBottom:18}}>{t.disclaimer}</Text>
   <Reminders c={c} align={align}/>
+  {!!saved.length&&<Button onPress={clear} style={{...row,justifyContent:'center',minHeight:50,marginTop:4}}><Glyph name="trash" size={17} color="#b91c1c"/><Text style={{fontWeight:'700',color:'#b91c1c'}}>{c[14]}</Text></Button>}
  </View>
 }
 
@@ -124,7 +127,7 @@ function Pharmacies({lang,align,open}){
    {p.contacts.map((c,i)=><View key={i} style={{...row,flexWrap:'wrap',backgroundColor:soft,borderWidth:1.5,borderColor:softLine,borderRadius:12,padding:9}}><View style={{backgroundColor:accent,borderRadius:14,paddingHorizontal:11,paddingVertical:5}}><Text style={{color:'white',fontWeight:'700',fontSize:13}}>{t.langLabels[c.speaks]}</Text></View><Text style={{...align,color:dark,flexShrink:1,lineHeight:21}}>{t.askFor}: {c.names[lang].join(', ')}</Text></View>)}</View>)}
  </View>
 }
-function Contact({lang,align,open,story}){
+function Contact({lang,align,open,story,startChat,go}){
  const t=site.contact[lang],f=site.feedback[lang],s=site.wall[lang];
  const [type,choose]=useState(story?'testimonial':'praise'),[v,set]=useState({name:'',city:'',email:'',phone:'',msg:''}),[state,mark]=useState('');
  const put=k=>x=>{set({...v,[k]:x});if(state!=='sending')mark('')};
@@ -141,7 +144,7 @@ function Contact({lang,align,open,story}){
  }
  const input=(k,label,more)=><TextInput value={v[k]} onChangeText={put(k)} placeholder={label} accessibilityLabel={label} placeholderTextColor={muted} style={{...field,...align,...(more?.multiline?{minHeight:130,paddingTop:14,textAlignVertical:'top'}:{})}} {...more}/>;
  return <View><Text style={{...align,color:slate,lineHeight:23,marginBottom:12}}>{story?s.formIntro:t.intro}</Text>
-  {!story&&<><Button onPress={()=>open(web+'?lang='+lang)} style={{...card,...row,gap:14,backgroundColor:soft,borderColor:softLine}}><View style={{backgroundColor:accent,borderRadius:12,padding:13}}><Glyph name="chat" color="white"/></View><View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:17,color:accent}}>{t.chatTitle}</Text><Text style={{...align,fontSize:14,lineHeight:20,color:slate,marginTop:3}}>somalimed.dk</Text></View><Glyph name="link" size={18} color={accent}/></Button>
+  {!story&&<><Button onPress={startChat} style={{...card,...row,gap:14,backgroundColor:soft,borderColor:softLine}}><View style={{backgroundColor:accent,borderRadius:12,padding:13}}><Glyph name="chat" color="white"/></View><View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:17,color:accent}}>{t.chatTitle}</Text><Text style={{...align,fontSize:14,lineHeight:20,color:slate,marginTop:3}}>{t.emailNote}</Text></View><Glyph name="next" size={18} color={accent} flip={align.writingDirection==='rtl'}/></Button>
   <Label align={align}>{t.emailLabel}</Label>
   <Button onPress={()=>open('mailto:'+mail)} style={{...card,...row,gap:14,borderColor:softLine}}><View style={{backgroundColor:accent,borderRadius:12,padding:11}}><Glyph name="mail" color="white"/></View><View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:16,color:green}}>{mail}</Text><Text style={{...align,fontSize:13,color:slate,marginTop:3}}>{t.emailNote}</Text></View></Button>
   <Text style={{...align,fontWeight:'700',color:dark,marginTop:8,marginBottom:10}}>{t.responseTitle}</Text>{t.topics.map(v=><View key={v} style={{...card,...row,paddingVertical:13,marginBottom:8,borderRadius:14}}><View style={{width:8,height:8,borderRadius:4,backgroundColor:accent}}/><Text style={{...align,flex:1,color:dark,fontSize:16}}>{v}</Text></View>)}
@@ -151,7 +154,7 @@ function Contact({lang,align,open,story}){
   {story&&<Text style={{...align,fontSize:13,lineHeight:20,color:slate,marginBottom:12}}>{s.consentNote}</Text>}
   {!!state&&state!=='sending'&&<Text accessibilityLiveRegion="polite" style={{...align,lineHeight:22,marginBottom:10,fontWeight:'600',color:state==='sent'?green:'#a42330'}}>{state==='sent'?(story?s.sentTitle+'. '+s.sentBody:f.accepted):state==='missing'?(story?s.requiredHint:f.requiredHint):f.failed}</Text>}
   <Button disabled={state==='sending'} onPress={send} style={{backgroundColor:accent,borderRadius:14,minHeight:54,alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{state==='sending'?'…':story?s.sendBtn:f.direct}</Text></Button>
-  <Text accessibilityRole="link" onPress={()=>open(web+'persondatapolitik?lang='+lang)} style={{...align,color:green,textDecorationLine:'underline',paddingVertical:16}}>{misc[lang].privacy}</Text>
+  <Text accessibilityRole="link" onPress={()=>go('privacy')} style={{...align,color:green,textDecorationLine:'underline',paddingVertical:16}}>{misc[lang].privacy}</Text>
  </View>
 }
 
@@ -166,6 +169,8 @@ function About({lang,align,open}){
   {site.meBullets[lang].map((b,i)=><Fact key={i} icon={icons[i%4]} align={align}>{b.text}</Fact>)}
  </View>
 }
+const legal=['#d12424','#7C3AED','#a35905','#0270a9','#0a766d','#7d53dd'];
+const Privacy=({lang,align})=>site.privacy[lang].map((s,i)=>{const color=legal[i%6];return <View key={s.title} style={{...card,padding:18}}><View style={{...row,gap:12,marginBottom:10}}><View style={{width:32,height:32,borderRadius:16,backgroundColor:color,alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontWeight:'700'}}>{i+1}</Text></View><Text accessibilityRole="header" style={{...align,flex:1,fontWeight:'700',fontSize:18,lineHeight:24,color}}>{s.title}</Text></View><View style={{gap:9}}>{s.items.length>1?s.items.map(v=><Bullet key={v} align={align} color={color}>{v}</Bullet>):<Text style={{...align,fontSize:16,lineHeight:26,color:'#334155'}}>{s.items[0]}</Text>}</View></View>});
 function AboutSite({lang,align}){
  const icons=['pill','languages','badge','refresh'];
  return <View><View style={{...card,backgroundColor:soft,borderColor:softLine}}><Text style={{...align,fontWeight:'700',fontSize:17,color:accent}}>{site.siteTagline[lang]}</Text></View>{site.siteBullets[lang].map((b,i)=><Fact key={i} icon={icons[i%4]} align={align}>{b.text}</Fact>)}</View>
@@ -238,4 +243,4 @@ function Fasting({lang,align,pick,rtl}){
   <Picker open={menu} close={()=>setMenu(false)} items={DANISH_CITIES.map(x=>[x.id,x.name])} value={cityId} onPick={setCity} rtl={rtl}/>
  </View>
 }
-export {web,langs,misc,cap,plain,Fold,Bullet,Header,Severity,MyList,Pharmacies,Contact,About,AboutSite,Faq,Cards,Glossary,Fasting,pageBg,soft,softLine};
+export {Privacy,web,langs,misc,cap,plain,Fold,Bullet,Header,Severity,MyList,Pharmacies,Contact,About,AboutSite,Faq,Cards,Glossary,Fasting,pageBg,soft,softLine};

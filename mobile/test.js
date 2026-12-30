@@ -26,3 +26,6 @@ console.log('PASS kamera finder rigtig medicin');
 for(const [q,slug] of [['Voltaren','diclofenac'],['hovedpine','paracetamol'],['madax xanuun','paracetamol'],['فولتارين','diclofenac'],['barasetamol','paracetamol']])assert(find(db,q).some(m=>m.slug===slug),q);
 for(const s of ['ventoline','symbicort'])for(const l of ['so','da','en','ar'])assert(site.inhaler.steps[s][l].length===site.inhaler.steps[s].da.length&&site.inhaler.warning[s][l]);
 console.log('PASS søgning og inhalator');
+for(const l of ['so','da','en','ar']){assert.equal(site.privacy[l].length,7);assert.equal(site.privacy[l][4].items.length,8)}
+const scenes=require('./inhaler-scenes.json');for(const s of ['ventoline','symbicort'])for(const l of ['so','da','en','ar']){assert.equal(scenes[s][l].length,site.inhaler.steps[s][l].length);assert(scenes[s][l].every(v=>v.includes('<svg')&&!/https?:\/\/(?!www\.w3\.org)/.test(v)))}
+console.log('PASS persondata og animationer');

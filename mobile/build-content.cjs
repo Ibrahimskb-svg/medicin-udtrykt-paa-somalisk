@@ -53,5 +53,16 @@ for(const m of meds){
 }
 if(Object.keys(out.lines).length!==25)throw Error('Forventede 25 lægemidler, fik '+Object.keys(out.lines).length);
 delete out.indexText;
+// JSX fra hjemmesiden læses med Next.js' egen babel.
+const babel=require(path.join(root,'node_modules/next/dist/compiled/babel/core')),react=require(path.join(root,'node_modules/next/dist/compiled/babel/preset-react'));
+const jsx=(code,pragma)=>babel.transformSync(code,{babelrc:false,configFile:false,sourceType:'module',presets:[[react,{runtime:'classic',pragma,pragmaFrag:"'f'"}]]}).code;
+const flat=(...c)=>c.flat(9).filter(v=>v!=null&&v!==false).join('');
+const pp=read(C+'persondatapolitik-content.jsx'),body=pp.slice(pp.indexOf('const REVISED_PREFIX'),pp.indexOf('export function'));
+const priv=new Function('h',jsx(body,'h')+';return CONTENT')((type,props,...c)=>flat(c));
+out.privacy=Object.fromEntries(Object.entries(priv).map(([l,v])=>[l,v.sections.map(s=>({title:s.title,items:s.table?v.rows.map(r=>r[0]+': '+r.slice(1).join('. ').replace(/\.\./g,'.')):s.list||[s.body]}))]));
+const React=require(path.join(root,'node_modules/react')),{renderToStaticMarkup}=require(path.join(root,'node_modules/react-dom/server'));
+const Human=new Function('React',jsx(read(C+'human-inhaler-svg.jsx').replace(/^["']use client["'];?/m,'').replace(/^import .*$/gm,'').replace(/^export (default )?/gm,''),'React.createElement').replace(/'f'/g,'React.Fragment')+';return HumanInhalerSVG')(React);
+const scenes={};for(const type of ['ventoline','symbicort']){scenes[type]={};for(const l of ['so','da','en','ar'])scenes[type][l]=out.inhaler.steps[type][l].map((_,step)=>renderToStaticMarkup(React.createElement(Human,{step,type,language:l})))}
+fs.writeFileSync(path.join(__dirname,'inhaler-scenes.json'),JSON.stringify(scenes));console.log('inhaler-scenes.json',Math.round(JSON.stringify(scenes).length/1024)+' KB');
 fs.writeFileSync(path.join(__dirname,'site.json'),JSON.stringify(out));
 console.log('site.json skrevet',Math.round(JSON.stringify(out).length/1024)+' KB');

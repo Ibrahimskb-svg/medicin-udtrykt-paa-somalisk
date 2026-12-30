@@ -44,7 +44,7 @@ export default function Footer({lang,rtl,align,open,go,search,topics,onTopic,pic
    <Drop title="Hoyga Afka" align={align}><View style={{backgroundColor:'#fffafa',borderWidth:1.5,borderColor:'#f3c9cf',borderRadius:28,padding:18,marginBottom:14}}><View style={row}><View style={{width:58,height:58,borderRadius:16,borderWidth:1,borderColor:'#f3c9cf',backgroundColor:'white',alignItems:'center',justifyContent:'center'}}><Image source={img.hoyga} resizeMode="contain" accessible={false} style={{width:46,height:46}}/></View><View style={{backgroundColor:'#fbdde1',borderRadius:16,paddingHorizontal:12,paddingVertical:6}}><Text style={{color:'#7a1f2b',fontWeight:'700',fontSize:13}}>{h.eyebrow}</Text></View></View>
     <Text style={{...align,fontWeight:'700',fontSize:20,lineHeight:27,color:'#5c1520',marginTop:14}}>{h.heading}</Text><Text style={{...align,color:'#5b3a40',lineHeight:25,marginTop:8}}>{h.body}</Text><Links brand="hoyga" list={hoyga} website={i.website} open={open} border="#f3c9cf" color="#5c1520"/></View></Drop></View>
   <Text style={{...align,color:soft,fontSize:14,marginTop:18}}>© {new Date().getFullYear()} SomaliMed{rights?'. '+rights:''}</Text>
-  <Text accessibilityRole="link" onPress={()=>open('https://www.somalimed.dk/persondatapolitik?lang='+lang)} style={{...align,color:'white',fontSize:14,textDecorationLine:'underline',paddingVertical:14}}>{privacy}</Text>
+  <Text accessibilityRole="link" onPress={()=>go('privacy')} style={{...align,color:'white',fontSize:14,textDecorationLine:'underline',paddingVertical:14}}>{privacy}</Text>
   <Text style={{...align,color:soft,fontSize:13,lineHeight:20}}>{site.quality[lang]}</Text>
  </View>
 }

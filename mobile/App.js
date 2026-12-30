@@ -7,6 +7,7 @@ import data from './med.json';
 import site from './site.json';
 import {lookup} from './search';
 import Inhaler from './Inhaler';
+import Chat from './Chat';
 import {print,h,ul} from './Print';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,blue,brown,row,box,bold} from './ui';
 import Footer from './Footer';
@@ -14,7 +15,7 @@ import Video from './Video';
 import Camera from './Camera';
 import {toolsCopy,voiceCopy,local,useList,Reader,Icon,Reminders} from './parts';
 
-import {web,langs,misc,cap,plain,Fold,Bullet,Header,Severity,MyList,Pharmacies,Contact,About,AboutSite,Faq,Cards,Glossary,Fasting,pageBg,soft,softLine} from './screens';
+import {web,langs,misc,cap,plain,Fold,Bullet,Header,Privacy,Severity,MyList,Pharmacies,Contact,About,AboutSite,Faq,Cards,Glossary,Fasting,pageBg,soft,softLine} from './screens';
 const topics=[...new Set(data.map(m=>m.sub.da))];
 const card={backgroundColor:'white',borderWidth:1,borderColor:'#e0e9e6',borderRadius:18,padding:16,marginBottom:10};
 const Badge=({size=34})=><View style={{width:size,height:size,borderRadius:size/2,backgroundColor:'#dc2626',alignItems:'center',justifyContent:'center'}}><Glyph name="alert" size={size*.62} color="white"/></View>;
@@ -34,7 +35,7 @@ export default function App(){
  const rtl=lang==='ar',align={textAlign:rtl?'right':'left',writingDirection:rtl?'rtl':'ltr'};
  const f=site.front[lang],ui=site.ui[lang],w=misc[lang],u=toolsCopy[lang],nav=site.nav[lang],short=site.navShort[lang],wall=site.wall[lang];
  const open=url=>Linking.openURL(url).catch(()=>Alert.alert(w.link));
- const place=React.useRef(0),kept=React.useRef(0),[scope,setScope]=useState(null);
+ const place=React.useRef(0),kept=React.useRef(0),[scope,setScope]=useState(null),[chat,setChat]=useState(false);
  const top=()=>scroll.current?.scrollTo({y:0,animated:false});
  const go=(s,only)=>{Keyboard.dismiss();setVoice(false);setId(null);setScope(typeof only==='string'?only:null);setScreen(s);top()};
  const pick=s=>{Keyboard.dismiss();setVoice(false);jump.current={};if(!id)kept.current=place.current;setId(s);top()};
@@ -51,7 +52,7 @@ export default function App(){
  const med=data.find(d=>d.slug===id),t=med?.translations[lang],accent=med&&site.accent[id];
  if(!ready||(!fonts&&!fontError))return <View style={{flex:1,backgroundColor:'white'}}/>;
 
- const titles={mylist:site.listTitle[lang],pharmacy:nav.findPharmacy,faq:site.faqTitle[lang],contact:nav.contact,story:site.wall[lang].formTitle,me:nav.aboutMe,site:nav.aboutSite,urgent:site.severity[lang].title,fast:site.prayer[lang].title,remind:local[lang][6],glossary:site.glossaryLink[lang].label,cards:site.cardsLink[lang].label};
+ const titles={mylist:site.listTitle[lang],pharmacy:nav.findPharmacy,faq:site.faqTitle[lang],contact:nav.contact,privacy:w.privacy,story:site.wall[lang].formTitle,me:nav.aboutMe,site:nav.aboutSite,urgent:site.severity[lang].title,fast:site.prayer[lang].title,remind:local[lang][6],glossary:site.glossaryLink[lang].label,cards:site.cardsLink[lang].label};
  const tabs=[['mylist','pill',short.mylist],['pharmacy','pin',short.findPharmacy],['faq','faq',short.faq],['contact','mail',short.contact],['me','user',short.me]];
  const tool=(key,colors,light,icon,title,desc)=><Button key={key} onPress={()=>go(key)} style={{...hero(...colors),...row,alignItems:'flex-start',gap:15,borderRadius:28,padding:18,...(wide?{flex:1}:{})}}>
   <View style={{width:50,height:50,borderRadius:25,backgroundColor:'white',alignItems:'center',justifyContent:'center'}}>{icon}</View>
@@ -106,7 +107,7 @@ export default function App(){
  </>;
 
  const back=<Button onPress={leave} style={{...row,gap:6,alignSelf:'flex-start',minHeight:46}}><Glyph name="back" flip={rtl} color={id?'white':ink}/><Text style={{fontWeight:'700',color:id?'white':ink}}>{w.back}</Text></Button>;
- const icons={mylist:'list',pharmacy:'pin',faq:'faq',contact:'mail',story:'quote',me:'user',site:'pulse',urgent:'alert',fast:'moon',remind:'bell',glossary:'book',cards:'chat'},edge=Math.max(16,(width-1140)/2+16),props={lang,align,rtl,open,pick};
+ const icons={mylist:'list',pharmacy:'pin',faq:'faq',contact:'mail',privacy:'shield',story:'quote',me:'user',site:'pulse',urgent:'alert',fast:'moon',remind:'bell',glossary:'book',cards:'chat'},edge=Math.max(16,(width-1140)/2+16),props={lang,align,rtl,open,pick,startChat:()=>setChat(true),go};
  const screenView=screen&&!id&&<View><Header title={titles[screen]} icon={icons[screen]} color={screen==='fast'?'#166534':undefined} close={leave} label={nav.close} align={align} edge={edge}/>
   {screen==='urgent'&&<Severity {...props} only={scope}/>}
   {screen==='remind'&&<><Reminders c={local[lang]} align={align}/><Button onPress={()=>go('fast')} style={{...card,...row,gap:14}}><Icon name="nighttime" size={34}/><Text style={{...align,flex:1,fontWeight:'700',fontSize:16,color:ink}}>{site.fast[lang].label}</Text><Glyph name="next" size={18} color={green} flip={rtl}/></Button></>}
@@ -114,6 +115,7 @@ export default function App(){
   {screen==='pharmacy'&&<Pharmacies {...props}/>}
   {screen==='story'&&<Contact key="story" {...props} story/>}
   {screen==='contact'&&<Contact key="contact" {...props}/>}
+  {screen==='privacy'&&<Privacy {...props}/>}
   {screen==='me'&&<About {...props}/>}
   {screen==='site'&&<AboutSite {...props}/>}
   {screen==='faq'&&<Faq {...props}/>}
@@ -135,7 +137,7 @@ export default function App(){
   <View onLayout={e=>{jump.current.base=e.nativeEvent.layout.y}}>
    <View style={{borderRadius:18,borderWidth:1.5,borderColor:softLine,backgroundColor:soft,padding:20,marginBottom:14}}><Text style={{...align,fontWeight:'700',fontSize:13,letterSpacing:.6,color:muted,marginBottom:8}}>{site.overview[lang]}</Text><Text style={{...align,fontSize:16,lineHeight:27,color:'#17252b'}}>{plain(t.introBox)}</Text></View>
    {!!t.ibrahimText&&<View onLayout={e=>{jump.current.ibrahim=e.nativeEvent.layout.y}} style={{borderRadius:18,borderWidth:1.5,borderColor:'#E8C96A',backgroundColor:'#FFFBF0',padding:20,marginBottom:14}}><Text style={{...align,fontWeight:'700',fontSize:13,letterSpacing:.6,color:'#92671B',marginBottom:8}}>{t.ibrahimTitle}</Text><Text style={{...align,fontSize:16,lineHeight:27,color:'#5C3D0A'}}>{plain(t.ibrahimText)}</Text></View>}
-   {['ventoline','symbicort'].includes(id)&&<Inhaler key={id} slug={id} lang={lang} align={align} rtl={rtl} open={open}/>}
+   {['ventoline','symbicort'].includes(id)&&<Inhaler key={id} slug={id} lang={lang} align={align} rtl={rtl}/>}
    {parts.map(([kind,k,title])=>{const [g,bg,ring,color,page]=tone[kind];return <View key={k} onLayout={e=>{jump.current[k]=e.nativeEvent.layout.y}} style={{borderRadius:18,backgroundColor:page,padding:20,marginBottom:14,gap:12}}><View style={{...row,gap:15,marginBottom:4}}><View style={{width:52,height:52,borderRadius:26,backgroundColor:bg,borderWidth:2,borderColor:ring,alignItems:'center',justifyContent:'center'}}><Glyph name={g} size={25} color={color}/></View><Text accessibilityRole="header" style={{...align,flex:1,fontWeight:'700',fontSize:19,lineHeight:25,color:'#17252b'}}>{plain(t[title])}</Text></View>
     {kind==='dose'&&!!site.chips[id]?.[lang]&&<View style={{alignItems:'flex-start',gap:8}}>{site.chips[id][lang].map(v=>{const [g2,b2,c2,r2]=chip[v.type];return <View key={v.text} style={{...row,gap:9,backgroundColor:b2,borderWidth:2,borderColor:r2,borderRadius:24,paddingVertical:5,paddingStart:6,paddingEnd:15}}><View style={{width:28,height:28,borderRadius:14,backgroundColor:r2,alignItems:'center',justifyContent:'center'}}><Glyph name={g2} size={16} color="white"/></View><Text style={{...align,fontWeight:'700',color:c2,flexShrink:1}}>{v.text}</Text></View>})}</View>}
     {(t[k]||[]).map((v,i)=><Bullet key={i} align={align} color={ring}>{v}</Bullet>)}</View>})}
@@ -154,6 +156,8 @@ export default function App(){
   <ScrollView ref={scroll} scrollEventThrottle={64} onScroll={e=>{place.current=e.nativeEvent.contentOffset.y}} style={{flex:1,backgroundColor:screen||med?pageBg:'white'}} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{width:'100%',maxWidth:1140,alignSelf:'center',paddingHorizontal:16,paddingTop:med?0:10,flexGrow:1}}><View style={{flexGrow:1,paddingBottom:32}}>{medView||screenView||homeView}</View>
    <Footer lang={lang} rtl={rtl} align={align} open={open} go={go} home={home} pickLanguage={()=>setMenu('lang')} language={langs.find(([k])=>k===lang)[1]} up={()=>scroll.current?.scrollTo({y:0,animated:true})} privacy={w.privacy} search={()=>{home();setTimeout(()=>input.current?.focus(),350)}} topics={topics.map(k=>[k,topicLabel(k)])} onTopic={k=>{setQ('');setTopic(k);go('');setTimeout(()=>scroll.current?.scrollTo({y:resultY.current,animated:true}),350)}}/></ScrollView>
   <TextMode.Provider value={{arabic:rtl,scale:1}}><View accessibilityRole="tablist" style={{flexDirection:'row',borderTopWidth:1,borderColor:'#e3ebe8',backgroundColor:'white',paddingTop:7,paddingBottom:Platform.OS==='ios'&&notch?24:9}}>{tabs.map(([k,g,label])=>{const on=screen===k;return <Button key={k} accessibilityRole="tab" accessibilityState={{selected:on}} onPress={()=>go(k)} style={{flex:1,alignItems:'center',justifyContent:'center',minHeight:48,gap:3}}><Glyph name={g} size={22} color={on?green:'#3f5670'}/><Text numberOfLines={1} style={{fontSize:12,fontWeight:on?'700':'600',color:on?green:'#3f5670'}}>{label}</Text></Button>})}</View></TextMode.Provider>
+  {!chat&&!screen&&!id&&<Button accessibilityLabel={site.contact[lang].chatTitle} onPress={()=>setChat(true)} style={{position:'absolute',bottom:Platform.OS==='ios'&&notch?92:78,...(rtl?{left:16}:{right:16}),width:56,height:56,borderRadius:28,backgroundColor:'#0a5a4a',borderWidth:2,borderColor:'white',alignItems:'center',justifyContent:'center',shadowColor:'#000',shadowOpacity:.25,shadowRadius:8,shadowOffset:{width:0,height:3},elevation:6}}><Glyph name="chat" size={25} color="white"/></Button>}
+  <Chat visible={chat} close={()=>setChat(false)} lang={lang} align={align} rtl={rtl} title={site.contact[lang].chatTitle} closeLabel={nav.close} privacy={w.privacy} onPrivacy={()=>{setChat(false);go('privacy')}} open={open}/>
   <Picker open={menu==='lang'} close={()=>setMenu('')} items={langs} value={lang} onPick={language}/>
   <Picker open={menu==='topic'} close={()=>setMenu('')} items={[['',ui.allCategories],...topics.map(k=>[k,topicLabel(k)])]} value={topic} onPick={setTopic} rtl={rtl}/>
  </View></TextMode.Provider>
