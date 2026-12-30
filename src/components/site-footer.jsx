@@ -1,10 +1,11 @@
 "use client";
-import {useState,useEffect} from "react";
+import {useState} from "react";
 import Link from "next/link";
 import { Globe } from "lucide-react";
 
 import {usePathname} from "next/navigation";
-import {getStoredLanguage,subscribeToLanguageChange} from "../lib/language";
+import {changeLanguage} from "../lib/language";
+import {useSiteLanguage} from "../hooks/use-language-routing";
 import {getSiteEditText} from "../lib/last-revised";
 import {uiText} from "../lib/site";
 import {getIndexData} from "../lib/site-data-access";
@@ -208,23 +209,14 @@ const labels={
 };
 export function SiteFooter(){
  const path=usePathname();
- const [lang,setLang]=useState("so");
+ const lang=useSiteLanguage();
  const [hoygaAfkaExpanded,setHoygaAfkaExpanded]=useState(false);
- useEffect(()=>{
-   setLang(new URLSearchParams(location.search).get("lang")||getStoredLanguage()||"so");
-   return subscribeToLanguageChange(setLang);
- },[path]);
  const language=Object.hasOwn(labels,lang)?lang:"so";
  const isRtl=language==="ar",navLabels=NAV_LABELS[language],chromeText=uiText[language],text=getIndexData().translations[language];
  const t=labels[language],home="/?lang="+language;
  function changeModalTab(tab){
    if(path==="/") window.dispatchEvent(new CustomEvent("somalimed-tab",{detail:tab}));
    else location.assign(home+"#sm-"+tab);
- }
- function switchLanguage(code){
-   const url=new URL(location.href);
-   url.searchParams.set("lang",code);
-   location.assign(url.href);
  }
  const categories=footerCategories(language);
  function openCategory(event,slug){
@@ -265,7 +257,7 @@ export function SiteFooter(){
             <a href="tel:+4582121212"><b><bdi>Giftlinjen</bdi> <bdi dir="ltr" style={{whiteSpace:"nowrap"}}>82 12 12 12</bdi></b>{t[2]}</a>
           </div>
           <div className="smf-tools">
-            <select value={language} aria-label={t[4]} onChange={e=>switchLanguage(e.target.value)}>
+            <select value={language} aria-label={t[4]} onChange={e=>changeLanguage(e.target.value)}>
               <option value="so">Af-Soomaali</option><option value="da">Dansk</option>
               <option value="en">English</option><option value="ar">العربية</option>
             </select>

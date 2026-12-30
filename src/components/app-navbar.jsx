@@ -3,10 +3,11 @@ import { collidesWithProtectedElement } from "../lib/floating-ui-avoid";
 import TextZoomControl, { usePageZoom } from "./text-zoom-control";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Globe, HeartPulse, MessageCircleQuestion, Pill, UserRound } from "lucide-react";
-import { getStoredLanguage, notifyLanguageChange, subscribeToLanguageChange } from "../lib/language";
+import { changeLanguage } from "../lib/language";
+import { useSiteLanguage } from "../hooks/use-language-routing";
 import { nativeNames, languages, languageThemes, uiText, pickerAccent } from "../lib/site";
 
 // Sørger for at labels matcher modal-titlerne i SiteIndex
@@ -119,9 +120,8 @@ function CookieSettings({language}) {
 
 export function AppNavbar() {
   const zoom = usePageZoom();
-  const router = useRouter();
   const pathname = usePathname();
-  const [language, setLanguage] = useState("so");
+  const language = useSiteLanguage();
   const [activeTab, setActiveTab] = useState(null);
   const [contactMenuOpen, setContactMenuOpen] = useState(false);
   const contactMenuRef = useRef(null);
@@ -150,18 +150,12 @@ export function AppNavbar() {
 
   // Lyt efter om modaler lukkes udefra (så knappen i navbaren ikke lyser når modalen er lukket)
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setLanguage(params.get("lang") || getStoredLanguage() || "so");
-
     // Hvis man klikker på krydset i SiteIndex, skal Navbaren vide det
     const handleTabEvent = (e) => setActiveTab(e.detail);
     window.addEventListener("somalimed-tab", handleTabEvent);
 
-    const unsubscribeLanguage = subscribeToLanguageChange(setLanguage);
-
     return () => {
       window.removeEventListener("somalimed-tab", handleTabEvent);
-      unsubscribeLanguage();
     };
   }, []);
 
@@ -257,12 +251,7 @@ export function AppNavbar() {
   const mobileNavTabs = ["mylist", "findPharmacy", "faq", "contact", "me"].map((key) => navTabs.find((tab) => tab.key === key));
 
   const handleLanguageSelect = (code) => {
-    if (code === language) return;
-    setLanguage(code);
-    const params = new URLSearchParams(window.location.search);
-    params.set("lang", code);
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-    notifyLanguageChange(code);
+    if (code !== language) changeLanguage(code);
   };
 
   return (

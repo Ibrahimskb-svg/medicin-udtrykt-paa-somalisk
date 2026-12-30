@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { resolveInitialLanguage, subscribeToLanguageChange } from "../lib/language";
+import { resolveInitialLanguage } from "../lib/language";
+import { useSiteLanguage } from "../hooks/use-language-routing";
 import { collidesWithProtectedElement, debounce } from "../lib/floating-ui-avoid";
 
 // Tidligere version var en rå JavaScript-streng i app/layout.jsx, der selv
@@ -80,7 +81,7 @@ function openCrispChat() {
 
 export default function ChatBubble() {
   const pathname = usePathname();
-  const [language, setLanguage] = useState("so");
+  const language = useSiteLanguage();
   // Det sprog, der faktisk VISES i boblen lige nu — med vilje en anelse
   // bagud for `language`. Et rent sprogskift skal ikke bare teleportere
   // teksten om øjeblikkeligt (det så ud som om boblen "stod helt stille" og
@@ -98,15 +99,12 @@ export default function ChatBubble() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const initial = resolveInitialLanguage(null, params.get("lang"));
-    setLanguage(initial);
     setDisplayLanguage(initial);
-    const unsubscribe = subscribeToLanguageChange(setLanguage);
     // Nem måde at se boblen igen uden udviklerværktøjer: tilføj ?showbubble=1
     // til adressen, så glemmer browseren, at den tidligere er lukket.
     try {
       if (params.get("showbubble") === "1") window.localStorage.removeItem(DISMISS_KEY);
     } catch (e) {}
-    return unsubscribe;
   }, []);
 
   // Korte, bevidste sprogskift: ton ud (~180ms), skift så teksten/farven,
@@ -123,7 +121,7 @@ export default function ChatBubble() {
     const t = setTimeout(() => {
       setDisplayLanguage(language);
       setLangSwitching(false);
-    }, 180);
+    }, 0);
     return () => clearTimeout(t);
   }, [language, displayLanguage]);
 

@@ -60,11 +60,23 @@ export function notifyLanguageChange(lang) {
   window.dispatchEvent(new CustomEvent(LANGUAGE_EVENT_NAME, { detail: { language: lang } }));
 }
 
+// Det eneste sted, sproget skiftes. Adressen ændres uden at hente siden igen,
+// og alle dele af siden får beskeden på samme tid, så der aldrig står to sprog.
+export function changeLanguage(lang) {
+  if (!isValidLanguage(lang)) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set("lang", lang);
+  window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  applyLanguageToDocument(lang);
+  notifyLanguageChange(lang);
+}
+
 export function subscribeToLanguageChange(handler) {
   if (typeof window === "undefined") return () => {};
 
   const listener = (event) => {
-    handler(event.detail?.language || getStoredLanguage() || "so");
+    const urlLanguage = new URLSearchParams(window.location.search).get("lang");
+    handler(event.detail?.language || resolveInitialLanguage(null, urlLanguage));
   };
 
   window.addEventListener(LANGUAGE_EVENT_NAME, listener);

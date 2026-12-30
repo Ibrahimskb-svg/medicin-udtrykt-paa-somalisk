@@ -1,38 +1,41 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
-import { applyLanguageToDocument, notifyLanguageChange, resolveInitialLanguage } from "../lib/language";
+import {
+  applyLanguageToDocument, changeLanguage, isValidLanguage, notifyLanguageChange,
+  resolveInitialLanguage, subscribeToLanguageChange,
+} from "../lib/language";
 
+// Til selve siderne: sproget kommer fra serveren og følger derefter sprogvælgeren.
 export function useLanguageRouting({ initialLanguage }) {
-  const router = useRouter();
   const [language, setLanguage] = useState(initialLanguage);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const resolvedLanguage = resolveInitialLanguage(initialLanguage, params.get("lang"));
     setLanguage(resolvedLanguage);
-    // Sætter altid lang/dir på <html> — sider der selv kalder
-    // applyLanguageToDocument (med en sidetitel) gør det igen lige efter,
-    // hvilket er harmløst, men sider der IKKE gjorde det (ordliste,
-    // cookiepolitik, persondatapolitik) fik ellers aldrig rettet
-    // skærmlæser-sproget/retningen ved sprogskift.
+    // Sætter altid lang/dir på <html>. Sider med egen sidetitel gør det igen
+    // lige efter, hvilket er harmløst.
     applyLanguageToDocument(resolvedLanguage);
     notifyLanguageChange(resolvedLanguage);
+    return subscribeToLanguageChange(setLanguage);
   }, [initialLanguage]);
 
-  function updateLanguage(nextLanguage) {
-    setLanguage(nextLanguage);
-    const params = new URLSearchParams(window.location.search);
-    params.set("lang", nextLanguage);
-    router.replace(`${window.location.pathname}?${params.toString()}`, { scroll: false });
-    applyLanguageToDocument(nextLanguage);
-    notifyLanguageChange(nextLanguage);
-  }
+  return { language, updateLanguage: changeLanguage };
+}
 
-  return {
-    language,
-    updateLanguage,
-  };
+// Til menu, sidefod og chatboble, som ligger uden for siderne. Sproget læses
+// fra adressen allerede på serveren, så de aldrig starter på et andet sprog.
+export function useSiteLanguage() {
+  const urlLanguage = useSearchParams().get("lang");
+  const [language, setLanguage] = useState(isValidLanguage(urlLanguage) ? urlLanguage : "so");
+
+  useEffect(() => {
+    setLanguage(resolveInitialLanguage(null, urlLanguage));
+    return subscribeToLanguageChange(setLanguage);
+  }, [urlLanguage]);
+
+  return language;
 }

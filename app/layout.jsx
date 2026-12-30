@@ -1,5 +1,6 @@
 import "@fontsource-variable/figtree";
 import "./globals.css";
+import { Suspense } from "react";
 import Script from "next/script";
 import { LayoutShell } from "../src/components/layout-shell";
 import { ConsentManager } from "../src/components/consent-manager";
@@ -77,8 +78,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="so">
+    <html lang="so" suppressHydrationWarning>
       <head>
+        {/* Har den besøgende valgt sprog før, og mangler det i adressen, så
+            åbn siden på det rigtige sprog, før noget når at blive vist. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var ok=/^(so|da|en|ar)$/,u=new URL(location.href),l=u.searchParams.get("lang");if(!ok.test(l)){if(u.pathname.indexOf("/dashboard")===0)return;l=localStorage.getItem("selectedLanguage");if(ok.test(l)&&l!=="so"){u.searchParams.set("lang",l);location.replace(u.href)}return}document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"}catch(e){}})()` }} />
         {/* GA4 + Crisp loaded by ConsentManager after cookie consent */}
 
         <Script
@@ -104,7 +108,7 @@ export default function RootLayout({ children }) {
         <LayoutShell>{children}</LayoutShell>
         <ConsentManager />
 
-        <ChatBubble />
+        <Suspense fallback={null}><ChatBubble /></Suspense>
 
         {/* Crisps eget chatikon docker altid nederst til højre med et højt
             z-index og overlapper vores mobile bundmenu (også fixed bottom-0).
