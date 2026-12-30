@@ -16,6 +16,16 @@
   "android": {
    "package": "dk.somalimed.app"
   },
-  "orientation": "default"
+  "orientation": "default",
+  "plugins": [
+   [
+    "expo-image-picker",
+    {
+     "cameraPermission": "SomaliMed bruger kameraet til at læse navnet på din medicinæske. Billedet bliver på telefonen.",
+     "photosPermission": false,
+     "microphonePermission": false
+    }
+   ]
+  ]
  }
 }

@@ -33,6 +33,7 @@ const word=/const SEARCH_PLACEHOLDER = (\{.*?\});/.exec(read(C+'pharmacy-glossar
 // Bønnetiderne regnes ud med præcis samme kode som på hjemmesiden.
 const prayer=read('src/lib/prayer-times.js');
 fs.writeFileSync(path.join(__dirname,'prayer-times.js'),'// Kopieret af build-content.cjs fra src/lib/prayer-times.js. Ret den dér.\n'+prayer);
+fs.writeFileSync(path.join(__dirname,'medicine-photo-match.js'),'// Kopieret af build-content.cjs fra src/lib/medicine-photo-match.js. Ret den dér.\n'+read('src/lib/medicine-photo-match.js'));
 const P=new Function(prayer.replace(/^export /gm,'')+';return {ramadanStart,addDays}')();
 out.ramadan=[];for(let d='2026-12-31',i=0;i<8;i++){const s=P.ramadanStart(d);if(!s)throw Error('Ramadan kunne ikke beregnes');out.ramadan.push(s);d=P.addDays(s,40)}
 

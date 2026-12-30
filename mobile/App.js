@@ -8,6 +8,8 @@ import site from './site.json';
 import search from './search';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,blue,brown,row,box,bold} from './ui';
 import Footer from './Footer';
+import Video from './Video';
+import Camera from './Camera';
 import {toolsCopy,voiceCopy,local,useList,Reader,Icon} from './parts';
 
 import {web,langs,misc,cap,plain,Fold,Bullet,Header,Severity,MyList,Pharmacies,Contact,About,AboutSite,Faq,Cards,Glossary,Fasting,pageBg,soft,softLine} from './screens';
@@ -57,6 +59,7 @@ export default function App(){
      <View style={row}><TextInput ref={input} value={q} onChangeText={v=>{setVoice(false);setTopic('');setQ(v)}} returnKeyType="search" onSubmitEditing={submit} placeholder={f.placeholder} accessibilityLabel={f.placeholder} placeholderTextColor={muted} autoCorrect={false} style={{flex:1,minHeight:48,paddingHorizontal:10,fontSize:17,fontFamily:rtl?undefined:'Figtree400',color:ink,...align}}/>
      {!!q&&<Button accessibilityLabel={w.clear} onPress={()=>setQ('')} style={{padding:12}}><Glyph name="close"/></Button>}</View>
      <View style={{...row,gap:7}}><Button accessibilityLabel={voiceCopy[lang][0]} onPress={()=>{input.current?.focus();setVoice(true)}} style={{width:48,height:48,borderRadius:14,backgroundColor:'#f1f7f4',alignItems:'center',justifyContent:'center'}}><Glyph name="mic" color={green}/></Button>
+     <Camera lang={lang} ui={ui} onFound={pick}/>
      <Button onPress={submit} style={{...row,flex:1,justifyContent:'center',backgroundColor:ink,borderRadius:14,minHeight:48}}><Glyph name="search" size={18} color="white"/><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{f.find}</Text></Button></View>
     </View>
     {voice&&<Text accessibilityLiveRegion="polite" style={{...align,color:ink,marginTop:12,lineHeight:21}}>{voiceCopy[lang][1]}</Text>}
@@ -87,7 +90,7 @@ export default function App(){
     {site.faq[lang].items.slice(0,5).map(v=><Fold flat key={v.q} title={v.q} align={align}>{v.bullets.map(b=><Bullet key={b} align={align}>{b}</Bullet>)}</Fold>)}</View>
    <View style={{...card,borderRadius:24,padding:20,marginTop:32,marginBottom:0,gap:6}}><Text style={{...align,fontSize:13,fontWeight:'600',color:muted}}>{ui.videoEyebrow}</Text><Text accessibilityRole="header" style={{...align,fontWeight:'700',fontSize:20,lineHeight:26,color:'#17252b'}}>{ui.videoTitle}</Text><Text style={{...align,color:muted,lineHeight:21}}>{ui.videoSubtitle}</Text>
     <View style={{flexDirection:'row',flexWrap:'wrap',backgroundColor:'#f2f6f4',borderRadius:16,padding:4,marginVertical:10}}>{langs.map(([k,v])=><Button key={k} accessibilityState={{selected:video===k}} onPress={()=>setVideo(k)} style={{width:'50%',minHeight:44,alignItems:'center',justifyContent:'center',borderRadius:13,backgroundColor:video===k?ink:'transparent'}}><Text style={{fontWeight:'600',color:video===k?'white':muted}}>{v}</Text></Button>)}</View>
-    <Button accessibilityLabel={ui.videoTitle} onPress={()=>open(web+'guide-'+video+'.mp4')} style={{height:180,borderRadius:16,backgroundColor:'#0a0f1c',alignItems:'center',justifyContent:'center'}}><View style={{width:72,height:72,borderRadius:36,backgroundColor:ink,alignItems:'center',justifyContent:'center'}}><Glyph name="play" size={28} color="white"/></View></Button></View>
+    <Video key={video} lang={lang} label={ui.videoTitle} url={web+'guide-'+video+'.mp4'}/></View>
    <View style={{backgroundColor:'#fff6f1',borderWidth:1,borderColor:'#ffcfb9',borderRadius:24,padding:20,marginTop:32}}><View style={{...row,gap:7,alignSelf:'flex-start',backgroundColor:ink,borderRadius:20,paddingHorizontal:13,paddingVertical:7}}><Glyph name="quote" size={13} color="white"/><Text style={{color:'white',fontWeight:'700',fontSize:13}}>{wall.eyebrow}</Text></View>
     <Text accessibilityRole="header" style={{...align,fontWeight:'700',fontSize:20,lineHeight:26,color:'#17252b',marginTop:12}}>{wall.title}</Text><Text style={{...align,color:muted,lineHeight:23,marginTop:6}}>{wall.subtitle}</Text>
     <Button onPress={()=>go('story')} style={{alignSelf:'flex-start',backgroundColor:ink,borderRadius:22,minHeight:44,justifyContent:'center',paddingHorizontal:20,marginVertical:16}}><Text style={{color:'white',fontWeight:'700'}}>{wall.writeBtn}</Text></Button>

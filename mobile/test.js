@@ -16,3 +16,7 @@ for(const f of ['App.js','parts.js'])assert(!/Kun til test|Test only|Afventer fa
 console.log('PASS site.json, 4 sprog, ingen interne testbeskeder');
 for(const m of db)for(const [kind,k,title] of site.sections[m.slug])for(const l of ['so','da','en','ar'])assert(m.translations[l][title]&&m.translations[l][k].length,m.slug+' '+k+' '+l);
 assert(site.ramadan.length>=5);console.log('PASS alle afsnit på 25 medicinsider');
+const match=new Function(fs.readFileSync(__dirname+'/medicine-photo-match.js','utf8').replace(/^export /gm,'')+';return matchMedicineFromText')();
+const line=/export const find=(.*);/.exec(fs.readFileSync(__dirname+'/Camera.js','utf8'))[1],seen=new Function('matchMedicineFromText','return '+line)(match);
+for(const [text,slug] of [['Panodil\n500 mg','paracetamol'],['lpren 200 mg','ibuprofen'],['lbuprofen','ibuprofen'],['Marevan','marevan'],['Losartan Krka','losartan'],['lnsulatard','insulin'],['Toothpaste',null],['',null]])assert.equal(seen(text)?.slug??null,slug,text);
+console.log('PASS kamera finder rigtig medicin');
