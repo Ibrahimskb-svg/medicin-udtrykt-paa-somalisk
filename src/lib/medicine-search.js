@@ -13,7 +13,7 @@ const ARABIC_NAMES = {
   diclofenac: ["ديكلوفيناك", "فولتارين"],
   eliquis: ["إليكويس", "أبيكسابان"],
   enalapril: ["إنالابريل"],
-  hjertemagnyl: ["أسبرين"],
+  hjertemagnyl: ["أسبرين", "هيارتماغنيل"],
   ibuprofen: ["إيبوبروفين", "بروفين"],
   insulin: ["إنسولين", "أنسولين"],
   losartan: ["لوسارتان"],
@@ -89,6 +89,8 @@ export function normalizeSearch(text) {
 const SEARCH_INDEX = indexData.items.map((item) => {
   const names = [
     item.name,
+    ...(item.slug.startsWith("morfin_") ? ["morfin","morfiin","morphine","مورفين"] : []),
+    ...(item.slug === "ventoline" ? ["فنتولين"] : []),
     ...Object.values(SLUG_DISPLAY_NAMES[item.slug] ?? {}),
     ...(MEDICINE_ALIASES[item.slug] ?? []),
     ...(ARABIC_NAMES[item.slug] ?? []),
@@ -136,6 +138,12 @@ export function searchMedicines(text) {
 
   const byName = SEARCH_INDEX.filter((m) => m.names.some((n) => startsAtWord(n, query)));
   if (byName.length) return { slugs: byName.map((m) => m.slug), approximate: false };
+  // Match whole medicine names before individual words like "acid".
+  const phrase = " " + query + " ";
+  const matches = SEARCH_INDEX.map(m => ({slug:m.slug, terms:m.names.filter(n => n.length >= 4 && phrase.includes(" " + n + " "))}));
+  const terms = matches.flatMap(m => m.terms);
+  const named = matches.filter(m => m.terms.some(n => !terms.some(t => t.startsWith(n + " "))));
+  if (named.length) return {slugs: named.map(m => m.slug), approximate: false};
   const byUse = SEARCH_INDEX.filter((m) => m.uses.some((u) => startsAtWord(u, query)));
   if (byUse.length) return { slugs: byUse.map((m) => m.slug), approximate: false };
 
@@ -146,18 +154,21 @@ export function searchMedicines(text) {
 
   // "panodil 500 mg", "jeg har hovedpine": prøv ordene hver for sig.
   const words = query.split(" ").filter((w) => w.length >= 4 && !UNITS.has(w));
+  // Do not turn an unknown medicine followed by an indication into a list of substitutes.
+  if (/(?:^| )(?:tager|take|taking|use|qaataa|اتناول|استخدم) +\p{L}+ +(mod|for|til|لداء|لعلاج) /u.test(query)
+      || /^\p{L}{4,} (mod|for|til|لعلاج) /u.test(query) && !UNITS.has(query.split(" ")[0])) {
+    return {slugs: [], approximate:false};
+  }
   if (query.includes(" ")) {
-    for (const key of ["names", "uses"]) {
-      const hits = SEARCH_INDEX.filter((m) => words.some((w) => m[key].some((t) => t.split(" ").includes(w) || t === w)));
-      if (hits.length) return { slugs: hits.map((m) => m.slug), approximate: false };
-    }
+    const hits = SEARCH_INDEX.filter(m => m.uses.some(t => t.length >= 4 && phrase.includes(" " + t + " ")));
+    if (hits.length) return { slugs: hits.map(m => m.slug), approximate: false };
   }
 
   for (const key of ["names", "uses"]) {
     let best = 3;
     let slugs = [];
     for (const m of SEARCH_INDEX) {
-      const terms = m[key].flatMap((t) => t.split(" ")).filter((t) => t.length >= 5);
+      const terms = (key === "names" ? m.names : m.uses.flatMap(t => t.split(" "))).filter((t) => t.length >= 5);
       for (const w of words) {
         const max = w.length >= 8 ? 2 : 1;
         // To fejl kræver samme første bogstav, ellers foreslås fx pantoprazol for lansoprazol.

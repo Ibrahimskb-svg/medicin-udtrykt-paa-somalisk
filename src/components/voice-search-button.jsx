@@ -25,11 +25,15 @@ export function VoiceSearchButton({ language, onResult, text = {} }) {
   useEffect(() => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     setSupported(!!SR);
+    setListening(false);
+    setErrorMsg("");
     return () => {
-      recognitionRef.current?.abort?.();
+      const current = recognitionRef.current;
+      recognitionRef.current = null;
+      current?.abort?.();
       clearTimeout(errorTimerRef.current);
     };
-  }, []);
+  }, [language]);
 
   function flashError(msg) {
     if (!msg) return;
@@ -42,6 +46,7 @@ export function VoiceSearchButton({ language, onResult, text = {} }) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) return;
 
+    if (recognitionRef.current) return;
     const recognition = new SR();
     recognition.lang = LANG_CODES[language] || "da-DK";
     // Interim results give near-instant feedback in the search field instead of
@@ -53,23 +58,27 @@ export function VoiceSearchButton({ language, onResult, text = {} }) {
     let finalTranscript = "";
 
     recognition.onresult = (event) => {
+      if (recognitionRef.current !== recognition) return;
+      finalTranscript = "";
       let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+      for (let i = 0; i < event.results.length; i += 1) {
         const chunk = event.results[i][0]?.transcript || "";
         if (event.results[i].isFinal) finalTranscript += chunk;
         else interim += chunk;
       }
-      const current = (finalTranscript || interim).trim();
+      const current = [finalTranscript, interim].join(" ").trim();
       if (current) onResult(current);
     };
 
     recognition.onerror = (event) => {
+      if (recognitionRef.current !== recognition) return;
       if (event.error === "no-speech") flashError(text.voiceErrorNoSpeech);
       else if (event.error === "not-allowed" || event.error === "service-not-allowed") flashError(text.voiceErrorDenied);
       else if (event.error !== "aborted") flashError(text.voiceErrorGeneric);
     };
 
     recognition.onend = () => {
+      if (recognitionRef.current !== recognition) return;
       setListening(false);
       recognitionRef.current = null;
     };
@@ -80,6 +89,8 @@ export function VoiceSearchButton({ language, onResult, text = {} }) {
       recognition.start();
       setListening(true);
     } catch {
+      recognitionRef.current = null;
+      flashError(text.voiceErrorGeneric);
       setListening(false);
     }
   }
