@@ -15,7 +15,7 @@ for(const [key,file,name] of [
  ['contact',I,'CONTACT_DATA'],['meMeta',I,'ABOUT_ME_META'],['meBullets',I,'ABOUT_ME_BULLETS'],['linkedin',I,'LINKEDIN_TEXT'],['idh',I,'IBRAHIMDH_SECTION'],
  ['siteTagline',I,'ABOUT_SITE_TAGLINE'],['siteBullets',I,'ABOUT_SITE_BULLETS'],['feedback',I,'FEEDBACK_DATA'],
  ['severity',C+'severity-check-modal.jsx','TEXTS'],['list',C+'my-list-modal.jsx','TEXTS'],['pharmacyText',C+'pharmacy-finder-modal.jsx','TEXTS'],['cardsText',C+'counter-cards-modal.jsx','TEXTS'],
- ['hoyga',C+'site-footer.jsx','HOYGA_AFKA_TEXT'],['idhFooter',C+'site-footer.jsx','IDH_TEXT'],['quality',C+'site-footer.jsx','QUALITY_NOTE'],['help',C+'site-footer.jsx','labels'],['wall',C+'testimonial-wall.jsx','TEXT'],['glossaryTitle',C+'pharmacy-glossary-content.jsx','TITLE'],['glossarySub',C+'pharmacy-glossary-content.jsx','SUBTITLE'],['ui','src/lib/site.js','uiText'],
+ ['hoyga',C+'site-footer.jsx','HOYGA_AFKA_TEXT'],['idhFooter',C+'site-footer.jsx','IDH_TEXT'],['quality',C+'site-footer.jsx','QUALITY_NOTE'],['help',C+'site-footer.jsx','labels'],['wall',C+'testimonial-wall.jsx','TEXT'],['prayer',C+'prayer-reminder-modal.jsx','LABELS'],['share',C+'medicine-page.jsx','SHARE_LABELS'],['overview',C+'medicine-page.jsx','overviewLabel'],['tabs',C+'pharmacy-glossary-content.jsx','TAB_LABELS'],['noWord',C+'pharmacy-glossary-content.jsx','EMPTY_RESULT'],['glossaryTitle',C+'pharmacy-glossary-content.jsx','TITLE'],['glossarySub',C+'pharmacy-glossary-content.jsx','SUBTITLE'],['ui','src/lib/site.js','uiText'],
  ['faq','src/data/faq-data.js','FAQ_DATA'],['pharmacies','src/data/pharmacies.js','PHARMACIES'],['glossary','src/data/pharmacy-glossary.js','pharmacyGlossary'],['cards','src/data/counter-cards.js','COUNTER_CARD_CATEGORIES'],
  ['pairText','src/data/interactions.js','interactionTexts'],['pairs','src/data/interactions.js','knownInteractions'],['accent','src/lib/site.js','SLUG_ACCENT_COLORS'],
 ])out[key]=clean(grab(file,name));
@@ -28,8 +28,16 @@ out.emergencyTerms=new Function('return '+emergency)();
 const urgent=grab('src/data/urgent-lines.js','URGENT_LINES');
 const sd=new Function(read('src/data/site-data.js').replace(/^export (default )?/gm,(m,d)=>d?'var __d=':'')+';return typeof siteData!=="undefined"?siteData:__d')();
 const meds=Array.isArray(sd.medicines)?sd.medicines:Object.values(sd.medicines||sd);
-out.lines={};out.indexText={};
+out.lines={};out.indexText={};out.sections={};out.chips={};
+const word=/const SEARCH_PLACEHOLDER = (\{.*?\});/.exec(read(C+'pharmacy-glossary-content.jsx'))[1];out.wordSearch=new Function('return '+word)();
+// Bønnetiderne regnes ud med præcis samme kode som på hjemmesiden.
+const prayer=read('src/lib/prayer-times.js');
+fs.writeFileSync(path.join(__dirname,'prayer-times.js'),'// Kopieret af build-content.cjs fra src/lib/prayer-times.js. Ret den dér.\n'+prayer);
+const P=new Function(prayer.replace(/^export /gm,'')+';return {ramadanStart,addDays}')();
+out.ramadan=[];for(let d='2026-12-31',i=0;i<8;i++){const s=P.ramadanStart(d);if(!s)throw Error('Ramadan kunne ikke beregnes');out.ramadan.push(s);d=P.addDays(s,40)}
+
 for(const m of meds){
+ out.sections[m.slug]=m.sections.map(s=>[s.variant,s.listKey,s.titleKey]);out.chips[m.slug]=m.dosagePictogram||null;
  const pick=v=>(m.sections||[]).filter(s=>s.variant===v).flatMap(s=>(m.translations.da[s.listKey]||[]).map((d,i)=>[s.listKey,i,(urgent[m.slug]||[]).some(x=>d.replace(/<[^>]+>/g,'').startsWith(x))?1:0]));
  out.lines[m.slug]={side:pick('side'),warn:pick('warn')}
 }

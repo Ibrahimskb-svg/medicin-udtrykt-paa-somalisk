@@ -14,3 +14,5 @@ for(const l of ['so','da','en','ar']){for(const k of ['front','nav','navShort','
 for(const m of db)for(const k of ['side','warn'])for(const [key,i] of site.lines[m.slug][k])for(const l of ['so','da','en','ar'])assert(m.translations[l][key][i],m.slug+key+i+l);
 for(const f of ['App.js','parts.js'])assert(!/Kun til test|Test only|Afventer faglig/.test(fs.readFileSync(__dirname+'/'+f,'utf8')));
 console.log('PASS site.json, 4 sprog, ingen interne testbeskeder');
+for(const m of db)for(const [kind,k,title] of site.sections[m.slug])for(const l of ['so','da','en','ar'])assert(m.translations[l][title]&&m.translations[l][k].length,m.slug+' '+k+' '+l);
+assert(site.ramadan.length>=5);console.log('PASS alle afsnit på 25 medicinsider');
