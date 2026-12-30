@@ -405,7 +405,7 @@ export function AboutModal({tab,language,onClose}){
               style={{position:"relative",flexShrink:0,padding:0,border:"none",background:"none",cursor:"pointer",borderRadius:"50%"}}
             >
               <div style={{position:"absolute",inset:"-4px",borderRadius:"50%",background:"linear-gradient(135deg,#14b8a6,#38bdf8,#818cf8)",opacity:0.9,filter:"blur(2px)"}}/>
-              <img src="/ibrahim-skranke-profil.webp" alt={meMeta.name} style={{position:"relative",width:68,height:68,borderRadius:"50%",objectFit:"cover",border:"4px solid white",boxShadow:"0 4px 16px rgba(0,0,0,0.15)"}}/>
+              <img src="/ibrahim-profil.webp" alt={meMeta.name} style={{position:"relative",width:68,height:68,borderRadius:"50%",objectFit:"cover",border:"4px solid white",boxShadow:"0 4px 16px rgba(0,0,0,0.15)"}}/>
             </button>
             <div>
               <p style={{fontWeight:800,fontSize:"17px",color:"#0f172a",margin:0}}>{meMeta.name}</p>
@@ -478,7 +478,7 @@ export function AboutModal({tab,language,onClose}){
           <span aria-hidden="true" style={{fontSize:"18px",lineHeight:1}}>✕</span>
         </button>
         <img
-          src="/ibrahim-skranke-profil.webp"
+          src="/ibrahim-profil.webp"
           alt={meMeta.name}
           onClick={(e)=>e.stopPropagation()}
           style={{width:"min(78vw,420px)",height:"min(78vw,420px)",borderRadius:"50%",objectFit:"cover",border:"6px solid white",boxShadow:"0 20px 60px rgba(0,0,0,0.45)",cursor:"default"}}

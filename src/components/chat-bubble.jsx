@@ -131,7 +131,7 @@ export default function ChatBubble() {
     const img = new Image();
     img.onload = () => setAvatarOk(true);
     img.onerror = () => setAvatarOk(false);
-    img.src = "/ibrahim-skranke-profil.webp";
+    img.src = "/ibrahim-profil.webp";
   }, []);
 
   // Bliver først sat til true, når den indledende 3-sekunders-ventetid
@@ -396,7 +396,7 @@ export default function ChatBubble() {
           ✕
         </button>
         {avatarOk ? (
-          <img id="sm-bubble-avatar" src="/ibrahim-skranke-profil.webp" alt={NAMES[lang]} />
+          <img id="sm-bubble-avatar" src="/ibrahim-profil.webp" alt={NAMES[lang]} />
         ) : (
           <div id="sm-bubble-avatar-fallback">💬</div>
         )}
