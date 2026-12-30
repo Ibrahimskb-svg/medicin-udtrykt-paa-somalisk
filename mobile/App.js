@@ -7,6 +7,7 @@ import data from './med.json';
 import site from './site.json';
 import search from './search';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,blue,brown,row,box,bold} from './ui';
+import Footer from './Footer';
 import {toolsCopy,voiceCopy,sections,local,useList,Emergency,Reminders,Reader,Icon} from './parts';
 
 const web='https://www.somalimed.dk/',mail='Ibrahim_skb@live.dk';
@@ -93,17 +94,17 @@ function Pharmacies({lang,align,open}){
 }
 const Pill=({on,children,onPress})=><Button accessibilityState={{selected:!!on}} onPress={onPress} style={{minHeight:44,justifyContent:'center',paddingHorizontal:16,borderRadius:14,borderWidth:1,borderColor:on?ink:'#d5e2dd',backgroundColor:on?ink:'white'}}><Text style={{fontWeight:'600',color:on?'white':ink}}>{children}</Text></Button>;
 
-function Fold({title,children,align,start=false}){
+function Fold({title,children,align,start=false,flat}){
  const [on,set]=useState(start);
- return <View style={{...card,padding:0}}><Button accessibilityState={{expanded:on}} onPress={()=>set(!on)} style={{...row,padding:16,minHeight:56}}><Text style={{...align,flex:1,fontWeight:'700',fontSize:16,lineHeight:22,color:ink}}>{title}</Text><View style={on&&{transform:[{rotate:'180deg'}]}}><Glyph name="down" color={green}/></View></Button>{on&&<View style={{paddingHorizontal:16,paddingBottom:16,gap:9}}>{children}</View>}</View>
+ return <View style={flat?{borderBottomWidth:1.5,borderColor:'#0b3b3330'}:{...card,padding:0}}><Button accessibilityState={{expanded:on}} onPress={()=>set(!on)} style={{...row,paddingVertical:16,paddingHorizontal:flat?0:16,minHeight:flat?66:56}}><Text style={{...align,flex:1,fontWeight:flat?'600':'700',fontSize:flat?18:16,lineHeight:flat?25:22,color:flat?'#17252b':ink}}>{title}</Text><View style={on&&{transform:[{rotate:'180deg'}]}}><Glyph name="down" color={green}/></View></Button>{on&&<View style={{paddingHorizontal:flat?0:16,paddingBottom:16,gap:9}}>{children}</View>}</View>
 }
 const Bullet=({children,align,color=green})=><View style={{...row,alignItems:'flex-start'}}><View style={{width:7,height:7,borderRadius:4,backgroundColor:color,marginTop:9}}/><Text style={{...align,flex:1,fontSize:16,lineHeight:25,color:'#20413a'}}>{plain(children)}</Text></View>;
 
-function Contact({lang,align,open}){
- const t=site.contact[lang],f=site.feedback[lang];
- const [type,choose]=useState('praise'),[v,set]=useState({name:'',city:'',email:'',phone:'',msg:''}),[state,mark]=useState('');
+function Contact({lang,align,open,story}){
+ const t=site.contact[lang],f=site.feedback[lang],s=site.wall[lang];
+ const [type,choose]=useState(story?'testimonial':'praise'),[v,set]=useState({name:'',city:'',email:'',phone:'',msg:''}),[state,mark]=useState('');
  const put=k=>x=>{set({...v,[k]:x});if(state!=='sending')mark('')};
- const missing=!v.name.trim()||!v.city.trim()||!v.msg.trim();
+ const missing=!v.name.trim()||!v.city.trim()||!v.msg.trim()||(story&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()));
  async function send(){
   if(state==='sending')return;
   if(missing)return mark('missing');
@@ -115,13 +116,14 @@ function Contact({lang,align,open}){
   }catch{mark('failed')}
  }
  const input=(k,label,more)=><TextInput value={v[k]} onChangeText={put(k)} placeholder={label} accessibilityLabel={label} placeholderTextColor={muted} style={{...field,...align,...(more?.multiline?{minHeight:130,paddingTop:14,textAlignVertical:'top'}:{})}} {...more}/>;
- return <View><Text style={{...align,color:muted,lineHeight:23,marginBottom:12}}>{t.intro}</Text>
-  <Button onPress={()=>open('mailto:'+mail)} style={{...card,...row}}><View style={{backgroundColor:ink,borderRadius:12,padding:11}}><Glyph name="mail" color="white"/></View><View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:16,color:green}}>{mail}</Text><Text style={{...align,fontSize:13,color:muted,marginTop:3}}>{t.emailNote}</Text></View></Button>
+ return <View><Text style={{...align,color:muted,lineHeight:23,marginBottom:12}}>{story?s.formIntro:t.intro}</Text>
+  {!story&&<><Button onPress={()=>open('mailto:'+mail)} style={{...card,...row}}><View style={{backgroundColor:ink,borderRadius:12,padding:11}}><Glyph name="mail" color="white"/></View><View style={{flex:1}}><Text style={{...align,fontWeight:'700',fontSize:16,color:green}}>{mail}</Text><Text style={{...align,fontSize:13,color:muted,marginTop:3}}>{t.emailNote}</Text></View></Button>
   <Text accessibilityRole="header" style={{...bold,...align,marginTop:14}}>{f.formTitle}</Text><Text style={{...align,color:muted,lineHeight:22,marginVertical:8}}>{f.subtitle}</Text>
-  <View style={{...row,flexWrap:'wrap',marginBottom:12}}>{['praise','criticism','suggestion'].map(k=><Pill key={k} on={type===k} onPress={()=>choose(k)}>{f[k]}</Pill>)}</View>
-  {input('name',f.nameLabel+' *',{maxLength:80})}{input('city',f.cityLabel+' *',{maxLength:80})}{input('email',f.emailLabel,{keyboardType:'email-address',autoCapitalize:'none',maxLength:120})}{input('phone',f.phoneLabel,{keyboardType:'phone-pad',maxLength:30})}{input('msg',f.placeholder+' *',{multiline:true,maxLength:1200})}
-  {!!state&&state!=='sending'&&<Text accessibilityLiveRegion="polite" style={{...align,lineHeight:22,marginBottom:10,fontWeight:'600',color:state==='sent'?green:'#a42330'}}>{state==='sent'?f.accepted:state==='missing'?f.requiredHint:f.failed}</Text>}
-  <Button disabled={state==='sending'} onPress={send} style={{backgroundColor:ink,borderRadius:14,minHeight:54,alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{state==='sending'?'…':f.direct}</Text></Button>
+  <View style={{...row,flexWrap:'wrap',marginBottom:12}}>{['praise','criticism','suggestion'].map(k=><Pill key={k} on={type===k} onPress={()=>choose(k)}>{f[k]}</Pill>)}</View></>}
+  {input('name',f.nameLabel+' *',{maxLength:80})}{input('city',f.cityLabel+' *',{maxLength:80})}{input('email',story?s.emailLabel+' *':f.emailLabel,{keyboardType:'email-address',autoCapitalize:'none',maxLength:120})}{!story&&input('phone',f.phoneLabel,{keyboardType:'phone-pad',maxLength:30})}{input('msg',(story?s.messagePlaceholder:f.placeholder)+' *',{multiline:true,maxLength:1200})}
+  {story&&<Text style={{...align,fontSize:13,lineHeight:20,color:muted,marginBottom:12}}>{s.consentNote}</Text>}
+  {!!state&&state!=='sending'&&<Text accessibilityLiveRegion="polite" style={{...align,lineHeight:22,marginBottom:10,fontWeight:'600',color:state==='sent'?green:'#a42330'}}>{state==='sent'?(story?s.sentTitle+'. '+s.sentBody:f.accepted):state==='missing'?(story?s.requiredHint:f.requiredHint):f.failed}</Text>}
+  <Button disabled={state==='sending'} onPress={send} style={{backgroundColor:ink,borderRadius:14,minHeight:54,alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{state==='sending'?'…':story?s.sendBtn:f.direct}</Text></Button>
   <Text accessibilityRole="link" onPress={()=>open(web+'persondatapolitik?lang='+lang)} style={{...align,color:green,textDecorationLine:'underline',paddingVertical:16}}>{misc[lang].privacy}</Text>
  </View>
 }
@@ -158,13 +160,14 @@ function Glossary({lang,align}){
 export default function App(){
  const [fonts,fontError]=useFonts({Figtree400:require('./assets/fonts/Figtree_400Regular.ttf'),Figtree600:require('./assets/fonts/Figtree_600SemiBold.ttf'),Figtree700:require('./assets/fonts/Figtree_700Bold.ttf')});
  const [lang,setLang]=useState('so'),[scale,setScale]=useState(1),[ready,setReady]=useState(false);
- const [screen,setScreen]=useState(''),[id,setId]=useState(null),[q,setQ]=useState(''),[topic,setTopic]=useState(''),[all,setAll]=useState(false),[menu,setMenu]=useState(''),[voice,setVoice]=useState(false);
+ const [screen,setScreen]=useState(''),[id,setId]=useState(null),[q,setQ]=useState(''),[topic,setTopic]=useState(''),[all,setAll]=useState(false),[menu,setMenu]=useState(''),[voice,setVoice]=useState(false),[video,setVideo]=useState('so');
+ React.useEffect(()=>setVideo(lang),[lang]);
  const list=useList(local[lang]),[saved,write,status]=list;
  const {width,height}=useWindowDimensions(),wide=width>=740,notch=height>=780;
  const scroll=React.useRef(null),input=React.useRef(null),resultY=React.useRef(0),jump=React.useRef({});
  React.useEffect(()=>{Promise.all([Store.getItemAsync('somalimed.lang'),Store.getItemAsync('somalimed.scale')]).then(([l,s])=>{if(langs.some(([k])=>k===l))setLang(l);if(['1','1.15','1.3'].includes(s))setScale(Number(s))}).catch(()=>{}).finally(()=>setReady(true))},[]);
  const rtl=lang==='ar',align={textAlign:rtl?'right':'left',writingDirection:rtl?'rtl':'ltr'};
- const f=site.front[lang],ui=site.ui[lang],w=misc[lang],u=toolsCopy[lang],nav=site.nav[lang],short=site.navShort[lang];
+ const f=site.front[lang],ui=site.ui[lang],w=misc[lang],u=toolsCopy[lang],nav=site.nav[lang],short=site.navShort[lang],wall=site.wall[lang];
  const open=url=>Linking.openURL(url).catch(()=>Alert.alert(w.link));
  const top=()=>scroll.current?.scrollTo({y:0,animated:false});
  const go=s=>{Keyboard.dismiss();setVoice(false);setId(null);setScreen(s);top()};
@@ -178,7 +181,7 @@ export default function App(){
  const med=data.find(d=>d.slug===id),t=med?.translations[lang],accent=med&&site.accent[id];
  if(!ready||(!fonts&&!fontError))return <View style={{flex:1,backgroundColor:'white'}}/>;
 
- const titles={mylist:site.listTitle[lang],pharmacy:nav.findPharmacy,faq:site.faqTitle[lang],contact:nav.contact,me:nav.aboutMe,site:nav.aboutSite,urgent:site.severity[lang].title,fast:site.fast[lang].label,glossary:site.glossaryLink[lang].label,cards:site.cardsLink[lang].label};
+ const titles={mylist:site.listTitle[lang],pharmacy:nav.findPharmacy,faq:site.faqTitle[lang],contact:nav.contact,story:site.wall[lang].formTitle,me:nav.aboutMe,site:nav.aboutSite,urgent:site.severity[lang].title,fast:site.fast[lang].label,glossary:site.glossaryLink[lang].label,cards:site.cardsLink[lang].label};
  const tabs=[['mylist','pill',short.mylist],['pharmacy','pin',short.findPharmacy],['faq','faq',short.faq],['contact','mail',short.contact],['me','user',short.me]];
  const tool=(key,colors,light,icon,title,desc)=><Button key={key} onPress={()=>go(key)} style={{...hero(...colors),...row,alignItems:'flex-start',gap:15,borderRadius:28,padding:18,...(wide?{flex:1}:{})}}>
   <View style={{width:50,height:50,borderRadius:25,backgroundColor:'white',alignItems:'center',justifyContent:'center'}}>{icon}</View>
@@ -218,11 +221,16 @@ export default function App(){
   {!q.trim()&&!topic&&<>
    <View style={{backgroundColor:ink,borderRadius:28,padding:22,marginTop:34}}><Text accessibilityRole="header" style={{...align,color:'white',fontWeight:'700',fontSize:27,lineHeight:33,marginBottom:14}}>{f.tools}</Text>
     {[['pharmacy',nav.findPharmacy,f.pharmacy],['glossary',site.glossaryLink[lang].label,site.glossaryLink[lang].desc],['cards',site.cardsLink[lang].label,site.cardsLink[lang].desc]].map(([k,a,b])=><Button key={k} onPress={()=>go(k)} style={{...row,borderTopWidth:1,borderColor:'#386459',paddingVertical:18}}><View style={{flex:1}}><Text style={{...align,color:'white',fontWeight:'700',fontSize:19}}>{a}</Text><Text style={{...align,color:'#dcebe5',lineHeight:23,marginTop:5}}>{b}</Text></View><Glyph name="arrow" color="white" flip={rtl}/></Button>)}</View>
-   <Text accessibilityRole="header" style={{...align,fontWeight:'700',fontSize:26,lineHeight:32,color:'#17252b',marginTop:34,marginBottom:14}}>{f.faq}</Text>
-   {site.faq[lang].items.slice(0,5).map(v=><Fold key={v.q} title={v.q} align={align}>{v.bullets.map(b=><Bullet key={b} align={align}>{b}</Bullet>)}</Fold>)}
-   <Button onPress={()=>go('faq')} style={{alignSelf:'flex-start',minHeight:46,justifyContent:'center'}}><Text style={{fontWeight:'700',color:green,fontSize:16}}>{f.allFaq}</Text></Button>
-   <View style={{borderTopWidth:1,borderColor:'#dfe9e5',marginTop:20,paddingTop:18}}><Text style={{...align,fontSize:13,lineHeight:20,color:muted}}>{data[0].translations[lang].footerNote}</Text>
-   <View style={{...row,gap:20,flexWrap:'wrap'}}><Text accessibilityRole="link" onPress={()=>go('site')} style={{color:green,fontWeight:'600',paddingVertical:14}}>{nav.aboutSite}</Text><Text accessibilityRole="link" onPress={()=>open(web+'persondatapolitik?lang='+lang)} style={{color:green,fontWeight:'600',paddingVertical:14}}>{w.privacy}</Text></View></View></>}
+   <View style={{backgroundColor:'#ffe9df',borderRadius:28,padding:20,paddingBottom:30,marginTop:12}}><Text accessibilityRole="header" style={{...align,fontWeight:'700',fontSize:28,lineHeight:34,letterSpacing:-.6,color:'#17252b',marginTop:12}}>{f.faq}</Text>
+    <Button onPress={()=>go('faq')} style={{alignSelf:'flex-start',backgroundColor:ink,borderRadius:14,minHeight:52,justifyContent:'center',paddingHorizontal:26,marginVertical:20}}><Text style={{fontWeight:'600',color:'white',fontSize:17}}>{f.allFaq}</Text></Button>
+    {site.faq[lang].items.slice(0,5).map(v=><Fold flat key={v.q} title={v.q} align={align}>{v.bullets.map(b=><Bullet key={b} align={align}>{b}</Bullet>)}</Fold>)}</View>
+   <View style={{...card,borderRadius:24,padding:20,marginTop:32,marginBottom:0,gap:6}}><Text style={{...align,fontSize:13,fontWeight:'600',color:muted}}>{ui.videoEyebrow}</Text><Text accessibilityRole="header" style={{...align,fontWeight:'700',fontSize:20,lineHeight:26,color:'#17252b'}}>{ui.videoTitle}</Text><Text style={{...align,color:muted,lineHeight:21}}>{ui.videoSubtitle}</Text>
+    <View style={{flexDirection:'row',flexWrap:'wrap',backgroundColor:'#f2f6f4',borderRadius:16,padding:4,marginVertical:10}}>{langs.map(([k,v])=><Button key={k} accessibilityState={{selected:video===k}} onPress={()=>setVideo(k)} style={{width:'50%',minHeight:44,alignItems:'center',justifyContent:'center',borderRadius:13,backgroundColor:video===k?ink:'transparent'}}><Text style={{fontWeight:'600',color:video===k?'white':muted}}>{v}</Text></Button>)}</View>
+    <Button accessibilityLabel={ui.videoTitle} onPress={()=>open(web+'guide-'+video+'.mp4')} style={{height:180,borderRadius:16,backgroundColor:'#0a0f1c',alignItems:'center',justifyContent:'center'}}><View style={{width:72,height:72,borderRadius:36,backgroundColor:ink,alignItems:'center',justifyContent:'center'}}><Glyph name="play" size={28} color="white"/></View></Button></View>
+   <View style={{backgroundColor:'#fff6f1',borderWidth:1,borderColor:'#ffcfb9',borderRadius:24,padding:20,marginTop:32}}><View style={{...row,gap:7,alignSelf:'flex-start',backgroundColor:ink,borderRadius:20,paddingHorizontal:13,paddingVertical:7}}><Glyph name="quote" size={13} color="white"/><Text style={{color:'white',fontWeight:'700',fontSize:13}}>{wall.eyebrow}</Text></View>
+    <Text accessibilityRole="header" style={{...align,fontWeight:'700',fontSize:20,lineHeight:26,color:'#17252b',marginTop:12}}>{wall.title}</Text><Text style={{...align,color:muted,lineHeight:23,marginTop:6}}>{wall.subtitle}</Text>
+    <Button onPress={()=>go('story')} style={{alignSelf:'flex-start',backgroundColor:ink,borderRadius:22,minHeight:44,justifyContent:'center',paddingHorizontal:20,marginVertical:16}}><Text style={{color:'white',fontWeight:'700'}}>{wall.writeBtn}</Text></Button>
+    <View style={{borderWidth:2,borderStyle:'dashed',borderColor:'#ffc2a6',backgroundColor:'#ffe9df',borderRadius:20,padding:24,alignItems:'center',gap:8}}><View style={{width:44,height:44,borderRadius:22,backgroundColor:ink,alignItems:'center',justifyContent:'center'}}><Glyph name="quote" size={18} color="white"/></View><Text style={{textAlign:'center',fontWeight:'700',fontSize:16,lineHeight:22,color:'#17252b'}}>{wall.emptyTitle}</Text><Text style={{textAlign:'center',color:muted,lineHeight:21}}>{wall.emptyBody}</Text></View></View></>}
  </>;
 
  const back=<Button onPress={()=>id?(setId(null),top()):go('')} style={{...row,gap:6,alignSelf:'flex-start',minHeight:46}}><Glyph name="back" flip={rtl} color={id?'white':ink}/><Text style={{fontWeight:'700',color:id?'white':ink}}>{w.back}</Text></Button>;
@@ -230,6 +238,7 @@ export default function App(){
   {screen==='urgent'&&<Severity lang={lang} align={align} open={open}/>}
   {screen==='mylist'&&<MyList lang={lang} align={align} list={list} pick={pick} open={open} rtl={rtl}/>}
   {screen==='pharmacy'&&<Pharmacies lang={lang} align={align} open={open}/>}
+  {screen==='story'&&<Contact lang={lang} align={align} open={open} story/>}
   {screen==='contact'&&<Contact lang={lang} align={align} open={open}/>}
   {screen==='me'&&<About lang={lang} align={align} open={open}/>}
   {screen==='glossary'&&<Glossary lang={lang} align={align}/>}
@@ -262,7 +271,8 @@ export default function App(){
    <Button accessibilityLabel={w.zoom} onPress={zoom} style={{width:44,height:44,borderRadius:22,borderWidth:1,borderColor:'#bcd6cd',alignItems:'center',justifyContent:'center'}}><Text style={{fontWeight:'700',color:green,fontSize:16}}>Aa</Text></Button>
    <Button accessibilityLabel={w.language} onPress={()=>setMenu('lang')} style={{...row,gap:6,height:44,borderRadius:22,borderWidth:1,borderColor:'#bcd6cd',paddingHorizontal:12}}><Glyph name="globe" size={17} color={green}/><Text style={{fontWeight:'700',fontSize:14,color:green}}>{langs.find(([k])=>k===lang)[1]}</Text><Glyph name="down" size={14} color={green}/></Button>
   </View></View></TextMode.Provider>
-  <ScrollView ref={scroll} style={{flex:1}} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{width:'100%',maxWidth:1140,alignSelf:'center',paddingHorizontal:16,paddingTop:med?0:10,paddingBottom:40}}>{medView||screenView||homeView}</ScrollView>
+  <ScrollView ref={scroll} style={{flex:1}} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{width:'100%',maxWidth:1140,alignSelf:'center',paddingHorizontal:16,paddingTop:med?0:10,flexGrow:1}}><View style={{flexGrow:1,paddingBottom:32}}>{medView||screenView||homeView}</View>
+   <Footer lang={lang} rtl={rtl} align={align} open={open} go={go} home={home} pickLanguage={()=>setMenu('lang')} language={langs.find(([k])=>k===lang)[1]} up={()=>scroll.current?.scrollTo({y:0,animated:true})} privacy={w.privacy} search={()=>{home();setTimeout(()=>input.current?.focus(),350)}} topics={topics.map(k=>[k,topicLabel(k)])} onTopic={k=>{setQ('');setTopic(k);go('');setTimeout(()=>scroll.current?.scrollTo({y:resultY.current,animated:true}),350)}}/></ScrollView>
   <TextMode.Provider value={{arabic:rtl,scale:1}}><View accessibilityRole="tablist" style={{flexDirection:'row',borderTopWidth:1,borderColor:'#e3ebe8',backgroundColor:'white',paddingTop:7,paddingBottom:Platform.OS==='ios'&&notch?24:9}}>{tabs.map(([k,g,label])=>{const on=screen===k;return <Button key={k} accessibilityRole="tab" accessibilityState={{selected:on}} onPress={()=>go(k)} style={{flex:1,alignItems:'center',justifyContent:'center',minHeight:48,gap:3}}><Glyph name={g} size={22} color={on?green:'#3f5670'}/><Text numberOfLines={1} style={{fontSize:12,fontWeight:on?'700':'600',color:on?green:'#3f5670'}}>{label}</Text></Button>})}</View></TextMode.Provider>
   <Picker open={menu==='lang'} close={()=>setMenu('')} items={langs} value={lang} onPick={language}/>
   <Picker open={menu==='topic'} close={()=>setMenu('')} items={[['',ui.allCategories],...topics.map(k=>[k,topicLabel(k)])]} value={topic} onPick={setTopic} rtl={rtl}/>

@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 function grab(file,name){
- const s=read(file),m=new RegExp('^(?:export )?const '+name+' = ([\\[{][\\s\\S]*?\\n[\\]}]);','m').exec(s);
+ const s=read(file),m=new RegExp('^(?:export )?const '+name+' ?= ?([\\[{][\\s\\S]*?\\n[\\]}]);','m').exec(s);
  if(!m)throw Error(name+' mangler i '+file);
  return new Function('return '+m[1])()
 }
@@ -15,10 +15,14 @@ for(const [key,file,name] of [
  ['contact',I,'CONTACT_DATA'],['meMeta',I,'ABOUT_ME_META'],['meBullets',I,'ABOUT_ME_BULLETS'],['linkedin',I,'LINKEDIN_TEXT'],['idh',I,'IBRAHIMDH_SECTION'],
  ['siteTagline',I,'ABOUT_SITE_TAGLINE'],['siteBullets',I,'ABOUT_SITE_BULLETS'],['feedback',I,'FEEDBACK_DATA'],
  ['severity',C+'severity-check-modal.jsx','TEXTS'],['list',C+'my-list-modal.jsx','TEXTS'],['pharmacyText',C+'pharmacy-finder-modal.jsx','TEXTS'],['cardsText',C+'counter-cards-modal.jsx','TEXTS'],
- ['glossaryTitle',C+'pharmacy-glossary-content.jsx','TITLE'],['glossarySub',C+'pharmacy-glossary-content.jsx','SUBTITLE'],['ui','src/lib/site.js','uiText'],
+ ['hoyga',C+'site-footer.jsx','HOYGA_AFKA_TEXT'],['idhFooter',C+'site-footer.jsx','IDH_TEXT'],['quality',C+'site-footer.jsx','QUALITY_NOTE'],['help',C+'site-footer.jsx','labels'],['wall',C+'testimonial-wall.jsx','TEXT'],['glossaryTitle',C+'pharmacy-glossary-content.jsx','TITLE'],['glossarySub',C+'pharmacy-glossary-content.jsx','SUBTITLE'],['ui','src/lib/site.js','uiText'],
  ['faq','src/data/faq-data.js','FAQ_DATA'],['pharmacies','src/data/pharmacies.js','PHARMACIES'],['glossary','src/data/pharmacy-glossary.js','pharmacyGlossary'],['cards','src/data/counter-cards.js','COUNTER_CARD_CATEGORIES'],
  ['pairText','src/data/interactions.js','interactionTexts'],['pairs','src/data/interactions.js','knownInteractions'],['accent','src/lib/site.js','SLUG_ACCENT_COLORS'],
 ])out[key]=clean(grab(file,name));
+const idx=new Function(read('src/data/site-data.js').replace(/^export /gm,'')+';return siteIndex')().translations;
+out.foot=Object.fromEntries(Object.entries(idx).map(([l,v])=>[l,[v.footerStrong,v.footer1,v.footer2]]));
+const intro=[...read(C+'site-footer.jsx').matchAll(/<p>\{(\{[\s\S]*?\})\[language\]\}[\s\S]*?\{(\{[\s\S]*?\})\[language\]\}/g)][0];
+out.founded=[1,2].map(i=>new Function('return '+intro[i])());
 const emergency=/const EMERGENCY_TERMS = (\[[\s\S]*?\])\.map/.exec(read(C+'severity-check-modal.jsx'))[1];
 out.emergencyTerms=new Function('return '+emergency)();
 const urgent=grab('src/data/urgent-lines.js','URGENT_LINES');
