@@ -59,11 +59,110 @@ const toolsCopy={
 };
 const destinations=['findPharmacy','ordliste','counterCards','faq','me','site','contact'];
 function sections(t){
- return t.sec0?['ibrahim',...Array.from({length:9},(_,i)=>'sec'+i),'sources']:['ibrahim','use','dose','warn','side','interact','ramadan','food','store','sources'];
+ return t.sec0?['ibrahim',...Array.from({length:9},(_,i)=>'sec'+i),'sources']:['ibrahim','use','dose','side','interact','warn','ramadan','food','store','sources'];
 }
+import * as Store from 'expo-secure-store';
+import * as Notifications from 'expo-notifications';
+import * as Speech from 'expo-speech';
+const local={
+ da:['Listen gemmes på denne enhed. Tilføj medicin fra den enkelte medicinside','Kunne ikke åbne eller gemme listen','Ring','Annuller','Mistanke om forgiftning? Giftlinjen har døgnåbent','Hvis det ikke kan vente, og egen læge har lukket, vælg det område i Danmark, hvor du er nu','Daglige påmindelser','Tilføj','Fjern','Vælg et tidspunkt fra 00:00 til 23:59','Giv adgang til notifikationer i Indstillinger','Påmindelsen kunne ikke ændres','Se din plan','Brug kun som supplement. Tidspunkterne er faste og følger ikke solens tider','Ryd listen','Find medicin','Suhoor','Iftar','Medicin'],
+ en:['Saved on this device. Add medicines from their detail pages','Could not open or save the list','Call','Cancel','Suspected poisoning? The poison helpline is open 24 hours','If it cannot wait and your GP is closed, choose your current area in Denmark','Daily reminders','Add','Remove','Choose a time from 00:00 to 23:59','Allow notifications in Settings','Could not change reminder','Check your plan','Use as a supplement only. Times are fixed and do not adjust to sunrise or sunset','Clear list','Find medicine','Suhoor','Iftar','Medicine'],
+ so:['Liisku wuxuu ku kaydsan yahay qalabkan. Daawo ku dar boggeeda','Liiska lama furi karo ama lama kaydin karo','Wac','Ka noqo','Ma ka shakisan tahay sumow? Giftlinjen way furan tahay habeen iyo maalin','Haddii aan la sugi karin oo rugta dhakhtarkaagu xiran tahay, dooro meesha aad Danmark ka joogto','Xasuusin maalinle ah','Ku dar','Ka saar','Dooro wakhti u dhexeeya 00:00 iyo 23:59','Oggolow ogeysiisyada adigoo furaya dejimaha','Xasuusinta lama beddeli karo','Eeg qorshahaaga','U isticmaal kaabis ahaan oo keliya. Waqtiyadu ma raacaan qorrax soo baxa iyo dhaca','Tirtir liiska','Raadi daawo','Suxuur','Afur','Daawo'],
+ ar:['تُحفظ القائمة على هذا الجهاز. أضف الدواء من صفحته','تعذر فتح القائمة أو حفظها','اتصل','إلغاء','هل تشتبه بتسمم؟ مركز السموم متاح طوال اليوم','إذا تعذر الانتظار وكانت عيادة طبيبك مغلقة فاختر منطقتك الحالية في الدنمارك','تذكيرات يومية','إضافة','حذف','اختر وقتًا من 00:00 إلى 23:59','اسمح بالإشعارات في الإعدادات','تعذر تعديل التذكير','راجع خطتك','للمساعدة فقط. الأوقات ثابتة ولا تتغير حسب الشروق والغروب','مسح القائمة','ابحث عن دواء','السحور','الإفطار','الدواء']
+};
+const listKey='somalimed.meds.v1';
+function useList(c){
+ const [saved,set]=useState([]),[status,mark]=useState('loading');
+ const lock=React.useRef(false);
+ React.useEffect(()=>{let alive=true;Store.getItemAsync(listKey).then(raw=>{
+  const items=JSON.parse(raw||'[]');if(!Array.isArray(items))throw Error();
+  if(alive){set(data.filter(m=>items.includes(m.slug)).map(m=>m.slug));mark('ready')}
+ }).catch(()=>{if(alive)mark('error')});return ()=>{alive=false}},[]);
+ async function write(next){
+  if(status!=='ready'||lock.current)return;
+  lock.current=true;
+  try{
+   if(next.length)await Store.setItemAsync(listKey,JSON.stringify(next),{keychainAccessible:Store.WHEN_UNLOCKED_THIS_DEVICE_ONLY});
+   else await Store.deleteItemAsync(listKey);
+   set(next)
+  }catch{Alert.alert(c[1])}finally{lock.current=false}
+ }
+ return [saved,write,status]
+}
+function Emergency({c,align,open}){
+ function call(label,number,color){
+  const n=number.replaceAll(' ','');
+  return <Button key={n} onPress={()=>Alert.alert(label,number,[{text:c[3],style:'cancel'},{text:c[2],onPress:()=>open('tel:'+n)}])} style={{...row,...box,backgroundColor:color||'#ecf6f1',flexWrap:'wrap'}}>
+    <Text style={{...bold,...align,fontSize:16,flexGrow:1,color:color?'white':ink}}>{label}</Text>
+    <Text style={{...bold,color:color?'white':ink,writingDirection:'ltr'}}>{number}</Text>
+  </Button>
+ }
+ return <>{call(c[2],'112','#a42330')}
+ <Text style={{...align,color:ink,fontSize:16,marginVertical:12}}>{c[4]}</Text>
+ {call('Giftlinjen','82 12 12 12')}
+ <Text style={{...align,color:ink,fontSize:16,lineHeight:23,marginVertical:12}}>{c[5]}</Text>
+ {Object.entries({Hovedstaden:'1813','Sjælland':'1818',Midtjylland:'70 11 31 31',Nordjylland:'70 15 03 00',Syddanmark:'70 11 07 07'}).map(([k,v])=>call(k,v))}
+ </>
+}
+Notifications.setNotificationHandler({handleNotification:async()=>({shouldPlaySound:true,shouldSetBadge:false,shouldShowBanner:true,shouldShowList:true})});
+function Reminders({c,align,fast}){
+ const [items,set]=useState([]),[time,input]=useState(''),[busy,wait]=useState(false),[type,choose]=useState(fast?16:18);
+ const lock=React.useRef(false);
+ async function refresh(){
+  const all=await Notifications.getAllScheduledNotificationsAsync();
+  set(all.filter(v=>v.identifier.startsWith('somalimed-v1-')).sort((a,b)=>a.identifier.localeCompare(b.identifier)))
+ }
+ React.useEffect(()=>{refresh().catch(()=>Alert.alert(c[11]))},[]);
+ async function change(remove){
+  if(lock.current)return;
+  lock.current=true;wait(true);
+  try{
+   if(remove)await Notifications.cancelScheduledNotificationAsync(remove);
+   else{
+    const stamp=time.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(':','');
+    if(!/^([01]\d|2[0-3])[0-5]\d$/.test(stamp))return Alert.alert(c[9]);
+    const identifier='somalimed-v1-'+stamp+'-'+type;
+    if(items.some(v=>v.identifier===identifier))return;
+    if(Platform.OS==='android')await Notifications.setNotificationChannelAsync('plan',{name:'SomaliMed',importance:Notifications.AndroidImportance.DEFAULT});
+    if(!(await Notifications.requestPermissionsAsync()).granted)return Alert.alert(c[10]);
+    await Notifications.scheduleNotificationAsync({identifier,content:{title:'SomaliMed',body:c[12],sound:'default'},trigger:{type:Notifications.SchedulableTriggerInputTypes.DAILY,hour:Number(stamp.slice(0,2)),minute:Number(stamp.slice(2)),...(Platform.OS==='android'?{channelId:'plan'}:{})}});
+    input('')
+   }
+   await refresh()
+  }catch{Alert.alert(c[11])}finally{wait(false);lock.current=false}
+ }
+ return <View style={{...box,backgroundColor:'#eef6f4',gap:12}}>
+ <Text style={[bold,align]}>{c[6]}</Text>
+ <View style={{...row,flexWrap:'wrap'}}>{[18,16,17].map(n=><Button key={n} accessibilityState={{selected:n===type}} onPress={()=>choose(n)} style={{padding:12,borderRadius:12,backgroundColor:n===type?ink:'white'}}><Text style={{fontWeight:'600',color:n===type?'white':ink}}>{c[n]}</Text></Button>)}</View>
+ <View style={row}><TextInput keyboardType="number-pad" accessibilityLabel={c[9]} value={time} onChangeText={v=>{const d=v.replace(/[^0-9٠-٩]/g,'').slice(0,4);input(d.length>2?d.slice(0,2)+':'+d.slice(2):d)}} placeholder="08:30" placeholderTextColor={muted} style={{flex:1,padding:12,fontSize:19,backgroundColor:'white',color:ink,borderRadius:12,writingDirection:'ltr'}}/>
+ <Button disabled={busy} onPress={()=>{Keyboard.dismiss();change()}} style={{padding:14,backgroundColor:blue,borderRadius:12}}><Text style={{color:'white',fontWeight:'700'}}>{c[7]}</Text></Button></View>
+ {items.map(({identifier})=>{const [, ,v,k]=identifier.split('-');return <View key={identifier} style={row}><Text style={{...bold,flex:1}}>{c[k]} {v.slice(0,2)}:{v.slice(2)}</Text><Button disabled={busy} onPress={()=>change(identifier)} style={{padding:12}}><Text style={{color:'#98272a'}}>{c[8]}</Text></Button></View>})}
+ <Text style={[{color:muted,lineHeight:20},align]}>{c[13]}</Text></View>
+}
+function Reader({lang,t,name}){
+ const [active,set]=useState(false);
+ const token=React.useRef(0);
+ const da=lang==='da';
+ React.useEffect(()=>()=>{token.current++;Speech.stop().catch(()=>{})},[]);
+ function toggle(){
+  const rev=++token.current;
+  if(active){Speech.stop().catch(()=>{});set(false);return}
+  const lines=[name,t.drugForm,t.introBox,...sections(t).filter(k=>k!=='sources').flatMap(k=>[t[k+'Title'],t[k+'Text'],...(t[k+'List']||t[k]||[])]),t.footerNote].filter(v=>typeof v==='string'&&v.trim());
+  set(true);
+  function next(){
+   if(rev!==token.current)return;
+   if(!lines.length)return set(false);
+   Speech.speak(lines.shift(),{language:da?'da-DK':'en-GB',rate:.92,onDone:next,onStopped:()=>{if(rev===token.current)set(false)},onError:()=>{if(rev===token.current){set(false);Alert.alert(da?'Kunne ikke læse op':'Speech unavailable')}}})
+  }
+  next()
+ }
+ return <Button onPress={toggle} style={{...box,backgroundColor:ink}}><Text style={{...bold,color:'white',textAlign:'center'}}>{active?'Stop':da?'Læs op med telefonens stemme':'Read aloud with device voice'}</Text></Button>
+}
+
 export default function App(){
- const [panel,setPanel]=useState(null),[saved,setSaved]=useState([]);
+ const [panel,setPanel]=useState(null);
  const [lang,setLang]=useState('so'),[q,setQ]=useState(''),[id,pick]=useState(null);
+ const lc=local[lang],[saved,writeList,listState]=useList(lc);
  const input=React.useRef(null),[voice,showVoice]=useState(false);
  const [topic,setTopic]=useState('');
  const {width,fontScale,height}=useWindowDimensions(),wide=width>=740&&fontScale<1.4;
@@ -89,8 +188,12 @@ export default function App(){
  <Button onPress={()=>setPanel(null)} style={{minHeight:46,justifyContent:'center'}}><Text style={[bold,align]}>{rtl?'→ ':'← '}{c[4]}</Text></Button>
  <View style={{...box,backgroundColor:[ink,mint,blue][panel]}}>
  <Text style={{...bold,...align,fontSize:23,color:panel===1?ink:'white'}}>{u[panel]}</Text>
- <Text style={{...align,fontSize:16,lineHeight:24,marginTop:10,color:panel===1?ink:'white'}}>{u[[3,5,8][panel]]}</Text></View>
- {panel===0?<Button style={{...box,backgroundColor:mint}} onPress={()=>open('https://politi.dk/112')}><Text style={[bold,align]}>{u[4]} ↗</Text></Button>:<>
+ <Text style={{...align,fontSize:16,lineHeight:24,marginTop:10,color:panel===1?ink:'white'}}>{panel===1?(listState==='error'?lc[1]:lc[0]):u[[3,5,8][panel]]}</Text></View>
+ {panel===0?<><Emergency c={lc} align={align} open={open}/><Button style={{...box,backgroundColor:mint}} onPress={()=>open('https://politi.dk/112')}><Text style={[bold,align]}>{u[4]} ↗</Text></Button></>:<>
+ {panel===1&&<View style={{...row,marginBottom:10,flexWrap:'wrap'}}>
+ <Button onPress={reset} style={{padding:13,backgroundColor:ink,borderRadius:14}}><Text style={{color:'white',fontWeight:'700'}}>{lc[15]}</Text></Button>
+ {!!saved.length&&<Button style={{padding:13}} onPress={()=>Alert.alert(lc[14]+'?',undefined,[{text:lc[3],style:'cancel'},{text:lc[14],style:'destructive',onPress:()=>writeList([])}])}><Text style={{color:'#a42330'}}>{lc[14]}</Text></Button>}</View>}
+ <Reminders c={lc} align={align} fast={panel===2}/>
  {panel===2&&notice}
  {data.filter(m=>panel===2||saved.includes(m.slug)).map(m=><Button key={m.slug} style={{...row,paddingVertical:14,borderBottomWidth:1,borderColor:'#dceae6'}} onPress={()=>pick(m.slug)}><Icon slug={m.slug} size={36}/><Text style={{...bold,...align,flex:1}}>{m.names[lang]}</Text><Text style={bold}>{rtl?'‹':'›'}</Text></Button>)}
  </>}</View>:!med?<><View style={{flexDirection:wide?'row':'column',gap:10}}>
@@ -140,7 +243,8 @@ export default function App(){
 
  <Button onPress={()=>pick(null)} style={{minHeight:44,justifyContent:'center'}}><Text style={[bold,align]}>{rtl?'→ ':'← '}{c[4]}</Text></Button>
  <View style={{...box,backgroundColor:tones[id]}}><View style={row}><Icon slug={id} size={52}/><View style={{flex:1}}><Text accessibilityRole="header" style={{...bold,...align,fontSize:23}}>{med.names[lang]}</Text><Text style={{...align,color:ink,marginTop:4}}>{t.drugForm}</Text></View></View>{notice}</View>
- <Button onPress={()=>setSaved(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id])} style={{...box,backgroundColor:mint}}><Text style={{...align,color:ink,fontWeight:'700'}}>{saved.includes(id)?u[7]:u[6]}</Text></Button>
+ <Button disabled={listState!=='ready'} onPress={()=>writeList(saved.includes(id)?saved.filter(x=>x!==id):[...saved,id])} style={{...box,backgroundColor:mint}}><Text style={{...align,color:ink,fontWeight:'700'}}>{listState==='error'?lc[1]:listState==='loading'?'…':saved.includes(id)?u[7]:u[6]}</Text></Button>
+ {['da','en'].includes(lang)&&<Reader key={id+lang} name={med.names[lang]} t={t} lang={lang}/>}
  {!!med.audio[lang]&&<Player key={med.slug+lang} lang={lang} open={open} url={"https://www.somalimed.dk/"+encodeURI(med.audio[lang])}/>}
  <Text style={{...align,fontSize:17,lineHeight:26,color:ink,marginVertical:15}}>{t.introBox}</Text>
  <Text style={{...align,color:muted,marginBottom:12}}>{u[17]}</Text>

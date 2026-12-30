@@ -1,14 +1,40 @@
 import React,{useEffect,useState} from 'react';
-import {View,Text,Pressable} from 'react-native';
+import {View,Text,Pressable,Alert} from 'react-native';
 import {useAudioPlayer,useAudioPlayerStatus,setAudioModeAsync} from 'expo-audio';
 const labels={
  so:['Dhageyso','Hakad geli','Sug…','Codka lama heli karo','Mar kale isku day','Ka fur biraawsarka','Dib u celi 10 ilbiriqsi','Xawaaraha'],
  ar:['استمع','إيقاف مؤقت','جارٍ التحميل…','تعذّر تشغيل الصوت','إعادة المحاولة','افتح في المتصفح','ارجع عشر ثوانٍ','السرعة']
 };
 function clock(n){n=Math.floor(n||0);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+import {File,Paths} from 'expo-file-system';
+const downloads={
+ so:['Soo dejiso codka','Tirtir codka la soo dejiyey','Codka lama soo dejin karo','Soo dejin…'],
+ ar:['تنزيل الصوت','حذف الصوت المحفوظ','تعذّر تنزيل الصوت','جارٍ التنزيل…']
+};
+const downloading=new Set();
 export default function Player({url,lang,open}){
- const [attempt,set]=useState(0);
- return <Track key={attempt} url={url} c={labels[lang]} retry={()=>set(attempt+1)} fallback={()=>open(url)}/>
+ const [attempt,set]=useState(0),[busy,wait]=useState(false);
+ const file=React.useMemo(()=>new File(Paths.document,'sm-v1-'+url.split('/').pop()),[url]);
+ const [offline,save]=useState(()=>file.exists&&file.size>0);
+ const c=downloads[lang];
+ async function change(){
+  if(downloading.has(url))return;
+  downloading.add(url);wait(true);
+  const tmp=new File(Paths.cache,'sm-'+Date.now()+'.mp3');
+  try{
+   if(offline){if(file.exists)file.delete();save(false)}
+   else{
+    await File.downloadFileAsync(url,tmp);
+    if(!tmp.exists||tmp.size<1024)throw Error();
+    if(!file.exists)await tmp.move(file);
+    save(file.exists)
+   }
+  }catch{Alert.alert(c[2])}
+  finally{downloading.delete(url);wait(false);if(tmp.uri!==file.uri&&tmp.exists)tmp.delete()}
+ }
+ return <View style={{gap:4}}>
+ <Track key={attempt+':'+offline} url={offline?file.uri:url} c={labels[lang]} retry={()=>set(attempt+1)} fallback={()=>open(url)}/>
+ <Pressable disabled={busy} accessibilityRole="button" onPress={change} style={{paddingVertical:13,alignItems:'center'}}><Text style={{color:'#09594c',fontWeight:'600'}}>{busy?c[3]:c[offline?1:0]}</Text></Pressable></View>
 }
 function Track({url,c,retry,fallback}){
  const [failed,fail]=useState(false),[rate,speed]=useState(1);
