@@ -8,6 +8,7 @@ import site from './site.json';
 import {lookup} from './search';
 import Inhaler from './Inhaler';
 import Chat from './Chat';
+import ChatBubble from './ChatBubble';
 import {print,h,ul} from './Print';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,blue,brown,row,box,bold} from './ui';
 import Footer from './Footer';
@@ -156,7 +157,7 @@ export default function App(){
   <ScrollView ref={scroll} scrollEventThrottle={64} onScroll={e=>{place.current=e.nativeEvent.contentOffset.y}} style={{flex:1,backgroundColor:screen||med?pageBg:'white'}} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{width:'100%',maxWidth:1140,alignSelf:'center',paddingHorizontal:16,paddingTop:med?0:10,flexGrow:1}}><View style={{flexGrow:1,paddingBottom:32}}>{medView||screenView||homeView}</View>
    <Footer lang={lang} rtl={rtl} align={align} open={open} go={go} home={home} pickLanguage={()=>setMenu('lang')} language={langs.find(([k])=>k===lang)[1]} up={()=>scroll.current?.scrollTo({y:0,animated:true})} privacy={w.privacy} search={()=>{home();setTimeout(()=>input.current?.focus(),350)}} topics={topics.map(k=>[k,topicLabel(k)])} onTopic={k=>{setQ('');setTopic(k);go('');setTimeout(()=>scroll.current?.scrollTo({y:resultY.current,animated:true}),350)}}/></ScrollView>
   <TextMode.Provider value={{arabic:rtl,scale:1}}><View accessibilityRole="tablist" style={{flexDirection:'row',borderTopWidth:1,borderColor:'#e3ebe8',backgroundColor:'white',paddingTop:7,paddingBottom:Platform.OS==='ios'&&notch?24:9}}>{tabs.map(([k,g,label])=>{const on=screen===k;return <Button key={k} accessibilityRole="tab" accessibilityState={{selected:on}} onPress={()=>go(k)} style={{flex:1,alignItems:'center',justifyContent:'center',minHeight:48,gap:3}}><Glyph name={g} size={22} color={on?green:'#3f5670'}/><Text numberOfLines={1} style={{fontSize:12,fontWeight:on?'700':'600',color:on?green:'#3f5670'}}>{label}</Text></Button>})}</View></TextMode.Provider>
-  {!chat&&!screen&&!id&&<Button accessibilityLabel={site.contact[lang].chatTitle} onPress={()=>setChat(true)} style={{position:'absolute',bottom:Platform.OS==='ios'&&notch?92:78,...(rtl?{left:16}:{right:16}),width:56,height:56,borderRadius:28,backgroundColor:'#0a5a4a',borderWidth:2,borderColor:'white',alignItems:'center',justifyContent:'center',shadowColor:'#000',shadowOpacity:.25,shadowRadius:8,shadowOffset:{width:0,height:3},elevation:6}}><Glyph name="chat" size={25} color="white"/></Button>}
+  {!screen&&!id&&<ChatBubble lang={lang} rtl={rtl} align={align} paused={chat} bottom={Platform.OS==='ios'&&notch?92:78} openLabel={site.contact[lang].chatTitle} closeLabel={nav.close} open={()=>setChat(true)}/>}
   <Chat visible={chat} close={()=>setChat(false)} lang={lang} align={align} rtl={rtl} title={site.contact[lang].chatTitle} closeLabel={nav.close} privacy={w.privacy} onPrivacy={()=>{setChat(false);go('privacy')}} open={open}/>
   <Picker open={menu==='lang'} close={()=>setMenu('')} items={langs} value={lang} onPick={language}/>
   <Picker open={menu==='topic'} close={()=>setMenu('')} items={[['',ui.allCategories],...topics.map(k=>[k,topicLabel(k)])]} value={topic} onPick={setTopic} rtl={rtl}/>

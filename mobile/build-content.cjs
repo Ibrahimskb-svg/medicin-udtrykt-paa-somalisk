@@ -10,7 +10,7 @@ function grab(file,name){
 const clean=v=>typeof v==='function'?v('{n}'):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,clean(x)])):v;
 const C='src/components/',I=C+'site-index.jsx',out={};
 for(const [key,file,name] of [
- ['front',I,'FRONT_TEXT'],['nav',I,'NAV_LABELS'],['navShort',C+'app-navbar.jsx','NAV_LABELS_SHORT'],['faqTitle',I,'FAQ_MODAL_TITLE'],
+ ['front',I,'FRONT_TEXT'],['bubble',C+'chat-bubble.jsx','MESSAGES'],['nav',I,'NAV_LABELS'],['navShort',C+'app-navbar.jsx','NAV_LABELS_SHORT'],['faqTitle',I,'FAQ_MODAL_TITLE'],
  ['glossaryLink',I,'GLOSSARY_LINK_TEXT'],['cardsLink',I,'COUNTER_CARDS_LINK_TEXT'],['listTitle',I,'MYLIST_CARD_TEXT'],['fast',I,'PRAYER_CARD_TEXT'],['severityCard',I,'SEVERITY_BANNER_TEXT'],
  ['contact',I,'CONTACT_DATA'],['meMeta',I,'ABOUT_ME_META'],['meBullets',I,'ABOUT_ME_BULLETS'],['linkedin',I,'LINKEDIN_TEXT'],['idh',I,'IBRAHIMDH_SECTION'],
  ['siteTagline',I,'ABOUT_SITE_TAGLINE'],['siteBullets',I,'ABOUT_SITE_BULLETS'],['feedback',I,'FEEDBACK_DATA'],
