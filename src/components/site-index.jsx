@@ -1,4 +1,5 @@
 "use client";
+import { PharmacyDialog } from "./pharmacy-dialog";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -1040,6 +1041,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
                 <button type="submit" className="fp-go" aria-label={front.find}><SearchIcon/><span>{front.find}</span></button>
               </div>
             </form>
+            <PharmacyDialog language={language} items={indexData.items} text={chromeText} />
             <div className="sm-quick">
               {categoryPills.slice(0,3).map(({label})=>
                 <button key={label} type="button" aria-pressed={activeCategory===label} onClick={()=>{
