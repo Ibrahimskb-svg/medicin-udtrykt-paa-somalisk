@@ -47,3 +47,24 @@ function find(s,meds){
  return meds.filter(m=>exact.includes(m)||Object.values(m.names).some(n=>!n.startsWith('أسبرين')&&words.some(w=>closeName(w,norm(n).split(' ')[0]))))
 }
 module.exports.find=find
+function wrongScript(s,i){
+ return i!==1&&/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/u.test(s)
+}
+function translateSafe(s,a,b,items){
+ if(wrongScript(s,a)||a===b)return ''
+ const known=local(s,a,b)
+ if(known)return known
+ for(const m of items){
+  if(m.slug==='hjertemagnyl'||m.slug.startsWith('morfin'))continue
+  const name=i=>m.names[languages[i]].split(' (')[0]
+  const patterns=i=>[
+   ['Waxaan raadinayaa ','أبحث عن ','Jeg leder efter ','I am looking for '],
+   ['Waxaan rabaa inaan soo qaato ','أريد استلام ','Jeg vil gerne hente ','I would like to collect '],
+   ['Maxaa loo isticmaalaa ','فيم يستخدم ','Hvad bruges ','What is ']
+  ].map((p,k)=>p[i]+name(i)+(k===2?['?','؟',' til?',' used for?'][i]:'.'))
+  const from=patterns(a).findIndex(p=>norm(s)===norm(p))
+  if(from!==-1)return patterns(b)[from]
+ }
+ return ''
+}
+Object.assign(module.exports,{wrongScript,translateSafe})

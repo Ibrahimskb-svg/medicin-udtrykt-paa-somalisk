@@ -69,3 +69,27 @@ for(const m of meds)for(const l of require('./core').languages){
  assert.ok((t.useList||[t.introBox]).every(s=>typeof s==='string'&&s.trim()),m.slug+l)
 }
 console.log('100 medicine and language combinations populated')
+const {wrongScript,translateSafe}=require('./core')
+assert.ok(wrongScript('أبحث عن',0))
+assert.ok(!wrongScript('أبحث عن',1))
+assert.ok(!wrongScript('Waxaan raadinayaa',0))
+assert.equal(translateSafe('Waxaan raadinayaa Metformin',0,2,meds),'Jeg leder efter Metformin.')
+assert.equal(translateSafe('Hvad bruges Metformin til?',2,0,meds),'Maxaa loo isticmaalaa Metformin?')
+assert.equal(translateSafe('Waxaan raadinayaa Atorvastatin.',0,2,meds),'Jeg leder efter Atorvastatin.')
+assert.equal(translateSafe('Jeg leder ikke efter Metformin',2,0,meds),'')
+assert.equal(translateSafe('أبحث عن أتورفاستاتين',0,2,meds),'')
+assert.equal(translateSafe('Waxaan raadinayaa Metformin 500 mg',0,2,meds),'')
+const arabic=server('secret',async()=>({text:'أبحث عن الدواء'}))
+arabic.listen(0,'127.0.0.1',async()=>{
+ try{
+ const url='http://127.0.0.1:'+arabic.address().port
+ const headers={Authorization:'Bearer secret'}
+ assert.equal((await (await fetch(url+'/ready',{headers})).json()).ready,true)
+ for(const a of [0,1,2,3]){
+ const r=await fetch(url+'/turn',{method:'POST',headers,body:JSON.stringify({a,audio:wav.toString('base64')})})
+ assert.equal(r.status,a===1?200:422)
+ if(a!==1)assert.equal((await r.json()).reason,'script')
+ }
+ console.log('Ready signal and script filtering passed')
+ }finally{arabic.close()}
+})

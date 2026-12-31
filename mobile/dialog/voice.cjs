@@ -1,5 +1,5 @@
 const http=require('node:http')
-const {languages}=require('./core')
+const {languages,wrongScript}=require('./core')
 function pcm(buf){
  if(buf.toString('ascii',0,4)!=='RIFF'||buf.toString('ascii',8,12)!=='WAVE')throw Error('wav')
  let valid=false
@@ -25,7 +25,7 @@ function server(key,recognize){
   res.setHeader('Cache-Control','no-store')
   res.setHeader('Content-Type','application/json')
   if(!key||req.headers.authorization!=='Bearer '+key)return res.writeHead(403).end()
-  if(req.url==='/ready')return res.end('{}')
+  if(req.url==='/ready')return res.end(JSON.stringify({ready:true}))
   if(req.url!=='/turn'||req.method!=='POST'||busy)return res.writeHead(409).end()
   busy=true
   try{
@@ -34,14 +34,15 @@ function server(key,recognize){
    const {a,audio}=JSON.parse(raw)
    if(!Number.isInteger(a)||!languages[a]||typeof audio!=='string')throw Error()
    const result=(await recognize(pcm(Buffer.from(audio,'base64')),languages[a])).text.trim()
-   if(!result)throw Error()
+   if(!result)throw Error('empty')
+   if(wrongScript(result,a))throw Error('script')
    res.end(JSON.stringify({result}))
-  }catch{res.writeHead(422).end('{}')}finally{busy=false}
+  }catch(e){res.writeHead(422).end(JSON.stringify({reason:['script','silence','empty','format','wav','size'].includes(e.message)?e.message:'model'}))}finally{busy=false}
  })
 }
 module.exports={server,pcm}
 if(require.main===module)(async()=>{
  const {pipeline}=await import('@huggingface/transformers')
- const pipe=await pipeline('automatic-speech-recognition','onnx-community/whisper-base-ONNX',{dtype:'q8',device:'cpu'})
- server(process.env.VOICE_SECRET,(audio,language)=>pipe(audio,{language,task:'transcribe',max_new_tokens:80})).listen(8094,process.env.VOICE_IP,()=>console.log('Mikrofon klar til fiktive testeksempler'))
+ const pipe=await pipeline('automatic-speech-recognition','Xenova/whisper-base',{dtype:'q8',device:'cpu',cache_dir:process.env.VOICE_CACHE,progress_callback:p=>{if(p.status==='init')console.log('Henter',p.file)}})
+ server(process.env.VOICE_SECRET,(audio,language)=>pipe(audio,{language:({so:'somali',ar:'arabic',da:'danish',en:'english'})[language],task:'transcribe',max_new_tokens:80})).listen(0,process.env.VOICE_IP,function(){console.log('Mikrofon klar til fiktive testeksempler');process.send?.(this.address().port)})
 })().catch(e=>{console.error('Talemodel kunne ikke starte:',e.message);process.exitCode=1})
