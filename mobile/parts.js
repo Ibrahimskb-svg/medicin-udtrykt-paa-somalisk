@@ -27,24 +27,23 @@ const local={
  so:['Liisku wuxuu ku kaydsan yahay qalabkan. Daawo ku dar boggeeda','Liiska lama furi karo ama lama kaydin karo','Wac','Ka noqo','Ma ka shakisan tahay sumow? Giftlinjen way furan tahay habeen iyo maalin','Haddii aan la sugi karin oo rugta dhakhtarkaagu xiran tahay, dooro meesha aad Danmark ka joogto','Xasuusin maalinle ah','Ku dar','Ka saar','Dooro wakhti u dhexeeya 00:00 iyo 23:59','Oggolow ogeysiisyada adigoo furaya dejimaha','Xasuusinta lama beddeli karo','Eeg qorshahaaga','U isticmaal kaabis ahaan oo keliya. Waqtiyadu ma raacaan qorrax soo baxa iyo dhaca','Tirtir liiska','Raadi daawo','Suxuur','Afur','Daawo'],
  ar:['تُحفظ القائمة على هذا الجهاز. أضف الدواء من صفحته','تعذر فتح القائمة أو حفظها','اتصل','إلغاء','هل تشتبه بتسمم؟ مركز السموم متاح طوال اليوم','إذا تعذر الانتظار وكانت عيادة طبيبك مغلقة فاختر منطقتك الحالية في الدنمارك','تذكيرات يومية','إضافة','حذف','اختر وقتًا من 00:00 إلى 23:59','اسمح بالإشعارات في الإعدادات','تعذر تعديل التذكير','راجع خطتك','للمساعدة فقط. الأوقات ثابتة ولا تتغير حسب الشروق والغروب','مسح القائمة','ابحث عن دواء','السحور','الإفطار','الدواء']
 };
-const listKey='somalimed.meds.v1';
+const plans=require('./list-state');
+const validIds=new Set(data.map(m=>m.slug));
 function useList(c){
- const [saved,set]=useState([]),[status,mark]=useState('loading');
+ const [state,set]=useState({saved:[],schedule:{}}),[status,mark]=useState('loading');
  const lock=React.useRef(false);
- React.useEffect(()=>{let alive=true;Store.getItemAsync(listKey).then(raw=>{
-  const items=JSON.parse(raw||'[]');if(!Array.isArray(items))throw Error();
-  if(alive){set(data.filter(m=>items.includes(m.slug)).map(m=>m.slug));mark('ready')}
+ React.useEffect(()=>{let alive=true;plans.load(Store,validIds).then(p=>{
+  if(alive){set(p);mark('ready')}
  }).catch(()=>{if(alive)mark('error')});return ()=>{alive=false}},[]);
- async function write(next){
-  if(status!=='ready'||lock.current)return;
-  lock.current=true;
+ async function write(next,times=state.schedule){
+  if(status!=='ready'||lock.current)return false;
+  lock.current=true;mark('saving');
   try{
-   if(next.length)await Store.setItemAsync(listKey,JSON.stringify(next),{keychainAccessible:Store.WHEN_UNLOCKED_THIS_DEVICE_ONLY});
-   else await Store.deleteItemAsync(listKey);
-   set(next)
-  }catch{Alert.alert(c[1])}finally{lock.current=false}
+   set(await plans.commit(Store,next,times,validIds));
+   return true
+  }catch{Alert.alert(c[1]);return false}finally{lock.current=false;mark('ready')}
  }
- return [saved,write,status]
+ return [state.saved,write,status,state.schedule]
 }
 function Emergency({c,align,open}){
  function call(label,number,color){
