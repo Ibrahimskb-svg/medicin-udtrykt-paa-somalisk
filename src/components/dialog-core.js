@@ -2,6 +2,7 @@ const languages=['so','ar','da','en']
 const names=['Af-Soomaali','العربية','Dansk','English']
 const locales=['so-SO','ar-SA','da-DK','en-GB']
 const phrases=[
+ ['Waxaan jeclaan lahaa inaan wax cuno.','أرغب في تناول الطعام.','Jeg har lyst til at spise.','I feel like eating.'],
  ['Waxaan rabaa inaan soo qaato daawadayda.','أريد استلام دوائي.','Jeg vil gerne hente min medicin.','I would like to collect my medicine.'],
  ['Waxaan raadinayaa Atorvastatin.','أبحث عن أتورفاستاتين.','Jeg leder efter Atorvastatin.','I am looking for Atorvastatin.'],
  ['Ma ii tusi kartaa baakadka daawada?','هل يمكنك أن تريني عبوة الدواء؟','Kan du vise mig medicinpakningen?','Can you show me the medicine package?'],
@@ -50,6 +51,7 @@ function translateSafe(s,a,b,items){
  if(a===b||wrongScript(s,a))return ''
  const one=isolated(s,items)
  if(one&&norm(s)===norm(one.names[languages[a]].split(' (')[0]))return one.names[languages[b]]
+ if(a===1&&['أنا أرغب في تناول الطعام','أنا أرغب في الأكل','أرغب في الأكل'].some(v=>norm(v)===norm(s)))return phrases[0][b]
  const known=local(s,a,b)
  if(known)return known
  for(const m of items){
@@ -73,6 +75,7 @@ function isolated(text,items){
  if(!t||/\p{N}/u.test(t))return null
  const found=items.filter(m=>!m.slug.startsWith('morfin')&&m.slug!=='hjertemagnyl'&&
   (Object.values(m.names).some(v=>clean(v.split(' (')[0])===t)||
+  (m.slug==='amlodipin'&&['املوديبين','املو ديبين','amlo dipin','amlo dipine'].includes(t))||
   (m.slug==='atorvastatin'&&['اتورفاستاتين','اتورفاستاتن','اتورڤاستاتين','اتورفا ستاتين','اتورفاستاتين','atorva statin','atorvastatine','atvastatin','atovastatin'].includes(t))))
  return found.length===1?found[0]:null
 }

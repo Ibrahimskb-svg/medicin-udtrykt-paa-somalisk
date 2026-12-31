@@ -42,7 +42,7 @@ function Conversation({language,items,text,close}){
     setPair(v===other?[pair[1],pair[0]]:pair.map((l,j)=>i===j?v:l));setValues(["",""]);setResult(null)
    }}>{languages.map((l,j)=><option key={l} value={l}>{names[j]}</option>)}</select></div>
    <div><textarea aria-label={c[4]} placeholder={c[4]} autoComplete="off" spellCheck={false} rows={2} maxLength={400} value={value} onChange={e=>edit(e.target.value)}/>
-   <VoiceSearchButton language={lang} text={text} onResult={edit}/></div>
+   <VoiceSearchButton language={lang} text={text} onResult={v=>{edit(v);const translated=translateSafe(v,a,b,medicines);if(translated)setResult({i,translation:translated})}}/></div>
    <div><select aria-label={c[10]} value="" onChange={e=>{if(e.target.value)edit(e.target.value)}}><option value="">{c[10]}</option>{phrases.map(p=><option key={p[2]} value={p[a]}>{p[a]}</option>)}</select>
    <button type="button" disabled={!value.trim()} onClick={()=>setResult({i,translation:translateSafe(value,a,b,medicines)})}>{c[5]} → {names[b]}</button></div>
    <div role="status">
