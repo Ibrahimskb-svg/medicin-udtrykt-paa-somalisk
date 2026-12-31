@@ -1,0 +1,27 @@
+const languages=['so','ar','da','en']
+const names=['Af-Soomaali','العربية','Dansk','English']
+const locales=['so-SO','ar-SA','da-DK','en-GB']
+const phrases=[
+ ['Waxaan rabaa inaan soo qaato daawadayda.','أريد استلام دوائي.','Jeg vil gerne hente min medicin.','I would like to collect my medicine.'],
+ ['Waxaan raadinayaa Atorvastatin.','أبحث عن أتورفاستاتين.','Jeg leder efter Atorvastatin.','I am looking for Atorvastatin.'],
+ ['Ma ii tusi kartaa baakadka daawada?','هل يمكنك أن تريني عبوة الدواء؟','Kan du vise mig medicinpakningen?','Can you show me the medicine package?'],
+ ['Ma ku celin kartaa?','هل يمكنك إعادة ما قلت؟','Kan du gentage det?','Could you repeat that?'],
+ ['Ma fahmin.','لم أفهم.','Jeg forstod det ikke.','I did not understand.'],
+ ['Waxaan u baahanahay turjubaan.','أحتاج إلى مترجم شفوي.','Jeg har brug for en tolk.','I need an interpreter.'],
+ ['Maxaa la yiraahdaa daawadan?','ما اسم الدواء؟','Hvad hedder medicinen?','What is the name of the medicine?'],
+ ['Ma ii qori kartaa magaca?','هل يمكنك كتابة الاسم لي؟','Kan du skrive navnet til mig?','Could you write the name down for me?']
+]
+const norm=s=>s.trim().toLowerCase().replace(/[.?!؟]+$/u,'').replace(/\s+/g,' ')
+function local(s,a,b){
+ return phrases.find(p=>norm(p[a])===norm(s))?.[b]
+}
+function matches(s,meds){
+ const words=norm(s).replace(/[ًٌٍَُِّْـ]/g,'').split(/[^\p{L}]+/u)
+ return meds.filter(m=>Object.values(m.names||{}).some(n=>!n.startsWith('أسبرين')&&words.includes(norm(n).split(' ')[0]))||words.includes(m.slug.split('_')[0])||
+ (m.slug==='atorvastatin'&&words.some(w=>['atorvastatine','atovastatin','atvastatin','أتورفاستاتين','اتورفاستاتين'].includes(w))))
+}
+module.exports={languages,names,locales,phrases,local,matches}
+function caution(s){
+ return /\p{N}|جرعة|مليغرام|ملغ|ميكروغرام|(?:^|[^\p{L}])(?:mg|ml|mcg|µg|milligram|dosis|dose|dosage|qiyaas|tablet\p{L}*|kiniin\p{L}*)(?!\p{L})/iu.test(s)
+}
+module.exports.caution=caution
