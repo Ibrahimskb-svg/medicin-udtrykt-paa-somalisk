@@ -29,3 +29,17 @@ console.log('PASS søgning og inhalator');
 for(const l of ['so','da','en','ar']){assert.equal(site.privacy[l].length,6);assert.equal(site.privacy[l][1].items.length,3);assert(site.bubble[l])}
 const scenes=require('./inhaler-scenes.json');for(const s of ['ventoline','symbicort'])for(const l of ['so','da','en','ar']){assert.equal(scenes[s][l].length,site.inhaler.steps[s][l].length);assert(scenes[s][l].every(v=>v.includes('<svg')&&!/https?:\/\/(?!www\.w3\.org)/.test(v)))}
 console.log('PASS persondata og animationer');
+
+const manifest=require('./media-manifest.json').files;
+const media=db.flatMap(m=>[m.audio.so,m.audio.ar]).concat(['da','so','en','ar'].map(l=>'guide-'+l+'.mp4'));
+assert.equal(new Set(media).size,54);
+assert(media.every(k=>manifest[k]));
+const registry=fs.readFileSync(__dirname+'/offline.js','utf8');
+if(registry.trim()!=='export default {};'){
+ for(const name of media){
+  const key=name.split('/').pop();
+  assert(registry.includes(JSON.stringify(key)+':require('+JSON.stringify('./assets/bundled/'+key)+')'));
+  assert(fs.existsSync(__dirname+'/assets/bundled/'+key));
+ }
+ console.log('PASS 50 offline tracks and 4 guides');
+}

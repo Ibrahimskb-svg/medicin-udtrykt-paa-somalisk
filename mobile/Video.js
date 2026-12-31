@@ -1,3 +1,4 @@
+import media from './offline';
 // Videoguiden afspilles inde i appen.
 import React,{useEffect,useRef,useState} from 'react';
 import {View,ActivityIndicator} from 'react-native';
@@ -26,6 +27,6 @@ function Playing({url,lang,retry}){
 }
 export default function Video({url,lang,label}){
  const [on,play]=useState(false),[attempt,set]=useState(0);
- if(on)return <Playing key={attempt} url={url} lang={lang} retry={()=>set(attempt+1)}/>;
+ if(on)return <Playing key={attempt} url={media[url.split('/').pop()]??url} lang={lang} retry={()=>set(attempt+1)}/>;
  return <Button accessibilityLabel={label} onPress={()=>play(true)} style={frame}><View style={{width:72,height:72,borderRadius:36,backgroundColor:ink,alignItems:'center',justifyContent:'center'}}><Glyph name="play" size={28} color="white"/></View></Button>
 }

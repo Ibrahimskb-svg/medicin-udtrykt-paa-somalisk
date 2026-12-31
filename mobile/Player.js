@@ -13,7 +13,15 @@ const downloads={
  ar:['تنزيل الصوت','حذف الصوت المحفوظ','تعذّر تنزيل الصوت','جارٍ التنزيل…']
 };
 const downloading=new Set();
-export default function Player({url,lang,open}){
+import media from './offline';
+export default function Player(props){
+ const {url,lang,open}=props;
+ const source=media[decodeURIComponent(url.split('/').pop())];
+ const [attempt,set]=useState(0);
+ if(source==null)return <Streaming {...props}/>;
+ return <Track key={url+attempt} url={source} c={labels[lang]} retry={()=>set(n=>n+1)} fallback={()=>open(url)}/>
+}
+function Streaming({url,lang,open}){
  const [attempt,set]=useState(0),[busy,wait]=useState(false);
  const file=React.useMemo(()=>new File(Paths.document,'sm-v1-'+url.split('/').pop()),[url]);
  const [offline,save]=useState(()=>file.exists&&file.size>0);

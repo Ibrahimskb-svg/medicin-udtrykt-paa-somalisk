@@ -6,6 +6,8 @@ import {WebView} from 'react-native-webview';
 import {matchMedicineFromText} from './medicine-photo-match';
 import {base,html} from './ocr-page';
 import {Text,Button,Glyph,green} from './ui';
+import {File,Paths} from 'expo-file-system';
+const network={da:'Tjek internetforbindelsen, eller skriv navnet i søgefeltet.',so:'Hubi internetka ama qor magaca daawada.',ar:'تحقق من اتصال الإنترنت أو اكتب اسم الدواء.',en:'Check your connection or type the medicine name.'};
 const words={
  da:['Giv SomaliMed adgang til kameraet i Indstillinger','Åbn Indstillinger','Annuller'],
  en:['Allow SomaliMed to use the camera in Settings','Open Settings','Cancel'],
@@ -14,7 +16,7 @@ const words={
 };
 export default function Camera({lang,ui,onFound,title,intro,align}){
  const [photo,setPhoto]=useState(null),busy=!!photo,view=useRef(null),sent=useRef(false),lock=useRef(false);
- const fail=()=>{setPhoto(null);Alert.alert(ui.photoErrorGeneric)};
+ const fail=()=>{setPhoto(null);Alert.alert(ui.photoErrorGeneric,network[lang])};
  useEffect(()=>{if(!photo)return;const id=setTimeout(fail,60000);return ()=>clearTimeout(id)},[photo]);
  async function shoot(){
   if(busy||lock.current)return;
@@ -24,6 +26,11 @@ export default function Camera({lang,ui,onFound,title,intro,align}){
    if(!(await ImagePicker.requestCameraPermissionsAsync()).granted)return Alert.alert(w[0],undefined,[{text:w[2],style:'cancel'},{text:w[1],onPress:()=>Linking.openSettings()}]);
    const r=await ImagePicker.launchCameraAsync({mediaTypes:['images'],quality:.5,base64:true,exif:false});
    const b=!r.canceled&&r.assets?.[0]?.base64;
+   const uri=r.assets?.[0]?.uri;
+   if(uri?.startsWith(Paths.cache.uri+'/')||uri?.startsWith(Paths.cache.uri.replace(/\/$/,'')+'/')){
+    try{new File(uri).delete()}catch{}
+   }
+   if(!r.canceled&&!b)return fail();
    if(b){sent.current=false;setPhoto(b)}
   }catch{Alert.alert(ui.photoErrorGeneric)}finally{lock.current=false}
  }
