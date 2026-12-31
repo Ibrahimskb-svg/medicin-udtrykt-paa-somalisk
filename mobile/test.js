@@ -43,3 +43,5 @@ if(registry.trim()!=='export default {};'){
  }
  console.log('PASS 50 offline tracks and 4 guides');
 }
+for(const [q,expected] of [['Morfin',null],['Morfin injektion','morfin_injektion'],['Morfin 10 mg tabletter','morfin_tablet'],['Panodil Ipren',null],['Morfin injektion tabletter',null]])assert.equal(match(q)?.slug??null,expected,q);
+console.log('PASS ambiguous camera matches');

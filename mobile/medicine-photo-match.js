@@ -61,28 +61,25 @@ function containsWholeWord(haystack, needle) {
   return new RegExp(`\\b${escaped}\\b`).test(haystack);
 }
 
-// Returnerer { slug, alias } for det første kendte lægemiddel, hvis navn eller
-// handelsnavn findes i den OCR'ede tekst — eller null hvis intet sikkert match.
-// Morfin tablet/injektion deler samme generiske navn ("morfin"); et OCR-fund af
-// blot "morfin" antages at være tabletformen, da det er langt den almindeligste
-// form en patient selv håndterer derhjemme (injektion gives typisk klinisk).
+// Lad brugeren søge manuelt ved flere mulige fund eller uklar form.
 export function matchMedicineFromText(ocrText) {
-  const text = ocrText || "";
-  // Stort I og lille l ser ens ud i mange skrifttyper, så "Ipren" kan blive læst
-  // som "lpren". Findes intet i teksten, som den står, prøves ordene med I forrest.
-  return matchText(text) || matchText(text.replace(/(^|[^\p{L}])[l1|](?=\p{L})/gu, "$1I"));
-}
-
-function matchText(text) {
-  const normalized = normalize(text);
-  if (!normalized) return null;
-
-  for (const [slug, aliases] of Object.entries(MEDICINE_ALIASES)) {
-    for (const alias of aliases) {
-      if (containsWholeWord(normalized, normalize(alias))) {
-        return { slug, alias };
-      }
-    }
+  const raw=ocrText || "";
+  const variants=[raw,raw.replace(/(^|[^\p{L}])[l1|](?=\p{L})/gu,"$1I")].map(normalize);
+  const hits=new Map();
+  for(const [slug,aliases] of Object.entries(MEDICINE_ALIASES)){
+    const alias=aliases.find(a=>variants.some(t=>containsWholeWord(t,normalize(a))));
+    if(alias)hits.set(slug,alias);
   }
-  return null;
+  if(hits.has("morfin_tablet")||hits.has("morfin_injektion")){
+    const text=variants[0];
+    const inj=/\b(?:injektion\w*|inj|injection\w*)\b/.test(text);
+    const tablet=/\b(?:depot)?tablet(?:ter|s)?\b/.test(text);
+    if(inj===tablet)return null;
+    hits.delete("morfin_tablet");
+    hits.delete("morfin_injektion");
+    hits.set(inj?"morfin_injektion":"morfin_tablet","morfin");
+  }
+  if(hits.size!==1)return null;
+  const [slug,alias]=hits.entries().next().value;
+  return {slug,alias};
 }
