@@ -1,5 +1,6 @@
+const catalog=require('./names.json')
 const http=require('node:http')
-const {languages,wrongScript}=require('./core')
+const {languages,wrongScript,isolated}=require('./core')
 function pcm(buf){
  if(buf.toString('ascii',0,4)!=='RIFF'||buf.toString('ascii',8,12)!=='WAVE')throw Error('wav')
  let valid=false
@@ -33,9 +34,19 @@ function server(key,recognize){
    for await(const part of req){raw+=part;if(raw.length>800000)throw Error()}
    const {a,audio}=JSON.parse(raw)
    if(!Number.isInteger(a)||!languages[a]||typeof audio!=='string')throw Error()
-   const result=(await recognize(pcm(Buffer.from(audio,'base64')),languages[a])).text.trim()
+   const samples=pcm(Buffer.from(audio,'base64'))
+   const result=(await recognize(samples,languages[a])).text.trim()
    if(!result)throw Error('empty')
-   if(wrongScript(result,a))throw Error('script')
+   if(wrongScript(result,a)){
+    const match=isolated(result,catalog)
+    if(match)return res.end(JSON.stringify({candidate:match.slug,heard:result}))
+    throw Error('script')
+   }
+   if(a===0&&!/[0-9]/.test(result)&&result.trim().split(/\s+/).length===1&&!isolated(result,catalog)&&samples.length<48000){
+    const alt=(await recognize(samples,'da')).text.trim()
+    const candidate=isolated(alt,catalog)
+    if(candidate)return res.end(JSON.stringify({candidate:candidate.slug,heard:result}))
+   }
    res.end(JSON.stringify({result}))
   }catch(e){res.writeHead(422).end(JSON.stringify({reason:['script','silence','empty','format','wav','size'].includes(e.message)?e.message:'model'}))}finally{busy=false}
  })

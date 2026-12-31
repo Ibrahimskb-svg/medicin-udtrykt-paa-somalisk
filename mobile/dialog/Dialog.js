@@ -29,6 +29,8 @@ export default function Dialog(){
  const [langs,L]=useState([0,2]),[fields,F]=useState(['','']),[original,H]=useState(['','']),[panel,P]=useState(''),[turn,T]=useState(0),[chosen,C]=useState(null),[result,R]=useState(''),[state,S]=useState(''),[query,Q]=useState('')
  const rec=useAudioRecorder(wav),timer=useRef(),generation=useRef(0),lock=useRef(false),controller=useRef(),scroll=useRef()
  const live=useAudioRecorderState(rec,150)
+ const searchBox=useRef(null)
+ const [candidate,D]=useState(null)
  const [status,Status]=useState('Tjekker mikrofonforbindelsen …'),[error,E]=useState('')
  async function ping(){
   if(!host||!key)return false
@@ -48,7 +50,7 @@ export default function Dialog(){
  const {blocked,suggestions}=review(wrongScript(input,a)?'':input,meds)
  const update=(pair,i,value)=>pair.map((v,j)=>i===j?value:v)
  function edit(i,text,heard=false){
-  Speech.stop();E('');T(i);C(null);R('');F(old=>update(old,i,text))
+  Speech.stop();D(null);E('');T(i);C(null);R('');F(old=>update(old,i,text))
   if(heard||!text)H(old=>update(old,i,text))
  }
  async function cleanup(){
@@ -58,7 +60,7 @@ export default function Dialog(){
   try{await setAudioModeAsync({allowsRecording:false})}catch{}
  }
  function reset(){
-  E('');generation.current++;controller.current?.abort();Speech.stop();F(['','']);H(['','']);C(null);R('');P('');Q('');Keyboard.dismiss()
+  D(null);E('');generation.current++;controller.current?.abort();Speech.stop();F(['','']);H(['','']);C(null);R('');P('');Q('');Keyboard.dismiss()
   if(lock.current)cleanup().finally(()=>{lock.current=false;S('')})
  }
  useEffect(()=>{
@@ -69,7 +71,7 @@ export default function Dialog(){
   if(lock.current)return
   if(!host||!key)return Alert.alert('Start Dialog med den nye testfil på Mac’en.')
   const n=generation.current
-  lock.current=true;E('');S('connect');T(i);Keyboard.dismiss();Speech.stop();C(null);R('');P('')
+  lock.current=true;D(null);E('');S('connect');T(i);Keyboard.dismiss();Speech.stop();C(null);R('');P('')
   try{
    if(!await ping())throw Error('Mac’en svarer ikke. Vent på “Mikrofon klar” i Terminal. Kontrollér samme wi-fi og adgang til lokalt netværk i Expo Go.')
    if(n!==generation.current)return
@@ -93,9 +95,14 @@ export default function Dialog(){
    const audio=await new File(rec.uri).base64()
    if(n!==generation.current)return
    const response=await fetch(host+'/turn',{method:'POST',signal:ctrl.signal,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({a:langs[i],audio})})
-   const {result,reason}=await response.json()
-   if(!response.ok||!result)throw Error(({script:'Forkert skriftsprog. Prøv igen på '+names[langs[i]]+'.',silence:'Ingen tydelig lyd. Tal tættere på mikrofonen.',empty:'Ingen ord genkendt. Prøv igen.',format:'Lydformatet kunne ikke læses. Optag mindst ét sekund.',wav:'Ukendt optageformat.',model:'Talemodellen kunne ikke genkende talen.'})[reason]||'Ingen tekst modtaget.')
-   if(wrongScript(result,langs[i]))throw Error('Forkert skriftsprog. Prøv igen.')
+   const {result,reason,candidate:slug,heard}=await response.json()
+   if(n!==generation.current)return
+   if(slug){
+    const med=meds.find(m=>m.slug===slug)
+    if(med){D({med,heard,i});return}
+   }
+   if(!response.ok||!result)throw Error(({script:'Jeg kunne ikke genkende navnet. Skriv de første bogstaver i søgefeltet.',silence:'Ingen tydelig lyd. Tal tættere på mikrofonen.',empty:'Ingen ord genkendt. Prøv igen.',format:'Lydformatet kunne ikke læses. Optag mindst ét sekund.',wav:'Ukendt optageformat.',model:'Talemodellen kunne ikke genkende talen.'})[reason]||'Ingen tekst modtaget.')
+   if(wrongScript(result,langs[i]))throw Error('Jeg kunne ikke genkende navnet.')
    if(n===generation.current)edit(i,result,true)
   }catch(e){if(n===generation.current)E(e.name==='AbortError'?'Mac’en svarede ikke inden 60 sekunder.':e.message)}
   finally{clearTimeout(limit);await cleanup();if(n===generation.current){lock.current=false;S('')}}
@@ -124,8 +131,14 @@ export default function Dialog(){
  <TextInput multiline autoCorrect={false} spellCheck={false} autoCapitalize="none" placeholderTextColor="#51665f" selectionColor={green} maxLength={400} accessibilityLabel={names[l]} editable={!busy} value={fields[i]} onChangeText={v=>edit(i,v)} style={{...type(l),flex:1,minHeight:92,maxHeight:210,padding:9,fontSize:19,textAlignVertical:"top"}} placeholder={['Hadal ama qor','تحدّث أو اكتب','Tal eller skriv','Speak or type'][l]}/>
  <Btn dark disabled={busy&&!recording} access={recording?'Stop':'Mikrofon '+names[l]} onPress={()=>recording?stop(i,generation.current):start(i)}>
  {recording?'Stop':<View style={{width:24,height:31,alignItems:'center'}}><View style={{width:12,height:19,borderRadius:8,borderWidth:2,borderColor:'white'}}/><View style={{width:22,height:13,borderWidth:2,borderTopWidth:0,borderBottomLeftRadius:14,borderBottomRightRadius:14,borderColor:'white',marginTop:-8}}/><View style={{height:6,width:2,backgroundColor:'white'}}/></View>}</Btn></View>
+ {candidate?.i===i&&!busy&&<View style={{...card,backgroundColor:'white'}}>
+ <Text style={type(l)}>{['Ma daawadan ayaad raadinaysaa?','هل هذا هو الدواء؟','Mener du dette lægemiddel?','Is this the medicine?'][l]}</Text>
+ <Text style={{...type(l),fontWeight:'700',fontSize:22}}>{label(candidate.med,l)}</Text>
+ <Text>Genkendt som “{candidate.heard}”</Text>
+ <View style={row}><Btn dark onPress={()=>{edit(i,label(candidate.med,l));show(candidate.med,i);R(label(candidate.med,langs[1-i]))}}>{['Haa','نعم','Ja','Yes'][l]}</Btn>
+ <Btn onPress={()=>D(null)}>{['Maya','لا','Nej','No'][l]}</Btn></View></View>}
  {original[i]&&original[i]!==fields[i]?<Text style={type(l)}>“{original[i]}”</Text>:null}
- {turn===i&&error!==''&&<Text accessibilityRole="alert" style={{color:'#8c1818'}}>{error}</Text>}
+ {turn===i&&error!==''&&<View style={{...card,backgroundColor:'white'}}><Text accessibilityRole="alert" style={type(l)}>{error}</Text><Btn dark onPress={()=>{Q('');searchBox.current?.focus()}}>Vis medicinlisten ↓</Btn></View>}
  {wrongScript(fields[i],l)&&<Text style={{color:'#8c1818'}}>Skift tastatur med globussen på din iPhone. Brug latinske bogstaver til {names[l]}.</Text>}
  {turn===i&&busy&&<View style={{padding:12,borderRadius:14,backgroundColor:recording?'#8f2132':green}}>
  <Text style={{fontWeight:'700',color:'white'}}>{recording?(live.isRecording?'● Optager '+names[l]+'   '+Math.floor(live.durationMillis/1000)+' / 15 sek.':'Venter på mikrofon …'):state==='connect'?'Forbinder til Mac …':state==='permission'?'Åbner mikrofon …':'Genkender tale på '+names[l]+' …'}</Text>
@@ -153,7 +166,7 @@ export default function Dialog(){
  </>}
  </View>})}
  <Text style={{...type(a),fontWeight:'800',fontSize:21}}>{['Daawooyinka','الأدوية','Lægemidler','Medicines'][a]} ({list.length})</Text>
- <TextInput editable={!busy} value={query} onChangeText={Q} placeholder="Atorvastatin, Metformin …" style={{...type(a),backgroundColor:'white',padding:14,borderRadius:16}}/>
+ <TextInput ref={searchBox} editable={!busy} value={query} onChangeText={Q} placeholder="Atorvastatin, Metformin …" style={{...type(a),backgroundColor:'white',padding:14,borderRadius:16}}/>
  {!list.length&&<Btn onPress={()=>link('https://www.indlaegsseddel.dk/')}>Indlaegsseddel.dk ↗</Btn>}
  {list.map(m=><Btn key={m.slug} disabled={busy} onPress={()=>{edit(turn,label(m,a));show(m,turn);scroll.current?.scrollTo({y:0})}}><View style={{...row,paddingVertical:8,flexWrap:'nowrap'}}><Icon slug={m.slug} size={37}/><View style={{flex:1}}><Text style={{...type(a),fontWeight:'700'}}>{label(m,a)}</Text><Text style={type(b)}>{label(m,b)}</Text></View><Text>›</Text></View></Btn>)}
  </ScrollView>

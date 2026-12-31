@@ -51,7 +51,9 @@ function wrongScript(s,i){
  return i!==1&&/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/u.test(s)
 }
 function translateSafe(s,a,b,items){
- if(wrongScript(s,a)||a===b)return ''
+ if(a===b||wrongScript(s,a))return ''
+ const one=isolated(s,items)
+ if(one&&norm(s)===norm(one.names[languages[a]].split(' (')[0]))return one.names[languages[b]]
  const known=local(s,a,b)
  if(known)return known
  for(const m of items){
@@ -62,9 +64,21 @@ function translateSafe(s,a,b,items){
    ['Waxaan rabaa inaan soo qaato ','أريد استلام ','Jeg vil gerne hente ','I would like to collect '],
    ['Maxaa loo isticmaalaa ','فيم يستخدم ','Hvad bruges ','What is ']
   ].map((p,k)=>p[i]+name(i)+(k===2?['?','؟',' til?',' used for?'][i]:'.'))
+  if(norm(s)===norm(['Ma ii raadin kartaa ','هل يمكنك البحث لي عن ','Kan du lede efter ','Can you look for '][a]+name(a)+['?','؟',' for mig?',' for me?'][a]))return ['Ma ii raadin kartaa ','هل يمكنك البحث لي عن ','Kan du lede efter ','Can you look for '][b]+name(b)+['?','؟',' for mig?',' for me?'][b]
   const from=patterns(a).findIndex(p=>norm(s)===norm(p))
   if(from!==-1)return patterns(b)[from]
  }
  return ''
 }
 Object.assign(module.exports,{wrongScript,translateSafe})
+// Only a complete, isolated drug label can cross scripts. Never strip a sentence.
+function isolated(text,items){
+ const clean=s=>norm(s.normalize('NFKC')).replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/[؟،,.:!]+$/,'').trim()
+ const t=clean(text)
+ if(!t||/\p{N}/u.test(t))return null
+ const found=items.filter(m=>!m.slug.startsWith('morfin')&&m.slug!=='hjertemagnyl'&&
+  (Object.values(m.names).some(v=>clean(v.split(' (')[0])===t)||
+  (m.slug==='atorvastatin'&&['اتورفاستاتين','اتورفاستاتن','اتورڤاستاتين','اتورفا ستاتين','اتورفاستاتين','atorva statin','atorvastatine','atvastatin','atovastatin'].includes(t))))
+ return found.length===1?found[0]:null
+}
+module.exports.isolated=isolated

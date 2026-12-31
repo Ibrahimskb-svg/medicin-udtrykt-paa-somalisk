@@ -93,3 +93,15 @@ arabic.listen(0,'127.0.0.1',async()=>{
  console.log('Ready signal and script filtering passed')
  }finally{arabic.close()}
 })
+const {isolated}=require('./core')
+for(const x of ['أتورفاستاتين','اتورفاستاتين','أتورڤاستاتين','Atorvastatin','Atvastatin'])assert.equal(isolated(x,meds)?.slug,'atorvastatin')
+for(const x of ['لا أريد أتورفاستاتين','أتورفاستاتين ٤٠','مورفين','دواء','atorvastatin metformin'])assert.equal(isolated(x,meds),null)
+assert.equal(translateSafe('Kan du lede efter atorvastatin for mig?',2,0,meds),'Ma ii raadin kartaa Atorvastatin?')
+const spoken=server('secret',async()=>({text:'أتورفاستاتين'}))
+spoken.listen(0,'127.0.0.1',async()=>{
+ try{
+ const r=await fetch('http://127.0.0.1:'+spoken.address().port+'/turn',{method:'POST',headers:{Authorization:'Bearer secret'},body:JSON.stringify({a:0,audio:wav.toString('base64')})})
+ assert.equal((await r.json()).candidate,'atorvastatin')
+ console.log('Arabic spelling in Somali mode yields confirmation only')
+ }finally{spoken.close()}
+})
