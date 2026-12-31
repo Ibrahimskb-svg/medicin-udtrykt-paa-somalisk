@@ -1,0 +1,136 @@
+{
+  "da": [
+    {
+      "title": "Hvem står bag?",
+      "items": [
+        "SomaliMed er udviklet af Ibrahim Dahir Hanaf. Du kan skrive til Ibrahim_skb@live.dk om dine oplysninger. Undlad at sende CPR-nummer, recepter, journaler eller andre fortrolige dokumenter."
+      ]
+    },
+    {
+      "title": "Hvad gemmes på din telefon?",
+      "items": [
+        "Du kan læse og søge uden at oprette en konto. Appen søger i sit eget medicinkatalog. Din medicinliste, de valgte tidspunkter, dit sprog, tekststørrelse og eventuelt byvalg gemmes lokalt i telefonens sikre lager. Enheden håndterer de lokale påmindelser. Du kan fjerne medicin eller rydde listen i appen. Fjern også eventuelle planlagte påmindelser separat. Du styrer notifikationer i telefonens indstillinger.",
+        "Vælger du at udskrive eller gemme en oversigt, kan den indeholde helbredsoplysninger. Du bestemmer selv, hvor den gemmes, og hvem du deler den med. En gemt PDF slettes ikke, når du rydder listen."
+      ]
+    },
+    {
+      "title": "Kamera, søgning og lyd",
+      "items": [
+        "Når du selv vælger kameraet, beder appen om adgang til at fotografere en æske. Tag kun et billede af navnet, og dæk etiketter med navn og CPR-nummer. Tekstgenkendelsen udføres på telefonen. Appen henter software og sprogfiler fra nettet til genkendelsen. Den forsøger at slette den midlertidige kamerafil fra appens cache. Du kan altid skrive navnet i stedet. Kontrollér navnet mod æsken.",
+        "Mikrofonknappen hjælper dig med at bruge tastaturets diktering. Tastaturet og telefonens indstillinger bestemmer, hvordan tale behandles. SomaliMed optager ikke selv en lydfil af søgningen. Dansk og engelsk oplæsning bruger enhedens talefunktion. I testudgaven kan afspilning hente lyd og video fra SomaliMed. En lydfiladresse kan afsløre, hvilket lægemiddel du har valgt. I den forberedte installationspakke følger optagelser og videoer med."
+      ]
+    },
+    {
+      "title": "Kontakt og chat",
+      "items": [
+        "Du vælger selv, om du vil kontakte mig. Skriv kun det nødvendige. Brug ikke kontaktformularen eller chatten til akut hjælp.",
+        "I kontaktformularen sender du navn, by, besked og eventuelt e-mail og telefonnummer. Formularen sender også beskedtype og sprogvalg til SomaliMed. Beskeden formidles via Ibrahimdh.dk til mailbehandling. En e-mailadresse kan bruges til en kvittering og til svar.",
+        "Ved en oplevelse til mulig offentliggørelse skal du oplyse e-mail. Hvis oplevelsen godkendes, kan besked, navn og by blive vist på hjemmesiden. E-mailen vises ikke offentligt. Skriv ikke private helbredsoplysninger i en oplevelse.",
+        "Chatten leveres af Crisp. Når du starter den, kan Crisp behandle dine beskeder samt tekniske oplysninger om forbindelsen og chatsessionen. Appen husker lokalt, at du har valgt at starte chatten. Skriv til mig, hvis du vil bede om indsigt eller sletning.",
+        "Netværkstjenester modtager tekniske oplysninger som IP-adresse, når telefonen henter indhold. Hvis du åbner et eksternt link eller vælger WhatsApp, kan den valgte tjeneste modtage linket og oplysninger om det valgte lægemiddel. Del kun det, du ønsker, at modtageren ser."
+      ]
+    },
+    {
+      "title": "Dine muligheder",
+      "items": [
+        "Du kan kontakte mig for at få oplysninger om behandlingen eller bede om indsigt, rettelse, sletning eller begrænsning. Afhængigt af behandlingen kan du også gøre indsigelse, bede om en kopi til overførsel eller trække et samtykke tilbage. Du kan klage til Datatilsynet."
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "About the app",
+      "items": [
+        "SomaliMed is developed by Ibrahim Dahir Hanaf. Contact Ibrahim_skb@live.dk. Do not send CPR numbers, prescriptions or confidential documents."
+      ]
+    },
+    {
+      "title": "On your device",
+      "items": [
+        "No account is needed. Searches use a local catalogue. Your list, times, language, text size, selected city and chat choice are stored locally. Remove reminders separately. Clearing the list does not erase exported PDFs."
+      ]
+    },
+    {
+      "title": "Camera and audio",
+      "items": [
+        "Cover personal labels. Recognition runs on the phone and downloads software and language files. The app attempts to remove the temporary photo. Check the result or type the name. Keyboard dictation and Danish and English speech use device services. In the preview, media requests can reveal a medicine name and IP address to the server."
+      ]
+    },
+    {
+      "title": "Contact and chat",
+      "items": [
+        "Messages go via SomaliMed and Ibrahimdh.dk for email processing. Name, city, text, category, language and optional email and phone are sent. Email can be used for a receipt and reply. Stories require email. Approved stories may show your text, name and city publicly. Do not include health details. Crisp processes chat messages and technical session data when you start a chat. Never use chat for emergencies. Sharing links via WhatsApp may reveal the medicine."
+      ]
+    },
+    {
+      "title": "Your choices",
+      "items": [
+        "Contact us about access, correction, erasure, restriction, objection, portability or withdrawal of consent where applicable. You may complain to Datatilsynet."
+      ]
+    }
+  ],
+  "so": [
+    {
+      "title": "Ku saabsan abka",
+      "items": [
+        "SomaliMed waxaa sameeyay Ibraahim Daahir Xanaf. Kala xiriir Ibrahim_skb@live.dk. Ha soo dirin lambarka CPR, warqad dawo ama dukumenti sir ah."
+      ]
+    },
+    {
+      "title": "Telefoonkaaga",
+      "items": [
+        "Uma baahnid akoon. Raadintu waxay isticmaashaa liis ku jira telefoonka. Liiskaaga, waqtiyada, luuqadda, cabbirka qoraalka, magaalada iyo doorashada wada sheekaysiga ayaa ku kaydsan telefoonka. Xusuusinnada gooni u tirtir. Tirtiridda liiska ma tirtirto PDF aad kaydisay."
+      ]
+    },
+    {
+      "title": "Kaamirada iyo codka",
+      "items": [
+        "Qari magacaaga iyo lambarka CPR. Telefoonka ayaa akhriya qoraalka sawirka isagoo internetka ka soo dejinaya barnaamij iyo faylal luuqadeed. Abku wuxuu isku dayaa inuu tirtiro sawirka ku meelgaarka ah. Hubi natiijada ama qor magaca. Codka kiiboodhka iyo akhriska afafka deenishka iyo ingiriisiga waxaa maamula telefoonka. Marka aad tijaabinayso abka, adeegga codka iyo muuqaalka ayaa arki kara magaca dawada iyo cinwaanka IP."
+      ]
+    },
+    {
+      "title": "Xiriirka",
+      "items": [
+        "Foomku wuxuu SomaliMed iyo Ibrahimdh.dk u gudbiyaa magaca, magaalada, farriinta, nooca, luuqadda iyo haddii aad bixiso iimaylka iyo telefoonka. Waxaa laguugu soo diri karaa xaqiijin iyo jawaab. Sheekadaada waxaa loo baahan yahay iimayl. Haddii la oggolaado, magaca, magaalada iyo sheekada waa la daabici karaa. Ha ku darin xog caafimaad. Crisp waxay maamushaa farriimaha iyo xogta farsamada markaad bilowdo wada sheekaysiga. Ha u isticmaalin xaalad degdeg ah. WhatsApp waxaa loo gudbin karaa magaca dawada markaad wadaagto xiriir."
+      ]
+    },
+    {
+      "title": "Xuquuqdaada",
+      "items": [
+        "Nala soo xiriir si aad u hesho, u saxdo ama u tirtirto xogta, u xaddiddo isticmaalkeeda, uga soo horjeedsato, u wareejiso ama ugala noqoto oggolaanshaha marka ay khusayso. Waxaad u caban kartaa Datatilsynet."
+      ]
+    }
+  ],
+  "ar": [
+    {
+      "title": "عن التطبيق",
+      "items": [
+        "طوّر إبراهيم طاهر حنف تطبيق SomaliMed. للتواصل Ibrahim_skb@live.dk. لا ترسل الرقم الشخصي CPR أو الوصفات أو المستندات السرية."
+      ]
+    },
+    {
+      "title": "على هاتفك",
+      "items": [
+        "لا تحتاج إلى حساب. يتم البحث في دليل محلي. تُحفظ قائمة الأدوية والأوقات واللغة وحجم النص والمدينة واختيار الدردشة على جهازك. احذف التذكيرات بشكل منفصل. حذف القائمة لا يحذف ملفات PDF المحفوظة."
+      ]
+    },
+    {
+      "title": "الكاميرا والصوت",
+      "items": [
+        "أخفِ بياناتك الشخصية. تتم قراءة النص على الهاتف بعد تنزيل برامج وملفات لغوية. يحاول التطبيق حذف الصورة المؤقتة. تحقّق من النتيجة أو اكتب الاسم. يستخدم الإملاء والقراءة بالدنماركية والإنجليزية خدمات الجهاز. في النسخة التجريبية قد يكشف طلب الوسائط اسم الدواء وعنوان IP للخادم."
+      ]
+    },
+    {
+      "title": "التواصل",
+      "items": [
+        "تنتقل بيانات النموذج عبر SomaliMed وIbrahimdh.dk للبريد الإلكتروني وتشمل الاسم والمدينة والنص والنوع واللغة والبريد والهاتف إن أدخلتهما. يمكن إرسال تأكيد ورد بالبريد. مشاركة التجربة تتطلب بريداً إلكترونياً وقد يُنشر النص والاسم والمدينة بعد الموافقة. لا تذكر بيانات صحية. تعالج Crisp الرسائل وبيانات الجلسة التقنية عند بدء الدردشة. لا تستخدمها للطوارئ. مشاركة الروابط عبر واتساب قد تكشف اسم الدواء."
+      ]
+    },
+    {
+      "title": "حقوقك",
+      "items": [
+        "تواصل معنا لطلب الاطلاع أو التصحيح أو الحذف أو التقييد أو الاعتراض أو نقل البيانات أو سحب الموافقة حسب الحالة. يمكنك تقديم شكوى إلى Datatilsynet."
+      ]
+    }
+  ]
+}
