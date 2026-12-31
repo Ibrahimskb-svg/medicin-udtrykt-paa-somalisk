@@ -1,0 +1,19 @@
+name: SomaliMed iPhone preview
+on:
+  push:
+    branches: ['app/somalimed-expo']
+    paths: ['mobile/.eas/workflows/iphone.yml']
+jobs:
+  preview:
+    environment: preview
+    steps:
+      - uses: eas/checkout
+      - name: Test SomaliMed and publish iOS preview
+        run: |
+          set -eu
+          if [ -f mobile/App.js ]; then cd mobile; fi
+          npm ci --no-fund --no-audit
+          npm test
+          npx expo install expo-updates
+          node -e "let c=require('./app.json'); c.expo.runtimeVersion={policy:'sdkVersion'}; c.expo.updates={url:'https://u.expo.dev/'+c.expo.extra.eas.projectId}; require('fs').writeFileSync('app.json',JSON.stringify(c))"
+          npx --yes eas-cli@latest update --branch iphone-preview --platform ios --environment preview --message 'SomaliMed iPhone preview' --non-interactive
