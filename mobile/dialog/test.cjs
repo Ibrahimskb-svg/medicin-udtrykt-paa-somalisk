@@ -105,3 +105,8 @@ spoken.listen(0,'127.0.0.1',async()=>{
  console.log('Arabic spelling in Somali mode yields confirmation only')
  }finally{spoken.close()}
 })
+for(const word of ['Amlodipin','Amlodipine','أملوديبين','املوديبين','أملو ديبين'])assert.equal(isolated(word,meds)?.slug,'amlodipin')
+assert.equal(translateSafe('Amlodipin',0,2,meds),'Amlodipin')
+assert.equal(translateSafe('أنا أرغب في الأكل',1,2,meds),'Jeg har lyst til at spise.')
+assert.equal(translateSafe('أنا أتوىستين',1,2,meds),'')
+assert.equal(isolated('أنا أتوىستين',meds),null)

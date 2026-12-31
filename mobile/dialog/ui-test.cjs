@@ -26,6 +26,7 @@ const press=async name=>{const btn=tree.find(n=>n.p&&(n.p.access===name||n.p.chi
  await press('Ryd');await press('Mikrofon Af-Soomaali')
  assert.ok(tree.some(x=>typeof x==='string'&&x.includes('2 / 15')))
  await press('Stop');assert.equal(field(0).value,answer)
+ await press('Ryd');answer='Amlodipin';await press('Mikrofon Af-Soomaali');await press('Stop');assert.equal(field(0).value,answer);assert.ok(tree.includes('Dansk'));assert.ok(tree.includes('Amlodipin'))
  await press('Ryd');answer='دواء';await press('Mikrofon Af-Soomaali');await press('Stop')
  assert.equal(field(0).value,'');assert.ok(tree.includes('Jeg kunne ikke genkende navnet.'))
  await press('Ryd');answer={candidate:'atorvastatin',heard:'أتورفاستاتين'};await press('Mikrofon Af-Soomaali');await press('Stop')

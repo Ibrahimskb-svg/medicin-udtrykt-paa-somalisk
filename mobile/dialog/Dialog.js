@@ -103,7 +103,11 @@ export default function Dialog(){
    }
    if(!response.ok||!result)throw Error(({script:'Jeg kunne ikke genkende navnet. Skriv de første bogstaver i søgefeltet.',silence:'Ingen tydelig lyd. Tal tættere på mikrofonen.',empty:'Ingen ord genkendt. Prøv igen.',format:'Lydformatet kunne ikke læses. Optag mindst ét sekund.',wav:'Ukendt optageformat.',model:'Talemodellen kunne ikke genkende talen.'})[reason]||'Ingen tekst modtaget.')
    if(wrongScript(result,langs[i]))throw Error('Jeg kunne ikke genkende navnet.')
-   if(n===generation.current)edit(i,result,true)
+   if(n===generation.current){
+    edit(i,result,true)
+    const translated=translateSafe(result,langs[i],langs[1-i],meds)
+    R(translated||'unknown')
+   }
   }catch(e){if(n===generation.current)E(e.name==='AbortError'?'Mac’en svarede ikke inden 60 sekunder.':e.message)}
   finally{clearTimeout(limit);await cleanup();if(n===generation.current){lock.current=false;S('')}}
  }
