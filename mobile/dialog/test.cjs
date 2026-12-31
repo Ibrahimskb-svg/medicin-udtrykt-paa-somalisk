@@ -35,3 +35,10 @@ assert.deepEqual(matches('kolesterol',meds),[])
 for(const m of meds)for(const name of Object.values(m.names))if(!name.startsWith('أسبرين'))assert.ok(matches(name,meds).includes(m),name)
 console.log('Atvastatin, no symptom-only guess and all localized labels passed')
 assert.deepEqual(matches('أسبرين',meds),[])
+const {review}=require('./core')
+for(const x of ['ikke atorvastatin','لا أريد أتورفاستاتين','ma rabo atorvastatin','not Atvastatin','Atvastatin ٤٠','morfin','metformin og atorvastatin']){
+ assert.ok(review(x,meds).blocked,x)
+ assert.deepEqual(review(x,meds).suggestions,[])
+}
+assert.equal(review('Jeg skal bruge Atvastatin demod kolesterolen',meds).suggestions[0].slug,'atorvastatin')
+console.log('8 confirmation and stop checks passed')

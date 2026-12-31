@@ -25,3 +25,10 @@ function caution(s){
  return /\p{N}|جرعة|مليغرام|ملغ|ميكروغرام|(?:^|[^\p{L}])(?:mg|ml|mcg|µg|milligram|dosis|dose|dosage|qiyaas|tablet\p{L}*|kiniin\p{L}*)(?!\p{L})/iu.test(s)
 }
 module.exports.caution=caution
+function review(s,meds){
+ const found=matches(s,meds)
+ const uncertain=/(?:^|[^\p{L}])(?:ikke|ingen|aldrig|nej|not|never|no|don't|isn't|لا|ليس|لم|مش|مو|بدون|maya|ma|aan|uma|allerg\p{L}*|xasaasiyad\p{L}*|حساسية)(?!\p{L})/iu.test(s)
+ const blocked=found.length>0&&(uncertain||found.length>1||caution(s))
+ return {blocked,suggestions:blocked?[]:found}
+}
+module.exports.review=review
