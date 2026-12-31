@@ -26,9 +26,24 @@ function caution(s){
 }
 module.exports.caution=caution
 function review(s,meds){
- const found=matches(s,meds)
+ const found=find(s,meds)
  const uncertain=/(?:^|[^\p{L}])(?:ikke|ingen|aldrig|nej|not|never|no|don't|isn't|لا|ليس|لم|مش|مو|بدون|maya|ma|aan|uma|allerg\p{L}*|xasaasiyad\p{L}*|حساسية)(?!\p{L})/iu.test(s)
  const blocked=found.length>0&&(uncertain||found.length>1||caution(s))
  return {blocked,suggestions:blocked?[]:found}
 }
 module.exports.review=review
+// One edit or adjacent swap for long names only. Never replace text.
+function closeName(x,y){
+ if(x.length<7||y.length<7||Math.abs(x.length-y.length)>1||x[0]!==y[0])return false
+ if(x.length>y.length)return closeName(y,x)
+ let i=0
+ while(i<x.length&&x[i]===y[i])i++
+ return x.length<y.length?x.slice(i)===y.slice(i+1):
+ x.slice(i+1)===y.slice(i+1)||(x[i]===y[i+1]&&x[i+1]===y[i]&&x.slice(i+2)===y.slice(i+2))
+}
+function find(s,meds){
+ const words=norm(s).replace(/[ًٌٍَُِّْـ]/g,'').split(/[^\p{L}]+/u)
+ const exact=matches(s,meds)
+ return meds.filter(m=>exact.includes(m)||Object.values(m.names).some(n=>!n.startsWith('أسبرين')&&words.some(w=>closeName(w,norm(n).split(' ')[0]))))
+}
+module.exports.find=find

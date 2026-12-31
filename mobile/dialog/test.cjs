@@ -42,3 +42,30 @@ for(const x of ['ikke atorvastatin','لا أريد أتورفاستاتين','ma
 }
 assert.equal(review('Jeg skal bruge Atvastatin demod kolesterolen',meds).suggestions[0].slug,'atorvastatin')
 console.log('8 confirmation and stop checks passed')
+for(const word of ['atorvastatni','metformn','amlodipinn','أتورفاستاتن'])assert.equal(review(word,meds).suggestions.length,1,word)
+assert.ok(review('ikke atorvastatni',meds).blocked)
+assert.ok(review('metformn og atorvastatin',meds).blocked)
+assert.equal(review('kolesterolen',meds).suggestions.length,0)
+const {server,pcm}=require('./voice.cjs')
+const wav=Buffer.alloc(16044)
+wav.write('RIFF');wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(16000,24);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(16000,40)
+assert.throws(()=>pcm(wav))
+wav.fill(12,44)
+assert.equal(pcm(wav).length,8000)
+const srv=server('test',async(samples,language)=>({text:language}))
+srv.listen(0,'127.0.0.1',async()=>{
+ try{
+ const url='http://127.0.0.1:'+srv.address().port+'/turn'
+ assert.equal((await fetch(url)).status,403)
+ for(let a=0;a<4;a++){
+ const r=await fetch(url,{method:'POST',headers:{Authorization:'Bearer test'},body:JSON.stringify({a,audio:wav.toString('base64')})})
+ assert.equal((await r.json()).result,require('./core').languages[a])
+ }
+ console.log('Local voice transport OK with mock audio and recognizer')
+ }finally{srv.close()}
+})
+for(const m of meds)for(const l of require('./core').languages){
+ const t=m.translations[l]
+ assert.ok((t.useList||[t.introBox]).every(s=>typeof s==='string'&&s.trim()),m.slug+l)
+}
+console.log('100 medicine and language combinations populated')
