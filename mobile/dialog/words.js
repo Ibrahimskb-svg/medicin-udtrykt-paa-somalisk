@@ -30,6 +30,7 @@ export default {
  negation:['Hubi haddii ay tahay haa ama maya.','تحقق مما إذا كانت الجملة منفية أم لا.','Tjek, om der menes ja eller nej.','Check whether it means yes or no.'],
  medicine:['Hubi magaca daawada.','تحقق من اسم الدواء.','Tjek medicinens navn.','Check the name of the medicine.'],
  speech:['Hadalku ma caddayn. Akhri qoraalka.','لم يكن الكلام واضحًا. راجع النص.','Talen var utydelig. Læs teksten igennem.','The speech was unclear. Read the text.'],
+ missing:['Jumlad baa ka maqan turjumaadda.','هناك جملة ناقصة في الترجمة.','Der mangler en sætning i oversættelsen.','A sentence is missing from the translation.'],
  meaning:['Si kale u dheh, ama wac turjubaan.','أعد صياغة الجملة أو استعن بمترجم.','Sig det på en anden måde, eller brug en tolk.','Say it another way, or use an interpreter.'],
  pack:['Soo deji luqadaha','تنزيل اللغات','Hent sprogene','Download the languages'],
  packText:['Marka la soo dejiyo, hadalka iyo turjumaadda waxaa lagu sameeyaa taleefankaaga. Codkaaga meelna looma diro. Isticmaal Wi-Fi.','بعد التنزيل، يتم التعرف على الكلام والترجمة على هاتفك. لا يُرسل صوتك إلى أي مكان. استخدم شبكة Wi-Fi.','Når sprogene er hentet, sker tale og oversættelse på din telefon. Din stemme sendes ingen steder hen. Brug Wi-Fi.','Once downloaded, speech and translation run on your phone. Your voice is not sent anywhere. Use Wi-Fi.'],

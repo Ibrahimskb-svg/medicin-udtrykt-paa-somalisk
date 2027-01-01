@@ -31,6 +31,9 @@ function check(source,target,a,b,names=[]){
  if(b===1?ar<la:ar>0)why.push('script');
  const sw=source.trim().split(/\s+/).length,tw=target.trim().split(/\s+/).length;
  if(tw>sw*4+4||(sw>5&&tw*4<sw)||/(\S+)(?:\s+\1){3,}/u.test(target))why.push('length');
+ // En hel sætning må ikke forsvinde.
+ const count=t=>(t.match(/[.!?؟]+(?=\s|$)/g)||[]).length+(/[.!?؟]\s*$/.test(t)?0:1);
+ if(count(source)>1&&count(target)<count(source))why.push('missing');
  if(source.trim().toLowerCase()===low.trim()&&sw>1)why.push('same');
  return why;
 }

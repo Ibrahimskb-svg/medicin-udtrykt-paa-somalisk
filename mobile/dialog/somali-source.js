@@ -35,7 +35,10 @@ async function somali(text,from,onPart){
 
 // En telefon har ikke plads til tale og somalisk samtidig. Den ene lukkes, før den anden åbnes. Filerne bliver på telefonen.
 const tight=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+// Modellerne kan springe sætninger over, når de får flere ad gangen. Derfor oversættes de én for én.
+const sentences=t=>t.split(/\n+/).flatMap(l=>l.replace(/([.!?؟])\s+(?=[\p{Lu}\p{Script=Arabic}\d])/gu,(x,a,i)=>/(?:^|\s)(?:\p{L}{1,3}|ca|evt|dvs)$/u.test(l.slice(0,i))&&a==='.'&&!/(?:^|\s)(?:nej|ja|haa|no|yes|tak|ok|vej|dag)$/iu.test(l.slice(0,i))?x:a+'\n').split('\n')).map(x=>x.trim()).filter(Boolean);
 async function route(op,m,call,onPart){
+ if(op==='translate'){const all=sentences(m.text);if(all.length>1){const out=[];for(const text of all)out.push(await route(op,{...m,text},call,onPart));return out.join(' ')}}
  const so=m.a==='so'||m.b==='so',other=m.a==='so'?m.b:m.a;
  if(op==='hear'&&tight)await closeSomali();
  if(op==='speech'&&tight)return call('keep',m,onPart);
