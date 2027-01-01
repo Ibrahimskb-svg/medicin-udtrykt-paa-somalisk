@@ -47,6 +47,7 @@ export default {
  need:['Weedhan waxay u baahan tahay luqadaha la soo dejiyo.','تحتاج هذه الجملة إلى تنزيل اللغات.','Sætningen kan først oversættes, når sprogene er hentet.','This sentence can be translated once the languages are downloaded.'],
  failed:['Way fashilantay. Mar kale isku day.','تعذّر ذلك. حاول مرة أخرى.','Det lykkedes ikke. Prøv igen.','That did not work. Try again.'],
  again:['Mar kale isku day','حاول مرة أخرى','Prøv igen','Try again'],
+ unclear:['Si fiican uma maqlin. Sax qoraalka, ama mar kale hadal.','لم أسمعك بوضوح. صحّح النص أو تحدث مرة أخرى.','Jeg hørte det ikke tydeligt. Ret teksten, eller tal igen.','I did not hear that clearly. Correct the text, or speak again.'],
  silence:['Wax cod ah lama maqlin. Makarafoonka u soo dhowow.','لم يُسمع أي صوت. اقترب من الميكروفون.','Der blev ikke hørt noget. Tal tættere på telefonen.','Nothing was heard. Speak closer to the phone.'],
  other:['Luqad kale ayaa la maqlay. Hubi luqadda la doortay.','سُمعت لغة أخرى. تحقق من اللغة المختارة.','Det lød som et andet sprog. Tjek det valgte sprog.','That sounded like another language. Check the chosen language.'],
  mic:['Dejimaha ka oggolow makarafoonka','اسمح باستخدام الميكروفون من الإعدادات','Giv adgang til mikrofonen i Indstillinger','Allow the microphone in Settings'],

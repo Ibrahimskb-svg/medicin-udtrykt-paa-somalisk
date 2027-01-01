@@ -38,9 +38,10 @@ export default function Dialog(){
  langsNow.current=langs;
  const top=Platform.OS==='ios'?(width>height?8:height>=780?54:24):(StatusBar.currentHeight||24),ready=pack.state==='ready';
  const stream=useMic(b=>{
-  if(phase.current!=='rec')return;
+  if(phase.current!=='rec'&&phase.current!=='wait')return;
   const level=clip.current.add(b);peak.current=Math.max(peak.current,level);
   const now=Date.now();if(now-beat.current>90){beat.current=now;setBars(old=>[...old.slice(-27),Math.min(1,Math.sqrt(level)*2.4)])}
+  if(phase.current==='wait')return;
   if(clip.current.seconds>=longest)return finish();
   if(!cloud&&clip.current.seconds-partial.current.at>2.5)preview();
  });
@@ -123,6 +124,7 @@ export default function Dialog(){
   phase.current='wait';const s=side.current,n=session.current;setMic({side:s,state:'wait'});
   let problem='failed';
   try{
+   await wait(250); // Det sidste ord skal med.
    stream.stop();await mode(false);
    if(clip.current.seconds<.4||peak.current<.006){problem='silence';throw Error()}
    const audio=clip.current.base64();clip.current.clear();
@@ -133,6 +135,8 @@ export default function Dialog(){
    // Et medicinnavn må gerne være hørt med det andet alfabet. Det bliver stadig bekræftet af brugeren.
    const only=foreign&&book.index.scan(r.text)[0],whole=only&&only.at===0&&only.end>=r.text.replace(/[.؟?!\s]+$/,'').length;
    if(foreign&&!whole){problem='other';throw Error()}
+   // Uklar tale oversættes ikke. Teksten vises, så den kan rettes eller siges igen.
+   if(!cloud&&!whole&&(r.confidence<.85||r.weakest<.7)){write(s,r.text.slice(0,400));setNote({side:s,key:'unclear'});return}
    submit(s,whole?book.label(only.options[0],a):r.text,{weak:!!whole||r.confidence<(cloud?.6:.8)})
   }catch(e){if(n===session.current)setNote({side:s,key:e.message==='quota'?'quota':problem})}
   finally{clip.current.clear();if(n===session.current){phase.current='';move();setMic(null);setHeard('')}}

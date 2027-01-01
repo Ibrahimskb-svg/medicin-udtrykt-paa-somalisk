@@ -51,17 +51,20 @@ async function recognize(samples){
  const {ort,session}=asr;
  const out=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',x,[1,x.length])});
  const t=out[session.outputNames[0]],[,T,V]=t.dims,p=t.data;
- let last=0,text='',sum=0,count=0;
+ let last=0,text='',sum=0,count=0,part=[],weakest=1;
+ // Ét mumlet ord skjuler sig i et pænt gennemsnit. Derfor måles hvert ord for sig.
+ const word=()=>{if(part.length>2)weakest=Math.min(weakest,part.reduce((a,b)=>a+b)/part.length);part=[]};
  for(let i=0;i<T;i++){
   let best=0,top=-Infinity;const o=i*V;
   for(let j=0;j<V;j++)if(p[o+j]>top){top=p[o+j];best=j}
   if(best!==0&&best!==last){
    let z=0;for(let j=0;j<V;j++)z+=Math.exp(p[o+j]-top);
-   sum+=1/z;count++;text+=tokens[best]??'';
+   sum+=1/z;count++;const c=tokens[best]??'';text+=c;if(/^\s/.test(c))word();if(c.trim())part.push(1/z);
   }
   last=best;
  }
- return {text:text.replace(/\s+/g,' ').trim(),confidence:count?sum/count:0};
+ word();
+ return {text:text.replace(/\s+/g,' ').trim(),confidence:count?sum/count:0,weakest};
 }
 const OPUS=(a,b)=>'Xenova/opus-mt-'+a+'-'+b;
 // Talen lukkes kun, hvis filen er gemt. Ellers skulle den hentes igen hver gang.
