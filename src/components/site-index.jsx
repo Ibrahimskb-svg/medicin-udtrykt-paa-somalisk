@@ -88,6 +88,8 @@ const SHARED_LIST_TEXT = {
 };
 
 // SomaliMed Dialog: tolken på dialog.somalimed.dk. Den er mærket som beta, indtil Ibrahim har testet den færdig.
+// Skjult på forsiden, indtil talen er testet god nok. Sæt til true for at vise den igen.
+const SHOW_DIALOG = false;
 const DIALOG_LINK_TEXT = {
   so: { label: "SomaliMed Dialog (beta)", desc: "Hadal ama qor, oo hel turjumaad: Soomaali, Deenish, Ingiriis iyo Carabi. Qiyaasta daawada weydii shaqaalaha farmashiyaha." },
   da: { label: "SomaliMed Dialog (beta)", desc: "Tal eller skriv, og få det oversat mellem somalisk, dansk, engelsk og arabisk. Spørg altid apoteket om din dosis." },
@@ -996,7 +998,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   ];
   const tools=[
     { label:navLabels.findPharmacy, desc:front.pharmacy, onClick:()=>changeModalTab("findPharmacy") },
-    { ...(DIALOG_LINK_TEXT[language]??DIALOG_LINK_TEXT.so), href:"https://dialog.somalimed.dk/" },
+    ...(SHOW_DIALOG?[{ ...(DIALOG_LINK_TEXT[language]??DIALOG_LINK_TEXT.so), href:"https://dialog.somalimed.dk/" }]:[]),
     { ...(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so), href:{ pathname:"/ordliste", query:{ lang: language } } },
     { ...(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so), onClick:()=>changeModalTab("counterCards") },
   ];
