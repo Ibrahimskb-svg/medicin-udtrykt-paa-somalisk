@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><p id="s">Starter</p><ol id="o"></ol><script type="module">
+const S=document.getElementById('s'),O=document.getElementById('o'),log=t=>{const l=document.createElement('li');l.textContent=t;O.append(l)};
+try{const {hear}=await import('./e.js');for(const n of ['Atorvastatin','Amlodipin','Metformin','Atorvastatin-arabisk']){const r=await fetch(n+'.mp3');if(!r.ok)continue;const a=await new OfflineAudioContext(1,16000,16000).decodeAudioData(await r.arrayBuffer());const t=performance.now(),x=await hear(a.getChannelData(0),(p,q)=>{S.textContent='Henter '+Math.round(p/1e6)+'/'+Math.round(q/1e6)});log(n+' ['+((performance.now()-t)/1000).toFixed(1)+' s, '+x.confidence.toFixed(2)+'] '+x.text)}S.textContent='FÆRDIG'}catch(e){S.textContent='FEJL '+e.message}
+</script>
