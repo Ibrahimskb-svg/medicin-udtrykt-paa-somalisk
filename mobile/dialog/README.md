@@ -1,2 +1,23 @@
-# SomaliMed Dialog 2
-Private iOS test with fictional data only. Run node dialog/test.cjs from mobile. To run locally set EXPO_PUBLIC_DIALOG_DEMO=1. The separate Mac launcher installs @huggingface/transformers 3.7.2 outside Expo and starts voice.cjs with VOICE_IP (private Wi-Fi address) and VOICE_SECRET (random session token). Supply matching EXPO_PUBLIC_VOICE_URL=http://PRIVATE_IP:8094 and EXPO_PUBLIC_VOICE_SESSION to Expo. These are visible to LAN clients. No patient data. No TLS. No public deployment. The model is downloaded and needs device verification. Speech is transcribed, not automatically translated. Eight fixed phrases only. The optional Azure service is not connected to this UI. Check dialects, negative phrases, confusable names, noise and interruptions before any pilot. No clinical use.
+# SomaliMed Dialog
+Samtale mellem kunde og apotek på somalisk, arabisk, dansk og engelsk. Testversion. Brug kun opdigtede eksempler, ingen patientdata.
+
+Dialog vises i stedet for appen, når `EXPO_PUBLIC_DIALOG_DEMO=1`. Den almindelige app er uændret.
+
+| Fil | Gør |
+| --- | --- |
+| Dialog.js | Skærmen |
+| turn.js | En replik fra start til slut |
+| names.js | Finder medicinnavne, også efter udtale. Ændrer aldrig teksten selv |
+| check.js | Tjekker tal, nej/ikke og medicinnavne i oversættelsen |
+| engine-source.js | Tale og oversættelse på telefonen |
+| Engine.js | Kører motoren i en skjult WebView |
+| build.cjs | Kør efter rettelser i engine-source.js eller medicinlisten |
+| lab.html | Måler de rigtige modeller i en browser |
+
+Rækkefølge ved oversættelse: godkendte sætninger fra hjemmesidens skrankekort, faste sætninger i core.js, og først derefter maskinoversættelse.
+
+Modeller: Omnilingual ASR 300M CTC (Apache 2.0), Opus-MT (Apache 2.0) til dansk, engelsk og arabisk, M2M100 418M (MIT) til somalisk. NLLB og MMS er fravalgt, fordi licensen ikke tillader kommerciel brug.
+
+Test: `npm run test:dialog`. Testen af medicinnavne bruger skrevne udtaleformer, ikke lyd. Kvaliteten af tale og oversættelse er ikke målt endnu og skal måles med lab.html og på en rigtig telefon før brug på et apotek.
+
+voice.cjs, service.cjs, short-speech.cjs og speech-check.cjs er de tidligere forsøg med Mac og Azure. Skærmen bruger dem ikke længere.

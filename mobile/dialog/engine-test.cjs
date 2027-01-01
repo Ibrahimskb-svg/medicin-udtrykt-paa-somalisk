@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict');
+const meds=require('../med.json'),site=require('../site.json');
+const {createDialog}=require('./turn'),{check,numbers}=require('./check'),{createIndex}=require('./names');
+const aliases=require('./aliases.json');
+const d=createDialog({meds,cards:site.cards,aliases}),q=s=>d.question(s);
+const ask={ 'Atorfastatiin':'atorvastatin','Waxaan rabaa Atorfastatiin':'atorvastatin','amlo dibin':'amlodipin','Ma haysaan amlodibiin?':'amlodipin','ibubrofeen':'ibuprofen','Jeg skal bruge metformiin':'metformin','metfoormin':'metformin','barasetamool':'paracetamol','diglofenac':'diclofenac','lossartaan':'losartan','kwetiabin':'quetiapin','bantobrasool':'pantoprazol','أبحث عن اتورفاستاتن':'atorvastatin','ميتفورمن':'metformin','siimbikoort':'symbicort','ventoliin':'ventoline','sertraliin':'sertralin','naprokseen':'naproxen','melatoniin':'melatonin','elikwis':'eliquis'};
+let missed=[];
+for(const [s,id] of Object.entries(ask)){const h=q(s);if(!h||h.options[0]!==id)missed.push(s+' -> '+JSON.stringify(h||d.index.scan(s)))}
+console.log('Udtaleformer:',Object.keys(ask).length-missed.length,'af',Object.keys(ask).length);if(missed.length)console.log(missed.join('\n'));
+// Ingen falske forslag i hjemmesidens egne sætninger.
+let wrong=[],n=0;const real=['acetylsalicylic','وفورموتيرول','لوسارتان']; // Rigtige medicinnavne i teksten, ikke fejl.
+const texts=site.cards.flatMap(g=>g.phrases.flatMap(p=>Object.values(p))).concat(site.glossary.flatMap(g=>[...Object.values(g.term),...Object.values(g.explanation)]),Object.values(site.faq).flatMap(f=>f.items.flatMap(i=>[i.q,...i.bullets])),meds.flatMap(m=>Object.values(m.translations).flatMap(t=>[t.introBox,t.ibrahimText,...(t.useList||[])])).filter(Boolean));
+for(const t of texts){n++;const h=q(t);if(h&&!h.options.some(o=>o.startsWith('morfin'))&&!real.some(r=>h.heard.includes(r)))wrong.push(h.heard+' -> '+h.options)}
+console.log('Falske forslag i',n,'tekster:',wrong.length);console.log([...new Set(wrong)].slice(0,40).join('\n'));
+// Skalering: 5000 opdigtede navne oveni.
+const syl=['lo','me','ra','ti','zo','pri','va','sta','fen','do','ne','ka','li','mu','cor','xi','bu','gle','tra','pi'];
+let seed=7;const rnd=k=>{seed=(seed*1103515245+12345)%2147483648;return Math.floor(seed/2147483648*k)};
+const extra=Array.from({length:5000},(_,i)=>({id:'x'+i,names:[syl[rnd(20)]+syl[rnd(20)]+syl[rnd(20)]+['pril','zol','statin','mab','dipin','lol'][rnd(6)]]}));
+const big=createDialog({meds,cards:site.cards,aliases,extra});
+const t0=process.hrtime.bigint();for(let i=0;i<100;i++)big.question('Waxaan rabaa inaan soo qaato Atorfastatiin maanta fadlan');
+console.log('5025 lægemidler:',(Number(process.hrtime.bigint()-t0)/1e8).toFixed(1),'ms pr. sætning');
+assert.ok(big.question('Atorfastatiin').options.includes('atorvastatin'));
+// Navnet ændres kun ved ja.
+const h=q('Waxaan rabaa Atorfastatiin maanta');
+assert.equal(d.replace('Waxaan rabaa Atorfastatiin maanta',h,0,0),'Waxaan rabaa Atorvastatin maanta');
+// Tal, nej og navne.
+assert.deepEqual(numbers('Tag to tabletter 3 gange',2),[2,3]);assert.deepEqual(numbers('٤٠ ملغ',1),[40]);
+const ok=(s,t,a,b,names)=>assert.deepEqual(check(s,t,a,b,names),[],s+' / '+t),bad=(s,t,a,b,w,names)=>assert.ok(check(s,t,a,b,names).includes(w),s+' / '+t+' '+check(s,t,a,b,names));
+ok('Tag to tabletter om dagen','Take two tablets a day',2,3);bad('Tag to tabletter om dagen','Take three tablets a day',2,3,'numbers');bad('Tag 2,5 ml','Take 25 ml',2,3,'numbers');
+bad('Du må ikke tage den','You may take it',2,3,'negation');ok('Du må ikke tage den','You must not take it',2,3);bad('لا تتناول الدواء','Tag medicinen',1,2,'negation');ok('لا تتناول الدواء','Tag ikke medicinen',1,2);
+bad('Jeg tager Metformin','I take it',2,3,'medicine',[['Metformin']]);bad('Hej med dig','مرحبا hello there you',2,1,'script');bad('Hej','',2,3,'empty');
+(async()=>{
+ // Godkendte sætninger går uden om maskinen.
+ let calls=0;const engine={translate:async()=>{calls++;return 'x'}};let c=0;
+ for(const g of site.cards)for(const p of g.phrases)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){const L=['so','ar','da','en'];const r=await d.translate(p[L[a]],a,b,engine);assert.equal(r.level,'approved');assert.equal(r.result,p[L[b]]);c++}
+ assert.equal(calls,0);console.log(c,'godkendte kortoversættelser uden maskine');
+ const r=await d.translate('Du skal tage 2 Metformin',2,3,{translate:async()=>'You should take 3 Metformin'});
+ assert.equal(r.level,'check');assert.deepEqual(r.why,['numbers']);assert.deepEqual(r.ids,['metformin']);
+ assert.equal((await d.translate('Kan du komme i morgen?',2,3,{translate:async()=>'Can you come tomorrow?'})).level,'machine');
+ assert.equal((await d.translate('Kan du komme i morgen?',2,3,null)).level,'none');
+ if(missed.length||wrong.length)process.exitCode=1;else console.log('PASS navne, tal, nej og godkendte sætninger');
+})();

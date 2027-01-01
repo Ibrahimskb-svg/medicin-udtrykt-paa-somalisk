@@ -29,8 +29,8 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false,
-          "recordAudioAndroid": false,
+          "microphonePermission": "SomaliMed bruger mikrofonen, når du trykker på den, så det du siger kan oversættes. Lyden bliver på telefonen.",
+          "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
       ],

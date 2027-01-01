@@ -1,0 +1,21 @@
+name: SomaliMed Dialog testversion
+# Startes kun i hånden. Lægger en testversion på sin egen kanal, så den kan åbnes i Expo Go uden Mac og Terminal.
+on:
+  workflow_dispatch: {}
+jobs:
+  preview:
+    environment: preview
+    steps:
+      - uses: eas/checkout
+      - name: Test og læg testversionen op
+        env:
+          EXPO_PUBLIC_DIALOG_DEMO: '1'
+        run: |
+          set -eu
+          if [ -f mobile/App.js ]; then cd mobile; fi
+          npm ci --no-fund --no-audit
+          npm test
+          npm run test:dialog
+          npx expo install expo-updates
+          node -e "let c=require('./app.json'); c.expo.runtimeVersion={policy:'sdkVersion'}; c.expo.updates={url:'https://u.expo.dev/'+c.expo.extra.eas.projectId}; require('fs').writeFileSync('app.json',JSON.stringify(c))"
+          npx --yes eas-cli@latest update --channel dialog-preview --platform ios --environment preview --message 'SomaliMed Dialog' --non-interactive

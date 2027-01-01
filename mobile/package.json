@@ -24,7 +24,8 @@
     "web": "expo start --web",
     "eas-build-post-install": "node prepare-offline.cjs",
     "offline": "node prepare-offline.cjs",
-    "test": "node test.js"
+    "test": "node test.js",
+    "test:dialog": "node dialog/test.cjs && node dialog/stock-test.cjs && node dialog/engine-test.cjs"
   },
   "private": true
 }
