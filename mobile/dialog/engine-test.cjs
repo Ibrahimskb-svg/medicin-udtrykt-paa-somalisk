@@ -41,5 +41,13 @@ assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring f�
  assert.equal(r.level,'check');assert.deepEqual(r.why,['numbers']);assert.deepEqual(r.ids,['metformin']);
  assert.equal((await d.translate('Kan du komme i morgen?',2,3,{translate:async()=>'Can you come tomorrow?'})).level,'machine');
  assert.equal((await d.translate('Kan du komme i morgen?',2,3,null)).level,'none');
+ // Ibrahims egne sætninger, alene og midt i en længere tekst.
+ const seen=[],spy={translate:async x=>{seen.push(x);return 'Ma soo laaban kartaa berri?'}};
+ let o=await d.translate('Medicinen er på vej',2,0,spy);assert.equal(o.result,'Daawadu way soo socotaa.');assert.equal(o.level,'approved');
+ for(const x of ['Daawadu jidka ayay ku soo jirtaa.','daawadu way soo socotaa'])assert.equal((await d.translate(x,0,2,spy)).result,'Medicinen er på vej.');
+ assert.equal(seen.length,0);
+ o=await d.translate('Kan du komme igen i morgen? Medicinen er på vej.',2,0,spy);assert.equal(o.result,'Ma soo laaban kartaa berri? Daawadu way soo socotaa.');assert.equal(o.level,'machine');assert.deepEqual(seen,['Kan du komme igen i morgen?']);
+ assert.equal((await d.translate('Medicinen er på vej',2,1,null)).level,'none');
+ assert.equal((await d.translate('Tag 2.5 ml. Ring til os.',2,0,{translate:async x=>{seen.push(x);return x}})).text,seen.at(-1));
  if(missed.length||wrong.length)process.exitCode=1;else console.log('PASS navne, tal, nej og godkendte sætninger');
 })();
