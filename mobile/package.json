@@ -15,7 +15,9 @@
     "expo-video": "~58.0.14",
     "react": "19.3.0",
     "react-native": "0.88.2",
-    "react-native-webview": "^14.0.1"
+    "react-native-webview": "^14.0.1",
+    "react-dom": "19.3.0",
+    "react-native-web": "^0.21.0"
   },
   "scripts": {
     "start": "expo start",
@@ -25,7 +27,8 @@
     "eas-build-post-install": "node prepare-offline.cjs",
     "offline": "node prepare-offline.cjs",
     "test": "node test.js",
-    "test:dialog": "node dialog/test.cjs && node dialog/stock-test.cjs && node dialog/engine-test.cjs"
+    "test:dialog": "node dialog/test.cjs && node dialog/stock-test.cjs && node dialog/engine-test.cjs && node dialog/server-test.cjs",
+    "web:dialog": "EXPO_PUBLIC_DIALOG_DEMO=1 EXPO_PUBLIC_DIALOG_API=/api/dialog expo export --platform web --output-dir dist-dialog"
   },
   "private": true
 }

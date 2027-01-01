@@ -21,3 +21,17 @@ Modeller: Omnilingual ASR 300M CTC (Apache 2.0), Opus-MT (Apache 2.0) til dansk,
 Test: `npm run test:dialog`. Testen af medicinnavne bruger skrevne udtaleformer, ikke lyd. Kvaliteten af tale og oversættelse er ikke målt endnu og skal måles med lab.html og på en rigtig telefon før brug på et apotek.
 
 voice.cjs, service.cjs, short-speech.cjs og speech-check.cjs er de tidligere forsøg med Mac og Azure. Skærmen bruger dem ikke længere.
+
+## Webapp med Microsoft
+`npm run web:dialog` bygger Dialog som webapp, der bruger `api/dialog.js`. Den åbnes med et link og kræver hverken Expo, Mac eller Terminal. Læg den i sit eget Vercel-projekt med **Root Directory: mobile** og **Production Branch: app/somalimed-dialog**, aldrig i hjemmesidens projekt.
+
+Hemmelige værdier sættes kun i Vercel, aldrig i koden eller i en chat:
+
+| Navn | Værdi |
+| --- | --- |
+| DIALOG_CODE | Selvvalgt adgangskode til testen, mindst 8 tegn |
+| SPEECH_KEY | Nøgle fra Azure Speech, gratis niveau F0 |
+| TRANSLATOR_KEY | Nøgle fra Azure Translator, gratis niveau F0 |
+| AZURE_REGION | northeurope, westeurope, swedencentral, francecentral, germanywestcentral eller norwayeast. Begge tjenester skal ligge i samme region |
+
+Testen `dialog/server-test.cjs` bruger simulerede svar. Kvaliteten på rigtig somalisk tale er ikke målt.

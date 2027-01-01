@@ -8,3 +8,5 @@ dist/
 *.p12
 .sync.json
 .installed
+
+dist-dialog/

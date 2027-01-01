@@ -20,6 +20,8 @@ function createDialog({meds,cards,extra=[],aliases={}}){
  const question=(text,skip=[])=>index.scan(text).find(h=>!h.sure&&!skip.includes(h.heard.toLowerCase()))||null;
  // Mærkenavnet bevares: siger kunden Panadool, foreslås Panodil og ikke kun Paracetamol.
  const offer=(hit,k,i)=>{const n=hit.names[k];return n&&/[\u0600-\u06ff]/.test(n)===(i===1)?n:label(hit.options[k],i)};
+ // Mærkenavn med latinske bogstaver bliver stående. Ellers bruges navnet på målsproget.
+ const kept=(h,b)=>{const latin=!/[\u0600-\u06ff]/.test(h.heard);return b!==1&&latin?h.heard:label(h.options[0],b)};
  const replace=(text,hit,k,i)=>text.slice(0,hit.at)+offer(hit,k,i)+text.slice(hit.end);
  async function translate(text,a,b,engine,skip=[]){
   const s=text.trim(),hits=index.scan(s).filter(h=>h.sure),ids=[...new Set(hits.map(h=>h.options[0]))];
@@ -27,7 +29,8 @@ function createDialog({meds,cards,extra=[],aliases={}}){
   if(fixed)return {text:s,result:fixed,level:'approved',why:[],ids};
   if(wrongScript(s,a))return {text:s,result:'',level:'none',why:['script'],ids};
   if(!engine)return {text:s,result:'',level:'none',why:['engine'],ids};
-  const r=await engine.translate(s,languages[a],languages[b]);
+  const terms=hits.map(h=>({at:h.at,end:h.end,to:kept(h,b)}));
+  const r=await engine.translate(s,languages[a],languages[b],terms);
   const why=check(s,r,a,b,ids.map(id=>spellings(id,b)));
   if(question(s)&&skip.length)why.push('medicine');
   return {text:s,result:r,level:why.length?'check':'machine',why:[...new Set(why)],ids};

@@ -4,7 +4,6 @@ import {View,ScrollView,TextInput,Image,Modal,Linking,AppState,Keyboard,Keyboard
 import {useFonts} from 'expo-font';
 import * as Speech from 'expo-speech';
 import * as Store from 'expo-secure-store';
-import {requestRecordingPermissionsAsync,setAudioModeAsync,useAudioStream} from 'expo-audio';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,brown} from '../ui';
 import {Icon} from '../parts';
 import meds from '../med.json';
@@ -12,9 +11,13 @@ import site from '../site.json';
 import aliases from './aliases.json';
 import words from './words';
 import Engine from './Engine';
+import Cloud,{address} from './Cloud';
+import {allowed,mode,useMic} from './mic';
+import {play,quiet} from './play';
 import {createClip} from './audio';
 import {createDialog} from './turn';
 import {languages,names,stock,phrases,wrongScript} from './core';
+const cloud=!!address,Motor=cloud?Cloud:Engine;
 const book=createDialog({meds,cards:site.cards,aliases});
 const cream='#ffe1d3',line='#e0e9e6',short=['SO','AR','DA','EN'],longest=30;
 const t=(k,i,n)=>words[k][i].replace('{n}',n??'');
@@ -28,27 +31,27 @@ export default function Dialog(){
  const [fonts,fontError]=useFonts({Figtree400:require('../assets/fonts/Figtree_400Regular.ttf'),Figtree600:require('../assets/fonts/Figtree_600SemiBold.ttf'),Figtree700:require('../assets/fonts/Figtree_700Bold.ttf')});
  const [langs,setLangs]=useState([0,2]),[turns,setTurns]=useState([]),[draft,setDraft]=useState(null),[menu,setMenu]=useState(null),[sheet,setSheet]=useState(null),[big,setBig]=useState(null),[turned,setTurned]=useState(false),[find,setFind]=useState('');
  const [mic,setMic]=useState(null),[bars,setBars]=useState([]),[heard,setHeard]=useState(''),[note,setNote]=useState(null);
- const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]);
+ const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null);
  const {height,width}=useWindowDimensions(),wide=width>=740;
- const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false);
+ const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false),opened=useRef(false);
  langsNow.current=langs;
  const top=Platform.OS==='ios'?(width>height?8:height>=780?54:24):(StatusBar.currentHeight||24),ready=pack.state==='ready';
- const {stream}=useAudioStream({sampleRate:16000,channels:1,encoding:'float32',onBuffer:b=>{
+ const stream=useMic(b=>{
   if(phase.current!=='rec')return;
   const level=clip.current.add(b);peak.current=Math.max(peak.current,level);
   const now=Date.now();if(now-beat.current>90){beat.current=now;setBars(old=>[...old.slice(-27),Math.min(1,Math.sqrt(level)*2.4)])}
   if(clip.current.seconds>=longest)return finish();
-  if(clip.current.seconds-partial.current.at>2.5)preview();
- }});
+  if(!cloud&&clip.current.seconds-partial.current.at>2.5)preview();
+ });
  const move=()=>{if(!calm.current)LayoutAnimation.configureNext(LayoutAnimation.create(180,'easeInEaseOut','opacity'))};
  useEffect(()=>{
   Speech.getAvailableVoicesAsync().then(setVoices).catch(()=>{});
   AccessibilityInfo.isReduceMotionEnabled().then(v=>{calm.current=v}).catch(()=>{});
   const sub=AppState.addEventListener('change',s=>{if(s==='background')clear()});
-  return ()=>{sub.remove();session.current++;phase.current='';try{stream.stop()}catch{}clip.current.clear();Speech.stop()}
+  return ()=>{sub.remove();session.current++;phase.current='';try{stream.stop()}catch{}clip.current.clear();Speech.stop();quiet()}
  },[]);
  // Er sprogene hentet før, gøres de klar igen uden at spørge.
- useEffect(()=>{let live=true;setPack({state:'none',part:0,total:0});Store.getItemAsync(packKey(...langs)).then(v=>{if(live&&v==='1')fetchPack()}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1]]);
+ useEffect(()=>{let live=true;setPack({state:'none',part:0,total:0});if(cloud){if(opened.current)setPack({state:'ready',part:0,total:0});return}Store.getItemAsync(packKey(...langs)).then(v=>{if(live&&v==='1')fetchPack()}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1]]);
  useEffect(()=>{const id=setTimeout(()=>list.current?.scrollToEnd({animated:true}),90);return ()=>clearTimeout(id)},[turns,mic,draft,heard]);
  const same=pair=>pair[0]===langsNow.current[0]&&pair[1]===langsNow.current[1];
  async function fetchPack(){
@@ -58,13 +61,13 @@ export default function Dialog(){
    await wait(50);
    await engine.current.call('speech',{},part,0);
    await engine.current.call('words',{a:languages[pair[0]],b:languages[pair[1]]},part,0);
-   Store.setItemAsync(packKey(...pair),'1').catch(()=>{});
+   if(cloud)opened.current=true;else Store.setItemAsync(packKey(...pair),'1').catch(()=>{});
    if(same(pair))setPack({state:'ready',part:0,total:0})
-  }catch{if(same(pair))setPack({state:'failed',part:0,total:0})}
+  }catch(e){if(same(pair))setPack({state:'failed',why:e.message,part:0,total:0})}
  }
  function clear(){
   session.current++;phase.current='';try{stream.stop()}catch{}
-  clip.current.clear();Speech.stop();setMic(null);setHeard('');setNote(null);setDraft(null);setTurns([]);setBig(null);setSheet(null);Keyboard.dismiss()
+  clip.current.clear();Speech.stop();quiet();setMic(null);setHeard('');setNote(null);setDraft(null);setTurns([]);setBig(null);setSheet(null);Keyboard.dismiss()
  }
  const change=pair=>{clear();setLangs(pair)};
  const patch=(id,v)=>{move();setTurns(old=>old.map(x=>x.id===id?{...x,...v}:x))};
@@ -76,11 +79,11 @@ export default function Dialog(){
   move();setTurns(old=>old.some(x=>x.id===id)?old.map(x=>x.id===id?base:x):[...old,base]);
   if(ask)return;
   try{
-   const r=await book.translate(text,a,b,ready?{translate:(text,a,b)=>engine.current.call('translate',{text,a,b})}:null,skip);
+   const r=await book.translate(text,a,b,ready?{translate:(text,a,b,terms)=>engine.current.call('translate',{text,a,b,terms})}:null,skip);
    if(n!==session.current)return;
    const why=weak&&r.level!=='none'?[...r.why,'speech']:r.why;
    patch(id,{...r,why,level:why.length&&(r.level==='machine'||weak&&r.level==='approved')?'check':r.level})
-  }catch{if(n===session.current)patch(id,{level:'failed'})}
+  }catch(e){if(n===session.current)patch(id,{level:'failed',limit:e.message==='quota'})}
  }
  const answer=(x,k)=>k<0?submit(x.side,x.text,{id:x.id,weak:x.weak,skip:[...x.skip,x.ask.heard.toLowerCase()]}):submit(x.side,book.replace(x.text,x.ask,k,x.a),{id:x.id,weak:x.weak,skip:x.skip});
  async function preview(){
@@ -93,34 +96,36 @@ export default function Dialog(){
   setNote(null);if(!ready)return setNote({side:s,key:'pack'});
   phase.current='open';side.current=s;const n=session.current;Speech.stop();Keyboard.dismiss();setDraft(null);
   try{
-   if(!(await requestRecordingPermissionsAsync()).granted){phase.current='';return setNote({side:s,key:'mic'})}
-   await setAudioModeAsync({allowsRecording:true,playsInSilentMode:true});
-   if(n!==session.current)return;
+   if(!await allowed()){phase.current='';return setNote({side:s,key:'mic'})}
+   await mode(true);
+   if(n!==session.current)return stream.stop();
    clip.current.clear();peak.current=0;partial.current={busy:false,at:0};setBars([]);setHeard('');phase.current='rec';move();setMic({side:s,state:'rec'});
    await stream.start()
-  }catch{if(n===session.current){phase.current='';setMic(null);setNote({side:s,key:'failed'})}}
+  }catch{try{stream.stop()}catch{}if(n===session.current){phase.current='';setMic(null);setNote({side:s,key:'failed'})}}
  }
  async function finish(){
   if(phase.current!=='rec')return;
   phase.current='wait';const s=side.current,n=session.current;setMic({side:s,state:'wait'});
   let problem='failed';
   try{
-   stream.stop();await setAudioModeAsync({allowsRecording:false,playsInSilentMode:true});
+   stream.stop();await mode(false);
    if(clip.current.seconds<.4||peak.current<.006){problem='silence';throw Error()}
    const audio=clip.current.base64();clip.current.clear();
-   const r=await engine.current.call('hear',{audio});
+   const r=await engine.current.call('hear',{audio,lang:langsNow.current[s]});
    if(n!==session.current)return;
    if(!r.text){problem='silence';throw Error()}
    const a=langsNow.current[s],foreign=wrongScript(r.text,a)||(a===1&&!/[\u0600-\u06ff]/.test(r.text));
    // Et medicinnavn må gerne være hørt med det andet alfabet. Det bliver stadig bekræftet af brugeren.
    const only=foreign&&book.index.scan(r.text)[0],whole=only&&only.at===0&&only.end>=r.text.replace(/[.؟?!\s]+$/,'').length;
    if(foreign&&!whole){problem='other';throw Error()}
-   submit(s,whole?book.label(only.options[0],a):r.text,{weak:!!whole||r.confidence<.8})
-  }catch{if(n===session.current)setNote({side:s,key:problem})}
+   submit(s,whole?book.label(only.options[0],a):r.text,{weak:!!whole||r.confidence<(cloud?.6:.8)})
+  }catch(e){if(n===session.current)setNote({side:s,key:e.message==='quota'?'quota':problem})}
   finally{clip.current.clear();if(n===session.current){phase.current='';move();setMic(null);setHeard('')}}
  }
  const voice=i=>voices.find(v=>v.language?.toLowerCase().startsWith(languages[i]));
- const speak=async(text,i)=>{const v=voice(i);if(!v)return;await Speech.stop();Speech.speak(text,{voice:v.identifier,language:v.language,rate:.92})};
+ const speaks=i=>!!voice(i)||cloud&&ready;
+ // Somalisk stemme findes ikke på telefonen og hentes derfor fra serveren.
+ const speak=async(text,i)=>{const v=voice(i);if(!v){if(!cloud||busy)return;setBusy(text);const n=session.current;try{const mp3=await engine.current.call('speak',{text:text.slice(0,400),lang:i});if(n===session.current)await play(mp3)}catch(e){if(n===session.current)setNote({side:langsNow.current.indexOf(i),key:e.message==='quota'?'quota':'failed'})}finally{setBusy(null)}return}quiet();await Speech.stop();Speech.speak(text,{voice:v.identifier,language:v.language,rate:.92})};
  const write=(s,text='',id)=>{setNote(null);setDraft({side:s,text,id})};
  const sendDraft=()=>{const d=draft;if(!d?.text.trim())return;Keyboard.dismiss();setDraft(null);submit(d.side,d.text,{id:d.id})};
  const use=(s,text)=>{setSheet(null);setFind('');submit(s,text)};
@@ -142,12 +147,12 @@ export default function Dialog(){
     {ok&&<View style={{borderTopWidth:1,borderColor:'#0b3b3322',marginTop:12,paddingTop:12}}><Say l={x.b} selectable accessibilityLiveRegion="polite" style={{fontSize:21,lineHeight:30,fontWeight:'700',color:ink}}>{x.result}</Say></View>}
     {x.level==='check'&&<View accessibilityRole="alert" style={{backgroundColor:'#fff4d6',borderRadius:14,padding:12,marginTop:12,gap:3}}>{[x.a,x.b].map(l=><View key={l} style={{flexDirection:l===1?'row-reverse':'row',gap:8}}><Glyph name="warn" size={17} color="#8a5a00"/><Say l={l} style={{flex:1,fontSize:14,lineHeight:20,color:'#6b4700'}}><Say l={l} style={{fontWeight:'700'}}>{t('unsure',l)}. </Say>{[...new Set(x.why.map(w=>words[w]?w==='script'?'meaning':w:'meaning'))].map(w=>t(w,l)).join(' ')}</Say></View>)}</View>}
     {x.level==='machine'&&<Say l={x.a} style={{fontSize:13,lineHeight:19,color:'#45615a',marginTop:10}}>{t('auto',x.a)}</Say>}
-    {x.level==='none'&&<Say l={x.a} style={{fontSize:15,lineHeight:22,color:'#8f2f1b',marginTop:10}}>{t(x.why.includes('engine')?'need':x.a===1?'failed':'script',x.a)}</Say>}
-    {x.level==='failed'&&<Say l={x.a} style={{fontSize:15,lineHeight:22,color:'#8f2f1b',marginTop:10}}>{t('failed',x.a)}</Say>}
+    {x.level==='none'&&<Say l={x.a} style={{fontSize:15,lineHeight:22,color:'#8f2f1b',marginTop:10}}>{t(x.why.includes('engine')?cloud?'needCloud':'need':x.a===1?'failed':'script',x.a)}</Say>}
+    {x.level==='failed'&&<Say l={x.a} style={{fontSize:15,lineHeight:22,color:'#8f2f1b',marginTop:10}}>{t(x.limit?'quota':'failed',x.a)}</Say>}
     {x.ids.length>0&&ok&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7,marginTop:12}}>{x.ids.filter(id=>book.med(id)).map(id=><Button key={id} onPress={()=>setSheet({kind:'med',id,side:x.side})} style={{...pill,gap:8,minHeight:42,paddingHorizontal:10,backgroundColor:'white'}}><Icon slug={id} size={25}/><Say l={x.b} style={{fontWeight:'700',fontSize:14,color:ink}}>{book.label(id,x.b)}</Say></Button>)}</View>}
    </View>
    {x.level!=='work'&&x.level!=='ask'&&<View style={{flexDirection:'row',flexWrap:'wrap',justifyContent:mine?'flex-end':'flex-start',gap:7,marginTop:7}}>
-    {ok&&!!voice(x.b)&&small('listen',x.a,'play',()=>speak(x.result,x.b))}
+    {ok&&speaks(x.b)&&small('listen',x.a,'play',()=>speak(x.result,x.b))}
     {ok&&small('show',x.a,'expand',()=>{setTurned(!mine?false:true);setBig(x)})}
     {(x.level==='failed'||x.level==='none'&&x.why.includes('engine')&&ready)&&small('again',x.a,'refresh',()=>submit(x.side,x.text,{id:x.id,skip:x.skip,weak:x.weak}))}
     {small('edit',x.a,'edit',()=>write(x.side,x.text,x.id))}</View>}
@@ -164,13 +169,17 @@ export default function Dialog(){
     <Button accessibilityLabel={pressLabel(l,'medicines')} disabled={!!mic} onPress={()=>{setFind('');setSheet({kind:'meds',side:s})}} style={{...pill,width:44,paddingHorizontal:0,backgroundColor:'white'}}><Glyph name="pill" size={19} color={ink}/></Button></View>
   </View>
  };
- const notice=note&&(()=>{const l=langs[note.side];return <View accessibilityRole="alert" style={{backgroundColor:'#fff4d6',borderRadius:18,padding:14,gap:10,marginBottom:10}}><Say l={l} style={{fontSize:16,lineHeight:23,color:'#5c3d00'}}>{t(note.key==='pack'?'packText':note.key,l)}</Say>{note.key==='mic'&&<Button onPress={()=>Linking.openSettings()} style={{...pill,backgroundColor:ink}}><Say l={l} style={{color:'white',fontWeight:'700'}}>{t('settings',l)}</Say></Button>}</View>})();
+ const notice=note&&(()=>{const l=langs[note.side];return <View accessibilityRole="alert" style={{backgroundColor:'#fff4d6',borderRadius:18,padding:14,gap:10,marginBottom:10}}><Say l={l} style={{fontSize:16,lineHeight:23,color:'#5c3d00'}}>{t(note.key==='pack'?cloud?'needCloud':'packText':note.key,l)}</Say>{note.key==='mic'&&<Button onPress={()=>Linking.openSettings()} style={{...pill,backgroundColor:ink}}><Say l={l} style={{color:'white',fontWeight:'700'}}>{t('settings',l)}</Say></Button>}</View>})();
  const mb=n=>Math.round(n/1e6),staff=langs[1];
  const packBar=!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
   <Say l={staff} style={{fontWeight:'700',fontSize:18,color:ink}}>{t('pack',staff)}</Say><Say l={staff} style={{fontSize:15,lineHeight:22,color:muted}}>{t('packText',staff)}</Say>
   {pack.state==='loading'?<View accessibilityLiveRegion="polite" style={{gap:7}}><View style={{height:8,borderRadius:4,backgroundColor:'#e3ece8',overflow:'hidden'}}><View style={{height:8,borderRadius:4,backgroundColor:green,width:(pack.total?Math.max(3,pack.part/pack.total*100):3)+'%'}}/></View><Say l={staff} style={{fontSize:14,color:muted}}>{t('loading',staff)}{pack.total?'  '+mb(pack.part)+' / '+mb(pack.total)+' MB':''}</Say></View>
   :<>{pack.state==='failed'&&<Say l={staff} style={{color:'#8f2f1b'}}>{t('failed',staff)}</Say>}<Button onPress={fetchPack} style={{...pill,minHeight:50,backgroundColor:ink}}><Say l={staff} style={{color:'white',fontWeight:'700',fontSize:16}}>{t(pack.state==='failed'?'again':'pack',staff)}{langs.includes(0)?' (1\u00a0GB)':langs.includes(1)?' (800\u00a0MB)':' (580\u00a0MB)'}</Say></Button></>}
  </View>;
+ const gate=cloud&&!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
+  <Say l={staff} style={{fontSize:15,lineHeight:22,color:muted}}>{t('cloudText',staff)}</Say>
+  <View style={{flexDirection:staff===1?'row-reverse':'row',gap:8}}><TextInput value={code} onChangeText={setCode} onSubmitEditing={()=>code.trim()&&fetchPack()} placeholder={t('code',staff)} accessibilityLabel={t('code',staff)} placeholderTextColor={muted} secureTextEntry autoCapitalize="none" autoCorrect={false} style={{...dir(staff),flex:1,minWidth:0,minHeight:50,borderRadius:14,borderWidth:1,borderColor:'#bcd6cd',paddingHorizontal:14,fontSize:17,color:ink}}/><Button disabled={!code.trim()||pack.state==='loading'} onPress={fetchPack} style={{...pill,minHeight:50,paddingHorizontal:22,backgroundColor:ink,opacity:code.trim()?1:.5}}>{pack.state==='loading'?<ActivityIndicator color="white"/>:<Say l={staff} style={{color:'white',fontWeight:'700',fontSize:16}}>{t('begin',staff)}</Say>}</Button></View>
+  {pack.state==='failed'&&<Say l={staff} accessibilityRole="alert" style={{color:'#8f2f1b'}}>{t(pack.why==='code'?'codeWrong':'failed',staff)}</Say>}</View>;
  const head=(title,l,close)=><View style={{flexDirection:l===1?'row-reverse':'row',alignItems:'center',gap:12,paddingTop:Platform.OS==='ios'?18:top,paddingBottom:14,paddingHorizontal:18,backgroundColor:ink}}><Say l={l} accessibilityRole="header" style={{flex:1,color:'white',fontWeight:'700',fontSize:20}}>{title}</Say><Button accessibilityLabel={t('close',l)} onPress={close} style={{width:44,height:44,borderRadius:22,backgroundColor:'#ffffff2b',alignItems:'center',justifyContent:'center'}}><Glyph name="close" size={18} color="white"/></Button></View>;
  const sheetView=sheet&&(()=>{
   const s=sheet.side,l=langs[s],o=langs[1-s],item=(a,b,key,act,left)=><Button key={key} onPress={act} style={{flexDirection:l===1?'row-reverse':'row',alignItems:'center',gap:12,backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:16,padding:14,marginBottom:8}}>{left}<View style={{flex:1,gap:3}}><Say l={l} style={{fontSize:17,lineHeight:24,fontWeight:'600',color:ink}}>{a}</Say><Say l={o} style={{fontSize:14,lineHeight:20,color:muted,textAlign:l===1?'right':'left'}}>{b}</Say></View></Button>;
@@ -178,18 +187,18 @@ export default function Dialog(){
   if(sheet.kind==='meds'){
    const q=find.trim(),low=q.toLowerCase(),near=q?book.index.scan(q).flatMap(h=>h.options):[],shown=meds.filter(m=>!q||near.includes(m.slug)||Object.values(m.names).some(n=>n.toLowerCase().includes(low))||(aliases[m.slug]||[]).some(n=>n.toLowerCase().includes(low)));
    return <>{head(t('medicines',l),l,()=>setSheet(null))}<View style={{padding:16,paddingBottom:4}}><TextInput value={find} onChangeText={setFind} placeholder={t('search',l)} accessibilityLabel={t('search',l)} placeholderTextColor={muted} autoCorrect={false} style={{...dir(l),minHeight:50,borderRadius:14,borderWidth:1,borderColor:'#bcd6cd',backgroundColor:'white',paddingHorizontal:14,fontSize:17,color:ink,fontFamily:l===1?undefined:'Figtree400'}}/></View><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,paddingBottom:40}}>{!shown.length&&<Say l={l} style={{fontSize:16,color:muted}}>{t('none',l)}</Say>}{shown.map(m=>item(m.names[languages[l]],m.sub[languages[l]],m.slug,()=>setSheet({kind:'med',id:m.slug,side:s}),<Icon slug={m.slug} size={38}/>))}</ScrollView></>}
-  const m=book.med(sheet.id),tell=i=>{const v=m.translations[languages[i]],rows=v.useList||[v.introBox];return <View key={i} style={{backgroundColor:i===langs[0]?cream:mint,borderRadius:20,padding:16,marginBottom:12,gap:9}}><Say l={i} style={{fontWeight:'700',fontSize:20,color:ink}}>{m.names[languages[i]]}</Say><Say l={i} style={{fontWeight:'700',color:green}}>{v.useTitle}</Say>{rows.map(r=><Say key={r} l={i} style={{fontSize:16,lineHeight:24,color:ink}}>{r}</Say>)}{!!voice(i)&&<View style={{alignSelf:i===1?'flex-end':'flex-start'}}>{small('listen',i,'play',()=>speak(rows.join(' '),i))}</View>}</View>};
+  const m=book.med(sheet.id),tell=i=>{const v=m.translations[languages[i]],rows=v.useList||[v.introBox];return <View key={i} style={{backgroundColor:i===langs[0]?cream:mint,borderRadius:20,padding:16,marginBottom:12,gap:9}}><Say l={i} style={{fontWeight:'700',fontSize:20,color:ink}}>{m.names[languages[i]]}</Say><Say l={i} style={{fontWeight:'700',color:green}}>{v.useTitle}</Say>{rows.map(r=><Say key={r} l={i} style={{fontSize:16,lineHeight:24,color:ink}}>{r}</Say>)}{speaks(i)&&<View style={{alignSelf:i===1?'flex-end':'flex-start'}}>{small('listen',i,'play',()=>speak(rows.join(' '),i))}</View>}</View>};
   return <>{head(book.label(m.slug,l),l,()=>setSheet(null))}<ScrollView contentContainerStyle={{padding:16,paddingBottom:40}}>{item(stock(m,l),stock(m,o),'stock',()=>use(s,stock(m,l)),<Glyph name="store" size={24} color={green}/>)}{[l,o].map(tell)}</ScrollView></>
  })();
  return <TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:'#f7faf9',paddingTop:top}}><StatusBar barStyle="dark-content"/>
-  <Engine ref={engine} on/>
+  <Motor ref={engine} on code={code.trim()}/>
   <View style={{flexDirection:'row',alignItems:'center',gap:10,paddingHorizontal:16,paddingVertical:8,borderBottomWidth:1,borderColor:'#e7eeeb',backgroundColor:'#f7faf9'}}>
    <Image source={require('../assets/icon.png')} accessible={false} style={{width:36,height:36,borderRadius:10}}/><View accessible accessibilityRole="header" accessibilityLabel="SomaliMed Dialog" style={{flex:1}}><Text style={{fontWeight:'700',fontSize:19,lineHeight:23,letterSpacing:-.4,color:'#17252b'}}>Somali<Text style={{fontWeight:'700',color:green}}>Med</Text></Text><Text style={{fontWeight:'600',fontSize:13,lineHeight:17,color:muted}}>Dialog</Text></View>
    <Button accessibilityLabel={t('swap',staff)} disabled={!!mic} onPress={()=>change([langs[1],langs[0]])} style={{...pill,borderWidth:1,borderColor:'#bcd6cd',paddingHorizontal:12}}><Text style={{fontWeight:'700',color:green,fontSize:14}}>{short[langs[0]]}</Text><Glyph name="repeat" size={16} color={green}/><Text style={{fontWeight:'700',color:green,fontSize:14}}>{short[langs[1]]}</Text></Button>
    <Button accessibilityLabel={t('clear',staff)} disabled={!turns.length} onPress={clear} style={{width:44,height:44,borderRadius:22,borderWidth:1,borderColor:'#bcd6cd',alignItems:'center',justifyContent:'center',opacity:turns.length?1:.4}}><Glyph name="trash" size={18} color={green}/></Button></View>
   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} keyboardVerticalOffset={top} style={{flex:1,width:'100%',maxWidth:900,alignSelf:'center'}}>
    <ScrollView ref={list} style={{flex:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,flexGrow:1}}>
-    {packBar}
+    {cloud?gate:packBar}
     {!turns.length&&!mic&&<View style={{flex:1,justifyContent:'center',gap:18,paddingVertical:22}}>{langs.map(l=><View key={l} style={{gap:4}}><Say l={l} style={{textAlign:'center',fontWeight:'700',fontSize:26,lineHeight:34,color:ink}}>{t('welcome',l)}</Say><Say l={l} style={{textAlign:'center',fontSize:16,lineHeight:23,color:muted}}>{t('start',l)}</Say></View>)}</View>}
     {turns.map(bubble)}
     {mic&&<View accessibilityLiveRegion="polite" style={{alignSelf:mic.side?'flex-end':'flex-start',width:wide?'72%':'90%',backgroundColor:'white',borderWidth:2,borderColor:mic.side?green:brown,borderRadius:22,padding:16,gap:12}}>
@@ -207,7 +216,7 @@ export default function Dialog(){
    </View></KeyboardAvoidingView>
   <Picker open={menu!==null} close={()=>setMenu(null)} items={names.map((n,i)=>[i,n])} value={langs[menu??0]} onPick={i=>{if(i!==langs[menu])change(i===langs[1-menu]?[langs[1],langs[0]]:langs.map((v,k)=>k===menu?i:v))}}/>
   <Modal visible={!!sheet} animationType="slide" presentationStyle="pageSheet" onRequestClose={()=>setSheet(null)}><TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:'#f7faf9'}}>{sheetView}</View></TextMode.Provider></Modal>
-  <Modal visible={!!big} animationType="fade" onRequestClose={()=>setBig(null)}>{!!big&&<TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:ink,transform:[{rotate:turned?'180deg':'0deg'}],paddingTop:top,paddingBottom:30,paddingHorizontal:24}}><ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center'}}><Say l={big.b} style={{color:'white',fontWeight:'700',fontSize:big.result.length>90?30:40,lineHeight:big.result.length>90?42:54}}>{big.result}</Say>{big.level!=='approved'&&<Say l={big.b} style={{color:'#ffdc73',fontSize:16,lineHeight:23,marginTop:20}}>{t(big.level==='check'?'unsure':'auto',big.b)}</Say>}</ScrollView><View style={{flexDirection:'row',justifyContent:'center',gap:10,marginTop:14}}>{!!voice(big.b)&&small('listen',big.b,'play',()=>speak(big.result,big.b),true)}{small('turn',big.b,'repeat',()=>setTurned(v=>!v),true)}{small('close',big.b,'close',()=>setBig(null),true)}</View></View></TextMode.Provider>}</Modal>
+  <Modal visible={!!big} animationType="fade" onRequestClose={()=>setBig(null)}>{!!big&&<TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:ink,transform:[{rotate:turned?'180deg':'0deg'}],paddingTop:top,paddingBottom:30,paddingHorizontal:24}}><ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center'}}><Say l={big.b} style={{color:'white',fontWeight:'700',fontSize:big.result.length>90?30:40,lineHeight:big.result.length>90?42:54}}>{big.result}</Say>{big.level!=='approved'&&<Say l={big.b} style={{color:'#ffdc73',fontSize:16,lineHeight:23,marginTop:20}}>{t(big.level==='check'?'unsure':'auto',big.b)}</Say>}</ScrollView><View style={{flexDirection:'row',justifyContent:'center',gap:10,marginTop:14}}>{speaks(big.b)&&small('listen',big.b,'play',()=>speak(big.result,big.b),true)}{small('turn',big.b,'repeat',()=>setTurned(v=>!v),true)}{small('close',big.b,'close',()=>setBig(null),true)}</View></View></TextMode.Provider>}</Modal>
  </View></TextMode.Provider>
 }
 function wait(ms){return new Promise(r=>setTimeout(r,ms))}
