@@ -29,6 +29,7 @@ const ok=(s,t,a,b,names)=>assert.deepEqual(check(s,t,a,b,names),[],s+' / '+t),ba
 ok('Tag to tabletter om dagen','Take two tablets a day',2,3);bad('Tag to tabletter om dagen','Take three tablets a day',2,3,'numbers');bad('Tag 2,5 ml','Take 25 ml',2,3,'numbers');
 bad('Du må ikke tage den','You may take it',2,3,'negation');ok('Du må ikke tage den','You must not take it',2,3);bad('لا تتناول الدواء','Tag medicinen',1,2,'negation');ok('لا تتناول الدواء','Tag ikke medicinen',1,2);
 bad('Jeg tager Metformin','I take it',2,3,'medicine',[['Metformin']]);bad('Hej med dig','مرحبا hello there you',2,1,'script');bad('Hej','',2,3,'empty');
+bad('Det koster 50 kroner','Waa $50',2,0,'numbers');ok('Det koster 50 kroner','Waa 50 karoon',2,0);ok('It costs $50','Det koster 50 dollar',3,2);
 bad('Kan du komme igen i morgen? Medicinen er på vej.','Ma soo laaban kartaa berri?',2,0,'missing');ok('Kan du komme igen i morgen? Medicinen er på vej.','Ma soo laaban kartaa berri? Daawadu waa soo socotaa.',2,0);
 const sent=Function(require('node:fs').readFileSync(__dirname+'/somali-source.js','utf8').match(/const sentences=.*/)[0]+';return sentences')();
 assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring først.'),['Kan du komme igen i morgen?','Medicinen er på vej.','Ring først.']);assert.deepEqual(sent('Tag 2.5 ml. efter maden'),['Tag 2.5 ml. efter maden']);assert.deepEqual(sent('هل لديك حساسية؟ خذ حبة واحدة.').length,2);assert.deepEqual(sent('Spørg Dr. Hansen'),['Spørg Dr. Hansen']);assert.deepEqual(sent('Haa. Waan qaatay.').length,2);

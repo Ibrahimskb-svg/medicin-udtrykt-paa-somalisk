@@ -24,6 +24,9 @@ function check(source,target,a,b,names=[]){
  const why=[];
  if(!target||!target.trim())return ['empty'];
  if(String(numbers(source,a))!==String(numbers(target,b)))why.push('numbers');
+ // Kroner må ikke blive til dollar eller euro.
+ const money=t=>[/\$|dollar|doolar|doollar|دولار/i,/€|\beuro|yuuro|يورو/i].map(r=>r.test(t));
+ if(!why.includes('numbers')&&money(target).some((x,i)=>x&&!money(source)[i]))why.push('numbers');
  if(no[a](source)!==no[b](target))why.push('negation');
  const low=target.toLowerCase();
  if(names.some(list=>!list.some(n=>low.includes(n.toLowerCase()))))why.push('medicine');
