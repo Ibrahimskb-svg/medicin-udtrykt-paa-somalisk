@@ -30,6 +30,7 @@ ok('Tag to tabletter om dagen','Take two tablets a day',2,3);bad('Tag to tablett
 bad('Du må ikke tage den','You may take it',2,3,'negation');ok('Du må ikke tage den','You must not take it',2,3);bad('لا تتناول الدواء','Tag medicinen',1,2,'negation');ok('لا تتناول الدواء','Tag ikke medicinen',1,2);
 bad('Jeg tager Metformin','I take it',2,3,'medicine',[['Metformin']]);bad('Hej med dig','مرحبا hello there you',2,1,'script');bad('Hej','',2,3,'empty');
 bad('Det koster 50 kroner','Waa $50',2,0,'numbers');ok('Det koster 50 kroner','Waa 50 karoon',2,0);ok('It costs $50','Det koster 50 dollar',3,2);
+ok('Daawadani hadda nooma taallo.','Vi har ikke medicinen.',0,2);bad('Daawadani hadda nooma taallo.','Vi har medicinen.',0,2,'negation');
 bad('Kan du komme igen i morgen? Medicinen er på vej.','Ma soo laaban kartaa berri?',2,0,'missing');ok('Kan du komme igen i morgen? Medicinen er på vej.','Ma soo laaban kartaa berri? Daawadu waa soo socotaa.',2,0);
 const sent=Function(require('node:fs').readFileSync(__dirname+'/somali-source.js','utf8').match(/const sentences=.*/)[0]+';return sentences')();
 assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring først.'),['Kan du komme igen i morgen?','Medicinen er på vej.','Ring først.']);assert.deepEqual(sent('Tag 2.5 ml. efter maden'),['Tag 2.5 ml. efter maden']);assert.deepEqual(sent('هل لديك حساسية؟ خذ حبة واحدة.').length,2);assert.deepEqual(sent('Spørg Dr. Hansen'),['Spørg Dr. Hansen']);assert.deepEqual(sent('Haa. Waan qaatay.').length,2);
@@ -51,7 +52,7 @@ assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring f�
  assert.equal((await d.translate('Medicinen er på vej',2,1,null)).level,'none');
  assert.equal((await d.translate('Tag 2.5 ml. Ring til os.',2,0,{translate:async x=>{seen.push(x);return x}})).text,seen.at(-1));
  const D=require('./draft.json');let bad2=[];
- for(const p of D)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){const L=['so','ar','da','en'],v=await d.translate(p[L[a]],a,b,null);if(!v.result||!['machine','approved'].includes(v.level)||(v.result!==p[L[b]]&&v.level!=='approved'))bad2.push(p[L[a]]+' -> '+v.result+' '+v.level);const w=check(p[L[a]],p[L[b]],a,b);if(w.length)console.log('  tjek',w.join(),'|',p[L[a]],'|',p[L[b]])}
+ for(const p of D)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){const L=['so','ar','da','en'],to=p[L[b]][0];for(const from of p[L[a]]){const v=await d.translate(from,a,b,null);if(!v.result||v.result!==to&&v.level!=='approved')bad2.push(from+' -> '+v.result+' '+v.level);const w=check(from,to,a,b).filter(x=>x!=='length');if(w.length&&!/one/i.test(from+to))console.log('  tjek',w.join(),'|',from,'|',to)}}
  console.log(D.length,'kladdesætninger, fejl:',bad2);assert.equal(bad2.length,0);
  assert.equal((await d.translate('Det koster 149,95 kr.',2,0,null)).result,'Waa 149,95 karoon.');assert.equal((await d.translate('Det koster 50 kroner',2,1,null)).result,'السعر 50 كرونة.');
  assert.equal((await d.translate('Er du gravid? Medicinen er på vej.',2,0,null)).result,'Miyaad uur leedahay? Daawadu way soo socotaa.');

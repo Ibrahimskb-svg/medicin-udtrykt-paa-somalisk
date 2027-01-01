@@ -15,7 +15,7 @@ function approved(cards,own){
 function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json'),draft=require('./draft.json')}){
  const book=approved(cards,own),byId=new Map(meds.map(m=>[m.slug,m]));
  // draft.json er skrevet af Claude og venter på Ibrahims godkendelse. Den går forud for den lille model, men mærkes som automatisk.
- const sketch=approved([],draft.map(p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,[v]]))));
+ const sketch=approved([],draft);
  const price=[/^waa (\d+(?:[.,]\d+)?) karoon$/,/^السعر (\d+(?:[.,]\d+)?) كرونة$/,/^det koster (\d+(?:[.,]\d+)?) (?:kroner|kr)$/,/^it costs (\d+(?:[.,]\d+)?) kroner$/],say=[n=>'Waa '+n+' karoon.',n=>'السعر '+n+' كرونة.',n=>'Det koster '+n+' kroner.',n=>'It costs '+n+' kroner.'];
  const ready=(x,a,b)=>{const to=sketch(x,a,b);if(to)return to;const n=price[a].exec(norm(x))?.[1];return n?say[b](n):''};
  const index=createIndex([...meds.map(m=>({id:m.slug,names:[...Object.values(m.names).map(bare),...(m.slug.startsWith('morfin')?[]:Object.values(m.names)).flatMap(n=>/\(([^),]+)/.exec(n)?.[1]??[]),...(aliases[m.slug]||[])]})),...extra]);

@@ -14,7 +14,7 @@ function numbers(s,i){
  return out.sort((a,b)=>a-b);
 }
 const no=[
- s=>/(?:^|\s)(?:ha|maya|lama|kuma|uma|kama|may|aanan|aan|aanad|aanay|la['’]aan|weligay|marna)(?=\s|[.,!?]|$)/i.test(s)||(!/[?؟]/.test(s)&&/(?:^|\s)ma(?=\s)/i.test(s)),
+ s=>/(?:^|\s)(?:ha|maya|lama|kuma|uma|kama|may|aanan|aan|aanad|aanay|la['’]aan|weligay|marna)(?=\s|[.,!?]|$)/i.test(s)||(!/[?؟]/.test(s)&&/(?:^|\s)(?:noo|ii|kuu|loo)?ma(?=\s)/i.test(s)),
  s=>/(?:^|[\s،])و?ف?(?:لا|لم|لن|ليس|ليست|لست|ما|غير|بدون|دون|أبدا|أبدًا|ممنوع|تجنب)(?=[\s،.؟!]|$)/.test(s),
  s=>/(?:^|[^\p{L}])(?:ikke|aldrig|ingen|intet|uden|nej|hverken|undgå)(?!\p{L})/iu.test(s),
  s=>/\b(?:not|never|no|without|cannot|avoid|neither|nor|none)\b|n['’]t\b/i.test(s)
