@@ -16,4 +16,4 @@ jobs:
           npm test
           npx expo install expo-updates
           node -e "let c=require('./app.json'); c.expo.runtimeVersion={policy:'sdkVersion'}; c.expo.updates={url:'https://u.expo.dev/'+c.expo.extra.eas.projectId}; require('fs').writeFileSync('app.json',JSON.stringify(c))"
-          npx --yes eas-cli@latest update --channel iphone-preview --platform ios --environment preview --message 'SomaliMed iPhone - liste og privatliv' --non-interactive
+          npx --yes eas-cli@latest update --channel iphone-preview --platform ios --environment preview --message 'SomaliMed iPhone - Dialog (test) og rettelser' --non-interactive
