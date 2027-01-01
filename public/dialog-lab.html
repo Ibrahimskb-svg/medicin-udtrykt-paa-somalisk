@@ -1,0 +1,117 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>SomaliMed Dialog testbænk</title>
+<body style="font:15px system-ui;padding:20px"><h1>Testbænk</h1><p id="s">Starter</p><ol id="o"></ol><script type="module">
+// Tale og oversættelse, der regnes ud på telefonen. Koden kører i en skjult webside (WebView),
+// ligesom kameraets tekstlæsning. Lyd og tekst forlader ikke telefonen. Kun selve modelfilerne hentes.
+// Tale: Meta Omnilingual ASR 300M CTC (Apache 2.0). Oversættelse: Opus-MT (Apache 2.0) og M2M100 (MIT).
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
+const TF='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/dist/transformers.web.min.js';
+const ASR='https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main/';
+const STORE='somalimed-dialog-1';
+let asr=null,tokens=null,tf=null;
+const pipes=new Map();
+async function download(url,onProgress){
+ let store=null;
+ try{store=await caches.open(STORE)}catch{}
+ const hit=await store?.match(url);
+ if(hit)return new Uint8Array(await hit.arrayBuffer());
+ const r=await fetch(url);
+ if(!r.ok)throw Error('download '+r.status);
+ const total=Number(r.headers.get('content-length'))||0,reader=r.body.getReader();
+ let data=new Uint8Array(total||1<<20),n=0;
+ for(;;){
+  const {done,value}=await reader.read();if(done)break;
+  if(n+value.length>data.length){const next=new Uint8Array(Math.max(data.length*2,n+value.length));next.set(data.subarray(0,n));data=next}
+  data.set(value,n);n+=value.length;
+  onProgress?.(n,total);
+ }
+ if(total&&n!==total)throw Error('download incomplete');
+ data=data.subarray(0,n);
+ try{await store?.put(url,new Response(data))}catch{}
+ return data;
+}
+async function loadSpeech(onProgress){
+ if(asr)return;
+ const ort=await import(ORT+'ort.wasm.min.mjs');
+ ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||1):1;
+ const text=new TextDecoder().decode(await download(ASR+'tokens.txt'));
+ const table=[];
+ for(const line of text.split('\n')){
+  if(!line)continue;
+  const m=/^(.*?)\s*(\d+)\s*$/.exec(line);
+  if(m)table[Number(m[2])]=m[1]===''?' ':m[1];
+ }
+ const bytes=await download(ASR+'model.int8.onnx',onProgress);
+ const session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm'],graphOptimizationLevel:'basic'});
+ asr={ort,session};tokens=table;
+}
+// Grådig CTC. Giver også en sikkerhed: hvor sikker modellen var på de tegn, den valgte.
+async function recognize(samples){
+ let mean=0;for(const v of samples)mean+=v;mean/=samples.length;
+ let power=0;for(const v of samples)power+=(v-mean)**2;power/=samples.length;
+ const x=new Float32Array(samples.length),d=Math.sqrt(power+1e-5);
+ for(let i=0;i<x.length;i++)x[i]=(samples[i]-mean)/d;
+ const {ort,session}=asr;
+ const out=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',x,[1,x.length])});
+ const t=out[session.outputNames[0]],[,T,V]=t.dims,p=t.data;
+ let last=0,text='',sum=0,count=0;
+ for(let i=0;i<T;i++){
+  let best=0,top=-Infinity;const o=i*V;
+  for(let j=0;j<V;j++)if(p[o+j]>top){top=p[o+j];best=j}
+  if(best!==0&&best!==last){
+   let z=0;for(let j=0;j<V;j++)z+=Math.exp(p[o+j]-top);
+   sum+=1/z;count++;text+=tokens[best]??'';
+  }
+  last=best;
+ }
+ return {text:text.replace(/\s+/g,' ').trim(),confidence:count?sum/count:0};
+}
+async function pipe(model,onProgress){
+ if(!tf){tf=await import(TF);tf.env.allowLocalModels=false}
+ if(!pipes.has(model))pipes.set(model,await tf.pipeline('translation',model,{dtype:'q8',device:'wasm',progress_callback:e=>{if(e.status==='progress')onProgress?.(e.loaded,e.total)}}));
+ return pipes.get(model);
+}
+async function run(model,text,options,onProgress){
+ const p=await pipe(model,onProgress);
+ const r=await p(text,{max_new_tokens:200,num_beams:1,...options});
+ return r[0].translation_text.trim();
+}
+
+const q=new URLSearchParams(location.search),S=document.getElementById('s'),O=document.getElementById('o');
+const log=t=>{const li=document.createElement('li');li.textContent=t;O.append(li)};
+const prog=(a,b)=>{S.textContent='Henter '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB'};
+const MT={m2m:'Xenova/m2m100_418M'};
+const sentences=[['da','Jeg vil gerne hente min medicin.'],['da','Har du allergi over for penicillin?'],['da','Du må ikke tage denne medicin sammen med alkohol.'],['da','Tag én tablet om morgenen og én om aftenen.'],['en','Do you take any other medicine?'],['en','Do not take more than two tablets a day.'],['so','Waxaan rabaa inaan soo qaato daawadayda.'],['so','Madaxa ayaa i xanuunaya.'],['so','Ma cuni karaa daawadan anigoo uur leh?'],['so','Ma qaadan karo daawadan.'],['ar','أريد استلام دوائي.'],['ar','لا أستطيع تناول هذا الدواء.'],['ar','هل يمكنني تناول هذا الدواء أثناء الحمل؟']];
+try{
+ const t0=performance.now();
+ if(q.get('run')==='asr'){
+  await loadSpeech(prog);log('Model klar efter '+Math.round((performance.now()-t0)/1000)+' s, tråde '+(self.crossOriginIsolated?'flere':'1'));
+  const len=Number(q.get('len')||10);
+  for(const spec of (q.get('clips')||'Atorvastatin').split(',')){
+   const [name,from='0']=spec.split('@');
+   S.textContent='Genkender '+spec;
+   const buf=await (await fetch('/audio/'+name+'.mp3')).arrayBuffer();
+   const ctx=new OfflineAudioContext(1,16000*len,16000),a=await new AudioContext({sampleRate:16000}).decodeAudioData(buf);
+   const s=a.getChannelData(0).slice(Number(from)*16000,(Number(from)+len)*16000);
+   const t=performance.now(),r=await recognize(s);
+   log(spec+' ['+((performance.now()-t)/1000).toFixed(1)+' s, '+r.confidence.toFixed(2)+'] '+r.text);
+   await new Promise(r=>setTimeout(r,50));
+  }
+ }else{
+  const all=['da','en','so','ar'],kind=q.get('mt')||'m2m';
+  for(const [a,text] of sentences)for(const b of all)if(a!==b){
+   if(q.get('a')&&q.get('a')!==a)continue;
+   if(kind==='opus'&&!(a==='en'||b==='en'))continue;
+   S.textContent=a+' '+b;let r;const t=performance.now();
+   try{
+    if(kind==='m2m')r=await run(MT.m2m,text,{src_lang:a,tgt_lang:b},prog);
+    else if(a==='so')r=await run('Xenova/opus-mt-mul-en',text,{},prog);
+    else if(b==='so')r=await run('Xenova/opus-mt-en-mul','>>som<< '+text,{},prog);
+    else r=await run('Xenova/opus-mt-'+a+'-'+b,text,{},prog);
+   }catch(e){r='FEJL '+e.message}
+   log(a+'>'+b+' ['+((performance.now()-t)/1000).toFixed(1)+' s] '+text+' => '+r);
+   await new Promise(r=>setTimeout(r,20));
+  }
+ }
+ S.textContent='FÆRDIG på '+Math.round((performance.now()-t0)/1000)+' s';
+}catch(e){S.textContent='FEJL: '+e.name+' '+e.message}
+</script></body></html>
