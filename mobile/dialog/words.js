@@ -22,6 +22,7 @@ export default {
  close:['Xir','إغلاق','Luk','Close'],
  phrases:['Weedho','عبارات','Sætninger','Phrases'],
  medicines:['Daawooyin','الأدوية','Medicin','Medicines'],
+ searchPhrase:['Raadi weedh','ابحث عن جملة','Søg efter en sætning','Search for a sentence'],
  search:['Raadi daawo','ابحث عن دواء','Søg efter medicin','Search for a medicine'],
  none:['Waxba lama helin','لا توجد نتائج','Ingen resultater','No results'],
  unsure:['Turjumaaddan ma hubno','ترجمة غير مؤكدة','Usikker oversættelse','Uncertain translation'],
