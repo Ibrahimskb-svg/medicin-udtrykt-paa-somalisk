@@ -12,7 +12,15 @@ function openSomali(onPart){
    // Mangler der plads, ryddes halve filer og talefilen, som kan hentes igen.
    try{await w.cacheManager.clear()}catch{}
    try{await caches.delete('somalimed-dialog-1')}catch{}
-   await load()
+   try{await load()}catch(e){
+    if(!full(e))throw e;
+    // Sidste udvej: brug modellen fra hukommelsen, til siden lukkes.
+    try{await w.cacheManager.clear()}catch{}
+    const r=await fetch('https://huggingface.co/'+FILE.repo+'/resolve/main/'+FILE.file);if(!r.ok)throw Error('download '+r.status);
+    const total=Number(r.headers.get('content-length')),reader=r.body.getReader(),parts=[];let some=[],size=0,got=0;
+    for(;;){const {done,value}=await reader.read();if(value){some.push(value);size+=value.length;got+=value.length}if(done||size>3e7){parts.push(new Blob(some));some=[];size=0;onPart?.(got,total)}if(done)break}
+    await w.loadModel([new Blob(parts)],{n_ctx:1024})
+   }
   }
   return wl=w
  })().catch(e=>{opening=null;throw e});
