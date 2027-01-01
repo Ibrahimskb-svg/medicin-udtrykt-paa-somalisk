@@ -1,0 +1,332 @@
+[
+ {
+  "da": "Hvad kan jeg hjælpe dig med?",
+  "so": "Maxaan kaa caawin karaa?",
+  "en": "How can I help you?",
+  "ar": "كيف يمكنني مساعدتك؟"
+ },
+ {
+  "da": "Har du en recept?",
+  "so": "Ma haysataa warqad daawo oo dhakhtar qoray?",
+  "en": "Do you have a prescription?",
+  "ar": "هل لديك وصفة طبية؟"
+ },
+ {
+  "da": "Er medicinen til dig selv?",
+  "so": "Daawadu ma adiga ayay kuu tahay?",
+  "en": "Is the medicine for you?",
+  "ar": "هل الدواء لك؟"
+ },
+ {
+  "da": "Hvem er medicinen til?",
+  "so": "Yaa daawada loogu talagalay?",
+  "en": "Who is the medicine for?",
+  "ar": "لمن هذا الدواء؟"
+ },
+ {
+  "da": "Hvor gammelt er barnet?",
+  "so": "Ilmuhu immisa jir ayuu yahay?",
+  "en": "How old is the child?",
+  "ar": "كم عمر الطفل؟"
+ },
+ {
+  "da": "Hvor meget vejer barnet?",
+  "so": "Ilmuhu miisaankiisu waa immisa kiilo?",
+  "en": "How much does the child weigh?",
+  "ar": "كم وزن الطفل؟"
+ },
+ {
+  "da": "Er du allergisk over for noget medicin?",
+  "so": "Ma jirtaa daawo aad xasaasiyad ku leedahay?",
+  "en": "Are you allergic to any medicine?",
+  "ar": "هل لديك حساسية من أي دواء؟"
+ },
+ {
+  "da": "Tager du anden medicin?",
+  "so": "Ma qaadataa daawo kale?",
+  "en": "Do you take any other medicine?",
+  "ar": "هل تتناول أدوية أخرى؟"
+ },
+ {
+  "da": "Er du gravid?",
+  "so": "Uur ma leedahay?",
+  "en": "Are you pregnant?",
+  "ar": "هل أنتِ حامل؟"
+ },
+ {
+  "da": "Ammer du?",
+  "so": "Ilmo ma nuujisaa?",
+  "en": "Are you breastfeeding?",
+  "ar": "هل تُرضعين؟"
+ },
+ {
+  "da": "Er du gravid, eller ammer du?",
+  "so": "Uur ma leedahay, mise ilmo ayaad nuujisaa?",
+  "en": "Are you pregnant or breastfeeding?",
+  "ar": "هل أنتِ حامل أو مُرضعة؟"
+ },
+ {
+  "da": "Har du andre sygdomme?",
+  "so": "Cudurro kale ma qabtaa?",
+  "en": "Do you have any other illnesses?",
+  "ar": "هل لديك أمراض أخرى؟"
+ },
+ {
+  "da": "Hvor har du ondt?",
+  "so": "Xaggee baa ku xanuunaysa?",
+  "en": "Where does it hurt?",
+  "ar": "أين تشعر بالألم؟"
+ },
+ {
+  "da": "Hvor længe har du haft smerter?",
+  "so": "Muddo intee le'eg ayaad xanuun dareemaysay?",
+  "en": "How long have you been in pain?",
+  "ar": "منذ متى تشعر بالألم؟"
+ },
+ {
+  "da": "Har du feber?",
+  "so": "Qandho ma leedahay?",
+  "en": "Do you have a fever?",
+  "ar": "هل لديك حمى؟"
+ },
+ {
+  "da": "Hvornår begyndte det?",
+  "so": "Goorma ayay bilaabatay?",
+  "en": "When did it start?",
+  "ar": "متى بدأ ذلك؟"
+ },
+ {
+  "da": "Har du prøvet medicinen før?",
+  "so": "Daawadan hore ma u isticmaashay?",
+  "en": "Have you used this medicine before?",
+  "ar": "هل استخدمت هذا الدواء من قبل؟"
+ },
+ {
+  "da": "Vi har ikke medicinen på lager.",
+  "so": "Daawadaas hadda ma hayno.",
+  "en": "We don't have the medicine in stock.",
+  "ar": "الدواء غير متوفر لدينا حاليًا."
+ },
+ {
+  "da": "Vi kan bestille den til dig.",
+  "so": "Waan kuu dalban karnaa.",
+  "en": "We can order it for you.",
+  "ar": "يمكننا أن نطلبه لك."
+ },
+ {
+  "da": "Den kommer i morgen.",
+  "so": "Waxay imanaysaa berri.",
+  "en": "It will arrive tomorrow.",
+  "ar": "سيصل غدًا."
+ },
+ {
+  "da": "Kan du komme igen i morgen?",
+  "so": "Berri ma soo noqon kartaa?",
+  "en": "Can you come back tomorrow?",
+  "ar": "هل يمكنك العودة غدًا؟"
+ },
+ {
+  "da": "Din medicin er klar.",
+  "so": "Daawadaadu waa diyaar.",
+  "en": "Your medicine is ready.",
+  "ar": "دواؤك جاهز."
+ },
+ {
+  "da": "Et øjeblik.",
+  "so": "Daqiiqad i sug, fadlan.",
+  "en": "One moment, please.",
+  "ar": "لحظة من فضلك."
+ },
+ {
+  "da": "Recepten er udløbet.",
+  "so": "Warqadda daawadu way dhacday.",
+  "en": "The prescription has expired.",
+  "ar": "انتهت صلاحية الوصفة الطبية."
+ },
+ {
+  "da": "Du skal kontakte din læge.",
+  "so": "Waa inaad la xiriirtaa dhakhtarkaaga.",
+  "en": "You need to contact your doctor.",
+  "ar": "عليك الاتصال بطبيبك."
+ },
+ {
+  "da": "Tag medicinen sammen med mad.",
+  "so": "Daawada cunto la qaado.",
+  "en": "Take the medicine with food.",
+  "ar": "تناول الدواء مع الطعام."
+ },
+ {
+  "da": "Tag medicinen med et glas vand.",
+  "so": "Daawada ku qaado galaas biyo ah.",
+  "en": "Take the medicine with a glass of water.",
+  "ar": "تناول الدواء مع كوب من الماء."
+ },
+ {
+  "da": "Medicinen kan gøre dig søvnig.",
+  "so": "Daawadu hurdo ayay kuu keeni kartaa.",
+  "en": "The medicine can make you drowsy.",
+  "ar": "قد يسبب لك الدواء النعاس."
+ },
+ {
+  "da": "Du må ikke køre bil, når du tager medicinen.",
+  "so": "Ha wadin baabuur marka aad daawadan qaadanayso.",
+  "en": "You must not drive when you take this medicine.",
+  "ar": "لا تقُد السيارة عند تناول هذا الدواء."
+ },
+ {
+  "da": "Stop ikke med medicinen uden at tale med din læge.",
+  "so": "Ha joojin daawada adiga oo aan dhakhtarkaaga la hadlin.",
+  "en": "Don't stop the medicine without talking to your doctor.",
+  "ar": "لا تتوقف عن تناول الدواء دون التحدث مع طبيبك."
+ },
+ {
+  "da": "Opbevar medicinen utilgængeligt for børn.",
+  "so": "Daawada ku kaydi meel aysan carruurtu gaari karin.",
+  "en": "Keep the medicine out of reach of children.",
+  "ar": "احفظ الدواء بعيدًا عن متناول الأطفال."
+ },
+ {
+  "da": "Opbevar medicinen i køleskab.",
+  "so": "Daawada ku kaydi qaboojiyaha.",
+  "en": "Keep the medicine in the fridge.",
+  "ar": "احفظ الدواء في الثلاجة."
+ },
+ {
+  "da": "Det er den samme medicin med et andet navn.",
+  "so": "Waa isla daawadii oo magac kale leh.",
+  "en": "It is the same medicine with a different name.",
+  "ar": "إنه الدواء نفسه باسم مختلف."
+ },
+ {
+  "da": "Vil du have den billigste?",
+  "so": "Ma rabtaa midda ugu jaban?",
+  "en": "Would you like the cheapest one?",
+  "ar": "هل تريد الأرخص؟"
+ },
+ {
+  "da": "Vil du betale med kort eller kontant?",
+  "so": "Ma kaar ayaad ku bixinaysaa mise lacag caddaan ah?",
+  "en": "Would you like to pay by card or cash?",
+  "ar": "هل تريد الدفع بالبطاقة أم نقدًا؟"
+ },
+ {
+  "da": "Har du dit sundhedskort med?",
+  "so": "Ma sidataa kaarkaaga caafimaadka?",
+  "en": "Do you have your health card with you?",
+  "ar": "هل بطاقتك الصحية معك؟"
+ },
+ {
+  "da": "Vil du have en pose?",
+  "so": "Ma rabtaa bac?",
+  "en": "Would you like a bag?",
+  "ar": "هل تريد كيسًا؟"
+ },
+ {
+  "da": "Har du spørgsmål til medicinen?",
+  "so": "Ma qabtaa su'aal ku saabsan daawada?",
+  "en": "Do you have any questions about the medicine?",
+  "ar": "هل لديك أسئلة عن الدواء؟"
+ },
+ {
+  "da": "Har du forstået det?",
+  "so": "Ma fahantay?",
+  "en": "Did you understand?",
+  "ar": "هل فهمت؟"
+ },
+ {
+  "da": "Skal jeg gentage det?",
+  "so": "Ma ku celiyaa?",
+  "en": "Should I repeat it?",
+  "ar": "هل تريد أن أكرر ذلك؟"
+ },
+ {
+  "da": "Vil du tale med en farmaceut?",
+  "so": "Ma rabtaa inaad la hadasho farmashiiste?",
+  "en": "Would you like to speak to a pharmacist?",
+  "ar": "هل تريد التحدث مع صيدلي؟"
+ },
+ {
+  "da": "God bedring.",
+  "so": "Caafimaad wanaagsan.",
+  "en": "Get well soon.",
+  "ar": "أتمنى لك الشفاء العاجل."
+ },
+ {
+  "da": "Jeg vil gerne hente min medicin.",
+  "so": "Waxaan rabaa inaan qaato daawadayda.",
+  "en": "I would like to pick up my medicine.",
+  "ar": "أريد استلام دوائي."
+ },
+ {
+  "da": "Jeg har ondt i hovedet.",
+  "so": "Madaxa ayaa i xanuunaya.",
+  "en": "I have a headache.",
+  "ar": "أشعر بصداع."
+ },
+ {
+  "da": "Jeg har ondt i maven.",
+  "so": "Caloosha ayaa i xanuunaysa.",
+  "en": "I have a stomach ache.",
+  "ar": "أشعر بألم في المعدة."
+ },
+ {
+  "da": "Jeg har hoste.",
+  "so": "Qufac baan qabaa.",
+  "en": "I have a cough.",
+  "ar": "لدي سعال."
+ },
+ {
+  "da": "Jeg er forkølet.",
+  "so": "Hargab baan qabaa.",
+  "en": "I have a cold.",
+  "ar": "أنا مصاب بالزكام."
+ },
+ {
+  "da": "Jeg er gravid.",
+  "so": "Uur baan leeyahay.",
+  "en": "I am pregnant.",
+  "ar": "أنا حامل."
+ },
+ {
+  "da": "Jeg forstår det ikke.",
+  "so": "Ma fahmin.",
+  "en": "I don't understand.",
+  "ar": "لم أفهم."
+ },
+ {
+  "da": "Kan du gentage det?",
+  "so": "Ma ku celin kartaa?",
+  "en": "Can you repeat that?",
+  "ar": "هل يمكنك تكرار ذلك؟"
+ },
+ {
+  "da": "Hvor ofte skal jeg tage den?",
+  "so": "Maalintii immisa jeer ayaan qaadanayaa?",
+  "en": "How often should I take it?",
+  "ar": "كم مرة يجب أن أتناوله؟"
+ },
+ {
+  "da": "Må jeg tage den sammen med min anden medicin?",
+  "so": "Daawadan ma la qaadan karaa daawooyinkayga kale?",
+  "en": "Can I take it with my other medicine?",
+  "ar": "هل يمكنني تناوله مع أدويتي الأخرى؟"
+ },
+ {
+  "da": "Har den bivirkninger?",
+  "so": "Waxyeello ma leedahay?",
+  "en": "Does it have side effects?",
+  "ar": "هل له آثار جانبية؟"
+ },
+ {
+  "da": "Hvad koster den?",
+  "so": "Waa immisa?",
+  "en": "How much is it?",
+  "ar": "كم سعره؟"
+ },
+ {
+  "da": "Må jeg give medicinen til mit barn?",
+  "so": "Daawadan ilmahayga ma siin karaa?",
+  "en": "Can I give this medicine to my child?",
+  "ar": "هل يمكنني إعطاء هذا الدواء لطفلي؟"
+ }
+]

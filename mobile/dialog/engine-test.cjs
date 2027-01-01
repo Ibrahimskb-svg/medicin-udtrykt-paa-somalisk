@@ -47,8 +47,13 @@ assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring f�
  let o=await d.translate('Medicinen er på vej',2,0,spy);assert.equal(o.result,'Daawadu way soo socotaa.');assert.equal(o.level,'approved');
  for(const x of ['Daawadu jidka ayay ku soo jirtaa.','daawadu way soo socotaa'])assert.equal((await d.translate(x,0,2,spy)).result,'Medicinen er på vej.');
  assert.equal(seen.length,0);
- o=await d.translate('Kan du komme igen i morgen? Medicinen er på vej.',2,0,spy);assert.equal(o.result,'Ma soo laaban kartaa berri? Daawadu way soo socotaa.');assert.equal(o.level,'machine');assert.deepEqual(seen,['Kan du komme igen i morgen?']);
+ o=await d.translate('Kan du komme igen på fredag? Medicinen er på vej.',2,0,spy);assert.equal(o.result,'Ma soo laaban kartaa berri? Daawadu way soo socotaa.');assert.equal(o.level,'machine');assert.deepEqual(seen,['Kan du komme igen på fredag?']);
  assert.equal((await d.translate('Medicinen er på vej',2,1,null)).level,'none');
  assert.equal((await d.translate('Tag 2.5 ml. Ring til os.',2,0,{translate:async x=>{seen.push(x);return x}})).text,seen.at(-1));
+ const D=require('./draft.json');let bad2=[];
+ for(const p of D)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){const L=['so','ar','da','en'],v=await d.translate(p[L[a]],a,b,null);if(!v.result||!['machine','approved'].includes(v.level)||(v.result!==p[L[b]]&&v.level!=='approved'))bad2.push(p[L[a]]+' -> '+v.result+' '+v.level);const w=check(p[L[a]],p[L[b]],a,b);if(w.length)console.log('  tjek',w.join(),'|',p[L[a]],'|',p[L[b]])}
+ console.log(D.length,'kladdesætninger, fejl:',bad2);assert.equal(bad2.length,0);
+ assert.equal((await d.translate('Det koster 149,95 kr.',2,0,null)).result,'Waa 149,95 karoon.');assert.equal((await d.translate('Det koster 50 kroner',2,1,null)).result,'السعر 50 كرونة.');
+ assert.equal((await d.translate('Er du gravid? Medicinen er på vej.',2,0,null)).result,'Miyaad uur leedahay? Daawadu way soo socotaa.');
  if(missed.length||wrong.length)process.exitCode=1;else console.log('PASS navne, tal, nej og godkendte sætninger');
 })();

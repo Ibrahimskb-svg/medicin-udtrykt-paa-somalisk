@@ -12,8 +12,12 @@ function approved(cards,own){
  for(const g of cards)for(const p of g.phrases)languages.forEach((l,i)=>maps[i].set(norm(p[l]),p));
  return (s,a,b)=>maps[a].get(norm(s))?.[languages[b]]||'';
 }
-function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json')}){
+function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json'),draft=require('./draft.json')}){
  const book=approved(cards,own),byId=new Map(meds.map(m=>[m.slug,m]));
+ // draft.json er skrevet af Claude og venter på Ibrahims godkendelse. Den går forud for den lille model, men mærkes som automatisk.
+ const sketch=approved([],draft.map(p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,[v]]))));
+ const price=[/^waa (\d+(?:[.,]\d+)?) karoon$/,/^السعر (\d+(?:[.,]\d+)?) كرونة$/,/^det koster (\d+(?:[.,]\d+)?) (?:kroner|kr)$/,/^it costs (\d+(?:[.,]\d+)?) kroner$/],say=[n=>'Waa '+n+' karoon.',n=>'السعر '+n+' كرونة.',n=>'Det koster '+n+' kroner.',n=>'It costs '+n+' kroner.'];
+ const ready=(x,a,b)=>{const to=sketch(x,a,b);if(to)return to;const n=price[a].exec(norm(x))?.[1];return n?say[b](n):''};
  const index=createIndex([...meds.map(m=>({id:m.slug,names:[...Object.values(m.names).map(bare),...(m.slug.startsWith('morfin')?[]:Object.values(m.names)).flatMap(n=>/\(([^),]+)/.exec(n)?.[1]??[]),...(aliases[m.slug]||[])]})),...extra]);
  const extraById=new Map(extra.map(e=>[e.id,e]));
  const label=(id,i)=>{const m=byId.get(id);return m?bare(m.names[languages[i]]):extraById.get(id)?.names[0]||id};
@@ -33,7 +37,9 @@ function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json')}
   const parts=[];
   if(!fixed){
    for(const x of s.replace(/([.!?؟])\s+/gu,'$1\n').split('\n')){const to=known(x),last=parts.at(-1);if(!to&&last&&!last.to)last.text+=' '+x;else parts.push({text:x,to})}
-   if(parts.every(x=>x.to))fixed=parts.map(x=>x.to).join(' ');
+   if(!parts.every(x=>x.to))parts.splice(0,parts.length,...s.replace(/([.!?؟])\s+/gu,'$1\n').split('\n').reduce((out,x)=>{const to=known(x)||ready(x,a,b),last=out.at(-1);if(!to&&last&&!last.to)last.text+=' '+x;else out.push({text:x,to});return out},[]));
+   if(parts.every(x=>known(x.text)))fixed=parts.map(x=>x.to).join(' ');
+   else if(parts.every(x=>x.to))return {text:s,result:parts.map(x=>x.to).join(' '),level:'machine',why:[],ids};
   }
   if(fixed)return {text:s,result:fixed,level:'approved',why:[],ids};
   if(wrongScript(s,a))return {text:s,result:'',level:'none',why:['script'],ids};
