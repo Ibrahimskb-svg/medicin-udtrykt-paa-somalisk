@@ -40,6 +40,7 @@ export default {
  cloudText:['Hadalka iyo turjumaadda waxaa sameeya Microsoft. Waa nooc tijaabo ah. Ha isticmaalin magacyo, CPR ama xog dad dhab ah.','تتم معالجة الكلام والترجمة لدى Microsoft. هذه نسخة تجريبية. لا تستخدم أسماء أو أرقام CPR أو بيانات أشخاص حقيقيين.','Tale og oversættelse sker hos Microsoft. Dette er en testversion. Brug ikke navne, CPR eller oplysninger om rigtige personer.','Speech and translation are processed by Microsoft. This is a test version. Do not use names, CPR numbers or details about real people.'],
  needCloud:['Marka hore bilow hadalka iyo turjumaadda.','ابدأ الكلام والترجمة أولًا.','Start tale og oversættelse først.','Start speech and translation first.'],
  loading:['Waa la soo dejinayaa','جارٍ التنزيل','Henter','Downloading'],
+ voicePack:['Makarafoonka waa la diyaarinayaa','جارٍ تجهيز الميكروفون','Gør mikrofonen klar','Preparing the microphone'],
  need:['Weedhan waxay u baahan tahay luqadaha la soo dejiyo.','تحتاج هذه الجملة إلى تنزيل اللغات.','Sætningen kan først oversættes, når sprogene er hentet.','This sentence can be translated once the languages are downloaded.'],
  failed:['Way fashilantay. Mar kale isku day.','تعذّر ذلك. حاول مرة أخرى.','Det lykkedes ikke. Prøv igen.','That did not work. Try again.'],
  again:['Mar kale isku day','حاول مرة أخرى','Prøv igen','Try again'],

@@ -5,13 +5,13 @@ const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
 const TF='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/dist/transformers.min.js';
 const ASR='https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main/';
 const STORE='somalimed-dialog-1';
-let asr=null,tokens=null,tf=null;
+let asr=null,tokens=null,tf=null,kept=false;
 const pipes=new Map();
 async function download(url,onProgress){
  let store=null;
  try{store=await caches.open(STORE)}catch{}
  const hit=await store?.match(url);
- if(hit)return new Uint8Array(await hit.arrayBuffer());
+ if(hit){kept=true;return new Uint8Array(await hit.arrayBuffer())}
  const r=await fetch(url);
  if(!r.ok)throw Error('download '+r.status);
  const total=Number(r.headers.get('content-length'))||0,reader=r.body.getReader();
@@ -24,7 +24,7 @@ async function download(url,onProgress){
  }
  if(total&&n!==total)throw Error('download incomplete');
  data=data.subarray(0,n);
- try{await store?.put(url,new Response(data))}catch{}
+ try{await store.put(url,new Response(data));kept=true}catch{kept=false}
  return data;
 }
 async function loadSpeech(onProgress){
@@ -64,7 +64,8 @@ async function recognize(samples){
  return {text:text.replace(/\s+/g,' ').trim(),confidence:count?sum/count:0};
 }
 const OPUS=(a,b)=>'Xenova/opus-mt-'+a+'-'+b;
-async function rest(){const s=asr?.session;asr=null;await s?.release?.();for(const [k,p] of pipes){pipes.delete(k);await p.dispose?.()}}
+// Talen lukkes kun, hvis filen er gemt. Ellers skulle den hentes igen hver gang.
+async function rest(){if(kept){const s=asr?.session;asr=null;await s?.release?.()}for(const [k,p] of pipes){pipes.delete(k);await p.dispose?.()}}
 const plan=(a,b)=>a==='en'||b==='en'?[step(a,b)]:[step(a,'en'),step('en',b)];
 const step=(a,b)=>({model:OPUS(a,b),options:{},prefix:b==='ar'?'>>ara<< ':''});
 async function pipe(model,onProgress){
@@ -85,6 +86,7 @@ async function hear(samples,onProgress){
  return recognize(samples);
 }
 const ops={
+ keep:(m,p)=>asr?true:download(ASR+'model.int8.onnx',p).then(()=>true),
  rest:()=>rest().then(()=>true),
  speech:(m,p)=>loadSpeech(p).then(()=>true),
  words:async(m,p)=>{for(const s of [...plan(m.a,m.b),...plan(m.b,m.a)])await pipe(s.model,p);return true},

@@ -30,7 +30,7 @@ export default function Dialog(){
  const [fonts,fontError]=useFonts({Figtree400:require('../assets/fonts/Figtree_400Regular.ttf'),Figtree600:require('../assets/fonts/Figtree_600SemiBold.ttf'),Figtree700:require('../assets/fonts/Figtree_700Bold.ttf')});
  const [langs,setLangs]=useState([0,2]),[turns,setTurns]=useState([]),[draft,setDraft]=useState(null),[menu,setMenu]=useState(null),[sheet,setSheet]=useState(null),[big,setBig]=useState(null),[turned,setTurned]=useState(false),[find,setFind]=useState('');
  const [mic,setMic]=useState(null),[bars,setBars]=useState([]),[heard,setHeard]=useState(''),[note,setNote]=useState(null);
- const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null),[cloud,setCloud]=useState(address?null:false);
+ const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null),[voicePart,setVoicePart]=useState(null),[cloud,setCloud]=useState(address?null:false);
  const Motor=cloud?Cloud:Engine;
  const {height,width}=useWindowDimensions(),wide=width>=740;
  const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false),opened=useRef(false);
@@ -61,8 +61,10 @@ export default function Dialog(){
   setPack({state:'loading',part:0,total:0});
   try{
    await wait(50);
-   await engine.current.call('speech',{},part,0);
+   if(cloud)await engine.current.call('speech',{},part,0);
    await engine.current.call('words',{a:languages[pair[0]],b:languages[pair[1]]},part,0);
+   // Skrift virker nu. Talen hentes bagefter, så man ikke skal vente på den.
+   if(!cloud){setVoicePart({part:0,total:0});engine.current.call('speech',{},(a,b)=>setVoicePart({part:a,total:b}),0).catch(()=>{}).finally(()=>setVoicePart(null))}
    if(cloud)opened.current=true;else Store.setItemAsync(packKey(...pair),'1').catch(()=>{});
    if(same(pair))setPack({state:'ready',part:0,total:0})
   }catch(e){if(same(pair))setPack({state:'failed',why:e.message,part:0,total:0})}
@@ -164,7 +166,7 @@ export default function Dialog(){
   const l=langs[s],rec=mic?.side===s,blocked=mic&&!rec,color=s?green:brown;
   return <View key={s} style={{flex:1,backgroundColor:s?mint:cream,borderRadius:24,padding:12,alignItems:'center',gap:10,opacity:blocked?.45:1}}>
    <Button accessibilityLabel={t(s?'staff':'customer',l)+'. '+t('language',l)+': '+names[l]} disabled={!!mic} onPress={()=>setMenu(s)} style={{...pill,alignSelf:'stretch',backgroundColor:'#ffffffb0',paddingHorizontal:10}}><View style={{flex:1}}><Say l={l} style={{fontSize:12,color:'#45615a'}}>{t(s?'staff':'customer',l)}</Say><Say l={l} numberOfLines={1} adjustsFontSizeToFit style={{fontSize:16,fontWeight:'700',color:ink}}>{names[l]}</Say></View><Glyph name="down" size={15} color={ink}/></Button>
-   <Button accessibilityLabel={pressLabel(l,rec&&mic.state==='rec'?'stop':'speak')} disabled={blocked||mic?.state==='wait'} onPress={()=>rec?finish():begin(s)} style={{width:72,height:72,borderRadius:36,backgroundColor:rec?'#b3261e':color,alignItems:'center',justifyContent:'center',shadowColor:color,shadowOpacity:.3,shadowRadius:10,shadowOffset:{width:0,height:5},elevation:4}}>{rec?mic.state==='wait'?<ActivityIndicator color="white"/>:<View style={{width:24,height:24,borderRadius:6,backgroundColor:'white'}}/>:<Glyph name="mic" size={32} color="white"/>}</Button>
+   <Button accessibilityLabel={pressLabel(l,rec&&mic.state==='rec'?'stop':'speak')} disabled={blocked||mic?.state==='wait'||!!voicePart} onPress={()=>rec?finish():begin(s)} style={{width:72,height:72,borderRadius:36,backgroundColor:rec?'#b3261e':color,alignItems:'center',justifyContent:'center',opacity:voicePart?.4:1,shadowColor:color,shadowOpacity:.3,shadowRadius:10,shadowOffset:{width:0,height:5},elevation:4}}>{rec?mic.state==='wait'?<ActivityIndicator color="white"/>:<View style={{width:24,height:24,borderRadius:6,backgroundColor:'white'}}/>:<Glyph name="mic" size={32} color="white"/>}</Button>
    <View style={{flexDirection:'row',gap:6,alignSelf:'stretch'}}>
     <Button accessibilityLabel={pressLabel(l,'write')} disabled={!!mic} onPress={()=>write(s)} style={{...pill,flex:1,paddingHorizontal:8,backgroundColor:'white'}}><Say l={l} numberOfLines={1} style={{fontWeight:'700',fontSize:15,color:ink}}>{t('write',l)}</Say></Button>
     <Button accessibilityLabel={pressLabel(l,'phrases')} disabled={!!mic} onPress={()=>setSheet({kind:'phrases',side:s})} style={{...pill,width:44,paddingHorizontal:0,backgroundColor:'white'}}><Glyph name="cards" size={19} color={ink}/></Button>
@@ -201,6 +203,7 @@ export default function Dialog(){
   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} keyboardVerticalOffset={top} style={{flex:1,width:'100%',maxWidth:900,alignSelf:'center'}}>
    <ScrollView ref={list} style={{flex:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,flexGrow:1}}>
     {cloud===null?null:cloud?gate:packBar}
+    {ready&&!!voicePart&&<View style={{flexDirection:'row',alignItems:'center',gap:9,marginBottom:14}}><ActivityIndicator color={green}/><Say l={staff} style={{flex:1,fontSize:14,color:muted}}>{t('voicePack',staff)}{voicePart.total?'  '+mb(voicePart.part)+' / '+mb(voicePart.total)+' MB':''}</Say></View>}
     {!turns.length&&!mic&&<View style={{flex:1,justifyContent:'center',gap:18,paddingVertical:22}}>{langs.map(l=><View key={l} style={{gap:4}}><Say l={l} style={{textAlign:'center',fontWeight:'700',fontSize:26,lineHeight:34,color:ink}}>{t('welcome',l)}</Say><Say l={l} style={{textAlign:'center',fontSize:16,lineHeight:23,color:muted}}>{t('start',l)}</Say></View>)}</View>}
     {turns.map(bubble)}
     {mic&&<View accessibilityLiveRegion="polite" style={{alignSelf:mic.side?'flex-end':'flex-start',width:wide?'72%':'90%',backgroundColor:'white',borderWidth:2,borderColor:mic.side?green:brown,borderRadius:22,padding:16,gap:12}}>
