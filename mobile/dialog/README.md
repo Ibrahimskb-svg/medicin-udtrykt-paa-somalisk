@@ -33,3 +33,9 @@ Hemmelige værdier sættes kun i Vercel, aldrig i koden eller i en chat:
 | AZURE_REGION | northeurope, westeurope, swedencentral, francecentral, germanywestcentral eller norwayeast. Begge tjenester skal ligge i samme region |
 
 Testen `dialog/server-test.cjs` bruger simulerede svar. Kvaliteten på rigtig somalisk tale er ikke målt.
+
+## Målt i praksis 1. januar 2027
+Kørt med de rigtige modeller i Chrome i skyen, ikke på en iPhone.
+- Tale: 12 sekunder fra fire offentlige SomaliMed-optagelser (Atorvastatin, Amlodipin og Metformin på somalisk, Atorvastatin på arabisk). Næsten ordret gengivet. Medicinnavne skrives efter udtale (amlodibin, medformin) og fanges af names.js. Det er tydelige oplæsninger af én stemme, ikke samtaler ved en skranke.
+- Somalisk og engelsk: 10 apotekssætninger med TranslatePsy. Meningen var rigtig i de fleste. En sætning om en udløbet recept blev uklar.
+- Opus-MT sprang en sætning over. Derfor oversættes én sætning ad gangen, og check.js advarer, hvis en mangler.
