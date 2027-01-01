@@ -8,4 +8,4 @@ const out={};
 for(const [slug,list] of Object.entries(latin))out[slug]=[...list.filter(n=>!/ inj|^ms /.test(n)).map(cap),...(arabic[slug]||[]).filter(n=>n!=='أسبرين')];
 fs.writeFileSync(at('aliases.json'),JSON.stringify(out));
 const code=fs.readFileSync(at('engine-source.js'),'utf8');
-fs.writeFileSync(at('engine-html.js'),'// Lavet af build.cjs ud fra engine-source.js. Ret den dér.\nexport default '+JSON.stringify(code)+';\n');
+fs.writeFileSync(at('engine-html.js'),'// Lavet af build.cjs ud fra engine-source.js og somali-source.js. Ret dem dér.\nexport default '+JSON.stringify(code)+';\nexport const somali='+JSON.stringify(fs.readFileSync(at('somali-source.js'),'utf8'))+';\n');

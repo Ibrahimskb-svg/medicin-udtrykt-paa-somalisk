@@ -12,13 +12,11 @@ Dialog vises i stedet for appen, når `EXPO_PUBLIC_DIALOG_DEMO=1`. Den almindeli
 | engine-source.js | Tale og oversættelse på telefonen |
 | Engine.js | Kører motoren i en skjult WebView |
 | build.cjs | Kør efter rettelser i engine-source.js eller medicinlisten |
-| lab.html | Måler de rigtige modeller i en browser |
 
 Rækkefølge ved oversættelse: godkendte sætninger fra hjemmesidens skrankekort, faste sætninger i core.js, og først derefter maskinoversættelse.
 
-Modeller: Omnilingual ASR 300M CTC (Apache 2.0), Opus-MT (Apache 2.0) til dansk, engelsk og arabisk, M2M100 418M (MIT) til somalisk. NLLB og MMS er fravalgt, fordi licensen ikke tillader kommerciel brug.
+Modeller: Omnilingual ASR 300M CTC (Apache 2.0), Opus-MT (Apache 2.0) til dansk, engelsk og arabisk, TranslatePsy-AfriSLM 0.8B (Apache 2.0) til somalisk, altid via engelsk. M2M100 og Hy-MT3 1.8B blev afprøvet på somalisk 1. januar 2027 og fravalgt på grund af forkerte oversættelser. NLLB og MMS er fravalgt, fordi licensen ikke tillader kommerciel brug.
 
-Test: `npm run test:dialog`. Testen af medicinnavne bruger skrevne udtaleformer, ikke lyd. Kvaliteten af tale og oversættelse er ikke målt endnu og skal måles med lab.html og på en rigtig telefon før brug på et apotek.
 
 voice.cjs, service.cjs, short-speech.cjs og speech-check.cjs er de tidligere forsøg med Mac og Azure. Skærmen bruger dem ikke længere.
 

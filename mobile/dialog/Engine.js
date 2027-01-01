@@ -2,11 +2,12 @@
 import React,{forwardRef,useEffect,useImperativeHandle,useRef,useState} from 'react';
 import {View} from 'react-native';
 import {WebView} from 'react-native-webview';
-import code from './engine-html';
+import code,{somali} from './engine-html';
 // Én opgave ad gangen, så to modeller aldrig regner samtidig.
 const html=`<!doctype html><meta charset="utf-8"><script type="module">${code}
+${somali}
 const send=v=>window.ReactNativeWebView.postMessage(JSON.stringify(v));let line=Promise.resolve();
-window.somalimedCall=m=>{line=line.then(async()=>{let last=0;try{const value=await ops[m.op](m,(a,b)=>{const now=Date.now();if(now-last>250||a===b){last=now;send({id:m.id,part:a,total:b})}});send({id:m.id,value})}catch(e){send({id:m.id,error:String(e?.message||e).slice(0,200)})}})};
+window.somalimedCall=m=>{line=line.then(async()=>{let last=0;try{const value=await route(m.op,m,(op,d,part)=>ops[op](d,part),(a,b)=>{const now=Date.now();if(now-last>250||a===b){last=now;send({id:m.id,part:a,total:b})}});send({id:m.id,value})}catch(e){send({id:m.id,error:String(e?.message||e).slice(0,200)})}})};
 send({ready:true});
 </script>`;
 export default forwardRef(function Engine({on},ref){

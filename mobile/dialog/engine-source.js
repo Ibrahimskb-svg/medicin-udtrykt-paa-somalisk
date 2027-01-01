@@ -1,6 +1,6 @@
 // Tale og oversættelse, der regnes ud på telefonen. Koden kører i en skjult webside (WebView),
 // ligesom kameraets tekstlæsning. Lyd og tekst forlader ikke telefonen. Kun selve modelfilerne hentes.
-// Tale: Meta Omnilingual ASR 300M CTC (Apache 2.0). Oversættelse: Opus-MT (Apache 2.0) og M2M100 (MIT).
+// Tale: Meta Omnilingual ASR 300M CTC (Apache 2.0). Oversættelse: Opus-MT (Apache 2.0). Somalisk ligger i somali-source.js.
 const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
 const TF='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/dist/transformers.min.js';
 const ASR='https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main/';
@@ -63,12 +63,9 @@ async function recognize(samples){
  }
  return {text:text.replace(/\s+/g,' ').trim(),confidence:count?sum/count:0};
 }
-// En telefon har ikke plads til alle modeller på én gang. Den store somaliske model får pladsen alene.
-const small=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.maxTouchPoints>1;
-const BIG='Xenova/m2m100_418M',OPUS=(a,b)=>'Xenova/opus-mt-'+a+'-'+b;
-async function dropSpeech(){const s=asr?.session;asr=null;await s?.release?.()}
-async function dropPipes(keep=[]){for(const [k,p] of pipes)if(!keep.includes(k)){pipes.delete(k);await p.dispose?.()}}
-const plan=(a,b)=>a==='so'||b==='so'?[{model:BIG,options:{src_lang:a,tgt_lang:b}}]:a==='en'||b==='en'?[step(a,b)]:[step(a,'en'),step('en',b)];
+const OPUS=(a,b)=>'Xenova/opus-mt-'+a+'-'+b;
+async function rest(){const s=asr?.session;asr=null;await s?.release?.();for(const [k,p] of pipes){pipes.delete(k);await p.dispose?.()}}
+const plan=(a,b)=>a==='en'||b==='en'?[step(a,b)]:[step(a,'en'),step('en',b)];
 const step=(a,b)=>({model:OPUS(a,b),options:{},prefix:b==='ar'?'>>ara<< ':''});
 async function pipe(model,onProgress){
  if(!tf){tf=await import(TF);tf.env.allowLocalModels=false}
@@ -80,16 +77,15 @@ async function pipe(model,onProgress){
 }
 async function translate(text,a,b,onProgress){
  const steps=plan(a,b);
- if(small&&steps[0].model===BIG){await dropSpeech();await dropPipes([BIG])}
  for(const s of steps){const p=await pipe(s.model,onProgress),r=await p((s.prefix||'')+text,{max_new_tokens:200,num_beams:1,...s.options});text=r[0].translation_text.trim()}
  return text;
 }
 async function hear(samples,onProgress){
- if(small&&pipes.has(BIG))await dropPipes();
  await loadSpeech(onProgress);
  return recognize(samples);
 }
 const ops={
+ rest:()=>rest().then(()=>true),
  speech:(m,p)=>loadSpeech(p).then(()=>true),
  words:async(m,p)=>{for(const s of [...plan(m.a,m.b),...plan(m.b,m.a)])await pipe(s.model,p);return true},
  hear:(m,p)=>{const raw=atob(m.audio),n=raw.length>>1,x=new Float32Array(n);for(let i=0;i<n;i++){const v=raw.charCodeAt(2*i)|raw.charCodeAt(2*i+1)<<8;x[i]=(v>32767?v-65536:v)/32768}return hear(x,p)},
