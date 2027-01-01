@@ -42,6 +42,7 @@ export default {
  needCloud:['Marka hore bilow hadalka iyo turjumaadda.','ابدأ الكلام والترجمة أولًا.','Start tale og oversættelse først.','Start speech and translation first.'],
  loading:['Waa la soo dejinayaa','جارٍ التنزيل','Henter','Downloading'],
  voicePack:['Makarafoonka waa la diyaarinayaa','جارٍ تجهيز الميكروفون','Gør mikrofonen klar','Preparing the microphone'],
+ memory:['Taleefanku wuu ka xusuus yaraaday. Xir barnaamijyada kale oo mar kale isku day.','ذاكرة الهاتف غير كافية. أغلق التطبيقات الأخرى وحاول مرة أخرى.','Telefonen løb tør for hukommelse. Luk andre apps, og prøv igen.','The phone ran out of memory. Close other apps and try again.'],
  need:['Weedhan waxay u baahan tahay luqadaha la soo dejiyo.','تحتاج هذه الجملة إلى تنزيل اللغات.','Sætningen kan først oversættes, når sprogene er hentet.','This sentence can be translated once the languages are downloaded.'],
  failed:['Way fashilantay. Mar kale isku day.','تعذّر ذلك. حاول مرة أخرى.','Det lykkedes ikke. Prøv igen.','That did not work. Try again.'],
  again:['Mar kale isku day','حاول مرة أخرى','Prøv igen','Try again'],

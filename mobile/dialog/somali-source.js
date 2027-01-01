@@ -38,8 +38,23 @@ const tight=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.maxT
 // Modellerne kan springe sætninger over, når de får flere ad gangen. Derfor oversættes de én for én.
 const sentences=t=>t.split(/\n+/).flatMap(l=>l.replace(/([.!?؟])\s+(?=[\p{Lu}\p{Script=Arabic}\d])/gu,(x,a,i)=>/(?:^|\s)(?:\p{L}{1,3}|ca|evt|dvs)$/u.test(l.slice(0,i))&&a==='.'&&!/(?:^|\s)(?:nej|ja|haa|no|yes|tak|ok|vej|dag)$/iu.test(l.slice(0,i))?x:a+'\n').split('\n')).map(x=>x.trim()).filter(Boolean);
 async function route(op,m,call,onPart){
- if(op==='translate'){const all=sentences(m.text);if(all.length>1){const out=[];for(const text of all)out.push(await route(op,{...m,text},call,onPart));return out.join(' ')}}
  const so=m.a==='so'||m.b==='so',other=m.a==='so'?m.b:m.a;
+ if(op==='translate'){
+  const all=sentences(m.text);
+  if(all.length>1&&m.a==='so'){
+   // Hele teksten på én gang, så modellen ved, hvem der tales om. Passer antallet af sætninger ikke, tages de enkeltvis.
+   if(tight)await call('rest',{});
+   const en=await somali(m.text,'so',onPart);
+   if(sentences(en).length===all.length)return other==='en'?en:route(op,{text:en,a:'en',b:other},call,onPart)
+  }
+  if(all.length>1&&m.b==='so'){
+   // Først alt til engelsk, så alt til somalisk. Så skiftes der kun model én gang.
+   const mid=[],out=[];for(const text of all)mid.push(other==='en'?text:await call('translate',{text,a:other,b:'en'},onPart));
+   if(tight)await call('rest',{});
+   for(const text of mid)out.push(await somali(text,'en',onPart));return out.join(' ')
+  }
+  if(all.length>1){const out=[];for(const text of all)out.push(await route(op,{...m,text},call,onPart));return out.join(' ')}
+ }
  if(op==='hear'&&tight)await closeSomali();
  if(op==='speech'&&tight)return call('keep',m,onPart);
  if(op==='words'&&so){if(tight)await call('rest',{});if(other!=='en')await call('words',{a:other,b:'en'},onPart);await openSomali(onPart);return true}

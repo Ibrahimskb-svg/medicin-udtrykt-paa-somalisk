@@ -3,7 +3,7 @@ import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {View,ScrollView,TextInput,Image,Modal,Linking,AppState,Keyboard,KeyboardAvoidingView,Platform,StatusBar,ActivityIndicator,LayoutAnimation,useWindowDimensions,AccessibilityInfo} from 'react-native';
 import {useFonts} from 'expo-font';
 import * as Speech from 'expo-speech';
-import * as Store from 'expo-secure-store';
+import {read,save} from './keep';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,brown} from '../ui';
 import {Icon} from '../parts';
 import meds from '../med.json';
@@ -53,21 +53,23 @@ export default function Dialog(){
   return ()=>{sub.remove();session.current++;phase.current='';try{stream.stop()}catch{}clip.current.clear();Speech.stop();quiet()}
  },[]);
  // Er sprogene hentet før, gøres de klar igen uden at spørge.
- useEffect(()=>{let live=true;if(cloud===null)return;setPack({state:'none',part:0,total:0});if(cloud){if(opened.current)setPack({state:'ready',part:0,total:0});return}Store.getItemAsync(packKey(...langs)).then(v=>{if(live&&v==='1')fetchPack()}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1],cloud]);
+ useEffect(()=>{let live=true;if(cloud===null)return;setPack({state:'none',part:0,total:0});if(cloud){if(opened.current)setPack({state:'ready',part:0,total:0});return}read(packKey(...langs)).then(v=>{if(!live)return;if(v==='1')fetchPack();else if(v==='try'){save(packKey(...langs),'0');setPack({state:'failed',why:'memory',part:0,total:0})}}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1],cloud]);
  useEffect(()=>{const id=setTimeout(()=>list.current?.scrollToEnd({animated:true}),90);return ()=>clearTimeout(id)},[turns,mic,draft,heard]);
  const same=pair=>pair[0]===langsNow.current[0]&&pair[1]===langsNow.current[1];
  async function fetchPack(){
   const pair=langsNow.current,part=(a,b)=>{if(same(pair))setPack({state:'loading',part:a,total:b})};
   setPack({state:'loading',part:0,total:0});
+  // Går siden ned, mens modellerne åbnes, står der 'try' næste gang. Så prøves der ikke i ring.
+  if(!cloud)await save(packKey(...pair),'try').catch(()=>{});
   try{
    await wait(50);
    if(cloud)await engine.current.call('speech',{},part,0);
    await engine.current.call('words',{a:languages[pair[0]],b:languages[pair[1]]},part,0);
    // Skrift virker nu. Talen hentes bagefter, så man ikke skal vente på den.
    if(!cloud){setVoicePart({part:0,total:0});engine.current.call('speech',{},(a,b)=>setVoicePart({part:a,total:b}),0).catch(()=>{}).finally(()=>setVoicePart(null))}
-   if(cloud)opened.current=true;else Store.setItemAsync(packKey(...pair),'1').catch(()=>{});
+   if(cloud)opened.current=true;else save(packKey(...pair),'1').catch(()=>{});
    if(same(pair))setPack({state:'ready',part:0,total:0})
-  }catch(e){if(same(pair))setPack({state:'failed',why:e.message,part:0,total:0})}
+  }catch(e){if(!cloud)save(packKey(...pair),'0').catch(()=>{});if(same(pair))setPack({state:'failed',why:e.message,part:0,total:0})}
  }
  function clear(){
   session.current++;phase.current='';try{stream.stop()}catch{}
@@ -178,7 +180,7 @@ export default function Dialog(){
  const packBar=!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
   <Say l={staff} style={{fontWeight:'700',fontSize:18,color:ink}}>{t('pack',staff)}</Say><Say l={staff} style={{fontSize:15,lineHeight:22,color:muted}}>{t('packText',staff)}</Say>
   {pack.state==='loading'?<View accessibilityLiveRegion="polite" style={{gap:7}}><View style={{height:8,borderRadius:4,backgroundColor:'#e3ece8',overflow:'hidden'}}><View style={{height:8,borderRadius:4,backgroundColor:green,width:(pack.total?Math.max(3,pack.part/pack.total*100):3)+'%'}}/></View><Say l={staff} style={{fontSize:14,color:muted}}>{t('loading',staff)}{pack.total?'  '+mb(pack.part)+' / '+mb(pack.total)+' MB':''}</Say></View>
-  :<>{pack.state==='failed'&&<Say l={staff} style={{color:'#8f2f1b'}}>{t('failed',staff)}{Platform.OS==='web'&&window.location.search==='?test'?' '+pack.why:''}</Say>}<Button onPress={fetchPack} style={{...pill,minHeight:50,backgroundColor:ink}}><Say l={staff} style={{color:'white',fontWeight:'700',fontSize:16}}>{t(pack.state==='failed'?'again':'pack',staff)}{langs.includes(0)?' (1,2\u00a0GB)':langs.includes(1)?' (800\u00a0MB)':' (580\u00a0MB)'}</Say></Button></>}
+  :<>{pack.state==='failed'&&<Say l={staff} style={{color:'#8f2f1b'}}>{t(pack.why==='memory'?'memory':'failed',staff)}{Platform.OS==='web'&&window.location.search==='?test'?' '+pack.why:''}</Say>}<Button onPress={fetchPack} style={{...pill,minHeight:50,backgroundColor:ink}}><Say l={staff} style={{color:'white',fontWeight:'700',fontSize:16}}>{t(pack.state==='failed'?'again':'pack',staff)}{langs.includes(0)?' (1,2\u00a0GB)':langs.includes(1)?' (800\u00a0MB)':' (580\u00a0MB)'}</Say></Button></>}
  </View>;
  const gate=cloud&&!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
   <Say l={staff} style={{fontSize:15,lineHeight:22,color:muted}}>{t('cloudText',staff)}</Say>
