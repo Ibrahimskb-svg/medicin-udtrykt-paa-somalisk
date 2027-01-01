@@ -20,6 +20,8 @@ const press=async name=>{const btn=tree.find(n=>n.p&&(n.p.access===name||n.p.chi
 ;(async()=>{
  render();assert.equal(field(0).accessibilityLabel,'Af-Soomaali')
  assert.equal(field(1).accessibilityLabel,'Dansk')
+ await press('Ma haysaan daawadan?');await press('Atorvastatin');assert.equal(field(0).value,'Ma haysaan Atorvastatin?');assert.ok(tree.includes('Har I Atorvastatin på lager?'))
+ await press('Ryd');field(0).onChangeText('amlo dibin');render();assert.ok(tree.includes('Amlodipin'));assert.equal(field(0).value,'amlo dibin');await press('Haa');assert.equal(field(0).value,'amlo dibin');await press('Ryd')
  field(0).onChangeText(answer);render();await press('Turjun')
  assert.equal(field(0).value,answer);assert.ok(tree.includes('Jeg leder efter Metformin.'))
  await press('Haa');assert.ok(tree.includes('Jeg leder efter Metformin.'))

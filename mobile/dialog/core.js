@@ -52,6 +52,7 @@ function wrongScript(s,i){
  return i!==1&&/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/u.test(s)
 }
 function translateSafe(s,a,b,items){
+ const item=stockMatch(s,a,items);if(item)return stock(item,b)
  if(a===b||wrongScript(s,a))return ''
  const one=isolated(s,items)
  if(one&&norm(s)===norm(one.names[languages[a]].split(' (')[0]))return one.names[languages[b]]
@@ -85,3 +86,22 @@ function isolated(text,items){
  return found.length===1?found[0]:null
 }
 module.exports.isolated=isolated
+
+// Recognition variants are suggestions only, never automatic substitutions.
+const variants=new Map([
+ ['amlo dibin','amlodipin'],['atorfastatiin','atorvastatin'],
+ ['diglofenac','diclofenac'],['inna labril','enalapril'],['ibu proven','ibuprofen']
+])
+function suggestion(text,items){
+ const slug=variants.get(norm(text))
+ return slug?items.find(m=>m.slug===slug):isolated(text,items)
+}
+function stock(m,i){
+ const n=m.slug==='hjertemagnyl'?'Hjertemagnyl':m.names[languages[i]]
+ return ['Ma haysaan '+n+'?','هل يتوفر لديكم '+n+'؟','Har I '+n+' på lager?','Do you have '+n+' in stock?'][i]
+}
+function stockMatch(text,i,items){
+ const hits=items.filter(m=>norm(stock(m,i))===norm(text))
+ return hits.length===1?hits[0]:null
+}
+Object.assign(module.exports,{stock,stockMatch,suggestion})
