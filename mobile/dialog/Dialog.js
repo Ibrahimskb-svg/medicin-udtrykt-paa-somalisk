@@ -3,7 +3,7 @@ import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {View,ScrollView,TextInput,Image,Modal,Linking,AppState,Keyboard,KeyboardAvoidingView,Platform,StatusBar,ActivityIndicator,LayoutAnimation,useWindowDimensions,AccessibilityInfo} from 'react-native';
 import {useFonts} from 'expo-font';
 import * as Speech from 'expo-speech';
-import {read,save} from './keep';
+import {hold,read,save} from './keep';
 import {Text,TextMode,Button,Glyph,Picker,green,ink,mint,muted,brown} from '../ui';
 import {Icon} from '../parts';
 import meds from '../med.json';
@@ -33,7 +33,7 @@ export default function Dialog(){
  const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null),[voicePart,setVoicePart]=useState(null),[cloud,setCloud]=useState(address?null:false);
  const Motor=cloud?Cloud:Engine;
  const {height,width}=useWindowDimensions(),wide=width>=740;
- const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false),opened=useRef(false);
+ const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false),opened=useRef(false),pending=useRef(false);
  langsNow.current=langs;
  const top=Platform.OS==='ios'?(width>height?8:height>=780?54:24):(StatusBar.currentHeight||24),ready=pack.state==='ready';
  const stream=useMic(b=>{
@@ -56,20 +56,28 @@ export default function Dialog(){
  useEffect(()=>{let live=true;if(cloud===null)return;setPack({state:'none',part:0,total:0});if(cloud){if(opened.current)setPack({state:'ready',part:0,total:0});return}read(packKey(...langs)).then(v=>{if(!live)return;if(v==='1')fetchPack();else if(v==='try'){save(packKey(...langs),'0');setPack({state:'failed',why:'memory',part:0,total:0})}}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1],cloud]);
  useEffect(()=>{const id=setTimeout(()=>list.current?.scrollToEnd({animated:true}),90);return ()=>clearTimeout(id)},[turns,mic,draft,heard]);
  const same=pair=>pair[0]===langsNow.current[0]&&pair[1]===langsNow.current[1];
+ // Nettet kan svigte et øjeblik. Derfor prøves der tre gange, før der vises en fejl. Mangler der hukommelse, prøves der ikke igen.
+ async function steady(pair,job){
+  for(let i=1;;i++)try{return await job()}catch(e){if(i>2||e.message==='memory'||!same(pair))throw e;engine.current?.reset?.();await wait(i*1500)}
+ }
  async function fetchPack(){
   const pair=langsNow.current,part=(a,b)=>{if(same(pair))setPack({state:'loading',part:a,total:b})};
   setPack({state:'loading',part:0,total:0});
   // Går siden ned, mens modellerne åbnes, står der 'try' næste gang. Så prøves der ikke i ring.
+  const awake=await hold(()=>{if(!cloud&&pending.current)save(packKey(...pair),'0').catch(()=>{})});
+  const retry=async job=>{for(let i=1;;i++)try{return await job()}catch(e){if(i>2)throw e;await wait(i*1500)}};
+  pending.current=true;
   if(!cloud)await save(packKey(...pair),'try').catch(()=>{});
   try{
    await wait(50);
    if(cloud)await engine.current.call('speech',{},part,0);
-   await engine.current.call('words',{a:languages[pair[0]],b:languages[pair[1]]},part,0);
+   await steady(pair,()=>engine.current.call('words',{a:languages[pair[0]],b:languages[pair[1]]},part,0));
    // Skrift virker nu. Talen hentes bagefter, så man ikke skal vente på den.
-   if(!cloud){setVoicePart({part:0,total:0});engine.current.call('speech',{},(a,b)=>setVoicePart({part:a,total:b}),0).catch(()=>{}).finally(()=>setVoicePart(null))}
-   if(cloud)opened.current=true;else save(packKey(...pair),'1').catch(()=>{});
+   if(!cloud){setVoicePart({part:0,total:0});retry(()=>engine.current.call('speech',{},(a,b)=>setVoicePart({part:a,total:b}),0)).catch(()=>{}).finally(()=>{setVoicePart(null);awake()})}
+   pending.current=false;
+   if(cloud){opened.current=true;awake()}else save(packKey(...pair),'1').catch(()=>{});
    if(same(pair))setPack({state:'ready',part:0,total:0})
-  }catch(e){if(!cloud)save(packKey(...pair),'0').catch(()=>{});if(same(pair))setPack({state:'failed',why:e.message,part:0,total:0})}
+  }catch(e){pending.current=false;awake();if(!cloud)save(packKey(...pair),'0').catch(()=>{});if(same(pair))setPack({state:'failed',why:e.message,part:0,total:0})}
  }
  function clear(){
   session.current++;phase.current='';try{stream.stop()}catch{}

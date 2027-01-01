@@ -21,6 +21,6 @@ export default forwardRef(function Engine(p,ref){
  const call=useRef(null);call.current=(op,data={},onPart,limit=180000)=>new Promise((ok,no)=>{
   const w=start(),id=next.current++;jobs.current.set(id,{ok,no,onPart,timer:limit&&setTimeout(()=>stop('timeout'),limit)});w.postMessage({...data,id,op})
  });
- useImperativeHandle(ref,()=>({async call(op,data={},onPart,limit){return (await getRoute())(op,data,(o,d,part)=>call.current(o,d,part,limit),onPart)}}),[]);
+ useImperativeHandle(ref,()=>({reset:()=>stop('restart'),async call(op,data={},onPart,limit){return (await getRoute())(op,data,(o,d,part)=>call.current(o,d,part,limit),onPart)}}),[]);
  return null
 });
