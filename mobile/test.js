@@ -48,7 +48,7 @@ console.log('PASS ambiguous camera matches');
 require('./test-plan.cjs');
 
 const {confirmScan}=require('./scan-confirm');
-const policy=require('./app-privacy.json');
+const policy=require('./site.json').privacy; // Samme tekst som på hjemmesiden.
 for(const lang of ['da','en','so','ar']){
  const sections=policy[lang];
  assert(sections.length>=5&&sections.every(s=>s.title.trim()&&s.items.length&&s.items.every(x=>x.trim())));
