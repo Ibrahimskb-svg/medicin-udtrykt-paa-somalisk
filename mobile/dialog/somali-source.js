@@ -6,12 +6,13 @@ function openSomali(onPart){
  if(!opening)opening=(async()=>{
   const {Wllama,LoggerWithoutDebug}=await import(WL+'index.min.js'),w=new Wllama({default:WL+'wasm/wllama.wasm'},{logger:LoggerWithoutDebug,allowOffline:true});
   w.setCompat('default');
-  try{await w.loadModelFromHF(FILE,{n_ctx:1024,progressCallback:({loaded,total})=>onPart?.(loaded,total)})}
-  catch(e){
-   if(!/quota|space/i.test(e.name+e.message))throw e;
-   // Ingen plads til at gemme filen. Så bruges den fra hukommelsen, til siden lukkes.
-   const r=await fetch('https://huggingface.co/'+FILE.repo+'/resolve/main/'+FILE.file);if(!r.ok)throw Error('download '+r.status);
-   await w.loadModel([await r.blob()],{n_ctx:1024})
+  const load=()=>w.loadModelFromHF(FILE,{n_ctx:1024,progressCallback:({loaded,total})=>onPart?.(loaded,total)}),full=e=>/quota|space|NotReadable/i.test(e?.name+' '+e?.message);
+  try{await load()}catch(e){
+   if(!full(e))throw e;
+   // Mangler der plads, ryddes halve filer og talefilen, som kan hentes igen.
+   try{await w.cacheManager.clear()}catch{}
+   try{await caches.delete('somalimed-dialog-1')}catch{}
+   await load()
   }
   return wl=w
  })().catch(e=>{opening=null;throw e});
