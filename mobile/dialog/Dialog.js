@@ -17,7 +17,6 @@ import {play,quiet} from './play';
 import {createClip} from './audio';
 import {createDialog} from './turn';
 import {languages,names,stock,phrases,wrongScript} from './core';
-const cloud=!!address,Motor=cloud?Cloud:Engine;
 const book=createDialog({meds,cards:site.cards,aliases});
 const cream='#ffe1d3',line='#e0e9e6',short=['SO','AR','DA','EN'],longest=30;
 const t=(k,i,n)=>words[k][i].replace('{n}',n??'');
@@ -31,7 +30,8 @@ export default function Dialog(){
  const [fonts,fontError]=useFonts({Figtree400:require('../assets/fonts/Figtree_400Regular.ttf'),Figtree600:require('../assets/fonts/Figtree_600SemiBold.ttf'),Figtree700:require('../assets/fonts/Figtree_700Bold.ttf')});
  const [langs,setLangs]=useState([0,2]),[turns,setTurns]=useState([]),[draft,setDraft]=useState(null),[menu,setMenu]=useState(null),[sheet,setSheet]=useState(null),[big,setBig]=useState(null),[turned,setTurned]=useState(false),[find,setFind]=useState('');
  const [mic,setMic]=useState(null),[bars,setBars]=useState([]),[heard,setHeard]=useState(''),[note,setNote]=useState(null);
- const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null);
+ const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null),[cloud,setCloud]=useState(address?null:false);
+ const Motor=cloud?Cloud:Engine;
  const {height,width}=useWindowDimensions(),wide=width>=740;
  const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false),opened=useRef(false);
  langsNow.current=langs;
@@ -44,6 +44,8 @@ export default function Dialog(){
   if(!cloud&&clip.current.seconds-partial.current.at>2.5)preview();
  });
  const move=()=>{if(!calm.current)LayoutAnimation.configureNext(LayoutAnimation.create(180,'easeInEaseOut','opacity'))};
+ // Uden nøgler på serveren bruges de gratis modeller på selve enheden.
+ useEffect(()=>{let live=true;if(address)fetch(address).then(r=>r.json()).then(v=>{if(live)setCloud(!!v.open)}).catch(()=>{if(live)setCloud(false)});return ()=>{live=false}},[]);
  useEffect(()=>{
   Speech.getAvailableVoicesAsync().then(setVoices).catch(()=>{});
   AccessibilityInfo.isReduceMotionEnabled().then(v=>{calm.current=v}).catch(()=>{});
@@ -51,7 +53,7 @@ export default function Dialog(){
   return ()=>{sub.remove();session.current++;phase.current='';try{stream.stop()}catch{}clip.current.clear();Speech.stop();quiet()}
  },[]);
  // Er sprogene hentet før, gøres de klar igen uden at spørge.
- useEffect(()=>{let live=true;setPack({state:'none',part:0,total:0});if(cloud){if(opened.current)setPack({state:'ready',part:0,total:0});return}Store.getItemAsync(packKey(...langs)).then(v=>{if(live&&v==='1')fetchPack()}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1]]);
+ useEffect(()=>{let live=true;if(cloud===null)return;setPack({state:'none',part:0,total:0});if(cloud){if(opened.current)setPack({state:'ready',part:0,total:0});return}Store.getItemAsync(packKey(...langs)).then(v=>{if(live&&v==='1')fetchPack()}).catch(()=>{});return ()=>{live=false}},[langs[0],langs[1],cloud]);
  useEffect(()=>{const id=setTimeout(()=>list.current?.scrollToEnd({animated:true}),90);return ()=>clearTimeout(id)},[turns,mic,draft,heard]);
  const same=pair=>pair[0]===langsNow.current[0]&&pair[1]===langsNow.current[1];
  async function fetchPack(){
@@ -198,7 +200,7 @@ export default function Dialog(){
    <Button accessibilityLabel={t('clear',staff)} disabled={!turns.length} onPress={clear} style={{width:44,height:44,borderRadius:22,borderWidth:1,borderColor:'#bcd6cd',alignItems:'center',justifyContent:'center',opacity:turns.length?1:.4}}><Glyph name="trash" size={18} color={green}/></Button></View>
   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} keyboardVerticalOffset={top} style={{flex:1,width:'100%',maxWidth:900,alignSelf:'center'}}>
    <ScrollView ref={list} style={{flex:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,flexGrow:1}}>
-    {cloud?gate:packBar}
+    {cloud===null?null:cloud?gate:packBar}
     {!turns.length&&!mic&&<View style={{flex:1,justifyContent:'center',gap:18,paddingVertical:22}}>{langs.map(l=><View key={l} style={{gap:4}}><Say l={l} style={{textAlign:'center',fontWeight:'700',fontSize:26,lineHeight:34,color:ink}}>{t('welcome',l)}</Say><Say l={l} style={{textAlign:'center',fontSize:16,lineHeight:23,color:muted}}>{t('start',l)}</Say></View>)}</View>}
     {turns.map(bubble)}
     {mic&&<View accessibilityLiveRegion="polite" style={{alignSelf:mic.side?'flex-end':'flex-start',width:wide?'72%':'90%',backgroundColor:'white',borderWidth:2,borderColor:mic.side?green:brown,borderRadius:22,padding:16,gap:12}}>

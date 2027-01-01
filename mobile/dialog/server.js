@@ -18,9 +18,10 @@ function locked(text,terms){
  return out+xml(text.slice(from));
 }
 const unxml=s=>s.replace(/<[^>]*>/g,'').replace(/&(lt|gt|quot|apos|#39|amp);/g,(m,k)=>({lt:'<',gt:'>',quot:'"',apos:"'",'#39':"'",amp:'&'})[k]);
+const open=(env=process.env)=>!!env.DIALOG_CODE&&env.DIALOG_CODE.length>=8&&!!env.SPEECH_KEY&&!!env.TRANSLATOR_KEY&&regions.includes(env.AZURE_REGION);
 async function turn(body,env=process.env,send=fetch){
  const {DIALOG_CODE:code,SPEECH_KEY:speech,TRANSLATOR_KEY:translator,AZURE_REGION:region}=env;
- if(!code||code.length<8||!speech||!translator||!regions.includes(region))throw new Refused(503,'setup');
+ if(!open(env))throw new Refused(503,'setup');
  if(!body||typeof body!=='object'||!same(body.code??'',code))throw new Refused(403,'code');
  const lang=v=>{const i=languages.indexOf(v);if(i<0)throw new Refused(400,'input');return i};
  const go=async(url,init)=>{let r;try{r=await send(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(25000),...init})}catch{throw new Refused(502,'service')}if(r.status===429||r.status===403)throw new Refused(429,'quota');if(!r.ok)throw new Refused(502,'service');return r};
@@ -45,4 +46,4 @@ async function turn(body,env=process.env,send=fetch){
  }
  throw new Refused(400,'input');
 }
-module.exports={turn,locked,wav,Refused};
+module.exports={turn,open,locked,wav,Refused};
