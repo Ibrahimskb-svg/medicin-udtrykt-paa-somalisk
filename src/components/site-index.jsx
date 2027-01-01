@@ -87,6 +87,13 @@ const SHARED_LIST_TEXT = {
   },
 };
 
+// SomaliMed Dialog: tolken på dialog.somalimed.dk. Den er mærket som test, fordi maskinen stadig laver fejl.
+const DIALOG_LINK_TEXT = {
+  so: { label: "SomaliMed Dialog (tijaabo)", desc: "Hadal ama qor, oo hel turjumaad: Soomaali, Deenish, Ingiriis iyo Carabi. Khaladaad ayaa dhici kara, ee ha u isticmaalin qiyaasta daawada." },
+  da: { label: "SomaliMed Dialog (test)", desc: "Tal eller skriv, og få det oversat mellem somalisk, dansk, engelsk og arabisk. Der kan være fejl, så brug den ikke til dosis." },
+  en: { label: "SomaliMed Dialog (test)", desc: "Speak or type and get it translated between Somali, Danish, English and Arabic. Mistakes happen, so don't use it for doses." },
+  ar: { label: "SomaliMed Dialog (نسخة تجريبية)", desc: "تحدث أو اكتب واحصل على ترجمة بين الصومالية والدنماركية والإنجليزية والعربية. قد تحدث أخطاء، فلا تستخدمها لمعرفة الجرعة." },
+};
 const GLOSSARY_LINK_TEXT = {
   da: { label: "Forstå dit apoteksbesøg", desc: "En kort ordliste over apoteksord: recept, tilskud m.fl." },
   en: { label: "Understand your pharmacy visit", desc: "A short glossary of Danish pharmacy words: prescription, reimbursement and more." },
@@ -989,6 +996,7 @@ export function SiteIndex({initialLang,medicineIntroBoxes}){
   ];
   const tools=[
     { label:navLabels.findPharmacy, desc:front.pharmacy, onClick:()=>changeModalTab("findPharmacy") },
+    { ...(DIALOG_LINK_TEXT[language]??DIALOG_LINK_TEXT.so), href:"https://dialog.somalimed.dk/" },
     { ...(GLOSSARY_LINK_TEXT[language]??GLOSSARY_LINK_TEXT.so), href:{ pathname:"/ordliste", query:{ lang: language } } },
     { ...(COUNTER_CARDS_LINK_TEXT[language]??COUNTER_CARDS_LINK_TEXT.so), onClick:()=>changeModalTab("counterCards") },
   ];

@@ -29,6 +29,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // SomaliMed Dialog ligger på sit eget underdomæne, fordi sprogmodellerne kræver andre sikkerhedshoveder.
+        source: "/dialog",
+        destination: "https://dialog.somalimed.dk/",
+        permanent: false,
+      },
+      {
         source: "/index.html",
         destination: "/",
         permanent: true,
