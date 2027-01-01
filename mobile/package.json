@@ -22,9 +22,10 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "eas-build-post-install": "node prepare-offline.cjs",
+    "eas-build-post-install": "node prepare-offline.cjs && node test.js && node verify-media.cjs",
     "offline": "node prepare-offline.cjs",
-    "test": "node test.js"
+    "test": "node test.js",
+    "verify:media": "node verify-media.cjs"
   },
   "private": true
 }

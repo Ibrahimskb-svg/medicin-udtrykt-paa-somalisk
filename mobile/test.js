@@ -46,3 +46,22 @@ if(registry.trim()!=='export default {};'){
 for(const [q,expected] of [['Morfin',null],['Morfin injektion','morfin_injektion'],['Morfin 10 mg tabletter','morfin_tablet'],['Panodil Ipren',null],['Morfin injektion tabletter',null]])assert.equal(match(q)?.slug??null,expected,q);
 console.log('PASS ambiguous camera matches');
 require('./test-plan.cjs');
+
+const {confirmScan}=require('./scan-confirm');
+const policy=require('./app-privacy.json');
+for(const lang of ['da','en','so','ar']){
+ const sections=policy[lang];
+ assert(sections.length>=5&&sections.every(s=>s.title.trim()&&s.items.length&&s.items.every(x=>x.trim())));
+ assert(JSON.stringify(sections).includes('Crisp'));
+ for(const item of db){
+  let clicked=null, buttons;
+  assert(confirmScan(db,item.slug,lang,(title,msg,actions)=>{
+   assert.equal(title,item.names[lang]);assert(msg.trim());buttons=actions
+  },slug=>clicked=slug));
+  assert.equal(buttons[0].style,'cancel');buttons[0].onPress?.();assert.equal(clicked,null);
+  buttons[1].onPress();assert.equal(clicked,item.slug);
+ }
+}
+assert.equal(confirmScan(db,'unknown','da',assert.fail,assert.fail),false);
+assert(!JSON.stringify(policy).includes('undefined'));
+console.log('PASS 100 camera confirmation/cancel flows, unknown ID and 4 app privacy texts');

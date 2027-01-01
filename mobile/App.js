@@ -1,3 +1,4 @@
+import {confirmScan} from './scan-confirm';
 import React,{useState} from 'react';
 import {View,TextInput,ScrollView,Image,Linking,Alert,Platform,StatusBar,useWindowDimensions,Keyboard,BackHandler} from 'react-native';
 import {useFonts} from 'expo-font';
@@ -68,7 +69,7 @@ export default function App(){
      <View style={row}><TextInput ref={input} value={q} onChangeText={v=>{setVoice(false);setTopic('');setQ(v)}} returnKeyType="search" onSubmitEditing={submit} placeholder={f.placeholder} accessibilityLabel={f.placeholder} placeholderTextColor={muted} autoCorrect={false} style={{flex:1,minHeight:48,paddingHorizontal:10,fontSize:17,fontFamily:rtl?undefined:'Figtree400',color:ink,...align}}/>
      {!!q&&<Button accessibilityLabel={w.clear} onPress={()=>setQ('')} style={{padding:12}}><Glyph name="close"/></Button>}</View>
      <View style={{...row,gap:7}}><Button accessibilityLabel={voiceCopy[lang][0]} onPress={()=>{input.current?.focus();setVoice(true)}} style={{width:48,height:48,borderRadius:14,backgroundColor:'#f1f7f4',alignItems:'center',justifyContent:'center'}}><Glyph name="mic" color={green}/></Button>
-     <Camera lang={lang} ui={ui} onFound={pick}/>
+     <Camera lang={lang} ui={ui} onFound={slug=>confirmScan(data,slug,lang,Alert.alert,pick)}/>
      <Button onPress={submit} style={{...row,flex:1,justifyContent:'center',backgroundColor:ink,borderRadius:14,minHeight:48}}><Glyph name="search" size={18} color="white"/><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{f.find}</Text></Button></View>
     </View>
     {voice&&<Text accessibilityLiveRegion="polite" style={{...align,color:ink,marginTop:12,lineHeight:21}}>{voiceCopy[lang][1]}</Text>}
