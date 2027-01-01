@@ -7,6 +7,11 @@ function openSomali(onPart){
   const {Wllama,LoggerWithoutDebug}=await import(WL+'index.min.js'),w=new Wllama({default:WL+'wasm/wllama.wasm'},{logger:LoggerWithoutDebug,allowOffline:true});
   w.setCompat('default');
   const load=()=>w.loadModelFromHF(FILE,{n_ctx:1024,progressCallback:({loaded,total})=>onPart?.(loaded,total)}),full=e=>/quota|space|NotReadable/i.test(e?.name+' '+e?.message);
+  // Ligger hele filen allerede på telefonen, åbnes den uden at spørge nettet.
+  try{
+   const url='https://huggingface.co/'+FILE.repo+'/resolve/main/'+FILE.file,f=(await w.cacheManager.list()).find(x=>x.metadata?.originalURL===url&&x.size>1e6&&x.size===x.metadata.originalSize),blob=f&&await w.cacheManager.open(f.name);
+   if(blob){await w.loadModel([blob],{n_ctx:1024});return wl=w}
+  }catch{try{await w.exit()}catch{}}
   try{await load()}catch(e){
    if(!full(e))throw e;
    // Mangler der plads, ryddes halve filer og talefilen, som kan hentes igen.

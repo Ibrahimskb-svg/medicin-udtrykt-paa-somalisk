@@ -58,14 +58,14 @@ export default function Dialog(){
  const same=pair=>pair[0]===langsNow.current[0]&&pair[1]===langsNow.current[1];
  // Nettet kan svigte et øjeblik. Derfor prøves der tre gange, før der vises en fejl. Mangler der hukommelse, prøves der ikke igen.
  async function steady(pair,job){
-  for(let i=1;;i++)try{return await job()}catch(e){if(i>2||e.message==='memory'||!same(pair))throw e;engine.current?.reset?.();await wait(i*1500)}
+  for(let i=1;;i++)try{return await job()}catch(e){const busy=/429/.test(e.message);if(i>(busy?5:2)||e.message==='memory'||!same(pair))throw e;engine.current?.reset?.();await wait(busy?i*10000:i*1500)}
  }
  async function fetchPack(){
   const pair=langsNow.current,part=(a,b)=>{if(same(pair))setPack({state:'loading',part:a,total:b})};
   setPack({state:'loading',part:0,total:0});
   // Går siden ned, mens modellerne åbnes, står der 'try' næste gang. Så prøves der ikke i ring.
   const awake=await hold(()=>{if(!cloud&&pending.current)save(packKey(...pair),'0').catch(()=>{})});
-  const retry=async job=>{for(let i=1;;i++)try{return await job()}catch(e){if(i>2)throw e;await wait(i*1500)}};
+  const retry=async job=>{for(let i=1;;i++)try{return await job()}catch(e){const busy=/429/.test(e.message);if(i>(busy?5:2))throw e;await wait(busy?i*10000:i*1500)}};
   pending.current=true;
   if(!cloud)await save(packKey(...pair),'try').catch(()=>{});
   try{
@@ -188,7 +188,7 @@ export default function Dialog(){
  const packBar=!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
   <Say l={staff} style={{fontWeight:'700',fontSize:18,color:ink}}>{t('pack',staff)}</Say><Say l={staff} style={{fontSize:15,lineHeight:22,color:muted}}>{t('packText',staff)}</Say>
   {pack.state==='loading'?<View accessibilityLiveRegion="polite" style={{gap:7}}><View style={{height:8,borderRadius:4,backgroundColor:'#e3ece8',overflow:'hidden'}}><View style={{height:8,borderRadius:4,backgroundColor:green,width:(pack.total?Math.max(3,pack.part/pack.total*100):3)+'%'}}/></View><Say l={staff} style={{fontSize:14,color:muted}}>{t('loading',staff)}{pack.total?'  '+mb(pack.part)+' / '+mb(pack.total)+' MB':''}</Say></View>
-  :<>{pack.state==='failed'&&<Say l={staff} style={{color:'#8f2f1b'}}>{t(pack.why==='memory'?'memory':'failed',staff)}{Platform.OS==='web'&&window.location.search==='?test'?' '+pack.why:''}</Say>}<Button onPress={fetchPack} style={{...pill,minHeight:50,backgroundColor:ink}}><Say l={staff} style={{color:'white',fontWeight:'700',fontSize:16}}>{t(pack.state==='failed'?'again':'pack',staff)}{langs.includes(0)?' (1,2\u00a0GB)':langs.includes(1)?' (800\u00a0MB)':' (580\u00a0MB)'}</Say></Button></>}
+  :<>{pack.state==='failed'&&<Say l={staff} style={{color:'#8f2f1b'}}>{t(pack.why==='memory'?'memory':/429/.test(pack.why)?'busy':'failed',staff)}{Platform.OS==='web'&&window.location.search==='?test'?' '+pack.why:''}</Say>}<Button onPress={fetchPack} style={{...pill,minHeight:50,backgroundColor:ink}}><Say l={staff} style={{color:'white',fontWeight:'700',fontSize:16}}>{t(pack.state==='failed'?'again':'pack',staff)}{langs.includes(0)?' (1,2\u00a0GB)':langs.includes(1)?' (800\u00a0MB)':' (580\u00a0MB)'}</Say></Button></>}
  </View>;
  const gate=cloud&&!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
   <Say l={staff} style={{fontSize:15,lineHeight:22,color:muted}}>{t('cloudText',staff)}</Say>
