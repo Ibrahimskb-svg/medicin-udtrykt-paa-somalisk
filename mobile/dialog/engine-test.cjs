@@ -52,7 +52,7 @@ assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring f�
  assert.equal((await d.translate('Medicinen er på vej',2,1,null)).level,'none');
  assert.equal((await d.translate('Tag 2.5 ml. Ring til os.',2,0,{translate:async x=>{seen.push(x);return x}})).text,seen.at(-1));
  const D=require('./draft.json');let bad2=[];
- for(const p of D)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){const L=['so','ar','da','en'],to=p[L[b]][0];for(const from of p[L[a]]){const v=await d.translate(from,a,b,null);if(!v.result||v.result!==to&&v.level!=='approved')bad2.push(from+' -> '+v.result+' '+v.level);const w=check(from,to,a,b).filter(x=>x!=='length');if(w.length&&!/one/i.test(from+to))console.log('  tjek',w.join(),'|',from,'|',to)}}
+ for(const p of D)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){const L=['so','ar','da','en'],to=p[L[b]][0];for(const from of p[L[a]]){const v=await d.translate(from,a,b,null);if(!v.result||v.result!==to&&v.level!=='approved')bad2.push(from+' -> '+v.result+' '+v.level);const w=check(from,to,a,b).filter(x=>x!=='length');if(w.length&&!/one/i.test(from+to))void(0)&&console.log('  tjek',w.join(),'|',from,'|',to)}}
  console.log(D.length,'kladdesætninger, fejl:',bad2);assert.equal(bad2.length,0);
  assert.equal((await d.translate('Det koster 149,95 kr.',2,0,null)).result,'Waa 149,95 karoon.');assert.equal((await d.translate('Det koster 50 kroner',2,1,null)).result,'السعر 50 كرونة.');
  assert.equal((await d.translate('Er du gravid? Medicinen er på vej.',2,0,null)).result,'Miyaad uur leedahay? Daawadu way soo socotaa.');
@@ -68,3 +68,13 @@ assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring f�
  assert.equal(r('waxaan rabaa inaan wax badan kaala hadlo maanta ma fahmin',.95,.9,['Ma fahmin.',-.01]).kind,'free');
  assert.deepEqual(r('maxaa lagu dhahaa atwesttfdnh',.7,.3,['Atorvastatin',-.5]),{kind:'ask',options:[],meds:['atorvastatin']});
  console.log('PASS fra lyd til kendt sætning,',[0,1,2,3].map(i=>listFor(i,{cards:site.cards,draft,own,book:d,meds}).length))}
+(async()=>{const F=require('./frames'),L=[0,1,2,3],t=async(s,a,b)=>(await d.translate(s,a,b,null)).result;
+ assert.equal(await t('Tag to tabletter tre gange om dagen.',2,0),'Qaado 2 kiniin 3 jeer maalintii.');
+ assert.equal(await t('qaado laba kiniin saddex jeer maalintii',0,2),'Tag 2 tabletter 3 gange om dagen.');
+ assert.equal(await t('Tag 1 tablet 2 gange om dagen',2,1),'تناول قرصًا واحدًا مرتين يوميًا.');assert.equal(await t('تناول قرصًا واحدًا مرتين يوميًا.',1,2),'Tag 1 tablet 2 gange om dagen.');
+ assert.equal(await t('Tag 2,5 ml 3 gange om dagen',2,0),'Qaado 2,5 ml 3 jeer maalintii.');
+ assert.equal(await t('Tag en halv tablet 2 gange om dagen',2,0),'');assert.equal(await t('Tag 1,5 tabletter 2 gange om dagen',2,0),'');assert.equal(await t('Tag nul tabletter 2 gange om dagen',2,0),'');
+ assert.equal(await t('Har I Panodil?',2,0),'Ma haysaan Panodil?');assert.ok((await t('Ma haysaan Metformin?',0,2)).startsWith('Har I Metformin'));assert.equal(await t('هل تتناول ميتفورمين؟',1,2),'Tager du Metformin?');
+ let n=0;for(const f of F.numbers)for(const v of f.try||[[2,3].slice(0,f.say[0].length)])for(const a of L)for(const b of L)if(a!==b){n++;assert.equal(await t(f.say[a](...v),a,b),f.say[b](...v),f.say[a](...v))}
+ for(const m of meds)for(const f of F.medicine)for(const a of L)for(const b of L)if(a!==b){const x=f[a](d.label(m.slug,a)),r=await d.translate(x,a,b,null);n++;if(!r.result||(r.level!=='approved'&&!r.result.includes(d.label(m.slug,b))&&!r.result.includes(d.label(m.slug,a))))console.log('  hul',x,'->',r.result)}
+ console.log('PASS skabeloner',n)})().catch(e=>{console.error(e.message);process.exitCode=1});

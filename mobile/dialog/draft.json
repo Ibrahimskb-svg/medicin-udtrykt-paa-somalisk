@@ -924,5 +924,789 @@
   "ar": [
    "اتصل بطبيبك."
   ]
+ },
+ {
+  "da": [
+   "Jeg har ondt i halsen."
+  ],
+  "so": [
+   "Cunaha ayaa i xanuunaya."
+  ],
+  "en": [
+   "I have a sore throat."
+  ],
+  "ar": [
+   "أشعر بألم في الحلق."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har ondt i ryggen."
+  ],
+  "so": [
+   "Dhabarka ayaa i xanuunaya."
+  ],
+  "en": [
+   "I have back pain."
+  ],
+  "ar": [
+   "أشعر بألم في الظهر."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har tandpine."
+  ],
+  "so": [
+   "Ilko-xanuun ayaan qabaa."
+  ],
+  "en": [
+   "I have a toothache."
+  ],
+  "ar": [
+   "لدي ألم في الأسنان."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har ondt i øret."
+  ],
+  "so": [
+   "Dhegta ayaa i xanuunaysa."
+  ],
+  "en": [
+   "I have earache."
+  ],
+  "ar": [
+   "أشعر بألم في الأذن."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har diarré."
+  ],
+  "so": [
+   "Shuban ayaan qabaa."
+  ],
+  "en": [
+   "I have diarrhoea."
+  ],
+  "ar": [
+   "لدي إسهال."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har forstoppelse."
+  ],
+  "so": [
+   "Calool-fadhi ayaan qabaa."
+  ],
+  "en": [
+   "I am constipated."
+  ],
+  "ar": [
+   "لدي إمساك."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har kvalme."
+  ],
+  "so": [
+   "Lallabbo ayaan dareemayaa."
+  ],
+  "en": [
+   "I feel sick."
+  ],
+  "ar": [
+   "أشعر بالغثيان."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har kastet op."
+  ],
+  "so": [
+   "Waan matagay."
+  ],
+  "en": [
+   "I have vomited."
+  ],
+  "ar": [
+   "لقد تقيأت."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har udslæt."
+  ],
+  "so": [
+   "Finan ayaa iga soo baxay."
+  ],
+  "en": [
+   "I have a rash."
+  ],
+  "ar": [
+   "لدي طفح جلدي."
+  ]
+ },
+ {
+  "da": [
+   "Det klør."
+  ],
+  "so": [
+   "Cuncun ayaan dareemayaa."
+  ],
+  "en": [
+   "It itches."
+  ],
+  "ar": [
+   "أشعر بحكة."
+  ]
+ },
+ {
+  "da": [
+   "Jeg er svimmel."
+  ],
+  "so": [
+   "Dawakhaad ayaan dareemayaa."
+  ],
+  "en": [
+   "I feel dizzy."
+  ],
+  "ar": [
+   "أشعر بالدوار."
+  ]
+ },
+ {
+  "da": [
+   "Jeg kan ikke sove."
+  ],
+  "so": [
+   "Ma seexan karo."
+  ],
+  "en": [
+   "I can't sleep."
+  ],
+  "ar": [
+   "لا أستطيع النوم."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har sukkersyge."
+  ],
+  "so": [
+   "Sonkorow ayaan qabaa."
+  ],
+  "en": [
+   "I have diabetes."
+  ],
+  "ar": [
+   "لدي مرض السكري."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har forhøjet blodtryk."
+  ],
+  "so": [
+   "Dhiig-kar ayaan qabaa."
+  ],
+  "en": [
+   "I have high blood pressure."
+  ],
+  "ar": [
+   "لدي ارتفاع في ضغط الدم."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har astma."
+  ],
+  "so": [
+   "Cudurka neefta ayaan qabaa."
+  ],
+  "en": [
+   "I have asthma."
+  ],
+  "ar": [
+   "لدي ربو."
+  ]
+ },
+ {
+  "da": [
+   "Jeg ammer."
+  ],
+  "so": [
+   "Ilmo ayaan nuujiyaa."
+  ],
+  "en": [
+   "I am breastfeeding."
+  ],
+  "ar": [
+   "أنا أُرضع."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har glemt at tage min medicin."
+  ],
+  "so": [
+   "Waxaan ilaaway inaan qaato daawadayda."
+  ],
+  "en": [
+   "I forgot to take my medicine."
+  ],
+  "ar": [
+   "نسيت تناول دوائي."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har taget for meget medicin."
+  ],
+  "so": [
+   "Waxaan qaatay daawo ka badan intii la ii qoray."
+  ],
+  "en": [
+   "I have taken too much medicine."
+  ],
+  "ar": [
+   "لقد تناولت كمية زائدة من الدواء."
+  ]
+ },
+ {
+  "da": [
+   "Jeg er løbet tør for medicin."
+  ],
+  "so": [
+   "Daawadii way iga dhammaatay."
+  ],
+  "en": [
+   "I have run out of medicine."
+  ],
+  "ar": [
+   "نفد دوائي."
+  ]
+ },
+ {
+  "da": [
+   "Jeg har en recept."
+  ],
+  "so": [
+   "Waxaan haystaa warqad daawo."
+  ],
+  "en": [
+   "I have a prescription."
+  ],
+  "ar": [
+   "لدي وصفة طبية."
+  ]
+ },
+ {
+  "da": [
+   "Jeg henter medicin til en anden."
+  ],
+  "so": [
+   "Qof kale ayaan daawo u qaadayaa."
+  ],
+  "en": [
+   "I am collecting medicine for someone else."
+  ],
+  "ar": [
+   "أستلم دواءً لشخص آخر."
+  ]
+ },
+ {
+  "da": [
+   "Det er til mit barn."
+  ],
+  "so": [
+   "Waxaa loogu talagalay ilmahayga."
+  ],
+  "en": [
+   "It is for my child."
+  ],
+  "ar": [
+   "إنه لطفلي."
+  ]
+ },
+ {
+  "da": [
+   "Taler du somalisk?"
+  ],
+  "so": [
+   "Af-Soomaali ma ku hadashaa?"
+  ],
+  "en": [
+   "Do you speak Somali?"
+  ],
+  "ar": [
+   "هل تتحدث الصومالية؟"
+  ]
+ },
+ {
+  "da": [
+   "Taler du arabisk?"
+  ],
+  "so": [
+   "Af-Carabi ma ku hadashaa?"
+  ],
+  "en": [
+   "Do you speak Arabic?"
+  ],
+  "ar": [
+   "هل تتحدث العربية؟"
+  ]
+ },
+ {
+  "da": [
+   "Forstår du dansk?"
+  ],
+  "so": [
+   "Af-Deenishka ma fahmaysaa?"
+  ],
+  "en": [
+   "Do you understand Danish?"
+  ],
+  "ar": [
+   "هل تفهم الدنماركية؟"
+  ]
+ },
+ {
+  "da": [
+   "Hvornår åbner I?"
+  ],
+  "so": [
+   "Goorma ayaad furtaan?"
+  ],
+  "en": [
+   "When do you open?"
+  ],
+  "ar": [
+   "متى تفتحون؟"
+  ]
+ },
+ {
+  "da": [
+   "Hvornår lukker I?"
+  ],
+  "so": [
+   "Goorma ayaad xirtaan?"
+  ],
+  "en": [
+   "When do you close?"
+  ],
+  "ar": [
+   "متى تغلقون؟"
+  ]
+ },
+ {
+  "da": [
+   "Kan du hjælpe mig?"
+  ],
+  "so": [
+   "Ma i caawin kartaa?"
+  ],
+  "en": [
+   "Can you help me?"
+  ],
+  "ar": [
+   "هل يمكنك مساعدتي؟"
+  ]
+ },
+ {
+  "da": [
+   "Tak for hjælpen."
+  ],
+  "so": [
+   "Waad ku mahadsan tahay caawimaadda."
+  ],
+  "en": [
+   "Thank you for your help."
+  ],
+  "ar": [
+   "شكرًا على مساعدتك."
+  ]
+ },
+ {
+  "da": [
+   "Ja."
+  ],
+  "so": [
+   "Haa."
+  ],
+  "en": [
+   "Yes."
+  ],
+  "ar": [
+   "نعم."
+  ]
+ },
+ {
+  "da": [
+   "Nej."
+  ],
+  "so": [
+   "Maya."
+  ],
+  "en": [
+   "No."
+  ],
+  "ar": [
+   "لا."
+  ]
+ },
+ {
+  "da": [
+   "Tak."
+  ],
+  "so": [
+   "Mahadsanid."
+  ],
+  "en": [
+   "Thank you."
+  ],
+  "ar": [
+   "شكرًا."
+  ]
+ },
+ {
+  "da": [
+   "Jeg ved det ikke."
+  ],
+  "so": [
+   "Ma garanayo."
+  ],
+  "en": [
+   "I don't know."
+  ],
+  "ar": [
+   "لا أعرف."
+  ]
+ },
+ {
+  "da": [
+   "Kan du tale langsommere?"
+  ],
+  "so": [
+   "Si tartiib ah ma u hadli kartaa?"
+  ],
+  "en": [
+   "Can you speak more slowly?"
+  ],
+  "ar": [
+   "هل يمكنك التحدث ببطء؟"
+  ]
+ },
+ {
+  "da": [
+   "Velkommen."
+  ],
+  "so": [
+   "Soo dhowow."
+  ],
+  "en": [
+   "Welcome."
+  ],
+  "ar": [
+   "أهلًا وسهلًا."
+  ]
+ },
+ {
+  "da": [
+   "Hvad hedder du?"
+  ],
+  "so": [
+   "Magacaa?"
+  ],
+  "en": [
+   "What is your name?"
+  ],
+  "ar": [
+   "ما اسمك؟"
+  ]
+ },
+ {
+  "da": [
+   "Hvor gammel er du?"
+  ],
+  "so": [
+   "Immisa jir baad tahay?"
+  ],
+  "en": [
+   "How old are you?"
+  ],
+  "ar": [
+   "كم عمرك؟"
+  ]
+ },
+ {
+  "da": [
+   "Må jeg se dit sundhedskort?"
+  ],
+  "so": [
+   "Ma arki karaa kaarkaaga caafimaadka?"
+  ],
+  "en": [
+   "May I see your health card?"
+  ],
+  "ar": [
+   "هل يمكنني رؤية بطاقتك الصحية؟"
+  ]
+ },
+ {
+  "da": [
+   "Må jeg se din medicin?"
+  ],
+  "so": [
+   "Ma arki karaa daawadaada?"
+  ],
+  "en": [
+   "May I see your medicine?"
+  ],
+  "ar": [
+   "هل يمكنني رؤية دوائك؟"
+  ]
+ },
+ {
+  "da": [
+   "Er smerten stærk?"
+  ],
+  "so": [
+   "Xanuunku ma daran yahay?"
+  ],
+  "en": [
+   "Is the pain severe?"
+  ],
+  "ar": [
+   "هل الألم شديد؟"
+  ]
+ },
+ {
+  "da": [
+   "Bliver det værre?"
+  ],
+  "so": [
+   "Ma ka sii darayaa?"
+  ],
+  "en": [
+   "Is it getting worse?"
+  ],
+  "ar": [
+   "هل يزداد الأمر سوءًا؟"
+  ]
+ },
+ {
+  "da": [
+   "Hvornår tog du den sidst?"
+  ],
+  "so": [
+   "Goorma ayaad ugu dambaysay inaad qaadato?"
+  ],
+  "en": [
+   "When did you last take it?"
+  ],
+  "ar": [
+   "متى تناولته آخر مرة؟"
+  ]
+ },
+ {
+  "da": [
+   "Hvor mange har du taget?"
+  ],
+  "so": [
+   "Immisa ayaad qaadatay?"
+  ],
+  "en": [
+   "How many have you taken?"
+  ],
+  "ar": [
+   "كم حبة تناولت؟"
+  ]
+ },
+ {
+  "da": [
+   "Læs indlægssedlen, før du bruger medicinen."
+  ],
+  "so": [
+   "Akhri warqadda macluumaadka ka hor intaadan daawada isticmaalin."
+  ],
+  "en": [
+   "Read the leaflet before you use the medicine."
+  ],
+  "ar": [
+   "اقرأ النشرة قبل استخدام الدواء."
+  ]
+ },
+ {
+  "da": [
+   "Slug tabletten hel."
+  ],
+  "so": [
+   "Kiniinka isagoo dhan liq."
+  ],
+  "en": [
+   "Swallow the tablet whole."
+  ],
+  "ar": [
+   "ابتلع القرص كاملًا."
+  ]
+ },
+ {
+  "da": [
+   "Tabletten må ikke knuses."
+  ],
+  "so": [
+   "Kiniinka lama burburin karo."
+  ],
+  "en": [
+   "The tablet must not be crushed."
+  ],
+  "ar": [
+   "لا يجوز سحق القرص."
+  ]
+ },
+ {
+  "da": [
+   "Ryst flasken før brug."
+  ],
+  "so": [
+   "Dhalada rux ka hor isticmaalka."
+  ],
+  "en": [
+   "Shake the bottle before use."
+  ],
+  "ar": [
+   "رُجّ الزجاجة قبل الاستخدام."
+  ]
+ },
+ {
+  "da": [
+   "Kom tilbage, hvis det ikke bliver bedre."
+  ],
+  "so": [
+   "Soo noqo haddii aadan ka soo rayn."
+  ],
+  "en": [
+   "Come back if it does not get better."
+  ],
+  "ar": [
+   "عُد إلينا إذا لم تتحسن."
+  ]
+ },
+ {
+  "da": [
+   "Kontakt lægen, hvis det bliver værre."
+  ],
+  "so": [
+   "La xiriir dhakhtarka haddii ay ka sii darto."
+  ],
+  "en": [
+   "Contact the doctor if it gets worse."
+  ],
+  "ar": [
+   "اتصل بالطبيب إذا ساءت الحالة."
+  ]
+ },
+ {
+  "da": [
+   "Ring 112 med det samme."
+  ],
+  "so": [
+   "Isla markiiba wac 112."
+  ],
+  "en": [
+   "Call 112 immediately."
+  ],
+  "ar": [
+   "اتصل بالرقم 112 فورًا."
+  ]
+ },
+ {
+  "da": [
+   "Du skal have en recept til denne medicin."
+  ],
+  "so": [
+   "Daawadan waxaad u baahan tahay warqad dhakhtar."
+  ],
+  "en": [
+   "You need a prescription for this medicine."
+  ],
+  "ar": [
+   "تحتاج إلى وصفة طبية لهذا الدواء."
+  ]
+ },
+ {
+  "da": [
+   "Denne medicin fås uden recept."
+  ],
+  "so": [
+   "Daawadan waxaa lagu heli karaa warqad dhakhtar la'aanteed."
+  ],
+  "en": [
+   "This medicine is available without a prescription."
+  ],
+  "ar": [
+   "هذا الدواء متوفر بدون وصفة طبية."
+  ]
+ },
+ {
+  "da": [
+   "Vil du have en kvittering?"
+  ],
+  "so": [
+   "Ma rabtaa rasiidh?"
+  ],
+  "en": [
+   "Would you like a receipt?"
+  ],
+  "ar": [
+   "هل تريد إيصالًا؟"
+  ]
+ },
+ {
+  "da": [
+   "Tak, fordi du ventede."
+  ],
+  "so": [
+   "Waad ku mahadsan tahay sugitaankaaga."
+  ],
+  "en": [
+   "Thank you for waiting."
+  ],
+  "ar": [
+   "شكرًا على انتظارك."
+  ]
+ },
+ {
+  "da": [
+   "Det undersøger jeg lige."
+  ],
+  "so": [
+   "Aan soo hubiyo."
+  ],
+  "en": [
+   "Let me check that."
+  ],
+  "ar": [
+   "دعني أتحقق من ذلك."
+  ]
+ },
+ {
+  "da": [
+   "Hav en god dag."
+  ],
+  "so": [
+   "Maalin wanaagsan."
+  ],
+  "en": [
+   "Have a good day."
+  ],
+  "ar": [
+   "أتمنى لك يومًا سعيدًا."
+  ]
  }
 ]

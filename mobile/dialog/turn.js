@@ -2,6 +2,7 @@
 const {languages,translateSafe,wrongScript}=require('./core');
 const {check}=require('./check');
 const {createIndex}=require('./names');
+const frames=require('./frames');
 const bare=s=>s.split(' (')[0];
 const norm=s=>s.trim().toLowerCase().replace(/[.?!؟،,]+$/u,'').replace(/\s+/g,' ');
 // Skrankekortene fra hjemmesiden er godkendte tekster på fire sprog.
@@ -17,7 +18,7 @@ function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json'),
  // draft.json er skrevet af Claude og venter på Ibrahims godkendelse. Den går forud for den lille model, men mærkes som automatisk.
  const sketch=approved([],draft);
  const price=[/^waa (\d+(?:[.,]\d+)?) karoon$/,/^السعر (\d+(?:[.,]\d+)?) كرونة$/,/^det koster (\d+(?:[.,]\d+)?) (?:kroner|kr)$/,/^it costs (\d+(?:[.,]\d+)?) kroner$/],say=[n=>'Waa '+n+' karoon.',n=>'السعر '+n+' كرونة.',n=>'Det koster '+n+' kroner.',n=>'It costs '+n+' kroner.'];
- const ready=(x,a,b)=>{const to=sketch(x,a,b);if(to)return to;const n=price[a].exec(norm(x))?.[1];return n?say[b](n):''};
+ const ready=(x,a,b)=>{const to=sketch(x,a,b);if(to)return to;const n=price[a].exec(norm(x))?.[1];if(n)return say[b](n);const hit=index.scan(x).filter(h=>h.sure||h.options.length>1&&new Set(h.options.map(o=>label(o,a).toLowerCase())).size===1&&h.heard.toLowerCase()===label(h.options[0],a).toLowerCase());return frames.fill(x,a,b)||(hit.length===1?frames.around(x,hit[0],a,b,kept(hit[0],b)):'')};
  const index=createIndex([...meds.map(m=>({id:m.slug,names:[...Object.values(m.names).map(bare),...(m.slug.startsWith('morfin')?[]:Object.values(m.names)).flatMap(n=>/\(([^),]+)/.exec(n)?.[1]??[]),...(aliases[m.slug]||[])]})),...extra]);
  const extraById=new Map(extra.map(e=>[e.id,e]));
  const label=(id,i)=>{const m=byId.get(id);return m?bare(m.names[languages[i]]):extraById.get(id)?.names[0]||id};
@@ -52,6 +53,6 @@ function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json'),
   return {text:s,result:r,level:why.length?'check':'machine',why:[...new Set(why)],ids};
  }
  const sounds=(id,i)=>{const arabic=i===1;return spellings(id,i).filter(n=>/[\u0600-\u06ff]/.test(n)===arabic&&!/ inj/i.test(n))};
- return {index,label,sounds,question,offer,replace,translate,med:id=>byId.get(id)};
+ return {index,label,sounds,frames:i=>frames.listen(i,label,meds.map(m=>m.slug)),question,offer,replace,translate,med:id=>byId.get(id)};
 }
 module.exports={createDialog};

@@ -47,3 +47,11 @@ Målt på Ibrahims egne optagelser med kendt tekst. Tempoet er sat op kunstigt, 
 - Ingen af 130 apoteksvarianter kom over grænsen, når der blev sagt noget andet.
 - Hele appen i browser med optagelse som mikrofon: virker ved tempo 1 til 1,9.
 Ikke målt: rigtig skrankesamtale, flere talere, iPhone.
+
+## Somalisk stemme
+Ibrahims egen stemme. Han indtaler sætningerne på dialog.somalimed.dk/?optag og henter filen somalimed-stemme.zip.
+`node dialog/voice-import.cjs somalimed-stemme.zip` klipper, gør lydene lige høje og opdaterer voice.json. "Lyt" vises kun, når hele svaret er optaget.
+
+## Sætninger med medicin og tal (frames.js)
+11 sætninger med medicinnavn og 9 med tal på fire sprog. Halve tabletter og kommatal for tabletter går aldrig gennem skabelonen. Navne og tal, der er hørt, skal altid bekræftes.
+Måling 2. januar: 70 prøver med anden tale (somalisk og arabisk, tempo 1 og 1,8), 0 falske sætninger.

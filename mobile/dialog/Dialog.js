@@ -16,11 +16,13 @@ import words from './words';
 import Engine from './Engine';
 import Cloud,{address} from './Cloud';
 import {allowed,mode,useMic} from './mic';
-import {play,quiet} from './play';
+import {play,quiet,playFiles} from './play';
 import {createClip} from './audio';
 import {createDialog} from './turn';
 import {decide,listFor} from './heard';
 import mine from './own.json';
+import recorded from './voice.json';
+import {pieces} from './voices';
 import {languages,names,stock,phrases,wrongScript} from './core';
 const book=createDialog({meds,cards:site.cards,aliases});
 const cream='#ffe1d3',line='#e0e9e6',short=['SO','AR','DA','EN'],longest=30;
@@ -151,9 +153,10 @@ export default function Dialog(){
   finally{clip.current.clear();if(n===session.current){phase.current='';move();setMic(null);setHeard('')}}
  }
  const voice=i=>voices.find(v=>v.language?.toLowerCase().startsWith(languages[i]));
- const speaks=i=>!!voice(i)||cloud&&ready;
+ const human=(text,i)=>i===0?pieces(text,recorded):null;
+ const speaks=(i,text='')=>!!voice(i)||cloud&&ready||!!human(text,i);
  // Somalisk stemme findes ikke på telefonen og hentes derfor fra serveren.
- const speak=async(text,i)=>{const v=voice(i);if(!v){if(!cloud||busy)return;setBusy(text);const n=session.current;try{const mp3=await engine.current.call('speak',{text:text.slice(0,400),lang:i});if(n===session.current)await play(mp3)}catch(e){if(n===session.current)setNote({side:langsNow.current.indexOf(i),key:e.message==='quota'?'quota':'failed'})}finally{setBusy(null)}return}quiet();await Speech.stop();Speech.speak(text,{voice:v.identifier,language:v.language,rate:.92})};
+ const speak=async(text,i)=>{const own=human(text,i);if(own){Speech.stop();try{await playFiles(own)}catch{setNote({side:langsNow.current.indexOf(i),key:'failed'})}return}const v=voice(i);if(!v){if(!cloud||busy)return;setBusy(text);const n=session.current;try{const mp3=await engine.current.call('speak',{text:text.slice(0,400),lang:i});if(n===session.current)await play(mp3)}catch(e){if(n===session.current)setNote({side:langsNow.current.indexOf(i),key:e.message==='quota'?'quota':'failed'})}finally{setBusy(null)}return}quiet();await Speech.stop();Speech.speak(text,{voice:v.identifier,language:v.language,rate:.92})};
  const write=(s,text='',id)=>{setNote(null);setGuess(null);setDraft({side:s,text,id})};
  const sendDraft=()=>{const d=draft;if(!d?.text.trim())return;Keyboard.dismiss();setDraft(null);submit(d.side,d.text,{id:d.id})};
  const use=(s,text)=>{setSheet(null);setGuess(null);setFind('');submit(s,text)};
@@ -180,7 +183,7 @@ export default function Dialog(){
     {x.ids.length>0&&ok&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7,marginTop:12}}>{x.ids.filter(id=>book.med(id)).map(id=><Button key={id} onPress={()=>setSheet({kind:'med',id,side:x.side})} style={{...pill,gap:8,minHeight:42,paddingHorizontal:10,backgroundColor:'white'}}><Icon slug={id} size={25}/><Say l={x.b} style={{fontWeight:'700',fontSize:14,color:ink}}>{book.label(id,x.b)}</Say></Button>)}</View>}
    </View>
    {x.level!=='work'&&x.level!=='ask'&&<View style={{flexDirection:'row',flexWrap:'wrap',justifyContent:mine?'flex-end':'flex-start',gap:7,marginTop:7}}>
-    {ok&&speaks(x.b)&&small('listen',x.a,'play',()=>speak(x.result,x.b))}
+    {ok&&speaks(x.b,x.result)&&small('listen',x.a,'play',()=>speak(x.result,x.b))}
     {ok&&small('show',x.a,'expand',()=>{setTurned(!mine?false:true);setBig(x)})}
     {(x.level==='failed'||x.level==='none'&&x.why.includes('engine')&&ready)&&small('again',x.a,'refresh',()=>submit(x.side,x.text,{id:x.id,skip:x.skip,weak:x.weak}))}
     {small('edit',x.a,'edit',()=>write(x.side,x.text,x.id))}</View>}
@@ -259,7 +262,7 @@ export default function Dialog(){
    </View></KeyboardAvoidingView>
   <Picker open={menu!==null} close={()=>setMenu(null)} items={names.map((n,i)=>[i,n])} value={langs[menu??0]} onPick={i=>{if(i!==langs[menu])change(i===langs[1-menu]?[langs[1],langs[0]]:langs.map((v,k)=>k===menu?i:v))}}/>
   <Modal visible={!!sheet} animationType="slide" presentationStyle="pageSheet" onRequestClose={()=>setSheet(null)}><TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:'#f7faf9'}}>{sheetView}</View></TextMode.Provider></Modal>
-  <Modal visible={!!big} animationType="fade" onRequestClose={()=>setBig(null)}>{!!big&&<TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:ink,transform:[{rotate:turned?'180deg':'0deg'}],paddingTop:top,paddingBottom:30,paddingHorizontal:24}}><ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center'}}><Say l={big.b} style={{color:'white',fontWeight:'700',fontSize:big.result.length>90?30:40,lineHeight:big.result.length>90?42:54}}>{big.result}</Say>{big.level!=='approved'&&<Say l={big.b} style={{color:'#ffdc73',fontSize:16,lineHeight:23,marginTop:20}}>{t(big.level==='check'?'unsure':'auto',big.b)}</Say>}</ScrollView><View style={{flexDirection:'row',justifyContent:'center',gap:10,marginTop:14}}>{speaks(big.b)&&small('listen',big.b,'play',()=>speak(big.result,big.b),true)}{small('turn',big.b,'repeat',()=>setTurned(v=>!v),true)}{small('close',big.b,'close',()=>setBig(null),true)}</View></View></TextMode.Provider>}</Modal>
+  <Modal visible={!!big} animationType="fade" onRequestClose={()=>setBig(null)}>{!!big&&<TextMode.Provider value={{arabic:false,scale:1}}><View style={{flex:1,backgroundColor:ink,transform:[{rotate:turned?'180deg':'0deg'}],paddingTop:top,paddingBottom:30,paddingHorizontal:24}}><ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center'}}><Say l={big.b} style={{color:'white',fontWeight:'700',fontSize:big.result.length>90?30:40,lineHeight:big.result.length>90?42:54}}>{big.result}</Say>{big.level!=='approved'&&<Say l={big.b} style={{color:'#ffdc73',fontSize:16,lineHeight:23,marginTop:20}}>{t(big.level==='check'?'unsure':'auto',big.b)}</Say>}</ScrollView><View style={{flexDirection:'row',justifyContent:'center',gap:10,marginTop:14}}>{speaks(big.b,big.result)&&small('listen',big.b,'play',()=>speak(big.result,big.b),true)}{small('turn',big.b,'repeat',()=>setTurned(v=>!v),true)}{small('close',big.b,'close',()=>setBig(null),true)}</View></View></TextMode.Provider>}</Modal>
  </View></TextMode.Provider>
 }
 function wait(ms){return new Promise(r=>setTimeout(r,ms))}
