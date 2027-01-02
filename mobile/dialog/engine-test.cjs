@@ -58,3 +58,13 @@ assert.deepEqual(sent('Kan du komme igen i morgen? Medicinen er på vej. Ring f�
  assert.equal((await d.translate('Er du gravid? Medicinen er på vej.',2,0,null)).result,'Miyaad uur leedahay? Daawadu way soo socotaa.');
  if(missed.length||wrong.length)process.exitCode=1;else console.log('PASS navne, tal, nej og godkendte sætninger');
 })();
+// Fra lyd til kendt sætning.
+{const {listFor,decide}=require('./heard'),draft=require('./draft.json'),own=require('./own.json'),L=listFor(0,{cards:site.cards,draft,own,book:d,meds}),at=s=>{const i=L.findIndex(x=>x.say===s);assert.ok(i>=0,s);return i};
+ const r=(text,c,w,...f)=>decide({text,confidence:c,weakest:w,found:f.map(([s,v])=>[at(s),v])},L);
+ assert.deepEqual(r('xagee ku xanuunaysa',.95,.9,['Xaggee ku xanuunaysa?',-.05]),{kind:'known',text:'Xaggee ku xanuunaysa?'});
+ assert.deepEqual(r('halke ku xanunaysa',.8,.5,['Halkee ku xanuunaysa?',-.1]),{kind:'known',text:'Xaggee ku xanuunaysa?'});
+ assert.equal(r('uur maledhy',.6,.4,['Uur ma leedahay?',-.5]).kind,'ask');assert.equal(r('uur maledhy',.6,.4,['Uur ma leedahay?',-.5]).options[0],'Miyaad uur leedahay?');
+ assert.equal(r('ee hay noqlsa hawadheegaysanaysaa',.7,.4).kind,'unclear');
+ assert.equal(r('waxaan rabaa inaan wax badan kaala hadlo maanta ma fahmin',.95,.9,['Ma fahmin.',-.01]).kind,'free');
+ assert.deepEqual(r('maxaa lagu dhahaa atwesttfdnh',.7,.3,['Atorvastatin',-.5]),{kind:'ask',options:[],meds:['atorvastatin']});
+ console.log('PASS fra lyd til kendt sætning,',[0,1,2,3].map(i=>listFor(i,{cards:site.cards,draft,own,book:d,meds}).length))}

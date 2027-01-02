@@ -39,3 +39,11 @@ Kørt med de rigtige modeller i Chrome i skyen, ikke på en iPhone.
 - Tale: 12 sekunder fra fire offentlige SomaliMed-optagelser (Atorvastatin, Amlodipin og Metformin på somalisk, Atorvastatin på arabisk). Næsten ordret gengivet. Medicinnavne skrives efter udtale (amlodibin, medformin) og fanges af names.js. Det er tydelige oplæsninger af én stemme, ikke samtaler ved en skranke.
 - Somalisk og engelsk: 10 apotekssætninger med TranslatePsy. Meningen var rigtig i de fleste. En sætning om en udløbet recept blev uklar.
 - Opus-MT sprang en sætning over. Derfor oversættes én sætning ad gangen, og check.js advarer, hvis en mangler.
+
+## Måling 2. januar 2027: hurtig tale og kendte sætninger
+Målt på Ibrahims egne optagelser med kendt tekst. Tempoet er sat op kunstigt, så rigtig samtale kan være sværere.
+- Bogstavfejl (median, 12 optagelser på 8 sek., somalisk): tempo 1: 3 %. Tempo 1,5: 12 % før, 7 % efter. Tempo 2: 65 % før, 11 % efter. Tempo 2 med kraftig støj: 47 % efter, altså ikke godt nok.
+- Kendt sætning fundet som nr. 1 blandt 175: 90 af 92. Arabisk med appens egen kode: 18 af 18.
+- Ingen af 130 apoteksvarianter kom over grænsen, når der blev sagt noget andet.
+- Hele appen i browser med optagelse som mikrofon: virker ved tempo 1 til 1,9.
+Ikke målt: rigtig skrankesamtale, flere talere, iPhone.

@@ -19,6 +19,8 @@ import {allowed,mode,useMic} from './mic';
 import {play,quiet} from './play';
 import {createClip} from './audio';
 import {createDialog} from './turn';
+import {decide,listFor} from './heard';
+import mine from './own.json';
 import {languages,names,stock,phrases,wrongScript} from './core';
 const book=createDialog({meds,cards:site.cards,aliases});
 const cream='#ffe1d3',line='#e0e9e6',short=['SO','AR','DA','EN'],longest=30;
@@ -33,7 +35,7 @@ export default function Dialog(){
  const [fonts,fontError]=useFonts({Figtree400:require('../assets/fonts/Figtree_400Regular.ttf'),Figtree600:require('../assets/fonts/Figtree_600SemiBold.ttf'),Figtree700:require('../assets/fonts/Figtree_700Bold.ttf')});
  const [langs,setLangs]=useState([0,2]),[turns,setTurns]=useState([]),[draft,setDraft]=useState(null),[menu,setMenu]=useState(null),[sheet,setSheet]=useState(null),[big,setBig]=useState(null),[turned,setTurned]=useState(false),[find,setFind]=useState('');
  const [mic,setMic]=useState(null),[bars,setBars]=useState([]),[heard,setHeard]=useState(''),[note,setNote]=useState(null);
- const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null),[voicePart,setVoicePart]=useState(null),[cloud,setCloud]=useState(address?null:false);
+ const [pack,setPack]=useState({state:'none',part:0,total:0}),[voices,setVoices]=useState([]),[code,setCode]=useState(''),[busy,setBusy]=useState(null),[voicePart,setVoicePart]=useState(null),[guess,setGuess]=useState(null),[cloud,setCloud]=useState(address?null:false);
  const Motor=cloud?Cloud:Engine;
  const {height,width}=useWindowDimensions(),wide=width>=740;
  const engine=useRef(null),clip=useRef(createClip()),list=useRef(null),seq=useRef(1),session=useRef(0),phase=useRef(''),side=useRef(0),peak=useRef(0),beat=useRef(0),partial=useRef({busy:false,at:0}),langsNow=useRef(langs),calm=useRef(false),opened=useRef(false),pending=useRef(false);
@@ -85,7 +87,7 @@ export default function Dialog(){
  }
  function clear(){
   session.current++;phase.current='';try{stream.stop()}catch{}
-  clip.current.clear();Speech.stop();quiet();setMic(null);setHeard('');setNote(null);setDraft(null);setTurns([]);setBig(null);setSheet(null);Keyboard.dismiss()
+  clip.current.clear();Speech.stop();quiet();setMic(null);setHeard('');setNote(null);setGuess(null);setDraft(null);setTurns([]);setBig(null);setSheet(null);Keyboard.dismiss()
  }
  const change=pair=>{clear();setLangs(pair)};
  const patch=(id,v)=>{move();setTurns(old=>old.map(x=>x.id===id?{...x,...v}:x))};
@@ -105,19 +107,19 @@ export default function Dialog(){
  }
  const answer=(x,k)=>k<0?submit(x.side,x.text,{id:x.id,weak:x.weak,skip:[...x.skip,x.ask.heard.toLowerCase()]}):submit(x.side,book.replace(x.text,x.ask,k,x.a),{id:x.id,weak:x.weak,skip:x.skip});
  async function preview(){
-  const p=partial.current;if(p.busy||!ready)return;
+  const p=partial.current;if(p.busy||p.slow||!ready)return;
   p.busy=true;p.at=clip.current.seconds;const n=session.current;
-  try{const r=await engine.current.call('hear',{audio:clip.current.base64()});if(n===session.current&&phase.current==='rec')setHeard(r.text)}catch{}finally{p.busy=false}
+  try{const began=Date.now(),r=await engine.current.call('hear',{audio:clip.current.base64(),lang:langsNow.current[side.current],quick:true});if(Date.now()-began>1200)p.slow=true;if(n===session.current&&phase.current==='rec')setHeard(r.text)}catch{}finally{p.busy=false}
  }
  async function begin(s){
   if(phase.current)return;
-  setNote(null);if(!ready)return setNote({side:s,key:'pack'});
+  setNote(null);setGuess(null);if(!ready)return setNote({side:s,key:'pack'});
   phase.current='open';side.current=s;const n=session.current;Speech.stop();Keyboard.dismiss();setDraft(null);
   try{
    if(!await allowed()){phase.current='';return setNote({side:s,key:'mic'})}
    await mode(true);
    if(n!==session.current)return stream.stop();
-   clip.current.clear();peak.current=0;partial.current={busy:false,at:0};setBars([]);setHeard('');phase.current='rec';move();setMic({side:s,state:'rec'});
+   clip.current.clear();peak.current=0;partial.current={busy:false,at:0,slow:partial.current.slow};setBars([]);setHeard('');phase.current='rec';move();setMic({side:s,state:'rec'});
    await stream.start()
   }catch{try{stream.stop()}catch{}if(n===session.current){phase.current='';setMic(null);setNote({side:s,key:'failed'})}}
  }
@@ -130,7 +132,7 @@ export default function Dialog(){
    stream.stop();await mode(false);
    if(clip.current.seconds<.4||peak.current<.006){problem='silence';throw Error()}
    const audio=clip.current.base64();clip.current.clear();
-   const r=await engine.current.call('hear',{audio,lang:langsNow.current[s]});
+   const list=cloud?[]:listFor(langsNow.current[s],{cards:site.cards,draft:common,own:mine,book,meds}),r=await engine.current.call('hear',{audio,lang:langsNow.current[s],...(cloud?{}:{known:list.map(x=>x.say)})});
    if(n!==session.current)return;
    if(!r.text){problem='silence';throw Error()}
    const a=langsNow.current[s],foreign=wrongScript(r.text,a)||(a===1&&!/[\u0600-\u06ff]/.test(r.text));
@@ -138,7 +140,12 @@ export default function Dialog(){
    const only=foreign&&book.index.scan(r.text)[0],whole=only&&only.at===0&&only.end>=r.text.replace(/[.؟?!\s]+$/,'').length;
    if(foreign&&!whole){problem='other';throw Error()}
    // Uklar tale oversættes ikke. Teksten vises, så den kan rettes eller siges igen.
-   if(!cloud&&!whole&&(r.confidence<.85||r.weakest<.7)){write(s,r.text.slice(0,400));setNote({side:s,key:'unclear'});return}
+   if(!cloud&&!whole){
+    const d=decide(r,list);
+    if(d.kind==='known')return submit(s,d.text);
+    if(d.kind==='ask')return setGuess({side:s,text:r.text.slice(0,400),options:d.options,meds:d.meds});
+    if(d.kind==='unclear'){write(s,r.text.slice(0,400));setNote({side:s,key:'unclear'});return}
+   }
    submit(s,whole?book.label(only.options[0],a):r.text,{weak:!!whole||r.confidence<(cloud?.6:.8)})
   }catch(e){if(n===session.current)setNote({side:s,key:e.message==='quota'?'quota':problem})}
   finally{clip.current.clear();if(n===session.current){phase.current='';move();setMic(null);setHeard('')}}
@@ -147,9 +154,9 @@ export default function Dialog(){
  const speaks=i=>!!voice(i)||cloud&&ready;
  // Somalisk stemme findes ikke på telefonen og hentes derfor fra serveren.
  const speak=async(text,i)=>{const v=voice(i);if(!v){if(!cloud||busy)return;setBusy(text);const n=session.current;try{const mp3=await engine.current.call('speak',{text:text.slice(0,400),lang:i});if(n===session.current)await play(mp3)}catch(e){if(n===session.current)setNote({side:langsNow.current.indexOf(i),key:e.message==='quota'?'quota':'failed'})}finally{setBusy(null)}return}quiet();await Speech.stop();Speech.speak(text,{voice:v.identifier,language:v.language,rate:.92})};
- const write=(s,text='',id)=>{setNote(null);setDraft({side:s,text,id})};
+ const write=(s,text='',id)=>{setNote(null);setGuess(null);setDraft({side:s,text,id})};
  const sendDraft=()=>{const d=draft;if(!d?.text.trim())return;Keyboard.dismiss();setDraft(null);submit(d.side,d.text,{id:d.id})};
- const use=(s,text)=>{setSheet(null);setFind('');submit(s,text)};
+ const use=(s,text)=>{setSheet(null);setGuess(null);setFind('');submit(s,text)};
  if(!fonts&&!fontError)return <View style={{flex:1,backgroundColor:'white'}}/>;
 
  const small=(key,l,glyph,act,light)=><Button key={key} accessibilityLabel={t(key,l)} onPress={act} style={{...pill,minHeight:40,paddingHorizontal:12,backgroundColor:light?'#ffffff26':'#f1f7f4'}}><Glyph name={glyph} size={16} color={light?'white':green}/><Say l={l} style={{fontWeight:'600',fontSize:14,color:light?'white':green}}>{t(key,l)}</Say></Button>;
@@ -190,6 +197,15 @@ export default function Dialog(){
     <Button accessibilityLabel={pressLabel(l,'medicines')} disabled={!!mic} onPress={()=>{setFind('');setSheet({kind:'meds',side:s})}} style={{...pill,width:44,paddingHorizontal:0,backgroundColor:'white'}}><Glyph name="pill" size={19} color={ink}/></Button></View>
   </View>
  };
+ const guessView=guess&&(()=>{
+  const l=langs[guess.side],o=langs[1-guess.side],row=(key,act,a,b,left)=><Button key={key} onPress={act} style={{flexDirection:l===1?'row-reverse':'row',alignItems:'center',gap:12,backgroundColor:'white',borderWidth:1.5,borderColor:'#bcd6cd',borderRadius:16,padding:14,minHeight:56}}>{left}<View style={{flex:1,gap:3}}><Say l={l} style={{fontSize:18,lineHeight:25,fontWeight:'700',color:ink}}>{a}</Say>{!!b&&<Say l={o} style={{fontSize:14,lineHeight:20,color:muted,textAlign:l===1?'right':'left'}}>{b}</Say>}</View><Glyph name="next" size={17} color={green} flip={l===1}/></Button>;
+  const other=text=>{const p=[...phrases.map(x=>Object.fromEntries(languages.map((k,i)=>[k,x[i]]))),...site.cards.flatMap(g=>g.phrases),...[...mine,...common].map(x=>Object.fromEntries(languages.map(k=>[k,x[k]?.[0]])))].find(x=>x[languages[l]]===text);return p?.[languages[o]]||''};
+  return <View accessibilityLiveRegion="polite" style={{backgroundColor:guess.side===1?mint:cream,borderRadius:22,padding:16,gap:10,marginBottom:12}}>
+   <Say l={l} accessibilityRole="header" style={{fontSize:20,lineHeight:27,fontWeight:'700',color:ink}}>{t('meant',l)}</Say>
+   {guess.options.map(x=>row(x,()=>{setGuess(null);submit(guess.side,x)},x,other(x)))}
+   {guess.meds.map(id=>row(id,()=>{setSheet({kind:'med',id,side:guess.side});setGuess(null)},book.label(id,l),'',<Icon slug={id} size={34}/>))}
+   <View style={{flexDirection:l===1?'row-reverse':'row',gap:8}}><Button onPress={()=>{const s=guess.side;setGuess(null);begin(s)}} style={{...pill,flex:1,minHeight:48,backgroundColor:ink}}><Say l={l} style={{color:'white',fontWeight:'700'}}>{t('sayAgain',l)}</Say></Button><Button onPress={()=>write(guess.side,guess.text)} style={{...pill,flex:1,minHeight:48,backgroundColor:'#ffffffb0'}}><Say l={l} style={{color:ink,fontWeight:'700'}}>{t('noneOf',l)}</Say></Button></View>
+  </View>})();
  const notice=note&&(()=>{const l=langs[note.side];return <View accessibilityRole="alert" style={{backgroundColor:'#fff4d6',borderRadius:18,padding:14,gap:10,marginBottom:10}}><Say l={l} style={{fontSize:16,lineHeight:23,color:'#5c3d00'}}>{t(note.key==='pack'?cloud?'needCloud':'packText':note.key,l)}</Say>{note.key==='mic'&&<Button onPress={()=>Linking.openSettings()} style={{...pill,backgroundColor:ink}}><Say l={l} style={{color:'white',fontWeight:'700'}}>{t('settings',l)}</Say></Button>}</View>})();
  const mb=n=>Math.round(n/1e6),staff=langs[1];
  const packBar=!ready&&<View style={{backgroundColor:'white',borderWidth:1,borderColor:line,borderRadius:20,padding:16,marginBottom:14,gap:12}}>
@@ -226,7 +242,7 @@ export default function Dialog(){
    <ScrollView ref={list} style={{flex:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,flexGrow:1}}>
     {cloud===null?null:cloud?gate:packBar}
     {ready&&!!voicePart&&<View style={{flexDirection:'row',alignItems:'center',gap:9,marginBottom:14}}><ActivityIndicator color={green}/><Say l={staff} style={{flex:1,fontSize:14,color:muted}}>{t('voicePack',staff)}{voicePart.total?'  '+mb(voicePart.part)+' / '+mb(voicePart.total)+' MB':''}</Say></View>}
-    {!turns.length&&!mic&&<View style={{flex:1,justifyContent:'center',gap:18,paddingVertical:22}}>{langs.map(l=><View key={l} style={{gap:4}}><Say l={l} style={{textAlign:'center',fontWeight:'700',fontSize:26,lineHeight:34,color:ink}}>{t('welcome',l)}</Say><Say l={l} style={{textAlign:'center',fontSize:16,lineHeight:23,color:muted}}>{t('start',l)}</Say></View>)}</View>}
+    {!turns.length&&!mic&&!guess&&<View style={{flex:1,justifyContent:'center',gap:18,paddingVertical:22}}>{langs.map(l=><View key={l} style={{gap:4}}><Say l={l} style={{textAlign:'center',fontWeight:'700',fontSize:26,lineHeight:34,color:ink}}>{t('welcome',l)}</Say><Say l={l} style={{textAlign:'center',fontSize:16,lineHeight:23,color:muted}}>{t('start',l)}</Say></View>)}</View>}
     {turns.map(bubble)}
     {mic&&<View accessibilityLiveRegion="polite" style={{alignSelf:mic.side?'flex-end':'flex-start',width:wide?'72%':'90%',backgroundColor:'white',borderWidth:2,borderColor:mic.side?green:brown,borderRadius:22,padding:16,gap:12}}>
      <Say l={langs[mic.side]} style={{fontWeight:'700',color:mic.side?green:brown}}>{t(mic.state==='rec'?'listening':'reading',langs[mic.side])}</Say>
@@ -234,7 +250,7 @@ export default function Dialog(){
      {mic.state==='rec'&&<View accessible={false} style={{height:38,flexDirection:'row',alignItems:'center',gap:4}}>{Array.from({length:28},(_,i)=>{const v=bars[bars.length-28+i]||0;return <View key={i} style={{flex:1,borderRadius:3,height:Math.max(4,v*38),backgroundColor:mic.side?green:brown,opacity:.35+v*.65}}/>})}</View>}</View>}
    </ScrollView>
    <View style={{paddingHorizontal:12,paddingTop:10,paddingBottom:Platform.OS==='ios'&&height>=780&&!draft?28:12,borderTopWidth:1,borderColor:'#e3ebe8',backgroundColor:'white'}}>
-    {notice}
+    {notice}{guessView}
     {draft?<View style={{backgroundColor:draft.side?mint:cream,borderRadius:22,padding:12,gap:10}}><View style={{flexDirection:'row',alignItems:'center'}}><Say l={langs[draft.side]} style={{flex:1,fontWeight:'700',color:ink}}>{names[langs[draft.side]]}</Say></View>
      <TextInput autoFocus multiline maxLength={400} value={draft.text} onChangeText={text=>setDraft(d=>({...d,text}))} placeholder={t('type',langs[draft.side])} accessibilityLabel={t('type',langs[draft.side])} placeholderTextColor={muted} autoCorrect={false} spellCheck={false} style={{...dir(langs[draft.side]),minHeight:76,maxHeight:170,backgroundColor:'white',borderRadius:14,padding:12,fontSize:18,lineHeight:25,color:ink,textAlignVertical:'top',fontFamily:langs[draft.side]===1?undefined:'Figtree400'}}/>
      {wrongScript(draft.text,langs[draft.side])&&<Say l={langs[draft.side]} style={{color:'#8f2f1b'}}>{t('script',langs[draft.side])}</Say>}

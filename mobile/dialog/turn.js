@@ -51,6 +51,7 @@ function createDialog({meds,cards,extra=[],aliases={},own=require('./own.json'),
   if(question(s)&&skip.length)why.push('medicine');
   return {text:s,result:r,level:why.length?'check':'machine',why:[...new Set(why)],ids};
  }
- return {index,label,question,offer,replace,translate,med:id=>byId.get(id)};
+ const sounds=(id,i)=>{const arabic=i===1;return spellings(id,i).filter(n=>/[\u0600-\u06ff]/.test(n)===arabic&&!/ inj/i.test(n))};
+ return {index,label,sounds,question,offer,replace,translate,med:id=>byId.get(id)};
 }
 module.exports={createDialog};
